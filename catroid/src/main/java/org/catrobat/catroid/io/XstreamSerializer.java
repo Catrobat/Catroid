@@ -239,6 +239,7 @@ import org.catrobat.catroid.content.bricks.SharePlotBrick;
 import org.catrobat.catroid.content.bricks.ShowBrick;
 import org.catrobat.catroid.content.bricks.ShowTextBrick;
 import org.catrobat.catroid.content.bricks.ShowTextColorSizeAlignmentBrick;
+import org.catrobat.catroid.content.bricks.ShowToastBrick;
 import org.catrobat.catroid.content.bricks.SimulateGamepadButtonBrick;
 import org.catrobat.catroid.content.bricks.SimulateGamepadStickBrick;
 import org.catrobat.catroid.content.bricks.SpeakAndWaitBrick;
@@ -574,6 +575,7 @@ public final class XstreamSerializer {
 		xstream.alias("brick", StopScriptBrick.class);
 		xstream.alias("brick", WebRequestBrick.class);
 		xstream.alias("brick", StoreCSVIntoUserListBrick.class);
+		xstream.alias("brick", ShowToastBrick.class);
 		xstream.alias("brick", ResetTimerBrick.class);
 		xstream.alias("brick", EmptyEventBrick.class);
 

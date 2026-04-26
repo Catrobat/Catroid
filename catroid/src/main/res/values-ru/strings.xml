@@ -1058,6 +1058,8 @@
     <string formatted="false" name="brick_open">Открыть</string>
     <string formatted="false" name="brick_in_browser">в браузере</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">нажата</string>
+    <string formatted="false" name="brick_show_toast">Показать сообщение</string>
+    <string formatted="false" name="brick_show_toast_default_value">Привет Мир!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">При запуске эпизода</string>
     <string formatted="false" name="brick_when">При нажатии</string>
