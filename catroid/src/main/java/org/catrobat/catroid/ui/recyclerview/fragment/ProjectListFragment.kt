@@ -285,6 +285,7 @@ class ProjectListFragment(
         }.execute(requireActivity())
     }
 
+    @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == REQUEST_IMPORT_PROJECT && resultCode == RESULT_OK) {
@@ -421,11 +422,15 @@ class ProjectListFragment(
 
     override fun deleteItems(selectedItems: MutableList<ProjectData?>?) {
         setShowProgressBar(true)
+        val projectsToDelete = selectedItems.orEmpty().filterNotNull()
+        if (projectsToDelete.isEmpty()) {
+            setShowProgressBar(false)
+            return
+        }
+
         var deletedItemCount = 0
         val deletedProjectNames = mutableListOf<String>()
-        selectedItems ?: return
-        for (item in selectedItems) {
-            item ?: continue
+        for (item in projectsToDelete) {
             if (!copyProjectForUndoOption(item)) {
                 ToastUtil.showError(requireContext(), R.string.error_copy_project)
                 continue
@@ -454,8 +459,8 @@ class ProjectListFragment(
                 )
             )
         }
-        showUndo(deletedItemCount > 0 && hasDeletedProjectUndo())
         finishActionMode()
+        showUndo(deletedItemCount > 0 && hasDeletedProjectUndo())
         setAdapterItems(adapter.projectsSorted)
         checkForEmptyList()
     }
@@ -558,6 +563,9 @@ class ProjectListFragment(
 
     fun checkForEmptyList() {
         if (adapter.items.isEmpty()) {
+            if (hasDeletedProjectUndo()) {
+                return
+            }
             setShowProgressBar(true)
             if (projectManager.initializeDefaultProject()) {
                 setAdapterItems(adapter.projectsSorted)
