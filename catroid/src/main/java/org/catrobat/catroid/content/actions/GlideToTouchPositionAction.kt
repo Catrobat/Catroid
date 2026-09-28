@@ -22,27 +22,13 @@
 */
 package org.catrobat.catroid.content.actions
 
-import com.badlogic.gdx.scenes.scene2d.actions.TemporalAction
-import org.catrobat.catroid.content.Scope
 import org.catrobat.catroid.utils.TouchUtil
 
-class GlideToTouchPositionAction : TemporalAction() {
-    lateinit var scope: Scope
-    private var startXPosition: Float = 0f
-    private var startYPosition: Float = 0f
+class GlideToTouchPositionAction : BaseGlideAction() {
     var touchXPosition: Float = 0f
     var touchYPosition: Float = 0f
     var touchIndex: Int = 0
-    var currentXPosition: Float = 0f
-    var currentYPosition: Float = 0f
     var touchFound = false
-
-    override fun begin() {
-        super.begin()
-        scope.sprite.isGliding = true
-        startXPosition = scope.sprite.look.xInUserInterfaceDimensionUnit
-        startYPosition = scope.sprite.look.yInUserInterfaceDimensionUnit
-    }
 
     override fun act(delta: Float): Boolean {
         if (!touchFound) {
@@ -62,10 +48,5 @@ class GlideToTouchPositionAction : TemporalAction() {
         currentXPosition = startXPosition + (touchXPosition - startXPosition) * percent
         currentYPosition = startYPosition + (touchYPosition - startYPosition) * percent
         scope.sprite.look?.setPositionInUserInterfaceDimensionUnit(currentXPosition, currentYPosition)
-    }
-
-    override fun end() {
-        super.end()
-        scope.sprite.isGliding = false
     }
 }
