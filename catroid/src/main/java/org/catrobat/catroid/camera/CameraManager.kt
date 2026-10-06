@@ -269,13 +269,16 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         val faceNames = isAIFaceNameDetectionSharedPreferenceEnabled(stageActivity)
         when {
             mobileServiceAvailability.isGmsAvailable(stageActivity) -> {
-                CatdroidImageAnalyzer.setActiveDetectorsWithContext(this.stageActivity.context)
+                CatdroidImageAnalyzer.setActiveDetectorsWithContext(stageActivity, isCameraFacingFront)
                 analysisUseCase.setAnalyzer(analysisExecutor, CatdroidImageAnalyzer)
             }
-            mobileServiceAvailability.isHmsAvailable(stageActivity) -> analysisUseCase.setAnalyzer(
-                analysisExecutor,
-                if (faceNames) FaceNameFirstAnalyzer(FaceTextPoseDetectorHuawei) else FaceTextPoseDetectorHuawei
-            )
+            mobileServiceAvailability.isHmsAvailable(stageActivity) -> {
+                FaceTextPoseDetectorHuawei.setFrontCamera(isCameraFacingFront)
+                analysisUseCase.setAnalyzer(
+                    analysisExecutor,
+                    if (faceNames) FaceNameFirstAnalyzer(FaceTextPoseDetectorHuawei) else FaceTextPoseDetectorHuawei
+                )
+            }
             faceNames -> analysisUseCase.setAnalyzer(analysisExecutor, FaceNameFirstAnalyzer(null))
         }
     }

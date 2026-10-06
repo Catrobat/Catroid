@@ -39,7 +39,9 @@ import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.R
 import org.catrobat.catroid.bluetooth.base.BluetoothDevice
 import org.catrobat.catroid.bluetooth.base.BluetoothDeviceService
+import org.catrobat.catroid.camera.CameraManager
 import org.catrobat.catroid.camera.ComputeCamera
+import org.catrobat.catroid.camera.VisualDetectionHandler
 import org.catrobat.catroid.common.CatroidService
 import org.catrobat.catroid.common.ServiceProvider
 import org.catrobat.catroid.content.Scope
@@ -48,6 +50,9 @@ import org.catrobat.catroid.formulaeditor.Formula
 import org.catrobat.catroid.formulaeditor.FormulaElement.ElementType
 import org.catrobat.catroid.formulaeditor.SensorHandler
 import org.catrobat.catroid.formulaeditor.SensorLoudness
+import org.catrobat.catroid.formulaeditor.SensorCustomEvent
+import org.catrobat.catroid.formulaeditor.SensorCustomEventListener
+import org.catrobat.catroid.stage.StageActivity
 import org.catrobat.catroid.stage.gamepad.GamepadUsage
 import org.catrobat.catroid.ui.settingsfragments.SettingsFragment
 import org.catrobat.catroid.utils.NumberFormats
@@ -56,9 +61,10 @@ import org.catrobat.catroid.utils.ShowTextUtils.AndroidStringProvider
 open class FormulaEditorComputeDialog(
     private val context: Context,
     private val scope: Scope
-) : AlertDialog(context), SensorEventListener {
+) : AlertDialog(context), SensorEventListener, SensorCustomEventListener {
     private var needsCamera = false
     private var camera: ComputeCamera? = null
+    private var cameraManager: CameraManager? = null
     private var formulaToCompute: Formula? = null
     private var computeTextView: TextView? = null
     private var gamepadInput: FormulaEditorGamepadInput? = null
@@ -125,6 +131,16 @@ open class FormulaEditorComputeDialog(
             SensorHandler.registerListener(this)
         }
 
+        if (resourcesSet.contains(Brick.FACE_DETECTION) ||
+            resourcesSet.contains(Brick.OBJECT_DETECTION) ||
+            resourcesSet.contains(Brick.POSE_DETECTION) ||
+            resourcesSet.contains(Brick.TEXT_DETECTION)
+        ) {
+            cameraManager = CameraManager(context as StageActivity, null)
+            cameraManager?.startDetection()
+            VisualDetectionHandler.addListener(this)
+        }
+
         val usedGamepadButtons =
             GamepadUsage.buttonsForCompute(formula, ProjectManager.getInstance().currentProject)
         val usedGamepadSticks = GamepadUsage.sticksUsedBy(formula)
@@ -161,6 +177,9 @@ open class FormulaEditorComputeDialog(
 
     override fun onStop() {
         camera?.stop()
+        VisualDetectionHandler.removeListener(this)
+        cameraManager?.destroy()
+        cameraManager = null
         gamepadInput?.stop()
         SensorHandler.unregisterListener(this)
         SensorHandler.stopSensorListeners()
@@ -189,6 +208,10 @@ open class FormulaEditorComputeDialog(
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
 
     override fun onSensorChanged(event: SensorEvent?) {
+        showFormulaResult(scope, AndroidStringProvider(context))
+    }
+
+    override fun onCustomSensorChanged(event: SensorCustomEvent?) {
         showFormulaResult(scope, AndroidStringProvider(context))
     }
 
