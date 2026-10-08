@@ -112,6 +112,12 @@ open class FormulaEditorComputeDialog(
             SensorHandler.registerListener(this)
         }
 
+        if (requiresVisualDetection(resourcesSet)) {
+            camerManager = CameraManager(context as Activity)
+            camerManager?.startDetection()
+            VisualDetectionHandler.addListener(this)
+        }
+
         val usedGamepadButtons =
             GamepadUsage.buttonsForCompute(formula, ProjectManager.getInstance().currentProject)
         val usedGamepadSticks = GamepadUsage.sticksUsedBy(formula)
@@ -124,16 +130,6 @@ open class FormulaEditorComputeDialog(
                 swapsFaceButtons = SettingsFragment.isGamepadFaceButtonSwapEnabled(context),
                 pressBack = ::cancel
             ) { showFormulaResult(scope, AndroidStringProvider(context)) }
-        }
-
-        if (resourcesSet.contains(Brick.FACE_DETECTION) ||
-            resourcesSet.contains(Brick.OBJECT_DETECTION) ||
-            resourcesSet.contains(Brick.POSE_DETECTION) ||
-            resourcesSet.contains(Brick.TEXT_DETECTION)
-        ) {
-            camerManager = CameraManager(context as Activity)
-            camerManager?.startDetection()
-            VisualDetectionHandler.addListener(this)
         }
     }
 
@@ -167,6 +163,13 @@ open class FormulaEditorComputeDialog(
     override fun onTouchEvent(event: MotionEvent): Boolean {
         dismiss()
         return true
+    }
+
+    private fun requiresVisualDetection(resourcesSet: Brick.ResourcesSet): Boolean {
+        return resourcesSet.contains(Brick.FACE_DETECTION) ||
+            resourcesSet.contains(Brick.OBJECT_DETECTION) ||
+            resourcesSet.contains(Brick.POSE_DETECTION) ||
+            resourcesSet.contains(Brick.TEXT_DETECTION)
     }
 
     private fun showFormulaResult(scope: Scope, stringProvider: Formula.StringProvider) {
