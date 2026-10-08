@@ -131,11 +131,7 @@ open class FormulaEditorComputeDialog(
             SensorHandler.registerListener(this)
         }
 
-        if (resourcesSet.contains(Brick.FACE_DETECTION) ||
-            resourcesSet.contains(Brick.OBJECT_DETECTION) ||
-            resourcesSet.contains(Brick.POSE_DETECTION) ||
-            resourcesSet.contains(Brick.TEXT_DETECTION)
-        ) {
+        if (requiresVisualDetection(resourcesSet)) {
             cameraManager = CameraManager(context as StageActivity, null)
             cameraManager?.startDetection()
             VisualDetectionHandler.addListener(this)
@@ -190,6 +186,13 @@ open class FormulaEditorComputeDialog(
     override fun onTouchEvent(event: MotionEvent): Boolean {
         dismiss()
         return true
+    }
+
+    private fun requiresVisualDetection(resourcesSet: Brick.ResourcesSet): Boolean {
+        return resourcesSet.contains(Brick.FACE_DETECTION) ||
+            resourcesSet.contains(Brick.OBJECT_DETECTION) ||
+            resourcesSet.contains(Brick.POSE_DETECTION) ||
+            resourcesSet.contains(Brick.TEXT_DETECTION)
     }
 
     private fun showFormulaResult(scope: Scope, stringProvider: Formula.StringProvider) {
