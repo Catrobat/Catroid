@@ -241,31 +241,37 @@ class CameraManager(private val activity: Activity) : LifecycleOwner {
     @UiThread
     private fun bindFaceAndTextDetector() = bindUseCase(analysisUseCase).also {
         val mobileServiceAvailability = get(MobileServiceAvailability::class.java)
-        // Face names need no mobile services, unlike the ML Kit and Huawei detectors.
-        val faceNames = isAIFaceNameDetectionSharedPreferenceEnabled(activity)
-        when {
-            mobileServiceAvailability.isGmsAvailable(activity) -> {
-                CatdroidImageAnalyzer.setActiveDetectorsWithContext(this.activity, isCameraFacingFront)
-                analysisUseCase.setAnalyzer(analysisExecutor, CatdroidImageAnalyzer)
+        if (mobileServiceAvailability.isGmsAvailable(activity)) {
+            CatdroidImageAnalyzer.setActiveDetectorsWithContext(
+                this.activity,
+                isCameraFacingFront
+            ) { messageResId, exception ->
+                Log.e(TAG, "Visual detection failed", exception)
+
+                activity.runOnUiThread {
+                    ToastUtil.showError(
+                        activity,
+                        activity.getString(messageResId)
+                    )
+                }
             }
-            mobileServiceAvailability.isHmsAvailable(activity) -> analysisUseCase.setAnalyzer(
-                analysisExecutor,
-                if (faceNames) FaceNameFirstAnalyzer(FaceTextPoseDetectorHuawei) else FaceTextPoseDetectorHuawei
-            )
-            faceNames -> analysisUseCase.setAnalyzer(analysisExecutor, FaceNameFirstAnalyzer(null))
+            analysisUseCase.setAnalyzer(analysisExecutor, CatdroidImageAnalyzer)
+        } else if (mobileServiceAvailability.isHmsAvailable(activity)) {
+            FaceTextPoseDetectorHuawei.setFrontCamera(
+                isCameraFacingFront
+            ) { messageResId, exception ->
+                Log.e(TAG, "Visual detection failed", exception)
+
+                activity.runOnUiThread {
+                    ToastUtil.showError(
+                        activity,
+                        activity.getString(messageResId)
+                    )
+                }
+            }
+            analysisUseCase.setAnalyzer(analysisExecutor, FaceTextPoseDetectorHuawei)
         }
     }
-
-//    private fun bindFaceAndTextDetector() = bindUseCase(analysisUseCase).also {
-//        val mobileServiceAvailability = get(MobileServiceAvailability::class.java)
-//        if (mobileServiceAvailability.isGmsAvailable(activity)) {
-//            CatdroidImageAnalyzer.setActiveDetectorsWithContext(this.activity, isCameraFacingFront)
-//            analysisUseCase.setAnalyzer(Executors.newSingleThreadExecutor(), CatdroidImageAnalyzer)
-//        } else if (mobileServiceAvailability.isHmsAvailable(activity)) {
-//            FaceTextPoseDetectorHuawei.setFrontCamera(isCameraFacingFront)
-//            analysisUseCase.setAnalyzer(Executors.newSingleThreadExecutor(), FaceTextPoseDetectorHuawei)
-//        }
-//    }
 
     @UiThread
     private fun bindUseCase(useCase: UseCase): Boolean {
