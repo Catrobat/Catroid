@@ -42,6 +42,7 @@ import org.catrobat.catroid.bluetooth.base.BluetoothDeviceService
 import org.catrobat.catroid.camera.CameraManager
 import org.catrobat.catroid.camera.ComputeCamera
 import org.catrobat.catroid.camera.VisualDetectionHandler
+import org.catrobat.catroid.camera.mlkitdetectors.ObjectDetectorResults
 import org.catrobat.catroid.common.CatroidService
 import org.catrobat.catroid.common.ServiceProvider
 import org.catrobat.catroid.content.Scope
@@ -68,6 +69,12 @@ open class FormulaEditorComputeDialog(
     private var formulaToCompute: Formula? = null
     private var computeTextView: TextView? = null
     private var gamepadInput: FormulaEditorGamepadInput? = null
+
+    private val objectDetectionListener: () -> Unit = {
+        computeTextView?.post {
+            showFormulaResult(scope, AndroidStringProvider(context))
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -135,6 +142,7 @@ open class FormulaEditorComputeDialog(
             cameraManager = CameraManager(context as StageActivity, null)
             cameraManager?.startDetection()
             VisualDetectionHandler.addListener(this)
+            ObjectDetectorResults.addListener(objectDetectionListener)
         }
 
         val usedGamepadButtons =
@@ -177,9 +185,15 @@ open class FormulaEditorComputeDialog(
         cameraManager?.destroy()
         cameraManager = null
         gamepadInput?.stop()
+        ObjectDetectorResults.removeListener(objectDetectionListener)
         SensorHandler.unregisterListener(this)
         SensorHandler.stopSensorListeners()
         ServiceProvider.getService<BluetoothDeviceService>(CatroidService.BLUETOOTH_DEVICE_SERVICE).pause()
+        cameraManager?.run {
+            destroy()
+            (previewView.parent as? ViewGroup)?.removeView(previewView)
+        }
+        cameraManager = null
         super.onStop()
     }
 

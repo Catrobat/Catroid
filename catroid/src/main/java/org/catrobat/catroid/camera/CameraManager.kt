@@ -269,11 +269,24 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         val faceNames = isAIFaceNameDetectionSharedPreferenceEnabled(stageActivity)
         when {
             mobileServiceAvailability.isGmsAvailable(stageActivity) -> {
-                CatdroidImageAnalyzer.setActiveDetectorsWithContext(stageActivity, isCameraFacingFront)
+                CatdroidImageAnalyzer.setActiveDetectorsWithContext(
+                    stageActivity,
+                    isCameraFacingFront
+                ) { messageResId, exception ->
+                    Log.e(TAG, "Visual detection failed", exception)
+                    stageActivity.runOnUiThread {
+                        ToastUtil.showError(stageActivity, stageActivity.getString(messageResId))
+                    }
+                }
                 analysisUseCase.setAnalyzer(analysisExecutor, CatdroidImageAnalyzer)
             }
             mobileServiceAvailability.isHmsAvailable(stageActivity) -> {
-                FaceTextPoseDetectorHuawei.setFrontCamera(isCameraFacingFront)
+                FaceTextPoseDetectorHuawei.setFrontCamera(isCameraFacingFront) { messageResId, exception ->
+                    Log.e(TAG, "Visual detection failed", exception)
+                    stageActivity.runOnUiThread {
+                        ToastUtil.showError(stageActivity, stageActivity.getString(messageResId))
+                    }
+                }
                 analysisUseCase.setAnalyzer(
                     analysisExecutor,
                     if (faceNames) FaceNameFirstAnalyzer(FaceTextPoseDetectorHuawei) else FaceTextPoseDetectorHuawei
