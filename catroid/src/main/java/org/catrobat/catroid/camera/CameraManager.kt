@@ -60,7 +60,6 @@ class CameraManager(private val activity: Activity) : LifecycleOwner {
     private var currentCamera: Camera? = null
     private val defaultCameraSelector: CameraSelector
     private var currentCameraSelector: CameraSelector
-
     val hasFrontCamera = cameraProvider.hasCamera(CameraSelector.DEFAULT_FRONT_CAMERA)
     val hasBackCamera = cameraProvider.hasCamera(CameraSelector.DEFAULT_BACK_CAMERA)
     val hasFlash = activity.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)
@@ -113,7 +112,14 @@ class CameraManager(private val activity: Activity) : LifecycleOwner {
 
     @Synchronized
     fun destroy() {
+        analysisUseCase.clearAnalyzer()
+        cameraProvider.unbind(previewUseCase, analysisUseCase)
+
         lifecycle.currentState = Lifecycle.State.DESTROYED
+
+        CatdroidImageAnalyzer.clearDetectionErrorCallback()
+        FaceTextPoseDetectorHuawei.clearDetectionErrorCallback()
+
         analysisExecutor.shutdown()
     }
 
