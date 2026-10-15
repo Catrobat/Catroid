@@ -63,7 +63,6 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     private var currentCamera: Camera? = null
     private val defaultCameraSelector: CameraSelector
     private var currentCameraSelector: CameraSelector
-
     val hasFrontCamera = cameraProvider.hasCamera(CameraSelector.DEFAULT_FRONT_CAMERA)
     val hasBackCamera = cameraProvider.hasCamera(CameraSelector.DEFAULT_BACK_CAMERA)
     val hasFlash = stageActivity.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)
@@ -124,7 +123,13 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     @Synchronized
     fun destroy() {
         distance?.bind(null)
+        analysisUseCase.clearAnalyzer()
+        cameraProvider.unbind(previewUseCase, analysisUseCase)
         lifecycle.currentState = Lifecycle.State.DESTROYED
+
+        CatdroidImageAnalyzer.clearDetectionErrorCallback()
+        FaceTextPoseDetectorHuawei.clearDetectionErrorCallback()
+
         analysisExecutor.shutdown()
     }
 
