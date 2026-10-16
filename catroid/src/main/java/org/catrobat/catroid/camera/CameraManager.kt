@@ -111,6 +111,12 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         return distance?.distanceAt(stage, x, y) ?: DistanceReadings.UNKNOWN
     }
 
+    private enum class DetectorBackend {
+        GOOGLE, HUAWEI
+    }
+
+    private var activeDetectorBackend: DetectorBackend? = null
+
     @Synchronized
     fun reset() {
         flashOn = false
@@ -127,8 +133,12 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         cameraProvider.unbind(previewUseCase, analysisUseCase)
         lifecycle.currentState = Lifecycle.State.DESTROYED
 
-        CatdroidImageAnalyzer.clearDetectionErrorCallback()
-        FaceTextPoseDetectorHuawei.clearDetectionErrorCallback()
+        when (activeDetectorBackend) {
+            DetectorBackend.GOOGLE -> CatdroidImageAnalyzer.clearDetectionErrorCallback()
+            DetectorBackend.HUAWEI -> FaceTextPoseDetectorHuawei.clearDetectionErrorCallback()
+            null -> Unit
+        }
+        activeDetectorBackend = null
 
         analysisExecutor.shutdown()
     }
@@ -274,6 +284,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         val faceNames = isAIFaceNameDetectionSharedPreferenceEnabled(stageActivity)
         when {
             mobileServiceAvailability.isGmsAvailable(stageActivity) -> {
+                activeDetectorBackend = DetectorBackend.GOOGLE
                 CatdroidImageAnalyzer.setActiveDetectorsWithContext(
                     stageActivity,
                     isCameraFacingFront
@@ -286,6 +297,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
                 analysisUseCase.setAnalyzer(analysisExecutor, CatdroidImageAnalyzer)
             }
             mobileServiceAvailability.isHmsAvailable(stageActivity) -> {
+                activeDetectorBackend = DetectorBackend.HUAWEI
                 FaceTextPoseDetectorHuawei.setFrontCamera(isCameraFacingFront) { messageResId, exception ->
                     Log.e(TAG, "Visual detection failed", exception)
                     stageActivity.runOnUiThread {
