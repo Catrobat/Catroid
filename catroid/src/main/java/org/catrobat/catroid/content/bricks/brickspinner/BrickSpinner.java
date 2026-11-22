@@ -25,6 +25,9 @@ package org.catrobat.catroid.content.bricks.brickspinner;
 
 import android.content.Context;
 import android.graphics.PorterDuff;
+import android.os.Bundle;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
@@ -65,6 +68,7 @@ public class BrickSpinner<T extends Nameable> implements AdapterView.OnItemSelec
 		spinner.setAdapter(adapter);
 		spinner.setSelection(0);
 		spinner.setOnItemSelectedListener(this);
+		skipSpinnerForSingleNewOption();
 	}
 
 	public BrickSpinner(Integer spinnerId, @NonNull View parent, List<Nameable> items) {
@@ -73,6 +77,53 @@ public class BrickSpinner<T extends Nameable> implements AdapterView.OnItemSelec
 
 	public void setOnItemSelectedListener(OnItemSelectedListener<T> onItemSelectedListener) {
 		this.onItemSelectedListener = onItemSelectedListener;
+	}
+
+	private void skipSpinnerForSingleNewOption() {
+		if (adapter.getCount() == 1 && adapter.getItem(0).getClass().equals(NewOption.class)) {
+			spinner.setOnTouchListener(new View.OnTouchListener() {
+				@Override
+				public boolean onTouch(View view, MotionEvent event) {
+					if (event.getAction() == MotionEvent.ACTION_UP) {
+						openNewOptionDialog();
+					}
+					return true;
+				}
+			});
+			spinner.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+				@Override
+				public boolean performAccessibilityAction(View host, int action, Bundle args) {
+					if (action == AccessibilityNodeInfo.ACTION_CLICK) {
+						openNewOptionDialog();
+						return true;
+					}
+					return super.performAccessibilityAction(host, action, args);
+				}
+			});
+			spinner.setOnKeyListener(new View.OnKeyListener() {
+				@Override
+				public boolean onKey(View view, int keyCode, KeyEvent event) {
+					boolean confirmKey = keyCode == KeyEvent.KEYCODE_ENTER
+							|| keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER
+							|| keyCode == KeyEvent.KEYCODE_DPAD_CENTER;
+					if (confirmKey && event.getAction() == KeyEvent.ACTION_UP) {
+						openNewOptionDialog();
+						return true;
+					}
+					return false;
+				}
+			});
+		} else {
+			spinner.setOnTouchListener(null);
+			spinner.setAccessibilityDelegate(null);
+			spinner.setOnKeyListener(null);
+		}
+	}
+
+	private void openNewOptionDialog() {
+		if (onItemSelectedListener != null) {
+			onItemSelectedListener.onNewOptionSelected(spinnerid);
+		}
 	}
 
 	@Override
@@ -109,6 +160,7 @@ public class BrickSpinner<T extends Nameable> implements AdapterView.OnItemSelec
 
 	public void add(@NonNull T item) {
 		adapter.add(item);
+		skipSpinnerForSingleNewOption();
 	}
 
 	public List<T> getItems() {
