@@ -35,7 +35,7 @@ public final class FlavoredConstants {
 	// Web:
 	public static final String BASE_URL_HTTPS = MAIN_URL_HTTPS + "/mindstorms/";
 
-	public static final String CATROBAT_HELP_URL = "https://catrobat.org/docs/";
+	public static final String CATROBAT_HELP_URL = "https://share.catrobat.org/app/docs";
 
 	public static final String FLAVOR_NAME = "mindstorms";
 
