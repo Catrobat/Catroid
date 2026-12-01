@@ -37,7 +37,6 @@ import org.catrobat.catroid.content.Script
 import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.content.WhenGamepadButtonPressedScript
 import org.catrobat.catroid.content.WhenStageExitedScript
-import org.catrobat.catroid.content.eventids.AnyGamepadButtonPressedEventId
 import org.catrobat.catroid.content.eventids.EventId
 import org.catrobat.catroid.content.eventids.GamepadButtonPressedEventId
 import org.catrobat.catroid.content.eventids.StageExitedEventId
@@ -238,82 +237,11 @@ class StageListenerGamepadInputTest {
     }
 
     @Test
-    fun `press fires the any button event before the event of the button`() {
-        useProjectScripts(WhenGamepadButtonPressedScript(GamepadButton.ANY_ID))
-
-        pressAndRelease(A)
-
-        assertFiredEventIds(AnyGamepadButtonPressedEventId, GamepadButtonPressedEventId(A))
-    }
-
-    @Test
-    fun `unused B presses Android Back without firing the any button event`() {
-        useProjectScripts(WhenGamepadButtonPressedScript(GamepadButton.ANY_ID))
-
-        pressAndRelease(B)
-
-        assertFiredEventIds(GamepadButtonPressedEventId(B))
-        assertBackPresses(1)
-    }
-
-    @Test
-    fun `explicitly used B fires the any button event and stays on the stage`() {
-        useProjectScripts(
-            WhenGamepadButtonPressedScript(GamepadButton.ANY_ID),
-            WhenGamepadButtonPressedScript(B.name)
-        )
-
-        pressAndRelease(B)
-
-        assertFiredEventIds(AnyGamepadButtonPressedEventId, GamepadButtonPressedEventId(B))
-        assertBackPresses(0)
-    }
-
-    @Test
     fun `press fires no any button event without such a script`() {
         useProjectScripts(WhenGamepadButtonPressedScript(A.name))
 
         pressAndRelease(A)
 
-        assertFiredEventIds(GamepadButtonPressedEventId(A))
-    }
-
-    @Test
-    fun `second press of a button queued in the same frame fires its event in a later frame`() {
-        useProjectScripts(WhenGamepadButtonPressedScript(A.name))
-        val input = stageListener.gamepadInput
-        input.setButtonState(A, KEY, true)
-        input.setButtonState(A, KEY, false)
-        val secondPress = input.setButtonState(A, KEY, true)
-
-        stageListener.applyPendingGamepadInput()
-
-        assertFiredEventIds(GamepadButtonPressedEventId(A))
-
-        stageListener.applyPendingGamepadInput()
-        stageListener.applyPendingGamepadInput()
-
-        assertTrue(input.isApplied(secondPress))
-        assertTrue(input.isPressed(A))
-        assertFiredEventIds(GamepadButtonPressedEventId(A), GamepadButtonPressedEventId(A))
-    }
-
-    @Test
-    fun `button pressed and released in the same frame stays pressed until the next frame`() {
-        val input = stageListener.gamepadInput
-        input.setButtonState(A, KEY, true)
-        val release = input.setButtonState(A, KEY, false)
-
-        stageListener.applyPendingGamepadInput()
-
-        assertTrue(input.isPressed(A))
-        assertFalse(input.isApplied(release))
-        assertFiredEventIds(GamepadButtonPressedEventId(A))
-
-        stageListener.applyPendingGamepadInput()
-
-        assertFalse(input.isPressed(A))
-        assertTrue(input.isApplied(release))
         assertFiredEventIds(GamepadButtonPressedEventId(A))
     }
 

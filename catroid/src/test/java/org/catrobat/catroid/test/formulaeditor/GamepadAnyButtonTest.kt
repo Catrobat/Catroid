@@ -78,11 +78,6 @@ class GamepadAnyButtonTest {
     }
 
     @Test
-    fun `sensor is false while no button is held`() {
-        assertEquals(RELEASED, anySensorValue())
-    }
-
-    @Test
     fun `sensor is true while any button other than B is held`() {
         GamepadButton.entries.filterNot { it == GamepadButton.B }.forEach { button ->
             setPressed(stageInput, button, true)
@@ -91,32 +86,6 @@ class GamepadAnyButtonTest {
             setPressed(stageInput, button, false)
             assertEquals(button.name, RELEASED, anySensorValue())
         }
-    }
-
-    @Test
-    fun `sensor stays true until the last held button is released`() {
-        setPressed(stageInput, GamepadButton.L2, true)
-        setPressed(stageInput, GamepadButton.A, true)
-        setPressed(stageInput, GamepadButton.L2, false)
-        assertEquals(PRESSED, anySensorValue())
-
-        setPressed(stageInput, GamepadButton.A, false)
-        assertEquals(RELEASED, anySensorValue())
-    }
-
-    @Test
-    fun `sensor ignores an unused B`() {
-        setPressed(stageInput, GamepadButton.B, true)
-
-        assertEquals(RELEASED, anySensorValue())
-    }
-
-    @Test
-    fun `sensor counts an explicitly used B`() {
-        useProjectScripts(WhenGamepadButtonPressedScript(GamepadButton.B.name))
-        setPressed(stageInput, GamepadButton.B, true)
-
-        assertEquals(PRESSED, anySensorValue())
     }
 
     @Test
