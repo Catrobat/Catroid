@@ -53,11 +53,13 @@ import org.catrobat.catroid.stage.gamepad.GamepadUsage
  * thread of the stage.
  *
  * @param project returns the project of the stage, or `null` if there is none
+ * @param gamepadUsage returns the gamepad elements of the project, which the stage determines once
  * @param finishStage finishes the stage silently, like the brick "Finish stage"
  * @param runOnUiThread runs the given exit on the UI thread of the stage
  */
 class StageExitController @JvmOverloads constructor(
     private val project: () -> Project?,
+    private val gamepadUsage: () -> GamepadUsage,
     private val finishStage: Runnable = Runnable { StageActivity.finishStage() },
     private val runOnUiThread: (Runnable) -> Unit = ::runOnStageUiThread
 ) {
@@ -157,7 +159,7 @@ class StageExitController @JvmOverloads constructor(
      * button.
      */
     fun onGamepadButtonPressed(button: GamepadButton) {
-        if (button == GamepadButton.B && !GamepadUsage.of(project()).isUsed(GamepadButton.B)) {
+        if (button == GamepadButton.B && !gamepadUsage().isUsed(GamepadButton.B)) {
             runOnUiThread(Runnable { StageActivity.activeStageActivity?.get()?.onBackPressed() })
         }
     }

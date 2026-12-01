@@ -184,7 +184,8 @@ public class StageListener implements ApplicationListener {
 
 	private final GamepadInput gamepadInput = new GamepadInput();
 	private volatile GamepadUsage gamepadUsage;
-	private final StageExitController stageExitController = new StageExitController(() -> project);
+	private final StageExitController stageExitController = new StageExitController(() -> project,
+			this::getGamepadUsage);
 
 	public StageListener() {
 		webConnectionHolder = new WebConnectionHolder();

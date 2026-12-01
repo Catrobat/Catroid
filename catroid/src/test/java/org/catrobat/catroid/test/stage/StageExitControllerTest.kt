@@ -43,6 +43,7 @@ import org.catrobat.catroid.stage.StageExitController
 import org.catrobat.catroid.stage.StageExitController.State
 import org.catrobat.catroid.stage.StageListener
 import org.catrobat.catroid.stage.TestResult
+import org.catrobat.catroid.stage.gamepad.GamepadUsage
 import org.catrobat.catroid.test.MockUtil
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -89,6 +90,7 @@ class StageExitControllerTest {
 
         controller = StageExitController(
             project = { project },
+            gamepadUsage = { GamepadUsage.of(project) },
             finishStage = { finishStageCount++ },
             runOnUiThread = { uiThreadQueue += it }
         )

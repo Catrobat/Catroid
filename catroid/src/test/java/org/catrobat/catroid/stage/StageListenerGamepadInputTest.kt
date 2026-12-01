@@ -184,7 +184,7 @@ class StageListenerGamepadInputTest {
 
     @Test
     fun `pressing B in a project that uses B presses no Android Back`() {
-        useStageExitControllerFor(projectWith(WhenGamepadButtonPressedScript(B.name)))
+        useProjectScripts(WhenGamepadButtonPressedScript(B.name))
 
         pressAndRelease(B)
 
@@ -195,7 +195,7 @@ class StageListenerGamepadInputTest {
     @Test
     fun `pressing B in a project that only uses B in a commented out script presses Android Back`() {
         val commentedOutScript = WhenGamepadButtonPressedScript(B.name).apply { isCommentedOut = true }
-        useStageExitControllerFor(projectWith(WhenGamepadButtonPressedScript(A.name), commentedOutScript))
+        useProjectScripts(WhenGamepadButtonPressedScript(A.name), commentedOutScript)
 
         pressAndRelease(B)
 
@@ -335,14 +335,15 @@ class StageListenerGamepadInputTest {
     }
 
     /**
-     * Gives the stage an exit controller that looks at [controllerProject], records finishing the
-     * stage and runs hand-offs to the UI thread at once.
+     * Gives the stage an exit controller that looks at [controllerProject] and at the gamepad usage
+     * of the stage, records finishing the stage and runs hand-offs to the UI thread at once.
      */
     private fun useStageExitControllerFor(controllerProject: Project) {
         setField(
             "stageExitController",
             StageExitController(
                 project = { controllerProject },
+                gamepadUsage = { stageListener.gamepadUsage },
                 finishStage = { finishStageCount++ },
                 runOnUiThread = { it.run() }
             )
