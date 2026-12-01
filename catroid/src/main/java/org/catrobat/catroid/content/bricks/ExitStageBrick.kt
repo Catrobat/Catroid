@@ -20,28 +20,29 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.catrobat.catroid.content.bricks;
 
-import org.catrobat.catroid.R;
-import org.catrobat.catroid.content.Sprite;
-import org.catrobat.catroid.content.WhenStageExitedScript;
-import org.catrobat.catroid.content.actions.ScriptSequenceAction;
+package org.catrobat.catroid.content.bricks
 
-public class ExitStageBrick extends BrickBaseType {
+import org.catrobat.catroid.R
+import org.catrobat.catroid.content.Sprite
+import org.catrobat.catroid.content.WhenStageExitedScript
+import org.catrobat.catroid.content.actions.ScriptSequenceAction
 
-	private static final long serialVersionUID = 1L;
+/**
+ * The brick "Finish stage", a real exit of the stage that first lets the "When stage is exited"
+ * scripts run. Inside such a catch script it finishes the stage at once, see
+ * [org.catrobat.catroid.stage.StageExitController].
+ */
+class ExitStageBrick : BrickBaseType() {
 
-	public ExitStageBrick() {
-	}
+    override fun getViewResource(): Int = R.layout.brick_exit_stage
 
-	@Override
-	public int getViewResource() {
-		return R.layout.brick_exit_stage;
-	}
+    override fun addActionToSequence(sprite: Sprite, sequence: ScriptSequenceAction) {
+        val insideCatchScript = sequence.script is WhenStageExitedScript
+        sequence.addAction(sprite.actionFactory.createFinishStageAction(true, insideCatchScript))
+    }
 
-	@Override
-	public void addActionToSequence(Sprite sprite, ScriptSequenceAction sequence) {
-		boolean insideCatchScript = sequence.getScript() instanceof WhenStageExitedScript;
-		sequence.addAction(sprite.getActionFactory().createFinishStageAction(true, insideCatchScript));
-	}
+    companion object {
+        private const val serialVersionUID = 1L
+    }
 }
