@@ -217,7 +217,7 @@ class GamepadInput {
         }
 
     private fun changesPressedState(change: ButtonStateChange): Boolean {
-        val sources = heldSources.getValue(change.button)
+        val sources: Set<GamepadInputSource> = heldSources.getValue(change.button)
         return if (change.pressed) {
             sources.isEmpty()
         } else {
