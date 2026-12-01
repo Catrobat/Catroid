@@ -172,14 +172,14 @@ class PhysicalGamepadSettingTest {
     }
 
     @Test
-    fun `gamepad submenu offers the swap setting as a checkbox that depends on the gamepad extension`() {
+    fun `gamepad submenu offers the swap setting as a checkbox that does not depend on the gamepad extension`() {
         val preference = gamepadPreferences()
             .singleOrNull { it.key == SettingsFragment.SETTINGS_GAMEPAD_SWAP_FACE_BUTTONS }
 
         assertNotNull(preference)
         assertEquals("CheckBoxPreference", preference?.tag)
         assertEquals("false", preference?.defaultValue)
-        assertEquals(SettingsFragment.SETTINGS_SHOW_PHYSICAL_GAMEPAD_BRICKS, preference?.dependency)
+        assertNull(preference?.dependency)
         assertEquals(R.string.preference_title_gamepad_swap_face_buttons, preference?.titleResId)
         assertEquals(R.string.preference_description_gamepad_swap_face_buttons, preference?.summaryResId)
     }
@@ -197,14 +197,14 @@ class PhysicalGamepadSettingTest {
     }
 
     @Test
-    fun `gamepad submenu offers the detection of the swap as an action that depends on the gamepad extension`() {
+    fun `gamepad submenu offers the detection of the swap as an action that does not depend on the gamepad extension`() {
         val preference = gamepadPreferences()
             .singleOrNull { it.key == GamepadSettingsFragment.DETECT_FACE_BUTTONS_KEY }
 
         assertNotNull(preference)
         assertEquals("Preference", preference?.tag)
         assertEquals("false", preference?.persistent)
-        assertEquals(SettingsFragment.SETTINGS_SHOW_PHYSICAL_GAMEPAD_BRICKS, preference?.dependency)
+        assertNull(preference?.dependency)
         assertEquals(R.string.preference_title_gamepad_detect_face_buttons, preference?.titleResId)
         assertEquals(R.string.preference_description_gamepad_detect_face_buttons, preference?.summaryResId)
     }

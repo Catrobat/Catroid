@@ -128,6 +128,18 @@ class GamepadButtonLayoutDetectionTest {
     }
 
     @Test
+    fun detectionAndSwapWorkWhileTheGamepadExtensionIsOff() {
+        sharedPreferences.edit().putBoolean(SETTINGS_SHOW_PHYSICAL_GAMEPAD_BRICKS, false).commit()
+        openDetection()
+
+        pressKey(KeyEvent.KEYCODE_BUTTON_B)
+
+        assertDetectionClosedWithSwap(true)
+        onData(PreferenceMatchers.withKey(SETTINGS_GAMEPAD_SWAP_FACE_BUTTONS)).perform(click())
+        assertFalse(isSwapEnabled())
+    }
+
+    @Test
     fun keyLinkerHintIsShownInTheGamepadSettings() {
         openGamepadSettings()
 
