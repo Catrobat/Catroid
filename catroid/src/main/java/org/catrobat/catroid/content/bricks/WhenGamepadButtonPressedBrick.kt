@@ -38,6 +38,11 @@ import org.catrobat.catroid.gamepad.GamepadButton
  * Device event brick "When gamepad button [A] pressed" that represents a
  * [WhenGamepadButtonPressedScript]. Its spinner offers "any" and the localized labels of all gamepad
  * buttons and stores the stable ID of the selected choice in the script.
+ *
+ * An unknown button ID can only come from an edited project file, because projects of a newer
+ * Catrobat language version do not load. The script keeps such an ID and starts for no button. The
+ * spinner shows A for it, and choosing another entry replaces the ID; choosing the shown A again
+ * does not, because the spinner reports only a change of the selection.
  */
 class WhenGamepadButtonPressedBrick(
     private var script: WhenGamepadButtonPressedScript
