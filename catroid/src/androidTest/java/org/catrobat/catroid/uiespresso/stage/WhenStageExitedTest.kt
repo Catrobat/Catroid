@@ -48,6 +48,7 @@ import org.catrobat.catroid.content.WhenStageExitedScript
 import org.catrobat.catroid.content.bricks.Brick
 import org.catrobat.catroid.content.bricks.ChangeVariableBrick
 import org.catrobat.catroid.content.bricks.ExitStageBrick
+import org.catrobat.catroid.content.bricks.ForeverBrick
 import org.catrobat.catroid.content.bricks.SceneStartBrick
 import org.catrobat.catroid.content.bricks.SceneTransitionBrick
 import org.catrobat.catroid.content.bricks.SetVariableBrick
@@ -73,8 +74,9 @@ import org.junit.runner.RunWith
 
 /**
  * Checks that the event brick "When stage is exited" runs when Android Back or "Finish stage" exits
- * the project, before the stage menu opens or the stage closes. All its scripts run in parallel, and
- * a second Back press or a "Finish stage" brick in one of them ends the wait.
+ * the project, before the stage menu opens or the stage closes. All its scripts run in parallel. A
+ * second Back press ends the wait, and a "Finish stage" brick in one of them finishes the stage at
+ * once, while a "Finish stage" brick in another script waits for them.
  */
 @Category(Cat.AppUi::class, Level.Smoke::class)
 @RunWith(AndroidJUnit4::class)
@@ -162,16 +164,16 @@ class WhenStageExitedTest {
     }
 
     @Test
-    fun finishStageInsideCatchOfBackOpensStageMenuWithoutWaitingForOtherCatch() {
+    fun finishStageInsideCatchOfBackFinishesStageWithoutWaitingForOtherCatch() {
         addCatchScript(WaitBrick(LONG_CATCH_MILLIS))
         addCatchScript(setCatchState(CAUGHT), ExitStageBrick())
         startStage()
 
         pressBackUnconditionally()
 
-        waitUntilStageMenuShows()
+        waitUntilStageFinishes()
         assertEquals(CAUGHT, catchState.value)
-        assertFalse(stageActivity.isFinishing)
+        assertFalse(stageActivity.dialogIsShowing())
     }
 
     @Test
@@ -234,6 +236,23 @@ class WhenStageExitedTest {
     fun finishStageRunsCatchThenExits() {
         addCatchScript(setCatchState(CAUGHT), WaitBrick(CATCH_MILLIS), setCatchState(CATCH_DONE))
         addFinishStageScript()
+        startStage()
+
+        assertUserVariableEqualsWithTimeout(catchState, CAUGHT, TIMEOUT_MILLIS)
+        assertFalse(stageActivity.isFinishing)
+        waitUntilStageFinishes()
+        assertEquals(CATCH_DONE, catchState.value)
+    }
+
+    @Test
+    fun finishStageInForeverLoopWaitsForCatch() {
+        addCatchScript(setCatchState(CAUGHT), WaitBrick(CATCH_MILLIS), setCatchState(CATCH_DONE))
+        sprite.addScript(
+            StartScript().apply {
+                addBrick(WaitBrick(FINISH_STAGE_DELAY_MILLIS))
+                addBrick(ForeverBrick().apply { addBrick(ExitStageBrick()) })
+            }
+        )
         startStage()
 
         assertUserVariableEqualsWithTimeout(catchState, CAUGHT, TIMEOUT_MILLIS)

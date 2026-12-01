@@ -27,12 +27,14 @@ import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.Scene
 import org.catrobat.catroid.content.Sprite
+import org.catrobat.catroid.content.StartScript
 import org.catrobat.catroid.content.WhenStageExitedScript
 import org.catrobat.catroid.content.actions.AssertEqualsAction
 import org.catrobat.catroid.content.actions.FinishStageAction
 import org.catrobat.catroid.content.bricks.Brick
 import org.catrobat.catroid.content.bricks.ChangeXByNBrick
 import org.catrobat.catroid.content.bricks.ExitStageBrick
+import org.catrobat.catroid.content.bricks.ForeverBrick
 import org.catrobat.catroid.content.bricks.WaitBrick
 import org.catrobat.catroid.content.eventids.EventId
 import org.catrobat.catroid.gamepad.GamepadButton
@@ -406,7 +408,7 @@ class StageExitControllerTest {
     }
 
     @Test
-    fun `finish stage brick inside a catch script exits at once`() {
+    fun `finish stage brick inside a catch script finishes the stage at once instead of the pending exit`() {
         addCatchScript(ChangeXByNBrick(X_DELTA), ExitStageBrick(), WaitBrick(LONG_WAIT_MILLIS))
 
         controller.requestExit(exitAction)
@@ -414,9 +416,61 @@ class StageExitControllerTest {
 
         assertEquals(State.FORCED, controller.state)
         runUiThread()
-        assertEquals(1, exitCount)
-        assertEquals(0, finishStageCount)
+        assertEquals(0, exitCount)
+        assertEquals(1, finishStageCount)
         assertEquals(X_DELTA, xPosition())
+    }
+
+    @Test
+    fun `finish stage brick in a forever loop waits for the catch scripts`() {
+        addCatchScript(ChangeXByNBrick(X_DELTA), WaitBrick(SHORT_WAIT_MILLIS), ChangeXByNBrick(X_DELTA))
+        sprite.addScript(StartScript().apply { addBrick(ForeverBrick().apply { addBrick(ExitStageBrick()) }) })
+
+        runFrames(2)
+
+        assertEquals(State.PENDING, controller.state)
+        assertTrue(uiThreadQueue.isEmpty())
+        assertEquals(X_DELTA, xPosition())
+
+        runFrames()
+        runUiThread()
+
+        assertEquals(State.EXITED, controller.state)
+        assertEquals(1, finishStageCount)
+        assertEquals(2 * X_DELTA, xPosition())
+    }
+
+    @Test
+    fun `repeated finish stage requests keep waiting for the catch scripts`() {
+        addCatchScript(WaitBrick(LONG_WAIT_MILLIS))
+        controller.requestFinishStage()
+        runFrames(FEW_FRAMES)
+
+        controller.requestFinishStage()
+        controller.requestFinishStage()
+
+        assertEquals(State.PENDING, controller.state)
+        assertTrue(uiThreadQueue.isEmpty())
+        assertEquals(0, finishStageCount)
+    }
+
+    @Test
+    fun `finish stage during the pending exit of Back finishes the stage once the catch scripts are done`() {
+        addCatchScript(WaitBrick(SHORT_WAIT_MILLIS))
+        controller.requestExit(exitAction)
+        runFrames(1)
+
+        controller.requestFinishStage()
+
+        assertEquals(State.PENDING, controller.state)
+        assertTrue(uiThreadQueue.isEmpty())
+
+        runFrames()
+        runUiThread()
+
+        assertEquals(State.EXITED, controller.state)
+        assertEquals(0, exitCount)
+        assertEquals(1, finishStageCount)
     }
 
     @Test
