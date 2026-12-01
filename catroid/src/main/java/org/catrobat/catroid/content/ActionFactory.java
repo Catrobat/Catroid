@@ -1576,8 +1576,13 @@ public class ActionFactory extends Actions {
 	}
 
 	public Action createFinishStageAction(boolean silent) {
+		return createFinishStageAction(silent, false);
+	}
+
+	public Action createFinishStageAction(boolean silent, boolean insideCatchScript) {
 		FinishStageAction action = action(FinishStageAction.class);
 		action.setSilent(silent);
+		action.setInsideCatchScript(insideCatchScript);
 		return action;
 	}
 

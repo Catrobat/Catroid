@@ -35,6 +35,12 @@ import org.catrobat.catroid.stage.TestResult
 class FinishStageAction : TemporalAction() {
     var silent: Boolean = false
 
+    /**
+     * Whether this silent finish belongs to a "When stage is exited" catch script, so that it
+     * finishes the stage without waiting for the other catch scripts.
+     */
+    var insideCatchScript: Boolean = false
+
     override fun update(percent: Float) {
         if (silent) {
             finishStageSilently()
@@ -48,7 +54,7 @@ class FinishStageAction : TemporalAction() {
     private fun finishStageSilently() {
         val exitController = StageExitController.ofRunningStage()
         if (exitController != null) {
-            exitController.requestFinishStage()
+            exitController.requestFinishStage(insideCatchScript)
         } else {
             StageActivity.finishStage()
         }

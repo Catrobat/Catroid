@@ -43,9 +43,11 @@ import org.catrobat.catroid.stage.gamepad.GamepadUsage
  * thread, exactly as before. With catch scripts, the first exit becomes pending: the next stage
  * frame fires [StageExitedEventId] once to all sprites, so the catch scripts run in parallel like
  * broadcast scripts, the stage keeps running, and once all started catch scripts have finished, the
- * pending exit runs on the UI thread. A further exit request while the exit is pending forces it,
- * so a second Back press or a "Finish stage" brick inside a catch script exits at once. Changing the
- * scene while the catch scripts run ends them, and the pending exit runs.
+ * pending exit runs on the UI thread. While the exit is pending, a second Back press forces it. A
+ * "Finish stage" brick then makes the stage finish instead of the pending exit: inside a catch
+ * script at once, in any other script once the catch scripts have finished, so a "Finish stage"
+ * brick that a loop repeats does not cut them short. Changing the scene while the catch scripts run
+ * ends them, and the pending exit runs.
  *
  * Exit requests may come from any thread. [onFrame] and [onGamepadButtonPressed] run on the GL
  * thread of the stage.
@@ -96,6 +98,28 @@ class StageExitController @JvmOverloads constructor(
      * pending exit runs instead. Requests after the exit are ignored.
      */
     fun requestExit(exitAction: Runnable) {
+        request(exitAction) { takePendingExit(State.FORCED) }
+    }
+
+    /**
+     * Requests a real exit that finishes the stage silently, like the brick "Finish stage". Without
+     * a pending exit it behaves like [requestExit]. While an exit is pending, the stage finishes
+     * instead of the pending exit: at once if the request comes [fromCatchScript], and otherwise
+     * once the catch scripts have finished, so repeated requests do not cut the catch scripts short.
+     */
+    fun requestFinishStage(fromCatchScript: Boolean = false) {
+        request(finishStage) {
+            pendingExit = finishStage
+            if (fromCatchScript) takePendingExit(State.FORCED) else null
+        }
+    }
+
+    /**
+     * Runs [exitAction] at once without catch scripts, or makes it the pending exit if no exit was
+     * requested yet. While an exit is pending, [whilePending] runs under the lock instead, and the
+     * exit it returns runs on the UI thread.
+     */
+    private fun request(exitAction: Runnable, whilePending: () -> Runnable?) {
         if (!hasCatchScripts()) {
             exitAction.run()
             return
@@ -108,15 +132,12 @@ class StageExitController @JvmOverloads constructor(
                     stageExitedEvent = null
                     null
                 }
-                State.PENDING -> takePendingExit(State.FORCED)
+                State.PENDING -> whilePending()
                 State.EXITED, State.FORCED -> null
             }
         }
         forcedExit?.let(runOnUiThread)
     }
-
-    /** Requests a real exit that finishes the stage silently, like the brick "Finish stage". */
-    fun requestFinishStage() = requestExit(finishStage)
 
     /**
      * Forgets the last exit, so that the next one runs the catch scripts again. The stage calls it
