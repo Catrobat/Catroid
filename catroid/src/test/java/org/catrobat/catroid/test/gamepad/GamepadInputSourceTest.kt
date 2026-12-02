@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,26 +20,22 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-package org.catrobat.catroid.content.bricks;
 
-import org.catrobat.catroid.R;
-import org.catrobat.catroid.content.Sprite;
-import org.catrobat.catroid.content.actions.ScriptSequenceAction;
+package org.catrobat.catroid.test.gamepad
 
-public class ExitStageBrick extends BrickBaseType {
+import org.catrobat.catroid.gamepad.GamepadInputSource
+import org.junit.Assert.assertEquals
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.junit.runners.JUnit4
 
-	private static final long serialVersionUID = 1L;
+@RunWith(JUnit4::class)
+class GamepadInputSourceTest {
 
-	public ExitStageBrick() {
-	}
+    @Test
+    fun `input sources are declared in the specified order`() {
+        val expectedSources = listOf("KEY", "HAT_AXIS", "TRIGGER_AXIS", "SIMULATED")
 
-	@Override
-	public int getViewResource() {
-		return R.layout.brick_exit_stage;
-	}
-
-	@Override
-	public void addActionToSequence(Sprite sprite, ScriptSequenceAction sequence) {
-		sequence.addAction(sprite.getActionFactory().createFinishStageAction(true));
-	}
+        assertEquals(expectedSources, GamepadInputSource.entries.map { it.name })
+    }
 }
