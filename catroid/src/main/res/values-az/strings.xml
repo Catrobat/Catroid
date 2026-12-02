@@ -119,7 +119,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Nitq sintezi</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Nitq sintezi bloklarını və sensorlarını aktivləşdirin</string>
     <string formatted="false" name="preference_title_ai_face_detection">Üzün aşkarlanması</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Üz adının aşkarlanması</string>
     <string formatted="false" name="preference_description_ai_face_detection">Üzün aşkarlanması bloklarını və sensorlarını aktivləşdirin</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Üz adının aşkarlanması bloklarını və sensorlarını aktivləşdirin</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Pozanın aşkarlanması</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Pozanın aşkarlanması bloklarını və sensorlarını aktivləşdirin</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Mətnin tanınması</string>
@@ -735,6 +737,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Mətni nitqə çevirmə mühərriki\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Arxa kamera\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Üzün aşkarlanması\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Üz adının aşkarlanması\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Obyektlərin tanınması\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Pozanın aşkarlanması\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Mətnin aşkarlanması\n</string>
@@ -886,6 +889,7 @@
     <string formatted="false" name="brick_delete_look">Görünüşü sil</string>
     <string formatted="false" name="brick_delete_background">Arxa fonu sil</string>
     <string formatted="false" name="brick_flash">Fənəri</string>
+    <string formatted="false" name="brick_face_name">Üz nümunələri əlavə et və öyrət</string>
     <string formatted="false" name="brick_flash_on">yandır</string>
     <string formatted="false" name="brick_flash_off">söndür</string>
     <string formatted="false" name="brick_vibration">Titrə:</string>
@@ -973,6 +977,7 @@
     <string formatted="false" name="brick_reset_timer">Taymeri sıfırla</string>
     <string formatted="false" name="brick_open">Aç:</string>
     <string formatted="false" name="brick_in_browser">brauzerdə</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">basılan anda</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Epizod başlayanda</string>
     <string formatted="false" name="brick_when">Toxunulanda</string>
@@ -1025,11 +1030,25 @@
     <string formatted="false" name="brick_touch_from_x">"başlanğıc x:"</string>
     <string formatted="false" name="brick_finish_stage">Səhnəni bitir</string>
     <string formatted="false" name="brick_finish_tests">Testləri bitir</string>
+    <string formatted="false" name="brick_when_stage_exited">Səhnədən çıxılanda</string>
     <string formatted="false" name="brick_assert_lists">Siyahıları yoxla</string>
     <string formatted="false" name="brick_assert_actual">Faktiki:</string>
     <string formatted="false" name="brick_assert_expected">Gözlənilən:</string>
     <string formatted="false" name="brick_parameterized_assert">yoxla:</string>
     <string formatted="false" name="brick_parameterized_equals">bunun gözlənilən elementinə bərabərdir:</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Oyun pultunun düyməsini simulyasiya et</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Oyun pultunun çubuğunu simulyasiya et</string>
+    <string formatted="false" name="gamepad_stick_left">Sol</string>
+    <string formatted="false" name="gamepad_stick_right">Sağ</string>
+    <string formatted="false" name="gamepad_button_state_pressed">basılı</string>
+    <string formatted="false" name="gamepad_button_state_released">buraxılmış</string>
+    <string formatted="false" name="gamepad_button_up">Yuxarı</string>
+    <string formatted="false" name="gamepad_button_down">Aşağı</string>
+    <string formatted="false" name="gamepad_button_left">Sol</string>
+    <string formatted="false" name="gamepad_button_right">Sağ</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">İstənilən</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Bunun hər elementi üçün:</item>
         <item quantity="other">Bunun hər element dəsti üçün:</item>
@@ -1697,6 +1716,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">oyun pultunda aşağı basılıb</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">oyun pultunda sol basılıb</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">oyun pultunda sağ basılıb</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">oyun pultunun düyməsi A▾ basılıb</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">oyun pultunun düyməsi B▾ basılıb</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">oyun pultunun düyməsi X▾ basılıb</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">oyun pultunun düyməsi Y▾ basılıb</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">oyun pultunun düyməsi yuxarı▾ basılıb</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">oyun pultunun düyməsi aşağı▾ basılıb</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">oyun pultunun düyməsi sol▾ basılıb</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">oyun pultunun düyməsi sağ▾ basılıb</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">oyun pultunun düyməsi start▾ basılıb</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">oyun pultunun düyməsi select▾ basılıb</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">oyun pultunun düyməsi L1▾ basılıb</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">oyun pultunun düyməsi L2▾ basılıb</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">oyun pultunun düyməsi R1▾ basılıb</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">oyun pultunun düyməsi R2▾ basılıb</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">oyun pultunun düyməsi istənilən▾ basılıb</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">oyun pultunun sol çubuğu x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">oyun pultunun sol çubuğu y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">oyun pultunun sağ çubuğu x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">oyun pultunun sağ çubuğu y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Oyun pultu genişlənməsi</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Fiziki oyun pultundan istifadəyə icazə verin</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Blokları və sensorları aktivləşdir</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">A/B və X/Y-ni dəyiş</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">A və B, X və Y düymələrini tərsinə bildirən pultlar üçün</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Düymə düzülüşünü müəyyən et</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">A-ya bir dəfə basmaqla A/B və X/Y-nin dəyişdirilməli olub-olmadığını öyrən</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Oyun pultunda A yazılmış düyməni və ya düymələrdə simvollar varsa, aşağıdakı düyməni bas.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A düyməsi A kimi bildirilir, ona görə A/B və X/Y dəyişdirilmir</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A düyməsi B kimi bildirilir, ona görə A/B və X/Y dəyişdirilir</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker tətbiqi</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Bəzi oyun pultlarını ShenZhen ZhiXu Technology Co., Ltd. şirkətinin KeyLinker tətbiqi ilə tənzimləmək olar, məsələn, düymələri yenidən təyin etmək və ya çubuqların mərkəzini və reaksiya əyrisini dəyişmək üçün.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">səhnənin eni</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">səhnənin hündürlüyü</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">phiro ön sol sensor</string>
@@ -1739,6 +1789,7 @@
     <string formatted="false" name="formula_editor_object_look">Görünüş xüsusiyyətləri</string>
     <string formatted="false" name="formula_editor_object_movement">Hərəkət xüsusiyyətləri</string>
     <string formatted="false" name="formula_editor_device_face_detection">Üzün aşkarlanması</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Üz adının aşkarlanması</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Pozanın aşkarlanması</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Mətnin tanınması</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Obyektlərin tanınması</string>
@@ -1752,6 +1803,7 @@
     <string formatted="false" name="formula_editor_device_drone">Dron</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Oyun pultu</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1783,6 +1835,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">cari elementlər</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Siyahı et</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">birinci üz görünür</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">hədd ilə aşkarlanan üz adı</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">birinci üzün ölçüsü</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">birinci üzün x mövqeyi</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">birinci üzün y mövqeyi</string>
@@ -2002,4 +2056,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Bu cihazda əsas ekrana qısayol əlavə etməzdən əvvəl qısayol icazəsi verilməlidir. Zəhmət olmasa, icazəni ayarlarda verin.</string>
     <string formatted="false" name="miui_open_settings">Ayarları aç</string>
     <string formatted="false" name="shortcut_already_pinned">Bu layihə artıq əsas ekranınıza bərkidilib</string>
+    <string formatted="false" name="face_train_title">Üz adları</string>
+    <string formatted="false" name="face_train_choose_name">Foto əlavə etmək üçün ada toxunun</string>
+    <string formatted="false" name="face_train_retrain">Üz tanıma yeniləndi. Hər ada toxunun və onun fotolarını yenidən əlavə edin</string>
+    <string formatted="false" name="face_train_add_new_name">Yeni ad əlavə et</string>
+    <string formatted="false" name="face_train_no_names">Hələ ad yoxdur.</string>
+    <string formatted="false" name="face_train_name_hint">Ad daxil edin</string>
+    <string formatted="false" name="face_train_name_subtitle">Adı yazın, sonra yalnız həmin şəxsi göstərən fotoları seçin</string>
+    <string formatted="false" name="face_train_delete">Adı sil</string>
+    <string formatted="false" name="face_train_delete_choose_title">Hansı ad silinsin?</string>
+    <string formatted="false" name="face_train_delete_title">\"%1$s\" silinsin?</string>
+    <string formatted="false" name="face_train_progress_title">Öyrədilir</string>
+    <string formatted="false" name="face_train_progress_photo">Foto %1$d / %2$d</string>
+    <string formatted="false" name="face_train_success">Uğurla öyrədildi</string>
+    <string formatted="false" name="face_train_no_face">Seçilmiş fotolarda üz tapılmadı</string>
+    <string formatted="false" name="face_train_several_people">Yalnız bu şəxsi göstərən fotoları seçin</string>
+    <string formatted="false" name="face_train_success_some_skipped">Uğurla öyrədildi. Bir neçə adam olan fotolar buraxıldı</string>
+    <string formatted="false" name="face_train_error">Öyrətmə alınmadı: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Foto seçilməyib</string>
+    <string formatted="false" name="face_train_no_photo_picker">Foto seçmək üçün tətbiq tapılmadı</string>
+    <string formatted="false" name="face_train_name_rejected">Bu addan istifadə etmək olmaz</string>
+    <string formatted="false" name="face_train_not_available">Üz tanıma başlaya bilmədi</string>
+    <string formatted="false" name="face_train_name_missing">Bu ad artıq siyahıda yoxdur</string>
+    <string formatted="false" name="face_train_not_saved">Adlar saxlanıla bilmədi</string>
+    <string formatted="false" name="face_train_name_line_break">Adda sətir keçidi ola bilməz</string>
 </resources>

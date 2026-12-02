@@ -119,7 +119,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Sinteza govora</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Omogući blokove i senzore za sintezu govora</string>
     <string formatted="false" name="preference_title_ai_face_detection">Prepoznavanje lica</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Prepoznavanje imena po licu</string>
     <string formatted="false" name="preference_description_ai_face_detection">Omogući blokove i senzore za prepoznavanje lica</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Omogući blokove i senzore za prepoznavanje imena po licu</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Prepoznavanje poze</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Omogući blokove i senzore za prepoznavanje poze</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Prepoznavanje teksta</string>
@@ -773,6 +775,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Mehanizam za pretvaranje teksta u govor\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Stražnja kamera\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Prepoznavanje lica\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Prepoznavanje imena po licu\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Prepoznavanje predmeta\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Prepoznavanje poze\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Prepoznavanje teksta\n</string>
@@ -926,6 +929,7 @@
     <string formatted="false" name="brick_delete_look">Izbriši izgled</string>
     <string formatted="false" name="brick_delete_background">Izbriši pozadinu</string>
     <string formatted="false" name="brick_flash">Prebaci svjetiljku na</string>
+    <string formatted="false" name="brick_face_name">Dodaj uzorke lica i treniraj</string>
     <string formatted="false" name="brick_flash_on">uključeno</string>
     <string formatted="false" name="brick_flash_off">isključeno</string>
     <string formatted="false" name="brick_vibration">Vibriraj</string>
@@ -1013,6 +1017,7 @@
     <string formatted="false" name="brick_reset_timer">Vrati štopericu na nulu</string>
     <string formatted="false" name="brick_open">Otvori</string>
     <string formatted="false" name="brick_in_browser">u pregledniku</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">pritisnuta</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Kada scena započne</string>
     <string formatted="false" name="brick_when">Kada te dodirnu</string>
@@ -1066,11 +1071,25 @@
     <string formatted="false" name="brick_touch_from_x">"od x:"</string>
     <string formatted="false" name="brick_finish_stage">Zatvori pozornicu</string>
     <string formatted="false" name="brick_finish_tests">Završi testove</string>
+    <string formatted="false" name="brick_when_stage_exited">Kada se izađe s pozornice</string>
     <string formatted="false" name="brick_assert_lists">Provjeri liste</string>
     <string formatted="false" name="brick_assert_actual">Stvarno:</string>
     <string formatted="false" name="brick_assert_expected">Očekivano:</string>
     <string formatted="false" name="brick_parameterized_assert">provjeri</string>
     <string formatted="false" name="brick_parameterized_equals">jednako je očekivanoj stavci iz</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Simuliraj tipku igraće ploče</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Simuliraj palicu igraće ploče</string>
+    <string formatted="false" name="gamepad_stick_left">Lijeva</string>
+    <string formatted="false" name="gamepad_stick_right">Desna</string>
+    <string formatted="false" name="gamepad_button_state_pressed">pritisnuta</string>
+    <string formatted="false" name="gamepad_button_state_released">otpuštena</string>
+    <string formatted="false" name="gamepad_button_up">Gore</string>
+    <string formatted="false" name="gamepad_button_down">Dolje</string>
+    <string formatted="false" name="gamepad_button_left">Lijevo</string>
+    <string formatted="false" name="gamepad_button_right">Desno</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Bilo koja</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Za svaku stavku iz</item>
         <item quantity="few">Za svaku n-torku stavki iz</item>
@@ -1742,6 +1761,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">tipka dolje igraće ploče pritisnuta</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">tipka lijevo igraće ploče pritisnuta</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">tipka desno igraće ploče pritisnuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">tipka A▾ fizičke igraće ploče pritisnuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">tipka B▾ fizičke igraće ploče pritisnuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">tipka X▾ fizičke igraće ploče pritisnuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">tipka Y▾ fizičke igraće ploče pritisnuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">tipka gore▾ fizičke igraće ploče pritisnuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">tipka dolje▾ fizičke igraće ploče pritisnuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">tipka lijevo▾ fizičke igraće ploče pritisnuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">tipka desno▾ fizičke igraće ploče pritisnuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">tipka start▾ fizičke igraće ploče pritisnuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">tipka select▾ fizičke igraće ploče pritisnuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">tipka L1▾ fizičke igraće ploče pritisnuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">tipka L2▾ fizičke igraće ploče pritisnuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">tipka R1▾ fizičke igraće ploče pritisnuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">tipka R2▾ fizičke igraće ploče pritisnuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">tipka bilo koja▾ fizičke igraće ploče pritisnuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">lijeva palica igraće ploče x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">lijeva palica igraće ploče y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">desna palica igraće ploče x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">desna palica igraće ploče y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Proširenje igraće ploče</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Dopusti korištenje fizičke igraće ploče</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Omogući blokove i senzore</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Zamijeni A/B i X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Za igraće ploče koje A i B te X i Y javljaju obrnuto</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Prepoznaj raspored tipki</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Jednim pritiskom na A saznaj treba li zamijeniti A/B i X/Y</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Pritisni tipku označenu s A na igraćoj ploči ili donju tipku ako tvoje tipke imaju simbole.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A se javlja kao A, pa A/B i X/Y nisu zamijenjeni</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A se javlja kao B, pa su A/B i X/Y zamijenjeni</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Aplikacija KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Neke igraće ploče mogu se podesiti aplikacijom KeyLinker tvrtke ShenZhen ZhiXu Technology Co., Ltd., na primjer za drukčiji raspored tipki ili za podešavanje središta i krivulje odziva palica.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">širina pozornice</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">visina pozornice</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">phiro prednji lijevi senzor</string>
@@ -1784,6 +1834,7 @@
     <string formatted="false" name="formula_editor_object_look">Svojstva izgleda</string>
     <string formatted="false" name="formula_editor_object_movement">Svojstva kretanja</string>
     <string formatted="false" name="formula_editor_device_face_detection">Prepoznavanje lica</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Prepoznavanje imena po licu</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Prepoznavanje poze</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Prepoznavanje teksta</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Prepoznavanje predmeta</string>
@@ -1797,6 +1848,7 @@
     <string formatted="false" name="formula_editor_device_drone">Dron</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Igraća ploča</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1828,6 +1880,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">trenutne stavke</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Neka to bude lista</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">prvo lice je vidljivo</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">prepoznato ime lica s pragom</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">veličina prvog lica</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">položaj x prvog lica</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">položaj y prvog lica</string>
@@ -2047,4 +2101,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Ovaj uređaj zahtijeva dopuštenje za prečace prije dodavanja prečaca na početni zaslon. Dodijeli dopuštenje u postavkama.</string>
     <string formatted="false" name="miui_open_settings">Otvori postavke</string>
     <string formatted="false" name="shortcut_already_pinned">Ovaj je projekt već prikvačen na tvoj početni zaslon</string>
+    <string formatted="false" name="face_train_title">Imena lica</string>
+    <string formatted="false" name="face_train_choose_name">Dodirni ime za dodavanje fotografija</string>
+    <string formatted="false" name="face_train_retrain">Prepoznavanje lica je ažurirano. Dodirni svako ime i ponovno dodaj njegove fotografije</string>
+    <string formatted="false" name="face_train_add_new_name">Dodaj novo ime</string>
+    <string formatted="false" name="face_train_no_names">Još nema imena.</string>
+    <string formatted="false" name="face_train_name_hint">Unesi ime</string>
+    <string formatted="false" name="face_train_name_subtitle">Upiši ime, a zatim odaberi fotografije na kojima je samo ta osoba</string>
+    <string formatted="false" name="face_train_delete">Izbriši ime</string>
+    <string formatted="false" name="face_train_delete_choose_title">Koje ime izbrisati?</string>
+    <string formatted="false" name="face_train_delete_title">Izbrisati \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Treniranje</string>
+    <string formatted="false" name="face_train_progress_photo">Fotografija %1$d od %2$d</string>
+    <string formatted="false" name="face_train_success">Uspješno istrenirano</string>
+    <string formatted="false" name="face_train_no_face">Na odabranim fotografijama nije pronađeno lice</string>
+    <string formatted="false" name="face_train_several_people">Odaberi fotografije na kojima je samo ova osoba</string>
+    <string formatted="false" name="face_train_success_some_skipped">Uspješno istrenirano. Fotografije s više osoba su preskočene</string>
+    <string formatted="false" name="face_train_error">Treniranje nije uspjelo: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Nije odabrana nijedna fotografija</string>
+    <string formatted="false" name="face_train_no_photo_picker">Nije pronađena aplikacija za odabir fotografija</string>
+    <string formatted="false" name="face_train_name_rejected">Ovo se ime ne može koristiti</string>
+    <string formatted="false" name="face_train_not_available">Prepoznavanje lica nije se moglo pokrenuti</string>
+    <string formatted="false" name="face_train_name_missing">To ime više nije na popisu</string>
+    <string formatted="false" name="face_train_not_saved">Imena nije moguće spremiti</string>
+    <string formatted="false" name="face_train_name_line_break">Ime ne može sadržavati prijelom retka</string>
 </resources>

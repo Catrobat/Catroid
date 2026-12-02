@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -70,6 +70,19 @@ public class InternFormulaKeyboardAdapter {
 
 		if ((resource == R.id.formula_editor_keyboard_string)) {
 			return buildString(name);
+		}
+
+		Sensors gamepadButtonSensor = GamepadButtonSensors.findGamepadButtonSensor(resource);
+		if (gamepadButtonSensor != null) {
+			return buildSensor(gamepadButtonSensor);
+		}
+		Sensors gamepadStickSensor = GamepadStickSensors.findGamepadStickSensor(resource);
+		if (gamepadStickSensor != null) {
+			return buildSensor(gamepadStickSensor);
+		}
+		// Resource IDs are not constants with non-final R classes: new entries are checked before the switch.
+		if (resource == R.string.formula_editor_function_face_name_with_threshold) {
+			return buildSingleParameterFunction(Functions.FACE_NAME_WITH_THRESHOLD, NUMBER, "0.53");
 		}
 
 		switch (resource) {

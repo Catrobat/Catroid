@@ -119,7 +119,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">කථන සංස්ලේෂණය</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">කථන සංස්ලේෂණ ඛණ්ඩ සහ සංවේදක සබල කරන්න</string>
     <string formatted="false" name="preference_title_ai_face_detection">මුහුණු අනාවරණය</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">මුහුණේ නම අනාවරණය</string>
     <string formatted="false" name="preference_description_ai_face_detection">මුහුණු අනාවරණ ඛණ්ඩ සහ සංවේදක සබල කරන්න</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">මුහුණේ නම අනාවරණ ඛණ්ඩ සහ සංවේදක සබල කරන්න</string>
     <string formatted="false" name="preference_title_ai_pose_detection">ඉරියව් අනාවරණය</string>
     <string formatted="false" name="preference_description_ai_pose_detection">ඉරියව් අනාවරණ ඛණ්ඩ සහ සංවේදක සබල කරන්න</string>
     <string formatted="false" name="preference_title_ai_text_recognition">පෙළ හඳුනාගැනීම</string>
@@ -735,6 +737,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 පෙළ-කථන එන්ජිම\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 පසුපස කැමරාව\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 මුහුණු අනාවරණය\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 මුහුණේ නම අනාවරණය\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 වස්තු හඳුනාගැනීම\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 ඉරියව් අනාවරණය\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 පෙළ අනාවරණය\n</string>
@@ -886,6 +889,7 @@
     <string formatted="false" name="brick_delete_look">පෙනුම මකන්න</string>
     <string formatted="false" name="brick_delete_background">පසුබිම මකන්න</string>
     <string formatted="false" name="brick_flash">ෆ්ලෑෂ් ලයිට් මාරු කරන්න:</string>
+    <string formatted="false" name="brick_face_name">මුහුණු සාම්පල එක් කර පුහුණු කරන්න</string>
     <string formatted="false" name="brick_flash_on">සක්‍රිය</string>
     <string formatted="false" name="brick_flash_off">අක්‍රිය</string>
     <string formatted="false" name="brick_vibration">කම්පනය කරන්න:</string>
@@ -973,6 +977,7 @@
     <string formatted="false" name="brick_reset_timer">කාල ගණකය යළි සකසන්න</string>
     <string formatted="false" name="brick_open">විවෘත කරන්න:</string>
     <string formatted="false" name="brick_in_browser">බ්‍රවුසරයේ</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">එබූ විට</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">දර්ශනය ආරම්භ වූ විට</string>
     <string formatted="false" name="brick_when">තට්ටු කළ විට</string>
@@ -1025,11 +1030,25 @@
     <string formatted="false" name="brick_touch_from_x">"සිට x:"</string>
     <string formatted="false" name="brick_finish_stage">වේදිකාව අවසන් කරන්න</string>
     <string formatted="false" name="brick_finish_tests">පරීක්ෂණ අවසන් කරන්න</string>
+    <string formatted="false" name="brick_when_stage_exited">වේදිකාවෙන් පිටවූ විට</string>
     <string formatted="false" name="brick_assert_lists">ලැයිස්තු තහවුරු කරන්න</string>
     <string formatted="false" name="brick_assert_actual">සැබෑ:</string>
     <string formatted="false" name="brick_assert_expected">අපේක්ෂිත:</string>
     <string formatted="false" name="brick_parameterized_assert">තහවුරු කරන්න:</string>
     <string formatted="false" name="brick_parameterized_equals">මෙහි අපේක්ෂිත අයිතමයට සමානයි:</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">ගේම්පෑඩ් බොත්තම අනුකරණය කරන්න</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">ගේම්පෑඩ් යෂ්ටිය අනුකරණය කරන්න</string>
+    <string formatted="false" name="gamepad_stick_left">වම</string>
+    <string formatted="false" name="gamepad_stick_right">දකුණ</string>
+    <string formatted="false" name="gamepad_button_state_pressed">ඔබා ඇත</string>
+    <string formatted="false" name="gamepad_button_state_released">මුදා හැර ඇත</string>
+    <string formatted="false" name="gamepad_button_up">ඉහළ</string>
+    <string formatted="false" name="gamepad_button_down">පහළ</string>
+    <string formatted="false" name="gamepad_button_left">වම</string>
+    <string formatted="false" name="gamepad_button_right">දකුණ</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">ඕනෑම</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">මෙහි එක් එක් අයිතමය සඳහා:</item>
         <item quantity="other">මෙහි එක් එක් අයිතම කට්ටලය සඳහා:</item>
@@ -1697,6 +1716,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">ගේම්පෑඩ් පහළ ඔබා ඇත</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">ගේම්පෑඩ් වම ඔබා ඇත</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">ගේම්පෑඩ් දකුණ ඔබා ඇත</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">ගේම්පෑඩ් බොත්තම A▾ ඔබා ඇත</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">ගේම්පෑඩ් බොත්තම B▾ ඔබා ඇත</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">ගේම්පෑඩ් බොත්තම X▾ ඔබා ඇත</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">ගේම්පෑඩ් බොත්තම Y▾ ඔබා ඇත</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">ගේම්පෑඩ් බොත්තම ඉහළ▾ ඔබා ඇත</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">ගේම්පෑඩ් බොත්තම පහළ▾ ඔබා ඇත</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">ගේම්පෑඩ් බොත්තම වම▾ ඔබා ඇත</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">ගේම්පෑඩ් බොත්තම දකුණ▾ ඔබා ඇත</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">ගේම්පෑඩ් බොත්තම Start▾ ඔබා ඇත</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">ගේම්පෑඩ් බොත්තම Select▾ ඔබා ඇත</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">ගේම්පෑඩ් බොත්තම L1▾ ඔබා ඇත</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">ගේම්පෑඩ් බොත්තම L2▾ ඔබා ඇත</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">ගේම්පෑඩ් බොත්තම R1▾ ඔබා ඇත</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">ගේම්පෑඩ් බොත්තම R2▾ ඔබා ඇත</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">ගේම්පෑඩ් බොත්තම ඕනෑම▾ ඔබා ඇත</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">ගේම්පෑඩ් වම් යෂ්ටිය x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">ගේම්පෑඩ් වම් යෂ්ටිය y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">ගේම්පෑඩ් දකුණු යෂ්ටිය x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">ගේම්පෑඩ් දකුණු යෂ්ටිය y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">ගේම්පෑඩ් දිගුව</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">භෞතික ගේම්පෑඩයක් භාවිතයට ඉඩ දෙන්න</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">ඛණ්ඩ සහ සංවේදක සබල කරන්න</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">A/B සහ X/Y මාරු කරන්න</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">A සහ B, X සහ Y ප්‍රතිවිරුද්ධව වාර්තා කරන ගේම්පෑඩ් සඳහා</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">බොත්තම් පිරිසැලසුම හඳුනා ගන්න</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">A එක් වරක් ඔබා A/B සහ X/Y මාරු කළ යුතුද යන්න දැනගන්න</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">ඔබේ ගේම්පෑඩයේ A ලෙස සලකුණු කළ බොත්තම ඔබන්න, නැතහොත් බොත්තම්වල සංකේත ඇත්නම් පහළ බොත්තම ඔබන්න.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A, A ලෙස වාර්තා වේ, එබැවින් A/B සහ X/Y මාරු නොකෙරේ</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A, B ලෙස වාර්තා වේ, එබැවින් A/B සහ X/Y මාරු කෙරේ</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker යෙදුම</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">සමහර ගේම්පෑඩ් ShenZhen ZhiXu Technology Co., Ltd. හි KeyLinker යෙදුමෙන් සැකසිය හැක, උදාහරණයක් ලෙස බොත්තම් නැවත පැවරීමට හෝ යෂ්ටිවල මධ්‍යය සහ ප්‍රතිචාර වක්‍රය සීරුමාරු කිරීමට.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">වේදිකාවේ පළල</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">වේදිකාවේ උස</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">phiro ඉදිරි වම් සංවේදකය</string>
@@ -1739,6 +1789,7 @@
     <string formatted="false" name="formula_editor_object_look">පෙනුමේ ගුණාංග</string>
     <string formatted="false" name="formula_editor_object_movement">චලන ගුණාංග</string>
     <string formatted="false" name="formula_editor_device_face_detection">මුහුණු අනාවරණය</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">මුහුණේ නම අනාවරණය</string>
     <string formatted="false" name="formula_editor_device_pose_detection">ඉරියව් අනාවරණය</string>
     <string formatted="false" name="formula_editor_device_text_recognition">පෙළ හඳුනාගැනීම</string>
     <string formatted="false" name="formula_editor_device_object_recognition">වස්තු හඳුනාගැනීම</string>
@@ -1752,6 +1803,7 @@
     <string formatted="false" name="formula_editor_device_drone">ඩ්‍රෝනය</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">ගේම්පෑඩ්</string>
     <string formatted="false" name="formula_editor_string">අආඇ</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1783,6 +1835,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">වත්මන් අයිතම</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">ලැයිස්තුවක් ලෙස සාදන්න</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">පළමු මුහුණ පෙනේ</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">සීමාව සමඟ අනාවරණය කළ මුහුණේ නම</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">පළමු මුහුණේ ප්‍රමාණය</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">පළමු මුහුණේ x ස්ථානය</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">පළමු මුහුණේ y ස්ථානය</string>
@@ -2002,4 +2056,28 @@
     <string formatted="false" name="shortcut_permission_required_message">මුල් තිරයට කෙටිමඟක් එක් කිරීමට පෙර මෙම උපාංගයට කෙටිමං අවසරය ලබා දිය යුතුය. කරුණාකර සැකසීම්වල අවසරය ලබා දෙන්න.</string>
     <string formatted="false" name="miui_open_settings">සැකසීම් විවෘත කරන්න</string>
     <string formatted="false" name="shortcut_already_pinned">මෙම ව්‍යාපෘතිය දැනටමත් ඔබේ මුල් තිරයට අමුණා ඇත</string>
+    <string formatted="false" name="face_train_title">මුහුණුවල නම්</string>
+    <string formatted="false" name="face_train_choose_name">ඡායාරූප එක් කිරීමට නමක් තට්ටු කරන්න</string>
+    <string formatted="false" name="face_train_retrain">මුහුණු හඳුනාගැනීම යාවත්කාලීන විය. එක් එක් නම තට්ටු කර එහි ඡායාරූප නැවත එක් කරන්න</string>
+    <string formatted="false" name="face_train_add_new_name">නව නමක් එක් කරන්න</string>
+    <string formatted="false" name="face_train_no_names">තවම නම් නැත.</string>
+    <string formatted="false" name="face_train_name_hint">නමක් ඇතුළත් කරන්න</string>
+    <string formatted="false" name="face_train_name_subtitle">නම ටයිප් කර, එම පුද්ගලයා පමණක් පෙන්වන ඡායාරූප තෝරන්න</string>
+    <string formatted="false" name="face_train_delete">නමක් මකන්න</string>
+    <string formatted="false" name="face_train_delete_choose_title">කුමන නම මකන්නද?</string>
+    <string formatted="false" name="face_train_delete_title">\"%1$s\" මකන්නද?</string>
+    <string formatted="false" name="face_train_progress_title">පුහුණු කරමින්</string>
+    <string formatted="false" name="face_train_progress_photo">ඡායාරූපය %1$d / %2$d</string>
+    <string formatted="false" name="face_train_success">සාර්ථකව පුහුණු කරන ලදී</string>
+    <string formatted="false" name="face_train_no_face">තෝරාගත් ඡායාරූපවල මුහුණක් හමු නොවීය</string>
+    <string formatted="false" name="face_train_several_people">මෙම පුද්ගලයා පමණක් පෙන්වන ඡායාරූප තෝරන්න</string>
+    <string formatted="false" name="face_train_success_some_skipped">සාර්ථකව පුහුණු කරන ලදී. පුද්ගලයන් කිහිප දෙනෙකු සිටින ඡායාරූප මඟ හරින ලදී</string>
+    <string formatted="false" name="face_train_error">පුහුණුව අසාර්ථක විය: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">ඡායාරූප තෝරා නැත</string>
+    <string formatted="false" name="face_train_no_photo_picker">ඡායාරූප තේරීමට යෙදුමක් හමු නොවීය</string>
+    <string formatted="false" name="face_train_name_rejected">මෙම නම භාවිත කළ නොහැක</string>
+    <string formatted="false" name="face_train_not_available">මුහුණු හඳුනාගැනීම ආරම්භ කළ නොහැකි විය</string>
+    <string formatted="false" name="face_train_name_missing">එම නම තවදුරටත් ලැයිස්තුවේ නැත</string>
+    <string formatted="false" name="face_train_not_saved">නම් සුරැකිය නොහැකි විය</string>
+    <string formatted="false" name="face_train_name_line_break">නමක රේඛා බිඳීමක් තිබිය නොහැක</string>
 </resources>

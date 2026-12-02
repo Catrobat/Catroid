@@ -119,7 +119,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">কণ্ঠস্বর সংশ্লেষণ</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">কণ্ঠস্বর সংশ্লেষণের ব্লক ও সেন্সর চালু করুন</string>
     <string formatted="false" name="preference_title_ai_face_detection">মুখ শনাক্তকরণ</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">মুখের নাম শনাক্তকরণ</string>
     <string formatted="false" name="preference_description_ai_face_detection">মুখ শনাক্তকরণের ব্লক ও সেন্সর চালু করুন</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">মুখের নাম শনাক্তকরণের ব্লক ও সেন্সর চালু করুন</string>
     <string formatted="false" name="preference_title_ai_pose_detection">ভঙ্গি শনাক্তকরণ</string>
     <string formatted="false" name="preference_description_ai_pose_detection">ভঙ্গি শনাক্তকরণের ব্লক ও সেন্সর চালু করুন</string>
     <string formatted="false" name="preference_title_ai_text_recognition">টেক্সট শনাক্তকরণ</string>
@@ -735,6 +737,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 টেক্সট-টু-স্পিচ ইঞ্জিন\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 পেছনের ক্যামেরা\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 মুখ শনাক্তকরণ\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 মুখের নাম শনাক্তকরণ\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 বস্তু শনাক্তকরণ\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 ভঙ্গি শনাক্তকরণ\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 টেক্সট শনাক্তকরণ\n</string>
@@ -886,6 +889,7 @@
     <string formatted="false" name="brick_delete_look">রূপ মুছুন</string>
     <string formatted="false" name="brick_delete_background">পটভূমি মুছুন</string>
     <string formatted="false" name="brick_flash">ফ্ল্যাশলাইট</string>
+    <string formatted="false" name="brick_face_name">মুখের নমুনা যোগ করুন ও প্রশিক্ষণ দিন</string>
     <string formatted="false" name="brick_flash_on">চালু করুন</string>
     <string formatted="false" name="brick_flash_off">বন্ধ করুন</string>
     <string formatted="false" name="brick_vibration">কম্পন চালু রাখুন:</string>
@@ -973,6 +977,7 @@
     <string formatted="false" name="brick_reset_timer">টাইমার রিসেট করুন</string>
     <string formatted="false" name="brick_open">এই ঠিকানা</string>
     <string formatted="false" name="brick_in_browser">ব্রাউজারে খুলুন</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">চাপা হয়</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">যখন দৃশ্য শুরু হয়</string>
     <string formatted="false" name="brick_when">যখন আপনাকে আলতো চাপা হয়</string>
@@ -1025,11 +1030,25 @@
     <string formatted="false" name="brick_touch_from_x">"শুরু x:"</string>
     <string formatted="false" name="brick_finish_stage">মঞ্চ শেষ করুন</string>
     <string formatted="false" name="brick_finish_tests">টেস্ট শেষ করুন</string>
+    <string formatted="false" name="brick_when_stage_exited">যখন মঞ্চ থেকে প্রস্থান করা হয়</string>
     <string formatted="false" name="brick_assert_lists">তালিকা যাচাই করুন</string>
     <string formatted="false" name="brick_assert_actual">প্রকৃত:</string>
     <string formatted="false" name="brick_assert_expected">প্রত্যাশিত:</string>
     <string formatted="false" name="brick_parameterized_assert">যাচাই করুন:</string>
     <string formatted="false" name="brick_parameterized_equals">সমান হবে এই তালিকার প্রত্যাশিত আইটেমের:</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">গেমপ্যাড বোতাম অনুকরণ করুন</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">গেমপ্যাড স্টিক অনুকরণ করুন</string>
+    <string formatted="false" name="gamepad_stick_left">বাঁ</string>
+    <string formatted="false" name="gamepad_stick_right">ডান</string>
+    <string formatted="false" name="gamepad_button_state_pressed">চাপা</string>
+    <string formatted="false" name="gamepad_button_state_released">ছেড়ে দেওয়া</string>
+    <string formatted="false" name="gamepad_button_up">ওপর</string>
+    <string formatted="false" name="gamepad_button_down">নিচ</string>
+    <string formatted="false" name="gamepad_button_left">বাঁ</string>
+    <string formatted="false" name="gamepad_button_right">ডান</string>
+    <string formatted="false" name="gamepad_button_start">স্টার্ট</string>
+    <string formatted="false" name="gamepad_button_select">সিলেক্ট</string>
+    <string formatted="false" name="gamepad_button_any">যেকোনো</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">এই তালিকার প্রতিটি আইটেমের জন্য:</item>
         <item quantity="other">এই তালিকাগুলোর আইটেমের প্রতিটি সেটের জন্য:</item>
@@ -1697,6 +1716,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">গেমপ্যাডের নিচ চাপা হয়েছে</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">গেমপ্যাডের বাঁ চাপা হয়েছে</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">গেমপ্যাডের ডান চাপা হয়েছে</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">গেমপ্যাডের A▾ বোতাম চাপা হয়েছে</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">গেমপ্যাডের B▾ বোতাম চাপা হয়েছে</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">গেমপ্যাডের X▾ বোতাম চাপা হয়েছে</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">গেমপ্যাডের Y▾ বোতাম চাপা হয়েছে</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">গেমপ্যাডের ওপর▾ বোতাম চাপা হয়েছে</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">গেমপ্যাডের নিচ▾ বোতাম চাপা হয়েছে</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">গেমপ্যাডের বাঁ▾ বোতাম চাপা হয়েছে</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">গেমপ্যাডের ডান▾ বোতাম চাপা হয়েছে</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">গেমপ্যাডের স্টার্ট▾ বোতাম চাপা হয়েছে</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">গেমপ্যাডের সিলেক্ট▾ বোতাম চাপা হয়েছে</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">গেমপ্যাডের L1▾ বোতাম চাপা হয়েছে</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">গেমপ্যাডের L2▾ বোতাম চাপা হয়েছে</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">গেমপ্যাডের R1▾ বোতাম চাপা হয়েছে</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">গেমপ্যাডের R2▾ বোতাম চাপা হয়েছে</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">গেমপ্যাডের যেকোনো▾ বোতাম চাপা হয়েছে</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">গেমপ্যাডের বাঁ স্টিক x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">গেমপ্যাডের বাঁ স্টিক y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">গেমপ্যাডের ডান স্টিক x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">গেমপ্যাডের ডান স্টিক y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">গেমপ্যাড এক্সটেনশন</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">একটি ফিজিক্যাল গেমপ্যাড ব্যবহারের অনুমতি দিন</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">ব্লক ও সেন্সর চালু করুন</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">A/B এবং X/Y অদলবদল করুন</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">যেসব গেমপ্যাড A ও B, এবং X ও Y উল্টো করে জানায় তাদের জন্য</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">বোতামের বিন্যাস শনাক্ত করুন</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">A একবার চেপে জেনে নিন A/B এবং X/Y অদলবদল করতে হবে কি না</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">গেমপ্যাডের A লেখা বোতামটি চাপুন, অথবা বোতামে প্রতীক থাকলে নিচের বোতামটি চাপুন।</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A-কে A হিসেবে জানানো হয়, তাই A/B এবং X/Y অদলবদল করা হয় না</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A-কে B হিসেবে জানানো হয়, তাই A/B এবং X/Y অদলবদল করা হয়</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker অ্যাপ</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">কিছু গেমপ্যাড ShenZhen ZhiXu Technology Co., Ltd.-এর KeyLinker অ্যাপ দিয়ে সেট আপ করা যায়, যেমন বোতাম নতুন করে নির্ধারণ করতে বা স্টিকের কেন্দ্র ও প্রতিক্রিয়া বক্ররেখা ঠিক করতে।</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">মঞ্চের প্রস্থ</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">মঞ্চের উচ্চতা</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">Phiro সামনের বাঁ সেন্সর</string>
@@ -1739,6 +1789,7 @@
     <string formatted="false" name="formula_editor_object_look">রূপের বৈশিষ্ট্য</string>
     <string formatted="false" name="formula_editor_object_movement">গতির বৈশিষ্ট্য</string>
     <string formatted="false" name="formula_editor_device_face_detection">মুখ শনাক্তকরণ</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">মুখের নাম শনাক্তকরণ</string>
     <string formatted="false" name="formula_editor_device_pose_detection">ভঙ্গি শনাক্তকরণ</string>
     <string formatted="false" name="formula_editor_device_text_recognition">টেক্সট শনাক্তকরণ</string>
     <string formatted="false" name="formula_editor_device_object_recognition">বস্তু শনাক্তকরণ</string>
@@ -1752,6 +1803,7 @@
     <string formatted="false" name="formula_editor_device_drone">ড্রোন</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">গেমপ্যাড</string>
     <string formatted="false" name="formula_editor_string">কখগ</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1783,6 +1835,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">বর্তমান আইটেম</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">এটিকে তালিকা বানান</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">প্রথম মুখ দেখা যাচ্ছে</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">থ্রেশহোল্ড সহ শনাক্ত করা মুখের নাম</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">প্রথম মুখের আকার</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">প্রথম মুখের x অবস্থান</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">প্রথম মুখের y অবস্থান</string>
@@ -2002,4 +2056,28 @@
     <string formatted="false" name="shortcut_permission_required_message">হোম স্ক্রিনে শর্টকাট যোগ করার আগে এই ডিভাইসে শর্টকাটের অনুমতি দিতে হয়। অনুগ্রহ করে সেটিংসে অনুমতিটি দিন।</string>
     <string formatted="false" name="miui_open_settings">সেটিংস খুলুন</string>
     <string formatted="false" name="shortcut_already_pinned">এই প্রজেক্টটি আগে থেকেই আপনার হোম স্ক্রিনে পিন করা আছে</string>
+    <string formatted="false" name="face_train_title">মুখের নাম</string>
+    <string formatted="false" name="face_train_choose_name">ছবি যোগ করতে একটি নামে ট্যাপ করুন</string>
+    <string formatted="false" name="face_train_retrain">মুখ শনাক্তকরণ আপডেট হয়েছে। প্রতিটি নামে ট্যাপ করে তার ছবি আবার যোগ করুন</string>
+    <string formatted="false" name="face_train_add_new_name">নতুন নাম যোগ করুন</string>
+    <string formatted="false" name="face_train_no_names">এখনও কোনো নাম নেই।</string>
+    <string formatted="false" name="face_train_name_hint">একটি নাম লিখুন</string>
+    <string formatted="false" name="face_train_name_subtitle">নাম লিখুন, তারপর শুধু সেই ব্যক্তিকে দেখায় এমন ছবি বেছে নিন</string>
+    <string formatted="false" name="face_train_delete">একটি নাম মুছুন</string>
+    <string formatted="false" name="face_train_delete_choose_title">কোন নাম মুছবেন?</string>
+    <string formatted="false" name="face_train_delete_title">\"%1$s\" মুছবেন?</string>
+    <string formatted="false" name="face_train_progress_title">প্রশিক্ষণ চলছে</string>
+    <string formatted="false" name="face_train_progress_photo">ছবি %1$d / %2$d</string>
+    <string formatted="false" name="face_train_success">সফলভাবে প্রশিক্ষণ হয়েছে</string>
+    <string formatted="false" name="face_train_no_face">নির্বাচিত ছবিতে কোনো মুখ পাওয়া যায়নি</string>
+    <string formatted="false" name="face_train_several_people">শুধু এই ব্যক্তিকে দেখায় এমন ছবি বেছে নিন</string>
+    <string formatted="false" name="face_train_success_some_skipped">সফলভাবে প্রশিক্ষণ হয়েছে। একাধিক ব্যক্তির ছবি বাদ দেওয়া হয়েছে</string>
+    <string formatted="false" name="face_train_error">প্রশিক্ষণ ব্যর্থ হয়েছে: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">কোনো ছবি নির্বাচন করা হয়নি</string>
+    <string formatted="false" name="face_train_no_photo_picker">ছবি বেছে নেওয়ার কোনো অ্যাপ পাওয়া যায়নি</string>
+    <string formatted="false" name="face_train_name_rejected">এই নাম ব্যবহার করা যাবে না</string>
+    <string formatted="false" name="face_train_not_available">মুখ শনাক্তকরণ শুরু করা যায়নি</string>
+    <string formatted="false" name="face_train_name_missing">ওই নামটি আর তালিকায় নেই</string>
+    <string formatted="false" name="face_train_not_saved">নামগুলো সংরক্ষণ করা যায়নি</string>
+    <string formatted="false" name="face_train_name_line_break">নামে লাইন ব্রেক থাকতে পারে না</string>
 </resources>

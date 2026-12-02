@@ -119,7 +119,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Синтеза на говор</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Овозможи блокови и сензори за синтеза на говор</string>
     <string formatted="false" name="preference_title_ai_face_detection">Откривање лица</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Откривање имиња по лице</string>
     <string formatted="false" name="preference_description_ai_face_detection">Овозможи блокови и сензори за откривање лица</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Овозможи блокови и сензори за откривање имиња по лице</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Откривање пози</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Овозможи блокови и сензори за откривање пози</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Препознавање текст</string>
@@ -735,6 +737,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Мотор за претворање текст во говор\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Задна камера\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Откривање лица\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Откривање имиња по лице\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Препознавање објекти\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Откривање пози\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Откривање текст\n</string>
@@ -886,6 +889,7 @@
     <string formatted="false" name="brick_delete_look">Избриши изглед</string>
     <string formatted="false" name="brick_delete_background">Избриши позадина</string>
     <string formatted="false" name="brick_flash">Блиц:</string>
+    <string formatted="false" name="brick_face_name">Додај примероци од лица и тренирај</string>
     <string formatted="false" name="brick_flash_on">вклучи</string>
     <string formatted="false" name="brick_flash_off">исклучи</string>
     <string formatted="false" name="brick_vibration">Вибрирај</string>
@@ -973,6 +977,7 @@
     <string formatted="false" name="brick_reset_timer">Ресетирај го тајмерот</string>
     <string formatted="false" name="brick_open">Отвори</string>
     <string formatted="false" name="brick_in_browser">во прелистувач</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">ќе се притисне</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Кога ќе започне сцената</string>
     <string formatted="false" name="brick_when">Кога ќе те допрат</string>
@@ -1025,11 +1030,25 @@
     <string formatted="false" name="brick_touch_from_x">"од x:"</string>
     <string formatted="false" name="brick_finish_stage">Затвори ја бината</string>
     <string formatted="false" name="brick_finish_tests">Заврши ги тестовите</string>
+    <string formatted="false" name="brick_when_stage_exited">Кога ќе се затвори бината</string>
     <string formatted="false" name="brick_assert_lists">Провери ги листите</string>
     <string formatted="false" name="brick_assert_actual">Добиено:</string>
     <string formatted="false" name="brick_assert_expected">Очекувано:</string>
     <string formatted="false" name="brick_parameterized_assert">провери дали</string>
     <string formatted="false" name="brick_parameterized_equals">е еднакво на очекуваната ставка од</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Симулирај копче на геимпад</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Симулирај палка на геимпад</string>
+    <string formatted="false" name="gamepad_stick_left">Лева</string>
+    <string formatted="false" name="gamepad_stick_right">Десна</string>
+    <string formatted="false" name="gamepad_button_state_pressed">притиснато</string>
+    <string formatted="false" name="gamepad_button_state_released">отпуштено</string>
+    <string formatted="false" name="gamepad_button_up">Горе</string>
+    <string formatted="false" name="gamepad_button_down">Долу</string>
+    <string formatted="false" name="gamepad_button_left">Лево</string>
+    <string formatted="false" name="gamepad_button_right">Десно</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Кое било</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">За секоја ставка од</item>
         <item quantity="other">За секоја n-торка ставки од</item>
@@ -1697,6 +1716,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">копчето долу на геимпадот е притиснато</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">копчето лево на геимпадот е притиснато</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">копчето десно на геимпадот е притиснато</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">копчето A▾ на физичкиот геимпад е притиснато</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">копчето B▾ на физичкиот геимпад е притиснато</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">копчето X▾ на физичкиот геимпад е притиснато</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">копчето Y▾ на физичкиот геимпад е притиснато</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">копчето горе▾ на физичкиот геимпад е притиснато</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">копчето долу▾ на физичкиот геимпад е притиснато</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">копчето лево▾ на физичкиот геимпад е притиснато</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">копчето десно▾ на физичкиот геимпад е притиснато</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">копчето Start▾ на физичкиот геимпад е притиснато</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">копчето Select▾ на физичкиот геимпад е притиснато</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">копчето L1▾ на физичкиот геимпад е притиснато</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">копчето L2▾ на физичкиот геимпад е притиснато</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">копчето R1▾ на физичкиот геимпад е притиснато</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">копчето R2▾ на физичкиот геимпад е притиснато</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">копчето кое било▾ на физичкиот геимпад е притиснато</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">лева палка на геимпадот x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">лева палка на геимпадот y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">десна палка на геимпадот x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">десна палка на геимпадот y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Проширување за геимпад</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Дозволи користење на физички геимпад</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Овозможи блокови и сензори</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Замени A/B и X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">За геимпади што ги пријавуваат A и B, и X и Y, обратно</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Препознај го распоредот на копчињата</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Со едно притискање на A дознај дали да ги замениш A/B и X/Y</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Притисни го копчето означено со A на геимпадот или долното копче ако копчињата имаат симболи.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A се пријавува како A, па A/B и X/Y не се заменуваат</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A се пријавува како B, па A/B и X/Y се заменуваат</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Апликација KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Некои геимпади може да се поставуваат со апликацијата KeyLinker од ShenZhen ZhiXu Technology Co., Ltd., на пример за повторно доделување на копчињата или за прилагодување на центарот и кривата на одзив на палките.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">ширина на бината</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">висина на бината</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">phiro преден лев сензор</string>
@@ -1739,6 +1789,7 @@
     <string formatted="false" name="formula_editor_object_look">Својства на изгледот</string>
     <string formatted="false" name="formula_editor_object_movement">Својства на движењето</string>
     <string formatted="false" name="formula_editor_device_face_detection">Откривање лица</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Откривање имиња по лице</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Откривање пози</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Препознавање текст</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Препознавање објекти</string>
@@ -1752,6 +1803,7 @@
     <string formatted="false" name="formula_editor_device_drone">Дрон</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Геимпад</string>
     <string formatted="false" name="formula_editor_string">Абв</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1783,6 +1835,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">тековни ставки</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Направи ја листа</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">првото лице е видливо</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">откриено име на лице со праг</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">големина на првото лице</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">позиција x на првото лице</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">позиција y на првото лице</string>
@@ -2002,4 +2056,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Овој уред бара дозвола за кратенки пред да се додаде кратенка на почетниот екран. Дај ја дозволата во поставките.</string>
     <string formatted="false" name="miui_open_settings">Отвори поставки</string>
     <string formatted="false" name="shortcut_already_pinned">Овој проект веќе е закачен на твојот почетен екран</string>
+    <string formatted="false" name="face_train_title">Имиња на лица</string>
+    <string formatted="false" name="face_train_choose_name">Допрете име за да додадете фотографии</string>
+    <string formatted="false" name="face_train_retrain">Препознавањето лица е ажурирано. Допрете го секое име и повторно додајте ги неговите фотографии</string>
+    <string formatted="false" name="face_train_add_new_name">Додај ново име</string>
+    <string formatted="false" name="face_train_no_names">Сè уште нема имиња.</string>
+    <string formatted="false" name="face_train_name_hint">Внесете име</string>
+    <string formatted="false" name="face_train_name_subtitle">Напишете го името, потоа изберете фотографии на кои е само таа личност</string>
+    <string formatted="false" name="face_train_delete">Избриши име</string>
+    <string formatted="false" name="face_train_delete_choose_title">Кое име да се избрише?</string>
+    <string formatted="false" name="face_train_delete_title">Да се избрише \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Тренирање</string>
+    <string formatted="false" name="face_train_progress_photo">Фотографија %1$d од %2$d</string>
+    <string formatted="false" name="face_train_success">Успешно истренирано</string>
+    <string formatted="false" name="face_train_no_face">Не е пронајдено лице на избраните фотографии</string>
+    <string formatted="false" name="face_train_several_people">Изберете фотографии на кои е само оваа личност</string>
+    <string formatted="false" name="face_train_success_some_skipped">Успешно истренирано. Фотографиите со повеќе луѓе се прескокнати</string>
+    <string formatted="false" name="face_train_error">Тренирањето не успеа: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Не се избрани фотографии</string>
+    <string formatted="false" name="face_train_no_photo_picker">Не е пронајдена апликација за избор на фотографии</string>
+    <string formatted="false" name="face_train_name_rejected">Ова име не може да се користи</string>
+    <string formatted="false" name="face_train_not_available">Препознавањето лица не можеше да започне</string>
+    <string formatted="false" name="face_train_name_missing">Тоа име веќе не е во списокот</string>
+    <string formatted="false" name="face_train_not_saved">Имињата не можеа да се зачуваат</string>
+    <string formatted="false" name="face_train_name_line_break">Името не може да содржи нов ред</string>
 </resources>

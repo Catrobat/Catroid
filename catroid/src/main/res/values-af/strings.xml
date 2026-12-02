@@ -119,7 +119,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Spraaksintese</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Aktiveer blokke en sensors vir spraaksintese</string>
     <string formatted="false" name="preference_title_ai_face_detection">Gesigsbespeuring</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Gesignaambespeuring</string>
     <string formatted="false" name="preference_description_ai_face_detection">Aktiveer blokke en sensors vir gesigsbespeuring</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Aktiveer blokke en sensors vir gesignaambespeuring</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Houdingbespeuring</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Aktiveer blokke en sensors vir houdingbespeuring</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Teksherkenning</string>
@@ -735,6 +737,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Teks-na-spraak-enjin\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Agterkamera\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Gesigsbespeuring\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Gesignaambespeuring\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Voorwerpherkenning\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Houdingbespeuring\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Teksbespeuring\n</string>
@@ -886,6 +889,7 @@
     <string formatted="false" name="brick_delete_look">Vee kostuum uit</string>
     <string formatted="false" name="brick_delete_background">Vee agtergrond uit</string>
     <string formatted="false" name="brick_flash">Skakel flitslig</string>
+    <string formatted="false" name="brick_face_name">Voeg gesigmonsters by en lei op</string>
     <string formatted="false" name="brick_flash_on">aan</string>
     <string formatted="false" name="brick_flash_off">af</string>
     <string formatted="false" name="brick_vibration">Vibreer vir</string>
@@ -973,6 +977,7 @@
     <string formatted="false" name="brick_reset_timer">Stel tydhouer terug</string>
     <string formatted="false" name="brick_open">Maak</string>
     <string formatted="false" name="brick_in_browser">in blaaier oop</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">gedruk word</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Wanneer toneel begin</string>
     <string formatted="false" name="brick_when">Wanneer getik</string>
@@ -1025,11 +1030,25 @@
     <string formatted="false" name="brick_touch_from_x">"van x:"</string>
     <string formatted="false" name="brick_finish_stage">Beëindig verhoog</string>
     <string formatted="false" name="brick_finish_tests">Beëindig toetse</string>
+    <string formatted="false" name="brick_when_stage_exited">Wanneer verhoog verlaat word</string>
     <string formatted="false" name="brick_assert_lists">Verseker lyste</string>
     <string formatted="false" name="brick_assert_actual">Werklik:</string>
     <string formatted="false" name="brick_assert_expected">Verwag:</string>
     <string formatted="false" name="brick_parameterized_assert">verseker</string>
     <string formatted="false" name="brick_parameterized_equals">is gelyk aan verwagte item van</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Simuleer spelbeheerderknoppie</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Simuleer spelbeheerderstok</string>
+    <string formatted="false" name="gamepad_stick_left">Links</string>
+    <string formatted="false" name="gamepad_stick_right">Regs</string>
+    <string formatted="false" name="gamepad_button_state_pressed">gedruk</string>
+    <string formatted="false" name="gamepad_button_state_released">losgelaat</string>
+    <string formatted="false" name="gamepad_button_up">Op</string>
+    <string formatted="false" name="gamepad_button_down">Af</string>
+    <string formatted="false" name="gamepad_button_left">Links</string>
+    <string formatted="false" name="gamepad_button_right">Regs</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Enige</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Vir elke item van</item>
         <item quantity="other">Vir elke tupel van items van</item>
@@ -1697,6 +1716,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">spelbeheerder af gedruk</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">spelbeheerder links gedruk</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">spelbeheerder regs gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">spelbeheerderknoppie A▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">spelbeheerderknoppie B▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">spelbeheerderknoppie X▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">spelbeheerderknoppie Y▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">spelbeheerderknoppie op▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">spelbeheerderknoppie af▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">spelbeheerderknoppie links▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">spelbeheerderknoppie regs▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">spelbeheerderknoppie start▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">spelbeheerderknoppie select▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">spelbeheerderknoppie L1▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">spelbeheerderknoppie L2▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">spelbeheerderknoppie R1▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">spelbeheerderknoppie R2▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">spelbeheerderknoppie enige▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">spelbeheerder linkerstok x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">spelbeheerder linkerstok y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">spelbeheerder regterstok x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">spelbeheerder regterstok y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Uitbreiding spelbeheerder</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Laat die gebruik van \'n fisiese spelbeheerder toe</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Aktiveer blokke en sensors</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Ruil A/B en X/Y om</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Vir beheerders wat A en B, en X en Y, andersom rapporteer</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Bespeur knoppie-uitleg</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Vind met een druk op A uit of A/B en X/Y omgeruil moet word</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Druk die knoppie gemerk A op jou spelbeheerder, of die onderste knoppie as jou knoppies simbole het.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A word as A gerapporteer, dus word A/B en X/Y nie omgeruil nie</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A word as B gerapporteer, dus word A/B en X/Y omgeruil</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker-app</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Sommige beheerders kan met die KeyLinker-app van ShenZhen ZhiXu Technology Co., Ltd. ingestel word, byvoorbeeld om knoppies anders toe te ken of om die middelpunt en die reaksiekurwe van die stokke aan te pas.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">verhoogwydte</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">verhooghoogte</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">phiro voorste linkersensor</string>
@@ -1739,6 +1789,7 @@
     <string formatted="false" name="formula_editor_object_look">Kostuumeienskappe</string>
     <string formatted="false" name="formula_editor_object_movement">Bewegingseienskappe</string>
     <string formatted="false" name="formula_editor_device_face_detection">Gesigsbespeuring</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Gesignaambespeuring</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Houdingbespeuring</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Teksherkenning</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Voorwerpherkenning</string>
@@ -1752,6 +1803,7 @@
     <string formatted="false" name="formula_editor_device_drone">Hommeltuig</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Spelbeheerder</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1783,6 +1835,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">huidige items</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Maak dit ’n lys</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">eerste gesig is sigbaar</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">bespeurde gesignaam met drempel</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">grootte van eerste gesig</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">x-posisie van eerste gesig</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">y-posisie van eerste gesig</string>
@@ -2002,4 +2056,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Hierdie toestel vereis dat toestemming vir kortpaaie verleen word voordat ’n kortpad op die tuisskerm gevoeg kan word. Verleen asseblief die toestemming in die instellings.</string>
     <string formatted="false" name="miui_open_settings">Maak instellings oop</string>
     <string formatted="false" name="shortcut_already_pinned">Hierdie projek is reeds op jou tuisskerm vasgespeld</string>
+    <string formatted="false" name="face_train_title">Gesigname</string>
+    <string formatted="false" name="face_train_choose_name">Tik op \'n naam om foto\'s by te voeg</string>
+    <string formatted="false" name="face_train_retrain">Gesigherkenning is opgedateer. Tik op elke naam en voeg sy foto\'s weer by</string>
+    <string formatted="false" name="face_train_add_new_name">Voeg nuwe naam by</string>
+    <string formatted="false" name="face_train_no_names">Nog geen name nie.</string>
+    <string formatted="false" name="face_train_name_hint">Voer \'n naam in</string>
+    <string formatted="false" name="face_train_name_subtitle">Tik die naam en kies dan foto\'s wat net daardie persoon wys</string>
+    <string formatted="false" name="face_train_delete">Vee \'n naam uit</string>
+    <string formatted="false" name="face_train_delete_choose_title">Watter naam moet uitgevee word?</string>
+    <string formatted="false" name="face_train_delete_title">Vee \"%1$s\" uit?</string>
+    <string formatted="false" name="face_train_progress_title">Opleiding</string>
+    <string formatted="false" name="face_train_progress_photo">Foto %1$d van %2$d</string>
+    <string formatted="false" name="face_train_success">Suksesvol opgelei</string>
+    <string formatted="false" name="face_train_no_face">Geen gesig in die gekose foto\'s gevind nie</string>
+    <string formatted="false" name="face_train_several_people">Kies foto\'s wat net hierdie persoon wys</string>
+    <string formatted="false" name="face_train_success_some_skipped">Suksesvol opgelei. Foto\'s met verskeie mense is oorgeslaan</string>
+    <string formatted="false" name="face_train_error">Opleiding het misluk: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Geen foto\'s gekies nie</string>
+    <string formatted="false" name="face_train_no_photo_picker">Geen toep gevind om foto\'s te kies nie</string>
+    <string formatted="false" name="face_train_name_rejected">Hierdie naam kan nie gebruik word nie</string>
+    <string formatted="false" name="face_train_not_available">Gesigherkenning kon nie begin nie</string>
+    <string formatted="false" name="face_train_name_missing">Daardie naam is nie meer in die lys nie</string>
+    <string formatted="false" name="face_train_not_saved">Die name kon nie gestoor word nie</string>
+    <string formatted="false" name="face_train_name_line_break">\'n Naam kan nie \'n reëlbreuk bevat nie</string>
 </resources>

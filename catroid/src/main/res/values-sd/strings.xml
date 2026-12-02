@@ -119,7 +119,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">متن کان آواز</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">متن کان آواز وارا بلاڪ ۽ سينسر فعال ڪريو</string>
     <string formatted="false" name="preference_title_ai_face_detection">چهري جي سڃاڻپ</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">چهري جي نالي جي سڃاڻپ</string>
     <string formatted="false" name="preference_description_ai_face_detection">چهري جي سڃاڻپ وارا بلاڪ ۽ سينسر فعال ڪريو</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">چهري جي نالي جي سڃاڻپ وارا بلاڪ ۽ سينسر فعال ڪريو</string>
     <string formatted="false" name="preference_title_ai_pose_detection">جسم جي پوز جي سڃاڻپ</string>
     <string formatted="false" name="preference_description_ai_pose_detection">جسم جي پوز جي سڃاڻپ وارا بلاڪ ۽ سينسر فعال ڪريو</string>
     <string formatted="false" name="preference_title_ai_text_recognition">متن جي سڃاڻپ</string>
@@ -735,6 +737,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 متن کان آواز وارو انجڻ\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 پويون ڪئميرا\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 چهري جي سڃاڻپ\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 چهري جي نالي جي سڃاڻپ\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 شين جي سڃاڻپ\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 جسم جي پوز جي سڃاڻپ\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 متن جي سڃاڻپ\n</string>
@@ -886,6 +889,7 @@
     <string formatted="false" name="brick_delete_look">روپ ڊاهيو</string>
     <string formatted="false" name="brick_delete_background">پس منظر ڊاهيو</string>
     <string formatted="false" name="brick_flash">فليش لائيٽ:</string>
+    <string formatted="false" name="brick_face_name">چهري جا نمونا شامل ڪريو ۽ تربيت ڏيو</string>
     <string formatted="false" name="brick_flash_on">چالو ڪريو</string>
     <string formatted="false" name="brick_flash_off">بند ڪريو</string>
     <string formatted="false" name="brick_vibration">هيترو وقت وائبريٽ ڪريو:</string>
@@ -973,6 +977,7 @@
     <string formatted="false" name="brick_reset_timer">ٽائمر ري سيٽ ڪريو</string>
     <string formatted="false" name="brick_open">کوليو:</string>
     <string formatted="false" name="brick_in_browser">براؤزر ۾</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">دٻايو وڃي</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">جڏهن منظر شروع ٿئي</string>
     <string formatted="false" name="brick_when">جڏهن ٽيپ ڪيو وڃي</string>
@@ -1025,11 +1030,25 @@
     <string formatted="false" name="brick_touch_from_x">"کان x:"</string>
     <string formatted="false" name="brick_finish_stage">اسٽيج ختم ڪريو</string>
     <string formatted="false" name="brick_finish_tests">ٽيسٽ ختم ڪريو</string>
+    <string formatted="false" name="brick_when_stage_exited">جڏهن اسٽيج مان ٻاهر نڪتو وڃي</string>
     <string formatted="false" name="brick_assert_lists">فهرستون جانچيو</string>
     <string formatted="false" name="brick_assert_actual">اصل:</string>
     <string formatted="false" name="brick_assert_expected">توقع ڪيل:</string>
     <string formatted="false" name="brick_parameterized_assert">جانچيو:</string>
     <string formatted="false" name="brick_parameterized_equals">هن جي توقع ڪيل آئٽم جي برابر آهي:</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">گيم پيڊ جو بٽڻ سميوليٽ ڪريو</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">گيم پيڊ جي لٺ سميوليٽ ڪريو</string>
+    <string formatted="false" name="gamepad_stick_left">کاٻي</string>
+    <string formatted="false" name="gamepad_stick_right">ساڄي</string>
+    <string formatted="false" name="gamepad_button_state_pressed">دٻايل</string>
+    <string formatted="false" name="gamepad_button_state_released">ڇڏيل</string>
+    <string formatted="false" name="gamepad_button_up">مٿي</string>
+    <string formatted="false" name="gamepad_button_down">هيٺ</string>
+    <string formatted="false" name="gamepad_button_left">کاٻي</string>
+    <string formatted="false" name="gamepad_button_right">ساڄي</string>
+    <string formatted="false" name="gamepad_button_start">اسٽارٽ</string>
+    <string formatted="false" name="gamepad_button_select">سليڪٽ</string>
+    <string formatted="false" name="gamepad_button_any">ڪوبه</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">هن جي هر آئٽم لاءِ:</item>
         <item quantity="other">هن جي آئٽمن جي هر مجموعي لاءِ:</item>
@@ -1697,6 +1716,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">گيم پيڊ هيٺ دٻايو ويو</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">گيم پيڊ کاٻي دٻايو ويو</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">گيم پيڊ ساڄي دٻايو ويو</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">گيم پيڊ بٽڻ A▾ دٻايو ويو</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">گيم پيڊ بٽڻ B▾ دٻايو ويو</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">گيم پيڊ بٽڻ X▾ دٻايو ويو</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">گيم پيڊ بٽڻ Y▾ دٻايو ويو</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">گيم پيڊ بٽڻ مٿي▾ دٻايو ويو</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">گيم پيڊ بٽڻ هيٺ▾ دٻايو ويو</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">گيم پيڊ بٽڻ کاٻي▾ دٻايو ويو</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">گيم پيڊ بٽڻ ساڄي▾ دٻايو ويو</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">گيم پيڊ بٽڻ اسٽارٽ▾ دٻايو ويو</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">گيم پيڊ بٽڻ سليڪٽ▾ دٻايو ويو</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">گيم پيڊ بٽڻ L1▾ دٻايو ويو</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">گيم پيڊ بٽڻ L2▾ دٻايو ويو</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">گيم پيڊ بٽڻ R1▾ دٻايو ويو</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">گيم پيڊ بٽڻ R2▾ دٻايو ويو</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">گيم پيڊ بٽڻ ڪوبه▾ دٻايو ويو</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">گيم پيڊ کاٻي لٺ x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">گيم پيڊ کاٻي لٺ y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">گيم پيڊ ساڄي لٺ x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">گيم پيڊ ساڄي لٺ y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">گيم پيڊ ايڪسٽينشن</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">فزيڪل گيم پيڊ استعمال ڪرڻ جي اجازت ڏيو</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">بلاڪ ۽ سينسر فعال ڪريو</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">A/B ۽ X/Y مٽايو</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">انهن گيم پيڊن لاءِ جيڪي A ۽ B، ۽ X ۽ Y ابتو ٻڌائين ٿا</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">بٽڻن جي ترتيب سڃاڻو</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">A هڪ ڀيرو دٻائي ڄاڻو ته ڇا A/B ۽ X/Y مٽائڻا آهن</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">پنهنجي گيم پيڊ تي A لکيل بٽڻ دٻايو، يا جيڪڏهن بٽڻن تي نشان آهن ته هيٺيون بٽڻ دٻايو.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A کي A طور ٻڌايو وڃي ٿو، تنهن ڪري A/B ۽ X/Y نه مٽايا وڃن ٿا</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A کي B طور ٻڌايو وڃي ٿو، تنهن ڪري A/B ۽ X/Y مٽايا وڃن ٿا</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker ايپ</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">ڪجهه گيم پيڊ ShenZhen ZhiXu Technology Co., Ltd. جي KeyLinker ايپ سان سيٽ ڪري سگهجن ٿا، مثال طور بٽڻ ٻيهر مقرر ڪرڻ يا لٺين جو مرڪز ۽ ردعمل وارو وڪر ترتيب ڏيڻ لاءِ.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">اسٽيج جي ويڪر</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">اسٽيج جي اوچائي</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">Phiro اڳيون کاٻو سينسر</string>
@@ -1739,6 +1789,7 @@
     <string formatted="false" name="formula_editor_object_look">روپ جون خاصيتون</string>
     <string formatted="false" name="formula_editor_object_movement">حرڪت جون خاصيتون</string>
     <string formatted="false" name="formula_editor_device_face_detection">چهري جي سڃاڻپ</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">چهري جي نالي جي سڃاڻپ</string>
     <string formatted="false" name="formula_editor_device_pose_detection">جسم جي پوز جي سڃاڻپ</string>
     <string formatted="false" name="formula_editor_device_text_recognition">متن جي سڃاڻپ</string>
     <string formatted="false" name="formula_editor_device_object_recognition">شين جي سڃاڻپ</string>
@@ -1752,6 +1803,7 @@
     <string formatted="false" name="formula_editor_device_drone">ڊرون</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">گيم پيڊ</string>
     <string formatted="false" name="formula_editor_string">ا ب ت</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1783,6 +1835,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">موجوده آئٽم</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">ان کي فهرست بڻايو</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">پهريون چهرو نظر اچي ٿو</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">حد سان سڃاتل چهري جو نالو</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">پهرئين چهري جي سائيز</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">پهرئين چهري جي x جاءِ</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">پهرئين چهري جي y جاءِ</string>
@@ -2002,4 +2056,28 @@
     <string formatted="false" name="shortcut_permission_required_message">هن ڊوائيس تي هوم اسڪرين ۾ شارٽ ڪٽ شامل ڪرڻ کان اڳ شارٽ ڪٽ جي اجازت ڏيڻ ضروري آهي. مهرباني ڪري سيٽنگن ۾ اجازت ڏيو.</string>
     <string formatted="false" name="miui_open_settings">سيٽنگون کوليو</string>
     <string formatted="false" name="shortcut_already_pinned">هي پروجيڪٽ اڳ ۾ ئي اوهان جي هوم اسڪرين تي پن ٿيل آهي</string>
+    <string formatted="false" name="face_train_title">چهرن جا نالا</string>
+    <string formatted="false" name="face_train_choose_name">فوٽو شامل ڪرڻ لاءِ ڪنهن نالي تي ٽيپ ڪريو</string>
+    <string formatted="false" name="face_train_retrain">چهري جي سڃاڻپ تازه ٿي وئي آهي. هر نالي تي ٽيپ ڪري ان جا فوٽو ٻيهر شامل ڪريو</string>
+    <string formatted="false" name="face_train_add_new_name">نئون نالو شامل ڪريو</string>
+    <string formatted="false" name="face_train_no_names">اڃا ڪو نالو ناهي.</string>
+    <string formatted="false" name="face_train_name_hint">ڪو نالو داخل ڪريو</string>
+    <string formatted="false" name="face_train_name_subtitle">نالو لکو، پوءِ اهي فوٽو چونڊيو جن ۾ رڳو اهو ماڻهو هجي</string>
+    <string formatted="false" name="face_train_delete">ڪو نالو ختم ڪريو</string>
+    <string formatted="false" name="face_train_delete_choose_title">ڪهڙو نالو ختم ڪجي؟</string>
+    <string formatted="false" name="face_train_delete_title">\"%1$s\" ختم ڪجي؟</string>
+    <string formatted="false" name="face_train_progress_title">تربيت جاري آهي</string>
+    <string formatted="false" name="face_train_progress_photo">فوٽو %1$d مان %2$d</string>
+    <string formatted="false" name="face_train_success">ڪاميابيءَ سان تربيت ٿي</string>
+    <string formatted="false" name="face_train_no_face">چونڊيل فوٽوز ۾ ڪو چهرو نه مليو</string>
+    <string formatted="false" name="face_train_several_people">اهي فوٽو چونڊيو جن ۾ رڳو هي ماڻهو هجي</string>
+    <string formatted="false" name="face_train_success_some_skipped">ڪاميابيءَ سان تربيت ٿي. گهڻن ماڻهن وارا فوٽو ڇڏيا ويا</string>
+    <string formatted="false" name="face_train_error">تربيت ناڪام ٿي: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">ڪو فوٽو نه چونڊيو ويو</string>
+    <string formatted="false" name="face_train_no_photo_picker">فوٽو چونڊڻ لاءِ ڪا ايپ نه ملي</string>
+    <string formatted="false" name="face_train_name_rejected">هي نالو استعمال نٿو ٿي سگهي</string>
+    <string formatted="false" name="face_train_not_available">چهري جي سڃاڻپ شروع نه ٿي سگهي</string>
+    <string formatted="false" name="face_train_name_missing">اهو نالو هاڻي فهرست ۾ ناهي</string>
+    <string formatted="false" name="face_train_not_saved">نالا محفوظ نه ٿي سگهيا</string>
+    <string formatted="false" name="face_train_name_line_break">نالي ۾ لائين بريڪ نٿو ٿي سگهي</string>
 </resources>

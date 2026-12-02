@@ -119,7 +119,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Sprachausgabe</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Bausteine und Sensoren für Sprachausgabe aktivieren</string>
     <string formatted="false" name="preference_title_ai_face_detection">Gesichtserkennung</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Gesichtsnamen-Erkennung</string>
     <string formatted="false" name="preference_description_ai_face_detection">Bausteine und Sensoren für Gesichtserkennung aktivieren</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Bausteine und Sensoren für Gesichtsnamen-Erkennung aktivieren</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Posenerkennung</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Bausteine und Sensoren für Posenerkennung aktivieren</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Texterkennung</string>
@@ -735,6 +737,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Sprachausgabe-Engine\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Hintere Kamera\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Gesichtserkennung\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Gesichtsnamen-Erkennung\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Objekterkennung\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Posenerkennung\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Texterkennung\n</string>
@@ -886,6 +889,7 @@
     <string formatted="false" name="brick_delete_look">Lösche Aussehen</string>
     <string formatted="false" name="brick_delete_background">Lösche Hintergrund</string>
     <string formatted="false" name="brick_flash">Schalte Taschenlampe</string>
+    <string formatted="false" name="brick_face_name">Gesichtsbeispiele hinzufügen und trainieren</string>
     <string formatted="false" name="brick_flash_on">ein</string>
     <string formatted="false" name="brick_flash_off">aus</string>
     <string formatted="false" name="brick_vibration">Vibriere für</string>
@@ -973,6 +977,7 @@
     <string formatted="false" name="brick_reset_timer">Setze Stoppuhr zurück</string>
     <string formatted="false" name="brick_open">Öffne</string>
     <string formatted="false" name="brick_in_browser">im Browser</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">gedrückt</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Wenn die Szene startet</string>
     <string formatted="false" name="brick_when">Wenn angetippt</string>
@@ -1025,11 +1030,25 @@
     <string formatted="false" name="brick_touch_from_x">"von x:"</string>
     <string formatted="false" name="brick_finish_stage">Beende Bühne</string>
     <string formatted="false" name="brick_finish_tests">Beende Tests</string>
+    <string formatted="false" name="brick_when_stage_exited">Wenn die Bühne verlassen wird</string>
     <string formatted="false" name="brick_assert_lists">Prüfe Listen</string>
     <string formatted="false" name="brick_assert_actual">Tatsächlich:</string>
     <string formatted="false" name="brick_assert_expected">Erwartet:</string>
     <string formatted="false" name="brick_parameterized_assert">prüfe</string>
     <string formatted="false" name="brick_parameterized_equals">gleich erwartetem Element von</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Simuliere Gamepad-Taste</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Simuliere Gamepad-Stick</string>
+    <string formatted="false" name="gamepad_stick_left">Links</string>
+    <string formatted="false" name="gamepad_stick_right">Rechts</string>
+    <string formatted="false" name="gamepad_button_state_pressed">gedrückt</string>
+    <string formatted="false" name="gamepad_button_state_released">losgelassen</string>
+    <string formatted="false" name="gamepad_button_up">Oben</string>
+    <string formatted="false" name="gamepad_button_down">Unten</string>
+    <string formatted="false" name="gamepad_button_left">Links</string>
+    <string formatted="false" name="gamepad_button_right">Rechts</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Beliebig</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Für jedes Element von</item>
         <item quantity="other">Für jedes Tupel von Elementen von</item>
@@ -1695,6 +1714,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">Gamepad unten gedrückt</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">Gamepad links gedrückt</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">Gamepad rechts gedrückt</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">Gamepad-Taste A▾ gedrückt</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">Gamepad-Taste B▾ gedrückt</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">Gamepad-Taste X▾ gedrückt</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">Gamepad-Taste Y▾ gedrückt</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">Gamepad-Taste oben▾ gedrückt</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">Gamepad-Taste unten▾ gedrückt</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">Gamepad-Taste links▾ gedrückt</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">Gamepad-Taste rechts▾ gedrückt</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">Gamepad-Taste Start▾ gedrückt</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">Gamepad-Taste Select▾ gedrückt</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">Gamepad-Taste L1▾ gedrückt</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">Gamepad-Taste L2▾ gedrückt</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">Gamepad-Taste R1▾ gedrückt</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">Gamepad-Taste R2▾ gedrückt</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">Gamepad-Taste beliebig▾ gedrückt</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">linker Gamepad-Stick x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">linker Gamepad-Stick y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">rechter Gamepad-Stick x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">rechter Gamepad-Stick y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Erweiterung Gamepad</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Erlaubt die Verwendung eines physischen Gamepads</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Bausteine und Sensoren aktivieren</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">A/B und X/Y tauschen</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Für Gamepads, die A und B sowie X und Y vertauscht melden</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Tastenanordnung erkennen</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Mit einem Druck auf A herausfinden, ob A/B und X/Y getauscht werden sollen</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Drücke auf deinem Gamepad die mit A beschriftete Taste oder die untere Taste, wenn deine Tasten Symbole haben.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A wird als A gemeldet, daher werden A/B und X/Y nicht getauscht</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A wird als B gemeldet, daher werden A/B und X/Y getauscht</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker-App</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Manche Gamepads lassen sich mit der KeyLinker-App von ShenZhen ZhiXu Technology Co., Ltd. einstellen, zum Beispiel um Tasten neu zu belegen oder die Mitte und die Ansprechkurve der Sticks anzupassen.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">Bühnenbreite</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">Bühnenhöhe</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">Phiro Sensor vorne links</string>
@@ -1737,6 +1787,7 @@
     <string formatted="false" name="formula_editor_object_look">Eigenschaften des Aussehens</string>
     <string formatted="false" name="formula_editor_object_movement">Bewegungseigenschaften</string>
     <string formatted="false" name="formula_editor_device_face_detection">Gesichtserkennung</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Gesichtsnamen-Erkennung</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Posenerkennung</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Texterkennung</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Objekterkennung</string>
@@ -1750,6 +1801,7 @@
     <string formatted="false" name="formula_editor_device_drone">Drohne</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Gamepad</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1781,6 +1833,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">aktuelle Elemente</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Als Liste anlegen</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">erstes Gesicht ist sichtbar</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">erkannter Gesichtsname mit Schwellenwert</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">Größe erstes Gesicht</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">erstes Gesicht Position x</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">erstes Gesicht Position y</string>
@@ -1999,4 +2053,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Auf diesem Gerät muss die Berechtigung für Verknüpfungen erteilt werden, bevor du eine Verknüpfung zum Startbildschirm hinzufügen kannst. Bitte erteile die Berechtigung in den Einstellungen.</string>
     <string formatted="false" name="miui_open_settings">Einstellungen öffnen</string>
     <string formatted="false" name="shortcut_already_pinned">Dieses Projekt ist bereits an deinen Startbildschirm angeheftet</string>
+    <string formatted="false" name="face_train_title">Gesichtsnamen</string>
+    <string formatted="false" name="face_train_choose_name">Tippe auf einen Namen, um Fotos hinzuzufügen</string>
+    <string formatted="false" name="face_train_retrain">Die Gesichtserkennung wurde aktualisiert. Tippe auf jeden Namen und füge seine Fotos erneut hinzu</string>
+    <string formatted="false" name="face_train_add_new_name">Neuen Namen hinzufügen</string>
+    <string formatted="false" name="face_train_no_names">Noch keine Namen.</string>
+    <string formatted="false" name="face_train_name_hint">Gib einen Namen ein</string>
+    <string formatted="false" name="face_train_name_subtitle">Gib den Namen ein und wähle dann Fotos aus, die nur diese Person zeigen</string>
+    <string formatted="false" name="face_train_delete">Einen Namen löschen</string>
+    <string formatted="false" name="face_train_delete_choose_title">Welchen Namen löschen?</string>
+    <string formatted="false" name="face_train_delete_title">\"%1$s\" löschen?</string>
+    <string formatted="false" name="face_train_progress_title">Training</string>
+    <string formatted="false" name="face_train_progress_photo">Foto %1$d von %2$d</string>
+    <string formatted="false" name="face_train_success">Erfolgreich trainiert</string>
+    <string formatted="false" name="face_train_no_face">In den ausgewählten Fotos wurde kein Gesicht gefunden</string>
+    <string formatted="false" name="face_train_several_people">Wähle Fotos aus, die nur diese Person zeigen</string>
+    <string formatted="false" name="face_train_success_some_skipped">Erfolgreich trainiert. Fotos mit mehreren Personen wurden übersprungen</string>
+    <string formatted="false" name="face_train_error">Training fehlgeschlagen: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Keine Fotos ausgewählt</string>
+    <string formatted="false" name="face_train_no_photo_picker">Keine App zum Auswählen von Fotos gefunden</string>
+    <string formatted="false" name="face_train_name_rejected">Dieser Name kann nicht verwendet werden</string>
+    <string formatted="false" name="face_train_not_available">Die Gesichtserkennung konnte nicht gestartet werden</string>
+    <string formatted="false" name="face_train_name_missing">Dieser Name ist nicht mehr in der Liste</string>
+    <string formatted="false" name="face_train_not_saved">Die Namen konnten nicht gespeichert werden</string>
+    <string formatted="false" name="face_train_name_line_break">Ein Name darf keinen Zeilenumbruch enthalten</string>
 </resources>

@@ -119,7 +119,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Sintesis pertuturan</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Dayakan blok dan penderia sintesis pertuturan</string>
     <string formatted="false" name="preference_title_ai_face_detection">Pengesanan wajah</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Pengesanan nama wajah</string>
     <string formatted="false" name="preference_description_ai_face_detection">Dayakan blok dan penderia pengesanan wajah</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Dayakan blok dan penderia pengesanan nama wajah</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Pengesanan pose</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Dayakan blok dan penderia pengesanan pose</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Pengecaman teks</string>
@@ -697,6 +699,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Enjin teks ke pertuturan\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Kamera belakang\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Pengesanan wajah\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Pengesanan nama wajah\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Pengecaman objek\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Pengesanan pose\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Pengesanan teks\n</string>
@@ -846,6 +849,7 @@
     <string formatted="false" name="brick_delete_look">Padam rupa</string>
     <string formatted="false" name="brick_delete_background">Padam latar belakang</string>
     <string formatted="false" name="brick_flash">Tetapkan lampu suluh</string>
+    <string formatted="false" name="brick_face_name">Tambah sampel wajah dan latih</string>
     <string formatted="false" name="brick_flash_on">hidup</string>
     <string formatted="false" name="brick_flash_off">mati</string>
     <string formatted="false" name="brick_vibration">Bergetar selama</string>
@@ -933,6 +937,7 @@
     <string formatted="false" name="brick_reset_timer">Tetapkan semula pemasa</string>
     <string formatted="false" name="brick_open">Buka</string>
     <string formatted="false" name="brick_in_browser">dalam pelayar</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">ditekan</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Apabila babak bermula</string>
     <string formatted="false" name="brick_when">Apabila diketik</string>
@@ -984,11 +989,25 @@
     <string formatted="false" name="brick_touch_from_x">"dari x:"</string>
     <string formatted="false" name="brick_finish_stage">Tamatkan pentas</string>
     <string formatted="false" name="brick_finish_tests">Tamatkan ujian</string>
+    <string formatted="false" name="brick_when_stage_exited">Apabila keluar dari pentas</string>
     <string formatted="false" name="brick_assert_lists">Tegaskan senarai</string>
     <string formatted="false" name="brick_assert_actual">Sebenar:</string>
     <string formatted="false" name="brick_assert_expected">Dijangka:</string>
     <string formatted="false" name="brick_parameterized_assert">tegaskan</string>
     <string formatted="false" name="brick_parameterized_equals">sama dengan item dijangka daripada</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Simulasikan butang pad permainan</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Simulasikan batang pad permainan</string>
+    <string formatted="false" name="gamepad_stick_left">Kiri</string>
+    <string formatted="false" name="gamepad_stick_right">Kanan</string>
+    <string formatted="false" name="gamepad_button_state_pressed">ditekan</string>
+    <string formatted="false" name="gamepad_button_state_released">dilepaskan</string>
+    <string formatted="false" name="gamepad_button_up">Atas</string>
+    <string formatted="false" name="gamepad_button_down">Bawah</string>
+    <string formatted="false" name="gamepad_button_left">Kiri</string>
+    <string formatted="false" name="gamepad_button_right">Kanan</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Mana-mana</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="other">Untuk setiap tupel item daripada</item>
     </plurals>
@@ -1652,6 +1671,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">butang bawah pad permainan ditekan</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">butang kiri pad permainan ditekan</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">butang kanan pad permainan ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">butang pad permainan A▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">butang pad permainan B▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">butang pad permainan X▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">butang pad permainan Y▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">butang pad permainan atas▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">butang pad permainan bawah▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">butang pad permainan kiri▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">butang pad permainan kanan▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">butang pad permainan start▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">butang pad permainan select▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">butang pad permainan L1▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">butang pad permainan L2▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">butang pad permainan R1▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">butang pad permainan R2▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">butang pad permainan mana-mana▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">batang kiri pad permainan x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">batang kiri pad permainan y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">batang kanan pad permainan x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">batang kanan pad permainan y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Sambungan pad permainan</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Benarkan penggunaan pad permainan fizikal</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Dayakan blok dan penderia</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Tukar A/B dan X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Untuk pad permainan yang melaporkan A dan B, serta X dan Y, secara terbalik</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Kesan susun atur butang</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Ketahui dengan sekali tekan A sama ada A/B dan X/Y perlu ditukar</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Tekan butang berlabel A pada pad permainan anda, atau butang bawah jika butang anda mempunyai simbol.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A dilaporkan sebagai A, jadi A/B dan X/Y tidak ditukar</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A dilaporkan sebagai B, jadi A/B dan X/Y ditukar</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Aplikasi KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Sesetengah pad permainan boleh ditetapkan dengan aplikasi KeyLinker daripada ShenZhen ZhiXu Technology Co., Ltd., contohnya untuk memeta semula butang atau melaraskan titik tengah dan lengkung tindak balas batang.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">lebar pentas</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">tinggi pentas</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">penderia depan kiri phiro</string>
@@ -1694,6 +1744,7 @@
     <string formatted="false" name="formula_editor_object_look">Sifat rupa</string>
     <string formatted="false" name="formula_editor_object_movement">Sifat gerakan</string>
     <string formatted="false" name="formula_editor_device_face_detection">Pengesanan wajah</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Pengesanan nama wajah</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Pengesanan pose</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Pengecaman teks</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Pengecaman objek</string>
@@ -1707,6 +1758,7 @@
     <string formatted="false" name="formula_editor_device_drone">Dron</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Pad permainan</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1738,6 +1790,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">item semasa</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Jadikan senarai</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">wajah pertama kelihatan</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">nama wajah dikesan dengan ambang</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">saiz wajah pertama</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">kedudukan x wajah pertama</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">kedudukan y wajah pertama</string>
@@ -1957,4 +2011,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Peranti ini memerlukan kebenaran pintasan diberikan sebelum pintasan boleh ditambah pada skrin utama. Sila berikan kebenaran itu dalam tetapan.</string>
     <string formatted="false" name="miui_open_settings">Buka tetapan</string>
     <string formatted="false" name="shortcut_already_pinned">Projek ini sudah disemat pada skrin utama anda</string>
+    <string formatted="false" name="face_train_title">Nama wajah</string>
+    <string formatted="false" name="face_train_choose_name">Ketik nama untuk menambah foto</string>
+    <string formatted="false" name="face_train_retrain">Pengecaman wajah telah dikemas kini. Ketik setiap nama dan tambah semula fotonya</string>
+    <string formatted="false" name="face_train_add_new_name">Tambah nama baharu</string>
+    <string formatted="false" name="face_train_no_names">Belum ada nama.</string>
+    <string formatted="false" name="face_train_name_hint">Masukkan nama</string>
+    <string formatted="false" name="face_train_name_subtitle">Taip nama, kemudian pilih foto yang menunjukkan orang itu sahaja</string>
+    <string formatted="false" name="face_train_delete">Padam nama</string>
+    <string formatted="false" name="face_train_delete_choose_title">Padam nama yang mana?</string>
+    <string formatted="false" name="face_train_delete_title">Padam \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Melatih</string>
+    <string formatted="false" name="face_train_progress_photo">Foto %1$d daripada %2$d</string>
+    <string formatted="false" name="face_train_success">Berjaya dilatih</string>
+    <string formatted="false" name="face_train_no_face">Tiada wajah ditemui dalam foto yang dipilih</string>
+    <string formatted="false" name="face_train_several_people">Pilih foto yang menunjukkan orang ini sahaja</string>
+    <string formatted="false" name="face_train_success_some_skipped">Berjaya dilatih. Foto dengan beberapa orang dilangkau</string>
+    <string formatted="false" name="face_train_error">Latihan gagal: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Tiada foto dipilih</string>
+    <string formatted="false" name="face_train_no_photo_picker">Tiada aplikasi ditemui untuk memilih foto</string>
+    <string formatted="false" name="face_train_name_rejected">Nama ini tidak boleh digunakan</string>
+    <string formatted="false" name="face_train_not_available">Pengecaman wajah tidak dapat dimulakan</string>
+    <string formatted="false" name="face_train_name_missing">Nama itu tiada lagi dalam senarai</string>
+    <string formatted="false" name="face_train_not_saved">Nama tidak dapat disimpan</string>
+    <string formatted="false" name="face_train_name_line_break">Nama tidak boleh mengandungi pemisah baris</string>
 </resources>

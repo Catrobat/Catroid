@@ -63,6 +63,7 @@ import org.catrobat.catroid.content.actions.DeleteLookAction;
 import org.catrobat.catroid.content.actions.DeleteThisCloneAction;
 import org.catrobat.catroid.content.actions.EditLookAction;
 import org.catrobat.catroid.content.actions.EventAction;
+import org.catrobat.catroid.content.actions.FaceNameTrainAction;
 import org.catrobat.catroid.content.actions.FadeParticleEffectAction;
 import org.catrobat.catroid.content.actions.FinishStageAction;
 import org.catrobat.catroid.content.actions.FlashAction;
@@ -153,6 +154,8 @@ import org.catrobat.catroid.content.actions.ShareLaserAction;
 import org.catrobat.catroid.content.actions.SharePlotAction;
 import org.catrobat.catroid.content.actions.ShowTextAction;
 import org.catrobat.catroid.content.actions.ShowTextColorSizeAlignmentAction;
+import org.catrobat.catroid.content.actions.SimulateGamepadButtonAction;
+import org.catrobat.catroid.content.actions.SimulateGamepadStickAction;
 import org.catrobat.catroid.content.actions.SpeakAction;
 import org.catrobat.catroid.content.actions.SpeakAndWaitAction;
 import org.catrobat.catroid.content.actions.StampAction;
@@ -256,6 +259,10 @@ public class ActionFactory extends Actions {
 		action.setScope(scope);
 		action.setDelay(delay);
 		return action;
+	}
+
+	public Action faceNameTrainAction() {
+		return new FaceNameTrainAction();
 	}
 
 	public Action createWaitForSoundAction(Sprite sprite, SequenceAction sequence, Formula delay,
@@ -1569,8 +1576,13 @@ public class ActionFactory extends Actions {
 	}
 
 	public Action createFinishStageAction(boolean silent) {
+		return createFinishStageAction(silent, false);
+	}
+
+	public Action createFinishStageAction(boolean silent, boolean insideCatchScript) {
 		FinishStageAction action = action(FinishStageAction.class);
 		action.setSilent(silent);
+		action.setInsideCatchScript(insideCatchScript);
 		return action;
 	}
 
@@ -1604,6 +1616,23 @@ public class ActionFactory extends Actions {
 		action.setStartY(y);
 		action.setChangeX(xChange);
 		action.setChangeY(yChange);
+		return action;
+	}
+
+	public Action createSimulateGamepadButtonAction(String button, boolean pressed) {
+		SimulateGamepadButtonAction action = action(SimulateGamepadButtonAction.class);
+		action.setButton(button);
+		action.setPressed(pressed);
+		return action;
+	}
+
+	public Action createSimulateGamepadStickAction(Sprite sprite, SequenceAction sequence, String stick,
+			Formula x, Formula y) {
+		SimulateGamepadStickAction action = action(SimulateGamepadStickAction.class);
+		action.setScope(new Scope(ProjectManager.getInstance().getCurrentProject(), sprite, sequence));
+		action.setStick(stick);
+		action.setX(x);
+		action.setY(y);
 		return action;
 	}
 

@@ -119,7 +119,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Синтез мовлення</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Увімкнути блоки та датчики синтезу мовлення</string>
     <string formatted="false" name="preference_title_ai_face_detection">Виявлення обличчя</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Виявлення імені за обличчям</string>
     <string formatted="false" name="preference_description_ai_face_detection">Увімкнути блоки та датчики виявлення обличчя</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Увімкнути блоки та датчики виявлення імені за обличчям</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Виявлення пози</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Увімкнути блоки та датчики виявлення пози</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Розпізнавання тексту</string>
@@ -811,6 +813,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Рушій синтезу мовлення\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Задня камера\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Виявлення обличчя\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Виявлення імені за обличчям\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Розпізнавання об’єктів\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Виявлення пози\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Виявлення тексту\n</string>
@@ -966,6 +969,7 @@
     <string formatted="false" name="brick_delete_look">Видалити вигляд</string>
     <string formatted="false" name="brick_delete_background">Видалити тло</string>
     <string formatted="false" name="brick_flash">Ліхтарик:</string>
+    <string formatted="false" name="brick_face_name">Додати зразки облич і навчити</string>
     <string formatted="false" name="brick_flash_on">увімкнути</string>
     <string formatted="false" name="brick_flash_off">вимкнути</string>
     <string formatted="false" name="brick_vibration">Вібрувати</string>
@@ -1053,6 +1057,7 @@
     <string formatted="false" name="brick_reset_timer">Скинути таймер</string>
     <string formatted="false" name="brick_open">Відкрити</string>
     <string formatted="false" name="brick_in_browser">у браузері</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">натиснуто</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Коли епізод починається</string>
     <string formatted="false" name="brick_when">Коли натиснуто</string>
@@ -1107,11 +1112,25 @@
     <string formatted="false" name="brick_touch_from_x">"від x:"</string>
     <string formatted="false" name="brick_finish_stage">Завершити сцену</string>
     <string formatted="false" name="brick_finish_tests">Завершити тести</string>
+    <string formatted="false" name="brick_when_stage_exited">Коли сцену закрито</string>
     <string formatted="false" name="brick_assert_lists">Перевірити списки</string>
     <string formatted="false" name="brick_assert_actual">Фактичне:</string>
     <string formatted="false" name="brick_assert_expected">Очікуване:</string>
     <string formatted="false" name="brick_parameterized_assert">перевірити, що</string>
     <string formatted="false" name="brick_parameterized_equals">дорівнює очікуваному елементу з</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Імітувати кнопку геймпада</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Імітувати стік геймпада</string>
+    <string formatted="false" name="gamepad_stick_left">Лівий</string>
+    <string formatted="false" name="gamepad_stick_right">Правий</string>
+    <string formatted="false" name="gamepad_button_state_pressed">натиснуто</string>
+    <string formatted="false" name="gamepad_button_state_released">відпущено</string>
+    <string formatted="false" name="gamepad_button_up">Вгору</string>
+    <string formatted="false" name="gamepad_button_down">Вниз</string>
+    <string formatted="false" name="gamepad_button_left">Ліворуч</string>
+    <string formatted="false" name="gamepad_button_right">Праворуч</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Будь-яка</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Для кожного елемента з</item>
         <item quantity="few">Для кожного набору елементів з</item>
@@ -1787,6 +1806,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">на геймпаді натиснуто «вниз»</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">на геймпаді натиснуто «ліворуч»</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">на геймпаді натиснуто «праворуч»</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">на геймпаді натиснуто кнопку A▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">на геймпаді натиснуто кнопку B▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">на геймпаді натиснуто кнопку X▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">на геймпаді натиснуто кнопку Y▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">на геймпаді натиснуто кнопку «вгору»▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">на геймпаді натиснуто кнопку «вниз»▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">на геймпаді натиснуто кнопку «ліворуч»▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">на геймпаді натиснуто кнопку «праворуч»▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">на геймпаді натиснуто кнопку Start▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">на геймпаді натиснуто кнопку Select▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">на геймпаді натиснуто кнопку L1▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">на геймпаді натиснуто кнопку L2▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">на геймпаді натиснуто кнопку R1▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">на геймпаді натиснуто кнопку R2▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">на геймпаді натиснуто кнопку «будь-яку»▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">лівий стік геймпада x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">лівий стік геймпада y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">правий стік геймпада x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">правий стік геймпада y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Розширення геймпада</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Дозволити використання фізичного геймпада</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Увімкнути блоки та датчики</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Поміняти місцями A/B і X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Для геймпадів, які передають A і B, а також X і Y навпаки</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Визначити розташування кнопок</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Одним натисканням A дізнайтеся, чи треба поміняти місцями A/B і X/Y</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Натисніть на геймпаді кнопку з літерою A або нижню кнопку, якщо на кнопках символи.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A передається як A, тому A/B і X/Y не міняються місцями</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A передається як B, тому A/B і X/Y міняються місцями</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Застосунок KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Деякі геймпади можна налаштувати в застосунку KeyLinker від ShenZhen ZhiXu Technology Co., Ltd., наприклад перепризначити кнопки або налаштувати центр і криву відгуку стіків.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">ширина сцени</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">висота сцени</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">передній лівий датчик phiro</string>
@@ -1829,6 +1879,7 @@
     <string formatted="false" name="formula_editor_object_look">Властивості вигляду</string>
     <string formatted="false" name="formula_editor_object_movement">Властивості руху</string>
     <string formatted="false" name="formula_editor_device_face_detection">Виявлення обличчя</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Виявлення імені за обличчям</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Виявлення пози</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Розпізнавання тексту</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Розпізнавання об’єктів</string>
@@ -1842,6 +1893,7 @@
     <string formatted="false" name="formula_editor_device_drone">Дрон</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Геймпад</string>
     <string formatted="false" name="formula_editor_string">Абв</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1873,6 +1925,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">поточні елементи</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Зробити списком</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">видно перше обличчя</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">виявлене ім\'я за обличчям із порогом</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">розмір першого обличчя</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">позиція x першого обличчя</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">позиція y першого обличчя</string>
@@ -2092,4 +2146,28 @@
     <string formatted="false" name="shortcut_permission_required_message">На цьому пристрої перед додаванням ярлика на головний екран потрібно надати дозвіл на створення ярликів. Надайте дозвіл у налаштуваннях.</string>
     <string formatted="false" name="miui_open_settings">Відкрити налаштування</string>
     <string formatted="false" name="shortcut_already_pinned">Цей проєкт уже закріплено на головному екрані</string>
+    <string formatted="false" name="face_train_title">Імена облич</string>
+    <string formatted="false" name="face_train_choose_name">Торкніться імені, щоб додати фото</string>
+    <string formatted="false" name="face_train_retrain">Розпізнавання облич оновлено. Торкніться кожного імені та додайте його фото знову</string>
+    <string formatted="false" name="face_train_add_new_name">Додати нове ім\'я</string>
+    <string formatted="false" name="face_train_no_names">Імен ще немає.</string>
+    <string formatted="false" name="face_train_name_hint">Введіть ім\'я</string>
+    <string formatted="false" name="face_train_name_subtitle">Введіть ім\'я, а потім виберіть фото, на яких лише ця людина</string>
+    <string formatted="false" name="face_train_delete">Видалити ім\'я</string>
+    <string formatted="false" name="face_train_delete_choose_title">Яке ім\'я видалити?</string>
+    <string formatted="false" name="face_train_delete_title">Видалити \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Навчання</string>
+    <string formatted="false" name="face_train_progress_photo">Фото %1$d з %2$d</string>
+    <string formatted="false" name="face_train_success">Навчання успішно завершено</string>
+    <string formatted="false" name="face_train_no_face">На вибраних фото обличчя не знайдено</string>
+    <string formatted="false" name="face_train_several_people">Виберіть фото, на яких лише ця людина</string>
+    <string formatted="false" name="face_train_success_some_skipped">Навчання успішно завершено. Фото з кількома людьми пропущено</string>
+    <string formatted="false" name="face_train_error">Помилка навчання: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Фото не вибрано</string>
+    <string formatted="false" name="face_train_no_photo_picker">Не знайдено застосунок для вибору фото</string>
+    <string formatted="false" name="face_train_name_rejected">Це ім\'я не можна використати</string>
+    <string formatted="false" name="face_train_not_available">Не вдалося запустити розпізнавання облич</string>
+    <string formatted="false" name="face_train_name_missing">Цього імені більше немає у списку</string>
+    <string formatted="false" name="face_train_not_saved">Не вдалося зберегти імена</string>
+    <string formatted="false" name="face_train_name_line_break">Ім\'я не може містити перенесення рядка</string>
 </resources>

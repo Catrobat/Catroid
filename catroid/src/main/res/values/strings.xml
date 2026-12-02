@@ -160,8 +160,12 @@
         speech synthetization bricks and sensors</string>
     <string formatted="false" name="preference_title_ai_face_detection">Face
         detection</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Face name
+        detection</string>
     <string formatted="false" name="preference_description_ai_face_detection">Enable
         face detection bricks and sensors</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Enable
+        face name detection bricks and sensors</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Pose detection</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Enable
         pose detection bricks and sensors</string>
@@ -889,6 +893,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Text-To-Speech engine\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Rear camera\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Face detection\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Face name detection\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Object recognition\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Pose detection\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Text detection\n</string>
@@ -1059,6 +1064,7 @@
     <string formatted="false" name="brick_delete_look">Delete look</string>
     <string formatted="false" name="brick_delete_background">Delete background</string>
     <string formatted="false" name="brick_flash">Turn flashlight</string>
+    <string formatted="false" name="brick_face_name">Add face samples and train</string>
     <string formatted="false" name="brick_flash_on">on</string>
     <string formatted="false" name="brick_flash_off">off</string>
     <string formatted="false" name="brick_vibration">Vibrate for</string>
@@ -1157,6 +1163,7 @@
     <string formatted="false" name="brick_reset_timer">Reset timer</string>
     <string formatted="false" name="brick_open">Open</string>
     <string formatted="false" name="brick_in_browser">in browser</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">pressed</string>
 
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">When scene starts</string>
@@ -1215,11 +1222,33 @@
     <string formatted="false" name="brick_touch_from_x">"from x:"</string>
     <string formatted="false" name="brick_finish_stage">Finish stage</string>
     <string formatted="false" name="brick_finish_tests">Finish tests</string>
+    <string formatted="false" name="brick_when_stage_exited">When stage is exited</string>
     <string formatted="false" name="brick_assert_lists">Assert lists</string>
     <string formatted="false" name="brick_assert_actual">Actual:</string>
     <string formatted="false" name="brick_assert_expected">Expected:</string>
     <string formatted="false" name="brick_parameterized_assert">assert</string>
     <string formatted="false" name="brick_parameterized_equals">equals to expected item of</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Simulate gamepad button</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Simulate gamepad stick</string>
+    <string formatted="false" name="gamepad_stick_left">Left</string>
+    <string formatted="false" name="gamepad_stick_right">Right</string>
+    <string formatted="false" name="gamepad_button_state_pressed">pressed</string>
+    <string formatted="false" name="gamepad_button_state_released">released</string>
+    <string formatted="false" name="gamepad_button_a" translatable="false">A</string>
+    <string formatted="false" name="gamepad_button_b" translatable="false">B</string>
+    <string formatted="false" name="gamepad_button_x" translatable="false">X</string>
+    <string formatted="false" name="gamepad_button_y" translatable="false">Y</string>
+    <string formatted="false" name="gamepad_button_up">Up</string>
+    <string formatted="false" name="gamepad_button_down">Down</string>
+    <string formatted="false" name="gamepad_button_left">Left</string>
+    <string formatted="false" name="gamepad_button_right">Right</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Any</string>
+    <string formatted="false" name="gamepad_button_l1" translatable="false">L1</string>
+    <string formatted="false" name="gamepad_button_l2" translatable="false">L2</string>
+    <string formatted="false" name="gamepad_button_r1" translatable="false">R1</string>
+    <string formatted="false" name="gamepad_button_r2" translatable="false">R2</string>
 
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">For each item of</item>
@@ -1986,6 +2015,37 @@ needs read and write access to it. You can always change permissions through you
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">gamepad down pressed</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">gamepad left pressed</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">gamepad right pressed</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">gamepad button A▾ pressed</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">gamepad button B▾ pressed</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">gamepad button X▾ pressed</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">gamepad button Y▾ pressed</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">gamepad button up▾ pressed</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">gamepad button down▾ pressed</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">gamepad button left▾ pressed</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">gamepad button right▾ pressed</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">gamepad button start▾ pressed</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">gamepad button select▾ pressed</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">gamepad button L1▾ pressed</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">gamepad button L2▾ pressed</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">gamepad button R1▾ pressed</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">gamepad button R2▾ pressed</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">gamepad button any▾ pressed</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">gamepad left stick x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">gamepad left stick y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">gamepad right stick x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">gamepad right stick y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Gamepad extension</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Allow the use of a physical gamepad</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Enable bricks and sensors</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Swap A/B and X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">For controllers that report A and B, and X and Y, the other way round</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Detect button layout</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Find out with one press of A whether to swap A/B and X/Y</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Press the button labeled A on your controller, or the lower button if your buttons have symbols.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A is reported as A, so A/B and X/Y are not swapped</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A is reported as B, so A/B and X/Y are swapped</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker app</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Some controllers can be set up with the KeyLinker app by ShenZhen ZhiXu Technology Co., Ltd., for example to remap buttons or to adjust the center and the response curve of the sticks.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">stage width</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">stage height</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">phiro front left sensor</string>
@@ -2028,6 +2088,8 @@ needs read and write access to it. You can always change permissions through you
     <string formatted="false" name="formula_editor_object_look">Look properties</string>
     <string formatted="false" name="formula_editor_object_movement">Motion properties</string>
     <string formatted="false" name="formula_editor_device_face_detection">Face detection</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Face name
+        detection</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Pose detection</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Text recognition</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Object recognition</string>
@@ -2041,6 +2103,7 @@ needs read and write access to it. You can always change permissions through you
     <string formatted="false" name="formula_editor_device_drone">Drone</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Gamepad</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">&#x2260;</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -2073,6 +2136,8 @@ needs read and write access to it. You can always change permissions through you
     <string formatted="false" name="formula_editor_fragment_data_current_items">current items</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Make it a list</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">first face is visible</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">detected face name with threshold</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">first face size</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">first face x position</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">first face y position</string>
@@ -2360,4 +2425,31 @@ needs read and write access to it. You can always change permissions through you
     <string formatted="false" name="shortcut_already_pinned">Already on your home screen. Shortcut updated.</string>
     <string formatted="false" name="shortcut_pin_failed">Could not add the shortcut.</string>
     <string formatted="false" name="error_rename_project">Could not rename the project.</string>
+
+    <!-- Face Train -->
+    <string formatted="false" name="face_train_title">Face names</string>
+    <string formatted="false" name="face_train_choose_name">Tap a name to add photos</string>
+    <string formatted="false" name="face_train_retrain">Face recognition was updated. Tap each name and add its photos again</string>
+    <string formatted="false" name="face_train_add_new_name">Add new name</string>
+    <string formatted="false" name="face_train_no_names">No names yet.</string>
+    <string formatted="false" name="face_train_name_hint">Enter a name</string>
+    <string formatted="false" name="face_train_name_subtitle">Type the name, then choose photos that show only that person</string>
+    <string formatted="false" name="face_train_delete">Delete a name</string>
+    <string formatted="false" name="face_train_delete_choose_title">Delete which name?</string>
+    <string formatted="false" name="face_train_delete_title">Delete \"%1$s\"?</string>
+
+    <string formatted="false" name="face_train_progress_title">Training</string>
+    <string formatted="false" name="face_train_progress_photo">Photo %1$d of %2$d</string>
+    <string formatted="false" name="face_train_success">Trained successfully</string>
+    <string formatted="false" name="face_train_no_face">No face found in the selected photos</string>
+    <string formatted="false" name="face_train_several_people">Choose photos that show only this person</string>
+    <string formatted="false" name="face_train_success_some_skipped">Trained successfully. Photos with several people were skipped</string>
+    <string formatted="false" name="face_train_error">Training failed: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">No photos selected</string>
+    <string formatted="false" name="face_train_no_photo_picker">No app found to choose photos</string>
+    <string formatted="false" name="face_train_name_rejected">This name can\'t be used</string>
+    <string formatted="false" name="face_train_not_available">Face recognition could not start</string>
+    <string formatted="false" name="face_train_name_missing">That name is no longer in the list</string>
+    <string formatted="false" name="face_train_not_saved">The names could not be saved</string>
+    <string formatted="false" name="face_train_name_line_break">A name can\'t contain a line break</string>
 </resources>

@@ -119,7 +119,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Sinteza e të folurit</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Aktivizo blloqet dhe sensorët e sintezës së të folurit</string>
     <string formatted="false" name="preference_title_ai_face_detection">Zbulimi i fytyrës</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Zbulimi i emrit të fytyrës</string>
     <string formatted="false" name="preference_description_ai_face_detection">Aktivizo blloqet dhe sensorët e zbulimit të fytyrës</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Aktivizo blloqet dhe sensorët e zbulimit të emrit të fytyrës</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Zbulimi i pozës</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Aktivizo blloqet dhe sensorët e zbulimit të pozës</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Njohja e tekstit</string>
@@ -735,6 +737,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Motori i shndërrimit të tekstit në të folur\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Kamera e pasme\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Zbulimi i fytyrës\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Zbulimi i emrit të fytyrës\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Njohja e objekteve\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Zbulimi i pozës\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Zbulimi i tekstit\n</string>
@@ -886,6 +889,7 @@
     <string formatted="false" name="brick_delete_look">Fshi pamjen</string>
     <string formatted="false" name="brick_delete_background">Fshi sfondin</string>
     <string formatted="false" name="brick_flash">Kalo elektrikun në</string>
+    <string formatted="false" name="brick_face_name">Shto mostra fytyrash dhe stërvit</string>
     <string formatted="false" name="brick_flash_on">ndezur</string>
     <string formatted="false" name="brick_flash_off">fikur</string>
     <string formatted="false" name="brick_vibration">Dridhu për</string>
@@ -973,6 +977,7 @@
     <string formatted="false" name="brick_reset_timer">Rivendos kohëmatësin</string>
     <string formatted="false" name="brick_open">Hap</string>
     <string formatted="false" name="brick_in_browser">në shfletues</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">shtypet</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Kur fillon episodi</string>
     <string formatted="false" name="brick_when">Kur prekesh</string>
@@ -1025,11 +1030,25 @@
     <string formatted="false" name="brick_touch_from_x">"nga x:"</string>
     <string formatted="false" name="brick_finish_stage">Përfundo skenën</string>
     <string formatted="false" name="brick_finish_tests">Përfundo testet</string>
+    <string formatted="false" name="brick_when_stage_exited">Kur mbyllet skena</string>
     <string formatted="false" name="brick_assert_lists">Verifiko listat</string>
     <string formatted="false" name="brick_assert_actual">Aktuale:</string>
     <string formatted="false" name="brick_assert_expected">E pritur:</string>
     <string formatted="false" name="brick_parameterized_assert">verifiko</string>
     <string formatted="false" name="brick_parameterized_equals">është e barabartë me elementin e pritur të</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Simulo butonin e tastierës së lojës</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Simulo levën e tastierës së lojës</string>
+    <string formatted="false" name="gamepad_stick_left">Majtas</string>
+    <string formatted="false" name="gamepad_stick_right">Djathtas</string>
+    <string formatted="false" name="gamepad_button_state_pressed">i shtypur</string>
+    <string formatted="false" name="gamepad_button_state_released">i lëshuar</string>
+    <string formatted="false" name="gamepad_button_up">Lart</string>
+    <string formatted="false" name="gamepad_button_down">Poshtë</string>
+    <string formatted="false" name="gamepad_button_left">Majtas</string>
+    <string formatted="false" name="gamepad_button_right">Djathtas</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Cilido</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Për çdo element të</item>
         <item quantity="other">Për çdo grup elementesh të</item>
@@ -1697,6 +1716,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">poshtë në tastierën e lojës u shtyp</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">majtas në tastierën e lojës u shtyp</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">djathtas në tastierën e lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">butoni A▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">butoni B▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">butoni X▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">butoni Y▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">butoni lart▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">butoni poshtë▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">butoni majtas▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">butoni djathtas▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">butoni Start▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">butoni Select▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">butoni L1▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">butoni L2▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">butoni R1▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">butoni R2▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">butoni cilido▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">leva e majtë e tastierës së lojës x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">leva e majtë e tastierës së lojës y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">leva e djathtë e tastierës së lojës x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">leva e djathtë e tastierës së lojës y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Shtesa tastierë loje</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Lejo përdorimin e një tastiere fizike loje</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Aktivizo blloqet dhe sensorët</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Ndërro A/B dhe X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Për tastierat e lojës që i raportojnë A dhe B, si dhe X dhe Y, së prapthi</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Zbulo renditjen e butonave</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Zbulo me një shtypje të A nëse duhen ndërruar A/B dhe X/Y</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Shtyp butonin me shenjën A në tastierën e lojës, ose butonin e poshtëm nëse butonat kanë simbole.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A raportohet si A, prandaj A/B dhe X/Y nuk ndërrohen</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A raportohet si B, prandaj A/B dhe X/Y ndërrohen</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Aplikacioni KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Disa tastiera loje mund të konfigurohen me aplikacionin KeyLinker të ShenZhen ZhiXu Technology Co., Ltd., për shembull për të ricaktuar butonat ose për të rregulluar qendrën dhe kurbën e reagimit të levave.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">gjerësia e skenës</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">lartësia e skenës</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">sensori i përparmë majtas i phiro</string>
@@ -1739,6 +1789,7 @@
     <string formatted="false" name="formula_editor_object_look">Vetitë e pamjes</string>
     <string formatted="false" name="formula_editor_object_movement">Vetitë e lëvizjes</string>
     <string formatted="false" name="formula_editor_device_face_detection">Zbulimi i fytyrës</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Zbulimi i emrit të fytyrës</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Zbulimi i pozës</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Njohja e tekstit</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Njohja e objekteve</string>
@@ -1752,6 +1803,7 @@
     <string formatted="false" name="formula_editor_device_drone">Dron</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Tastierë loje</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1783,6 +1835,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">elementet aktuale</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Bëje listë</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">fytyra e parë është e dukshme</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">emri i zbuluar i fytyrës me prag</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">madhësia e fytyrës së parë</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">pozicioni x i fytyrës së parë</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">pozicioni y i fytyrës së parë</string>
@@ -2002,4 +2056,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Kjo pajisje kërkon leje për shkurtoret përpara se të shtohet një shkurtore në ekranin bazë. Jepe lejen te cilësimet.</string>
     <string formatted="false" name="miui_open_settings">Hap cilësimet</string>
     <string formatted="false" name="shortcut_already_pinned">Ky projekt është tashmë i fiksuar në ekranin bazë</string>
+    <string formatted="false" name="face_train_title">Emrat e fytyrave</string>
+    <string formatted="false" name="face_train_choose_name">Prek një emër për të shtuar foto</string>
+    <string formatted="false" name="face_train_retrain">Njohja e fytyrës u përditësua. Prek çdo emër dhe shto përsëri fotot e tij</string>
+    <string formatted="false" name="face_train_add_new_name">Shto emër të ri</string>
+    <string formatted="false" name="face_train_no_names">Ende nuk ka emra.</string>
+    <string formatted="false" name="face_train_name_hint">Fut një emër</string>
+    <string formatted="false" name="face_train_name_subtitle">Shkruaj emrin, pastaj zgjidh foto që tregojnë vetëm atë person</string>
+    <string formatted="false" name="face_train_delete">Fshije një emër</string>
+    <string formatted="false" name="face_train_delete_choose_title">Cilin emër të fshish?</string>
+    <string formatted="false" name="face_train_delete_title">Të fshihet \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Stërvitje</string>
+    <string formatted="false" name="face_train_progress_photo">Foto %1$d nga %2$d</string>
+    <string formatted="false" name="face_train_success">U stërvit me sukses</string>
+    <string formatted="false" name="face_train_no_face">Nuk u gjet asnjë fytyrë në fotot e zgjedhura</string>
+    <string formatted="false" name="face_train_several_people">Zgjidh foto që tregojnë vetëm këtë person</string>
+    <string formatted="false" name="face_train_success_some_skipped">U stërvit me sukses. Fotot me disa persona u anashkaluan</string>
+    <string formatted="false" name="face_train_error">Stërvitja dështoi: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Nuk u zgjodh asnjë foto</string>
+    <string formatted="false" name="face_train_no_photo_picker">Nuk u gjet asnjë aplikacion për të zgjedhur foto</string>
+    <string formatted="false" name="face_train_name_rejected">Ky emër nuk mund të përdoret</string>
+    <string formatted="false" name="face_train_not_available">Njohja e fytyrës nuk mund të nisej</string>
+    <string formatted="false" name="face_train_name_missing">Ai emër nuk është më në listë</string>
+    <string formatted="false" name="face_train_not_saved">Emrat nuk u ruajtën dot</string>
+    <string formatted="false" name="face_train_name_line_break">Një emër nuk mund të përmbajë ndërprerje rreshti</string>
 </resources>

@@ -119,7 +119,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Talesyntese</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Aktiver klosser og sensorer for talesyntese</string>
     <string formatted="false" name="preference_title_ai_face_detection">Ansiktsdeteksjon</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Ansiktsnavndeteksjon</string>
     <string formatted="false" name="preference_description_ai_face_detection">Aktiver klosser og sensorer for ansiktsdeteksjon</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Aktiver klosser og sensorer for ansiktsnavndeteksjon</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Positurdeteksjon</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Aktiver klosser og sensorer for positurdeteksjon</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Tekstgjenkjenning</string>
@@ -735,6 +737,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Tekst-til-tale-motor\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Bakre kamera\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Ansiktsdeteksjon\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Ansiktsnavndeteksjon\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Objektgjenkjenning\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Positurdeteksjon\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Tekstgjenkjenning\n</string>
@@ -886,6 +889,7 @@
     <string formatted="false" name="brick_delete_look">Slett drakten</string>
     <string formatted="false" name="brick_delete_background">Slett bakgrunnen</string>
     <string formatted="false" name="brick_flash">Slå lommelykten</string>
+    <string formatted="false" name="brick_face_name">Legg til ansiktsprøver og tren</string>
     <string formatted="false" name="brick_flash_on">på</string>
     <string formatted="false" name="brick_flash_off">av</string>
     <string formatted="false" name="brick_vibration">Vibrer i</string>
@@ -973,6 +977,7 @@
     <string formatted="false" name="brick_reset_timer">Nullstill tidtakeren</string>
     <string formatted="false" name="brick_open">Åpne</string>
     <string formatted="false" name="brick_in_browser">i nettleseren</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">trykkes ned</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Når scenen starter</string>
     <string formatted="false" name="brick_when">Når du blir trykket på</string>
@@ -1025,11 +1030,25 @@
     <string formatted="false" name="brick_touch_from_x">"fra x:"</string>
     <string formatted="false" name="brick_finish_stage">Lukk spilleflaten</string>
     <string formatted="false" name="brick_finish_tests">Avslutt testene</string>
+    <string formatted="false" name="brick_when_stage_exited">Når spilleflaten lukkes</string>
     <string formatted="false" name="brick_assert_lists">Kontroller lister</string>
     <string formatted="false" name="brick_assert_actual">Faktisk:</string>
     <string formatted="false" name="brick_assert_expected">Forventet:</string>
     <string formatted="false" name="brick_parameterized_assert">kontroller at</string>
     <string formatted="false" name="brick_parameterized_equals">er lik forventet element i</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Simuler spillkontrollknapp</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Simuler spillkontrollspak</string>
+    <string formatted="false" name="gamepad_stick_left">Venstre</string>
+    <string formatted="false" name="gamepad_stick_right">Høyre</string>
+    <string formatted="false" name="gamepad_button_state_pressed">trykket ned</string>
+    <string formatted="false" name="gamepad_button_state_released">sluppet</string>
+    <string formatted="false" name="gamepad_button_up">Opp</string>
+    <string formatted="false" name="gamepad_button_down">Ned</string>
+    <string formatted="false" name="gamepad_button_left">Venstre</string>
+    <string formatted="false" name="gamepad_button_right">Høyre</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Hvilken som helst</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">For hvert element i</item>
         <item quantity="other">For hver tuppel av elementer i</item>
@@ -1697,6 +1716,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">spillkontroll ned trykket</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">spillkontroll venstre trykket</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">spillkontroll høyre trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">spillkontrollknapp A▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">spillkontrollknapp B▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">spillkontrollknapp X▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">spillkontrollknapp Y▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">spillkontrollknapp opp▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">spillkontrollknapp ned▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">spillkontrollknapp venstre▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">spillkontrollknapp høyre▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">spillkontrollknapp start▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">spillkontrollknapp select▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">spillkontrollknapp L1▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">spillkontrollknapp L2▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">spillkontrollknapp R1▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">spillkontrollknapp R2▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">spillkontrollknapp hvilken som helst▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">venstre spillkontrollspak x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">venstre spillkontrollspak y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">høyre spillkontrollspak x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">høyre spillkontrollspak y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Utvidelse for spillkontroll</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Tillat bruk av en fysisk spillkontroll</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Aktiver klosser og sensorer</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Bytt A/B og X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">For spillkontroller som melder A og B, og X og Y, omvendt</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Gjenkjenn knappeoppsett</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Finn ut med ett trykk på A om A/B og X/Y skal byttes</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Trykk på knappen merket A på spillkontrollen, eller på den nederste knappen hvis knappene dine har symboler.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A meldes som A, så A/B og X/Y byttes ikke</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A meldes som B, så A/B og X/Y byttes</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker-appen</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Noen spillkontroller kan stilles inn med KeyLinker-appen fra ShenZhen ZhiXu Technology Co., Ltd., for eksempel for å tilordne knapper på nytt eller justere midtpunktet og responskurven til spakene.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">spilleflatens bredde</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">spilleflatens høyde</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">phiro sensor foran venstre</string>
@@ -1739,6 +1789,7 @@
     <string formatted="false" name="formula_editor_object_look">Draktegenskaper</string>
     <string formatted="false" name="formula_editor_object_movement">Bevegelsesegenskaper</string>
     <string formatted="false" name="formula_editor_device_face_detection">Ansiktsdeteksjon</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Ansiktsnavndeteksjon</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Positurdeteksjon</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Tekstgjenkjenning</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Objektgjenkjenning</string>
@@ -1752,6 +1803,7 @@
     <string formatted="false" name="formula_editor_device_drone">Drone</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Spillkontroll</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1783,6 +1835,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">gjeldende elementer</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Gjør det til en liste</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">første ansikt er synlig</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">oppdaget ansiktsnavn med terskel</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">størrelse på første ansikt</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">første ansikt x-posisjon</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">første ansikt y-posisjon</string>
@@ -2002,4 +2056,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Denne enheten krever at du gir tillatelse til snarveier før du kan legge til en snarvei på startskjermen. Gi tillatelsen i innstillingene.</string>
     <string formatted="false" name="miui_open_settings">Åpne innstillinger</string>
     <string formatted="false" name="shortcut_already_pinned">Dette prosjektet er allerede festet til startskjermen</string>
+    <string formatted="false" name="face_train_title">Ansiktsnavn</string>
+    <string formatted="false" name="face_train_choose_name">Trykk på et navn for å legge til bilder</string>
+    <string formatted="false" name="face_train_retrain">Ansiktsgjenkjenningen er oppdatert. Trykk på hvert navn og legg til bildene på nytt</string>
+    <string formatted="false" name="face_train_add_new_name">Legg til nytt navn</string>
+    <string formatted="false" name="face_train_no_names">Ingen navn ennå.</string>
+    <string formatted="false" name="face_train_name_hint">Skriv inn et navn</string>
+    <string formatted="false" name="face_train_name_subtitle">Skriv navnet, og velg deretter bilder som bare viser den personen</string>
+    <string formatted="false" name="face_train_delete">Slett et navn</string>
+    <string formatted="false" name="face_train_delete_choose_title">Hvilket navn skal slettes?</string>
+    <string formatted="false" name="face_train_delete_title">Slette \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Trening</string>
+    <string formatted="false" name="face_train_progress_photo">Bilde %1$d av %2$d</string>
+    <string formatted="false" name="face_train_success">Treningen var vellykket</string>
+    <string formatted="false" name="face_train_no_face">Fant ikke noe ansikt i de valgte bildene</string>
+    <string formatted="false" name="face_train_several_people">Velg bilder som bare viser denne personen</string>
+    <string formatted="false" name="face_train_success_some_skipped">Treningen var vellykket. Bilder med flere personer ble hoppet over</string>
+    <string formatted="false" name="face_train_error">Treningen mislyktes: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Ingen bilder valgt</string>
+    <string formatted="false" name="face_train_no_photo_picker">Fant ingen app for å velge bilder</string>
+    <string formatted="false" name="face_train_name_rejected">Dette navnet kan ikke brukes</string>
+    <string formatted="false" name="face_train_not_available">Ansiktsgjenkjenningen kunne ikke starte</string>
+    <string formatted="false" name="face_train_name_missing">Det navnet er ikke lenger i listen</string>
+    <string formatted="false" name="face_train_not_saved">Navnene kunne ikke lagres</string>
+    <string formatted="false" name="face_train_name_line_break">Et navn kan ikke inneholde et linjeskift</string>
 </resources>

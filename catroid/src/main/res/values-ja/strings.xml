@@ -119,7 +119,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">音声合成</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">音声合成のブロックとセンサーを有効にする</string>
     <string formatted="false" name="preference_title_ai_face_detection">顔検出</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">顔の名前の検出</string>
     <string formatted="false" name="preference_description_ai_face_detection">顔検出のブロックとセンサーを有効にする</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">顔の名前の検出のブロックとセンサーを有効にする</string>
     <string formatted="false" name="preference_title_ai_pose_detection">ポーズ検出</string>
     <string formatted="false" name="preference_description_ai_pose_detection">ポーズ検出のブロックとセンサーを有効にする</string>
     <string formatted="false" name="preference_title_ai_text_recognition">文字認識</string>
@@ -697,6 +699,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 音声合成エンジン\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 背面カメラ\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 顔検出\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 顔の名前の検出\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 物体認識\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 ポーズ検出\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 文字検出\n</string>
@@ -846,6 +849,7 @@
     <string formatted="false" name="brick_delete_look">コスチュームを削除</string>
     <string formatted="false" name="brick_delete_background">背景を削除</string>
     <string formatted="false" name="brick_flash">ライトを切り替える</string>
+    <string formatted="false" name="brick_face_name">顔のサンプルを追加して学習</string>
     <string formatted="false" name="brick_flash_on">オン</string>
     <string formatted="false" name="brick_flash_off">オフ</string>
     <string formatted="false" name="brick_vibration">振動させる</string>
@@ -933,6 +937,7 @@
     <string formatted="false" name="brick_reset_timer">タイマーをリセット</string>
     <string formatted="false" name="brick_open">開く</string>
     <string formatted="false" name="brick_in_browser">ブラウザで</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">が押されたとき</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">シーンが始まったとき</string>
     <string formatted="false" name="brick_when">タップされたとき</string>
@@ -984,11 +989,25 @@
     <string formatted="false" name="brick_touch_from_x">"開始 x:"</string>
     <string formatted="false" name="brick_finish_stage">ステージを終了する</string>
     <string formatted="false" name="brick_finish_tests">テストを終了する</string>
+    <string formatted="false" name="brick_when_stage_exited">ステージが終了したとき</string>
     <string formatted="false" name="brick_assert_lists">リストをアサート</string>
     <string formatted="false" name="brick_assert_actual">実際の値:</string>
     <string formatted="false" name="brick_assert_expected">期待値:</string>
     <string formatted="false" name="brick_parameterized_assert">アサート</string>
     <string formatted="false" name="brick_parameterized_equals">が次のリストの期待値と等しい</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">ゲームパッドのボタンをシミュレートする</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">ゲームパッドのスティックをシミュレートする</string>
+    <string formatted="false" name="gamepad_stick_left">左</string>
+    <string formatted="false" name="gamepad_stick_right">右</string>
+    <string formatted="false" name="gamepad_button_state_pressed">押された</string>
+    <string formatted="false" name="gamepad_button_state_released">離された</string>
+    <string formatted="false" name="gamepad_button_up">上</string>
+    <string formatted="false" name="gamepad_button_down">下</string>
+    <string formatted="false" name="gamepad_button_left">左</string>
+    <string formatted="false" name="gamepad_button_right">右</string>
+    <string formatted="false" name="gamepad_button_start">スタート</string>
+    <string formatted="false" name="gamepad_button_select">セレクト</string>
+    <string formatted="false" name="gamepad_button_any">任意</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="other">次のリストの項目ごとに</item>
     </plurals>
@@ -1652,6 +1671,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">ゲームパッド下が押された</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">ゲームパッド左が押された</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">ゲームパッド右が押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">ゲームパッドのボタン A▾が押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">ゲームパッドのボタン B▾が押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">ゲームパッドのボタン X▾が押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">ゲームパッドのボタン Y▾が押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">ゲームパッドの上▾ボタンが押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">ゲームパッドの下▾ボタンが押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">ゲームパッドの左▾ボタンが押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">ゲームパッドの右▾ボタンが押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">ゲームパッドのスタート▾ボタンが押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">ゲームパッドのセレクト▾ボタンが押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">ゲームパッドのボタン L1▾が押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">ゲームパッドのボタン L2▾が押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">ゲームパッドのボタン R1▾が押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">ゲームパッドのボタン R2▾が押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">ゲームパッドの任意▾ボタンが押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">ゲームパッドの左スティック x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">ゲームパッドの左スティック y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">ゲームパッドの右スティック x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">ゲームパッドの右スティック y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">ゲームパッド拡張機能</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">物理ゲームパッドを使用できるようにする</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">ブロックとセンサーを有効にする</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">A/B と X/Y を入れ替える</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">A と B、X と Y を逆に報告するゲームパッド用</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">ボタン配置を検出</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">A を1回押して、A/B と X/Y を入れ替えるかどうかを確認します</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">ゲームパッドの A と書かれたボタンを押してください。ボタンに記号が付いている場合は下のボタンを押してください。</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A は A として報告されるため、A/B と X/Y は入れ替えません</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A は B として報告されるため、A/B と X/Y を入れ替えます</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker アプリ</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">一部のゲームパッドは ShenZhen ZhiXu Technology Co., Ltd. の KeyLinker アプリで設定でき、たとえばボタンの割り当てを変えたり、スティックの中心や反応カーブを調整したりできます。</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">ステージの幅</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">ステージの高さ</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">Phiro 左前センサー</string>
@@ -1694,6 +1744,7 @@
     <string formatted="false" name="formula_editor_object_look">見た目のプロパティ</string>
     <string formatted="false" name="formula_editor_object_movement">動きのプロパティ</string>
     <string formatted="false" name="formula_editor_device_face_detection">顔検出</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">顔の名前の検出</string>
     <string formatted="false" name="formula_editor_device_pose_detection">ポーズ検出</string>
     <string formatted="false" name="formula_editor_device_text_recognition">文字認識</string>
     <string formatted="false" name="formula_editor_device_object_recognition">物体認識</string>
@@ -1707,6 +1758,7 @@
     <string formatted="false" name="formula_editor_device_drone">ドローン</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">ゲームパッド</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1738,6 +1790,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">現在の項目</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">リストにする</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">1 つ目の顔が見える</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">しきい値付きの検出された顔の名前</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">1 つ目の顔の大きさ</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">1 つ目の顔の x 座標</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">1 つ目の顔の y 座標</string>
@@ -1957,4 +2011,28 @@
     <string formatted="false" name="shortcut_permission_required_message">このデバイスでは、ホーム画面にショートカットを追加する前に、ショートカットの権限を許可する必要があります。設定で権限を許可してください。</string>
     <string formatted="false" name="miui_open_settings">設定を開く</string>
     <string formatted="false" name="shortcut_already_pinned">このプロジェクトは既にホーム画面に固定されています</string>
+    <string formatted="false" name="face_train_title">顔の名前</string>
+    <string formatted="false" name="face_train_choose_name">名前をタップして写真を追加</string>
+    <string formatted="false" name="face_train_retrain">顔認識が更新されました。各名前をタップして写真を追加し直してください</string>
+    <string formatted="false" name="face_train_add_new_name">新しい名前を追加</string>
+    <string formatted="false" name="face_train_no_names">名前はまだありません。</string>
+    <string formatted="false" name="face_train_name_hint">名前を入力</string>
+    <string formatted="false" name="face_train_name_subtitle">名前を入力してから、その人だけが写っている写真を選んでください</string>
+    <string formatted="false" name="face_train_delete">名前を削除</string>
+    <string formatted="false" name="face_train_delete_choose_title">どの名前を削除しますか?</string>
+    <string formatted="false" name="face_train_delete_title">\"%1$s\" を削除しますか?</string>
+    <string formatted="false" name="face_train_progress_title">学習中</string>
+    <string formatted="false" name="face_train_progress_photo">写真 %1$d / %2$d</string>
+    <string formatted="false" name="face_train_success">学習に成功しました</string>
+    <string formatted="false" name="face_train_no_face">選択した写真に顔が見つかりませんでした</string>
+    <string formatted="false" name="face_train_several_people">この人だけが写っている写真を選んでください</string>
+    <string formatted="false" name="face_train_success_some_skipped">学習に成功しました。複数の人が写っている写真はスキップしました</string>
+    <string formatted="false" name="face_train_error">学習に失敗しました: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">写真が選択されていません</string>
+    <string formatted="false" name="face_train_no_photo_picker">写真を選択するアプリが見つかりません</string>
+    <string formatted="false" name="face_train_name_rejected">この名前は使用できません</string>
+    <string formatted="false" name="face_train_not_available">顔認識を開始できませんでした</string>
+    <string formatted="false" name="face_train_name_missing">その名前はリストにありません</string>
+    <string formatted="false" name="face_train_not_saved">名前を保存できませんでした</string>
+    <string formatted="false" name="face_train_name_line_break">名前に改行は使用できません</string>
 </resources>
