@@ -9,6 +9,7 @@ Please review the [contributing guidelines](https://github.com/Catrobat/Catroid/
 - [ ] Confirm that the changes follow the project’s coding guidelines
 - [ ] Verify that the changes generate no compiler or linter warnings
 - [ ] Perform a self-review of the changes
+- [ ] Address [CodeRabbit](https://github.com/Catrobat/Catroid/blob/develop/README.md#ai-code-reviews)’s review comments by fixing them or replying why not
 - [ ] Verify to commit no other files than the intentionally changed ones
 - [ ] Include reasonable and readable tests verifying the added or changed behavior
 - [ ] Include [Catrobat Language Tests](https://github.com/Catrobat/Catroid/blob/develop/README.md#catrobat-language-tests) for new or changed language behavior, without duplicating them in unit tests

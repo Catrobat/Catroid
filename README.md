@@ -42,6 +42,22 @@ the behavior of the Catrobat language on every platform at once. Hence:
    the new version, so it cannot wait until the release. Mark such pull requests with the
    *XML Change* label.
 
+## AI code reviews ##
+
+[CodeRabbit](https://www.coderabbit.ai/) reviews every pull request into *develop* automatically.
+It adds a summary to the description, a walkthrough comment and comments on single lines. Its
+settings and the Catroid rules it checks are in `.coderabbit.yaml`. Its comments are suggestions:
+fix what is right, and reply to explain what you do not change. Merging stays with the maintainers.
+
+To talk to CodeRabbit, start a pull request comment with one of these commands, as plain text:
+
+- `@coderabbitai review` reviews the commits pushed since its last review.
+- `@coderabbitai full review` reviews the whole pull request again.
+- `@coderabbitai pause` and `@coderabbitai resume` stop and restart its automatic reviews.
+- `@coderabbitai help` lists all commands.
+
+You can also ask it questions about the pull request, for example `@coderabbitai why is this change risky?`
+
 
 # Resources and links #
 * [Apple Store Download](https://apps.apple.com/us/developer/international-catrobat-association-verein-zur-foerderung/id1117935891)
