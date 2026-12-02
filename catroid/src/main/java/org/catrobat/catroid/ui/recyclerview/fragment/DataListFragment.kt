@@ -318,11 +318,11 @@ class DataListFragment<T : UserData<String>> : Fragment(),
     @Suppress("LongParameterList")
     private fun initialIndexing(
         userDefinedBrickInputs: List<UserDefinedBrickInput>,
-        globalVars: MutableList<UserVariable>,
-        localVars: MutableList<UserVariable>,
-        multiplayerVars: MutableList<UserVariable>,
-        globalLists: MutableList<UserList>,
-        localLists: MutableList<UserList>
+        globalVars: List<UserVariable>,
+        localVars: List<UserVariable>,
+        multiplayerVars: List<UserVariable>,
+        globalLists: List<UserList>,
+        localLists: List<UserList>
     ) {
         if (userDefinedBrickInputs.isNotEmpty()) {
             for ((counter, userDefinedBrickInput) in userDefinedBrickInputs.withIndex()) {

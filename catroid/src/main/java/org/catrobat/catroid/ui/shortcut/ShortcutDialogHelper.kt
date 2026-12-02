@@ -76,7 +76,6 @@ object ShortcutDialogHelper {
      */
     fun showPinShortcutDialog(
         context: Context,
-        layoutInflater: LayoutInflater,
         projectName: String,
         icon: Bitmap?,
         coroutineScope: CoroutineScope,
@@ -84,6 +83,7 @@ object ShortcutDialogHelper {
         onSettingsClicked: (() -> Unit)? = null,
         onProjectRenamed: ((oldName: String, newName: String) -> Unit)? = null
     ) {
+        val layoutInflater = LayoutInflater.from(context)
         if (ShortcutHelper.isXiaomiDevice() && !isPermissionGranted) {
             showShortcutPermissionDialog(
                 context,

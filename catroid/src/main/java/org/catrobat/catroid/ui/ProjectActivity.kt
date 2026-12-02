@@ -218,7 +218,6 @@ class ProjectActivity : BaseCastActivity() {
     private fun showPinShortcutDialog(projectName: String, icon: Bitmap?, isGranted: Boolean) {
         ShortcutDialogHelper.showPinShortcutDialog(
             this,
-            layoutInflater,
             projectName,
             icon,
             lifecycleScope,

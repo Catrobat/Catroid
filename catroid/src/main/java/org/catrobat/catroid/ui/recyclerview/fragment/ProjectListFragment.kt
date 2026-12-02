@@ -685,7 +685,6 @@ class ProjectListFragment(
         if (view == null) return
         ShortcutDialogHelper.showPinShortcutDialog(
             context,
-            layoutInflater,
             projectName,
             icon,
             viewLifecycleOwner.lifecycleScope,

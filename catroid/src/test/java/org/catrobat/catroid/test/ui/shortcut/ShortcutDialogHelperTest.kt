@@ -91,7 +91,6 @@ class ShortcutDialogHelperTest {
 
         ShortcutDialogHelper.showPinShortcutDialog(
             context = activity,
-            layoutInflater = activity.layoutInflater,
             projectName = "MyProject",
             icon = null,
             coroutineScope = testScope,
@@ -113,7 +112,6 @@ class ShortcutDialogHelperTest {
         var settingsClicked = false
         ShortcutDialogHelper.showPinShortcutDialog(
             context = activity,
-            layoutInflater = activity.layoutInflater,
             projectName = "MyProject",
             icon = null,
             coroutineScope = testScope,
@@ -140,7 +138,6 @@ class ShortcutDialogHelperTest {
 
         ShortcutDialogHelper.showPinShortcutDialog(
             context = activity,
-            layoutInflater = activity.layoutInflater,
             projectName = "OriginalName",
             icon = null,
             coroutineScope = testScope,
@@ -170,7 +167,6 @@ class ShortcutDialogHelperTest {
 
         ShortcutDialogHelper.showPinShortcutDialog(
             context = activity,
-            layoutInflater = activity.layoutInflater,
             projectName = "MyProject",
             icon = null,
             coroutineScope = testScope,
@@ -192,7 +188,6 @@ class ShortcutDialogHelperTest {
 
         ShortcutDialogHelper.showPinShortcutDialog(
             context = activity,
-            layoutInflater = activity.layoutInflater,
             projectName = "MyProject",
             icon = null,
             coroutineScope = testScope,
@@ -221,7 +216,6 @@ class ShortcutDialogHelperTest {
 
         ShortcutDialogHelper.showPinShortcutDialog(
             context = activity,
-            layoutInflater = activity.layoutInflater,
             projectName = "OriginalProject",
             icon = null,
             coroutineScope = testScope,
@@ -256,7 +250,6 @@ class ShortcutDialogHelperTest {
 
         ShortcutDialogHelper.showPinShortcutDialog(
             context = activity,
-            layoutInflater = activity.layoutInflater,
             projectName = "MyProject",
             icon = null,
             coroutineScope = testScope,
@@ -505,7 +498,6 @@ class ShortcutDialogHelperTest {
     ) {
         ShortcutDialogHelper.showPinShortcutDialog(
             context = activity,
-            layoutInflater = activity.layoutInflater,
             projectName = projectName,
             icon = null,
             coroutineScope = testScope,

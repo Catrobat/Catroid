@@ -202,22 +202,7 @@ object ShortcutHelper {
             buildShortcutInfo(context, projectName, icon, shortcutId, shortcutLabel)
 
         if (ownShortcut != null) {
-            // Project was previously pinned/registered; re-enable if disabled, and update metadata
-            if (!ownShortcut.isEnabled) {
-                try {
-                    ShortcutManagerCompat.enableShortcuts(context, listOf(shortcutInfo))
-                } catch (e: Exception) {
-                    Log.w(TAG, "Could not enable existing shortcut: ${e.message}")
-                }
-            }
-            try {
-                ShortcutManagerCompat.updateShortcuts(context, listOf(shortcutInfo))
-            } catch (e: Exception) {
-                Log.w(TAG, "Could not update existing shortcut: ${e.message}")
-            }
-            if (ownShortcut.isPinned) {
-                return PinResult.ALREADY_PINNED
-            }
+            updateExistingShortcut(context, ownShortcut, shortcutInfo)?.let { return it }
         } else {
             // Register as dynamic shortcut first — keeps it tracked for rename/delete lifecycle
             try {
@@ -227,7 +212,33 @@ object ShortcutHelper {
             }
         }
 
-        // Request the pinned shortcut on the home screen
+        return requestPinWithCallback(context, shortcutInfo)
+    }
+
+    private fun updateExistingShortcut(
+        context: Context,
+        ownShortcut: ShortcutInfoCompat,
+        shortcutInfo: ShortcutInfoCompat
+    ): PinResult? {
+        if (!ownShortcut.isEnabled) {
+            try {
+                ShortcutManagerCompat.enableShortcuts(context, listOf(shortcutInfo))
+            } catch (e: Exception) {
+                Log.w(TAG, "Could not enable existing shortcut: ${e.message}")
+            }
+        }
+        try {
+            ShortcutManagerCompat.updateShortcuts(context, listOf(shortcutInfo))
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not update existing shortcut: ${e.message}")
+        }
+        return if (ownShortcut.isPinned) PinResult.ALREADY_PINNED else null
+    }
+
+    private fun requestPinWithCallback(
+        context: Context,
+        shortcutInfo: ShortcutInfoCompat
+    ): PinResult {
         val callbackIntent = try {
             ShortcutManagerCompat.createShortcutResultIntent(context, shortcutInfo)
         } catch (e: Exception) {

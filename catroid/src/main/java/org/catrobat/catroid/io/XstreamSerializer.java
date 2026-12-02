@@ -877,29 +877,9 @@ public final class XstreamSerializer {
 				File tmpCodeFile = new File(project.getDirectory(), TMP_CODE_XML_FILE_NAME);
 				File currentCodeFile = new File(project.getDirectory(), CODE_XML_FILE_NAME);
 
-				if (currentCodeFile.exists()) {
-					try {
-						String previousXml = Files.asCharSource(currentCodeFile, Charsets.UTF_8).read();
-
-						if (previousXml.equals(currentXml)) {
-							Log.d(TAG, "Project version is the same. Do not update " + currentCodeFile.getName());
-							return SaveResult.UNCHANGED;
-						} else {
-							String languageRegex = "<catrobatLanguageVersion>.*</catrobatLanguageVersion>";
-							Pattern languagePattern = Pattern.compile(languageRegex, Pattern.CASE_INSENSITIVE);
-							Matcher currentLanguageMatcher = languagePattern.matcher(currentXml);
-							Matcher previousLanguageMatcher = languagePattern.matcher(previousXml);
-							currentLanguageMatcher.find();
-							previousLanguageMatcher.find();
-							if (Objects.equals(currentLanguageMatcher.group(0),
-									previousLanguageMatcher.group(0)) && (!unnecessaryChanges(currentXml, previousXml))) {
-								ProjectManager.getInstance().changedProject(project.getName());
-							}
-						}
-					} catch (Exception e) {
-						Log.e(TAG, "Opening project at " + currentCodeFile.getAbsolutePath() + " failed.", e);
-						return SaveResult.FAILED;
-					}
+				SaveResult existingCheck = checkExistingCodeXml(project, currentCodeFile, currentXml);
+				if (existingCheck != null) {
+					return existingCheck;
 				}
 
 				StorageOperations.createDir(DEFAULT_ROOT_DIRECTORY);
@@ -926,6 +906,33 @@ public final class XstreamSerializer {
 			} finally {
 				loadSaveLock.unlock();
 			}
+		}
+	}
+
+	private SaveResult checkExistingCodeXml(Project project, File currentCodeFile, String currentXml) {
+		if (!currentCodeFile.exists()) {
+			return null;
+		}
+		try {
+			String previousXml = Files.asCharSource(currentCodeFile, Charsets.UTF_8).read();
+			if (previousXml.equals(currentXml)) {
+				Log.d(TAG, "Project version is the same. Do not update " + currentCodeFile.getName());
+				return SaveResult.UNCHANGED;
+			}
+			String languageRegex = "<catrobatLanguageVersion>.*</catrobatLanguageVersion>";
+			Pattern languagePattern = Pattern.compile(languageRegex, Pattern.CASE_INSENSITIVE);
+			Matcher currentLanguageMatcher = languagePattern.matcher(currentXml);
+			Matcher previousLanguageMatcher = languagePattern.matcher(previousXml);
+			currentLanguageMatcher.find();
+			previousLanguageMatcher.find();
+			if (Objects.equals(currentLanguageMatcher.group(0),
+					previousLanguageMatcher.group(0)) && (!unnecessaryChanges(currentXml, previousXml))) {
+				ProjectManager.getInstance().changedProject(project.getName());
+			}
+			return null;
+		} catch (Exception e) {
+			Log.e(TAG, "Opening project at " + currentCodeFile.getAbsolutePath() + " failed.", e);
+			return SaveResult.FAILED;
 		}
 	}
 
