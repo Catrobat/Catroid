@@ -26,6 +26,7 @@ package org.catrobat.catroid.stage
 import android.graphics.PointF
 import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.bluetooth.base.BluetoothDeviceService
+import org.catrobat.catroid.camera.CameraManager
 import org.catrobat.catroid.common.CatroidService
 import org.catrobat.catroid.common.ServiceProvider
 import org.catrobat.catroid.content.Project
@@ -37,19 +38,80 @@ import org.junit.After
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import org.mockito.ArgumentMatchers.any
 import org.mockito.ArgumentMatchers.anyInt
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.mockStatic
+import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
+import java.lang.ref.WeakReference
 
 class StageLifeCycleControllerTest {
+
+    @Before
+    fun setUp() {
+        // Other tests may leave a stage behind, which would count as a newer, running stage here.
+        StageActivity.activeStageActivity = null
+    }
 
     @After
     fun tearDown() {
         StageActivity.stageListener = null
+        StageActivity.activeStageActivity = null
+    }
+
+    @Test
+    fun testStageDestroyAfterNewerStageStartedKeepsTheSharedStageState() {
+        val olderStage = mock(StageActivity::class.java)
+        val olderStageCamera = mock(CameraManager::class.java)
+        olderStage.cameraManager = olderStageCamera
+        val newerStageListener = mock(StageListener::class.java)
+        StageActivity.stageListener = newerStageListener
+        StageActivity.activeStageActivity = WeakReference(mock(StageActivity::class.java))
+        val mockProjectManager = mock(ProjectManager::class.java)
+        val mockProject = mock(Project::class.java)
+
+        val pmMock = mockStatic(ProjectManager::class.java)
+        val rpMock = mockStatic(RequiresPermissionTask::class.java)
+        val srhMock = mockStatic(StageResourceHolder::class.java)
+        val spMock = mockStatic(ServiceProvider::class.java)
+
+        try {
+            val mockBluetoothDeviceService = mock(BluetoothDeviceService::class.java)
+            spMock.`when`<Any> {
+                ServiceProvider.getService(CatroidService.BLUETOOTH_DEVICE_SERVICE)
+            }.thenReturn(mockBluetoothDeviceService)
+
+            pmMock.`when`<Any> {
+                ProjectManager.getInstance()
+            }.thenReturn(mockProjectManager)
+            org.mockito.Mockito.`when`(mockProjectManager.currentProject).thenReturn(mockProject)
+
+            srhMock.`when`<Any> {
+                StageResourceHolder.getProjectsRuntimePermissionList(anyInt())
+            }.thenReturn(emptyList<String>())
+            rpMock.`when`<Any> {
+                RequiresPermissionTask.checkPermission(any(), any())
+            }.thenReturn(true)
+
+            StageLifeCycleController.stageDestroy(olderStage)
+
+            assertSame(newerStageListener, StageActivity.stageListener)
+            verify(olderStage, never()).manageLoadAndFinish()
+            verify(mockBluetoothDeviceService, never()).destroy()
+            verify(mockProjectManager, never()).setCurrentlyPlayingScene(any())
+            verify(olderStageCamera).destroy()
+            assertNull(olderStage.cameraManager)
+        } finally {
+            pmMock.close()
+            rpMock.close()
+            srhMock.close()
+            spMock.close()
+        }
     }
 
     @Test
