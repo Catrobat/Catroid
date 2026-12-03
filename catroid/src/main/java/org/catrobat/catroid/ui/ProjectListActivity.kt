@@ -37,11 +37,7 @@ class ProjectListActivity : BaseCastActivity() {
     private var isUndoMenuItemVisible = false
 
     public override fun onCreate(savedInstanceState: Bundle?) {
-        if (savedInstanceState != null) {
-            savedInstanceStateExpected = true
-        }
         super.onCreate(savedInstanceState)
-        isUndoMenuItemVisible = savedInstanceState?.getBoolean(BUNDLE_IS_UNDO_MENU_ITEM_VISIBLE, false) ?: false
         binding = ActivityRecyclerBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar.toolbar)
@@ -109,11 +105,6 @@ class ProjectListActivity : BaseCastActivity() {
         }
     }
 
-    override fun onSaveInstanceState(outState: Bundle) {
-        super.onSaveInstanceState(outState)
-        outState.putBoolean(BUNDLE_IS_UNDO_MENU_ITEM_VISIBLE, isUndoMenuItemVisible)
-    }
-
     @Suppress("UNUSED_PARAMETER")
     fun handleAddButton(view: View?) {
         val dialog = NewProjectDialogFragment()
@@ -123,6 +114,5 @@ class ProjectListActivity : BaseCastActivity() {
     companion object {
         const val IMPORT_LOCAL_INTENT: String = "merge"
         val TAG: String = ProjectListActivity::class.java.simpleName
-        private const val BUNDLE_IS_UNDO_MENU_ITEM_VISIBLE = "isUndoMenuItemVisible"
     }
 }

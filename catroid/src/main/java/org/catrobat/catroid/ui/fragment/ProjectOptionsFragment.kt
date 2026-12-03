@@ -191,6 +191,7 @@ class ProjectOptionsFragment : Fragment() {
         )
         AlertDialog.Builder(requireContext())
             .setTitle(resources.getQuantityString(R.plurals.delete_projects, 1))
+            .setMessage(R.string.dialog_confirm_delete)
             .setPositiveButton(R.string.yes) { _: DialogInterface?, _: Int ->
                 deleteProject(
                     projectData
