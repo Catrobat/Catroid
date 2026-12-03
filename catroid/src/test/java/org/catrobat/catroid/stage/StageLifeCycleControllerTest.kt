@@ -36,6 +36,7 @@ import org.catrobat.catroid.content.actions.FaceNameTrainAction
 import org.catrobat.catroid.embroidery.RunningStitchType
 import org.catrobat.catroid.ui.runtimepermissions.RequiresPermissionTask
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
@@ -86,6 +87,41 @@ class StageLifeCycleControllerTest {
             waitingPickerResult()
         )
         assertSame("The brick of the newer stage stays", newerStageBrick, FaceNameTrainAction.currentInstance)
+    }
+
+    @Test
+    fun testStageDestroyOfALeftStageAfterNewerStageStartedDropsTheNameOfItsPickerResult() {
+        val leftStage = mock(StageActivity::class.java)
+        org.mockito.Mockito.`when`(leftStage.isFinishing).thenReturn(true)
+        val newerStage = mock(StageActivity::class.java)
+        StageActivity.activeStageActivity = WeakReference(newerStage)
+        // A brick of the newer stage may have taken the waiting result already, and its handler
+        // runs on the main thread only after this stage is destroyed. It trains under this name.
+        FaceNameTrainAction.setPendingNameForTest("Alice")
+
+        StageLifeCycleController.stageDestroy(leftStage)
+
+        assertSame(newerStage, StageActivity.activeStageActivity?.get())
+        assertNull(
+            "Without its name, the photos the user picked on the left stage are not trained",
+            FaceNameTrainAction.getPendingNameForTest()
+        )
+    }
+
+    @Test
+    fun testStageDestroyOfALeftStageAfterNewerStageStartedKeepsTheNameWhileThePickerIsOpen() {
+        val leftStage = mock(StageActivity::class.java)
+        org.mockito.Mockito.`when`(leftStage.isFinishing).thenReturn(true)
+        val newerStage = mock(StageActivity::class.java)
+        StageActivity.activeStageActivity = WeakReference(newerStage)
+        // The newer stage opened the picker, so the name belongs to its brick.
+        FaceNameTrainAction.setPickerOpenForTest(true)
+        FaceNameTrainAction.setPendingNameForTest("Bob")
+
+        StageLifeCycleController.stageDestroy(leftStage)
+
+        assertSame(newerStage, StageActivity.activeStageActivity?.get())
+        assertEquals("Bob", FaceNameTrainAction.getPendingNameForTest())
     }
 
     /** The picker result that waits for a training brick; private, so it is read by reflection. */
