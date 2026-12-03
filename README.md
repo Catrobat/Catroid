@@ -49,10 +49,10 @@ It adds a summary to the description, a walkthrough comment and comments on sing
 settings and the Catroid rules it checks are in `.coderabbit.yaml`. Its comments are suggestions:
 fix what is right, and reply to explain what you do not change. Merging stays with the maintainers.
 
-To talk to CodeRabbit, start a pull request comment with one of these commands, as plain text:
+To talk to CodeRabbit, post one of these commands as plain text, in a comment of its own:
 
-- `@coderabbitai review` reviews the commits pushed since its last review.
-- `@coderabbitai full review` reviews the whole pull request again.
+- `@coderabbitai review` reviews the commits pushed since its last review, if there are any.
+- `@coderabbitai full review` reviews the whole pull request again, even with automatic reviews on.
 - `@coderabbitai pause` and `@coderabbitai resume` stop and restart its automatic reviews.
 - `@coderabbitai help` lists all commands.
 
