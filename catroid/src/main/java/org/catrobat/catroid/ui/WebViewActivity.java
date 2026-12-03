@@ -47,7 +47,6 @@ import android.webkit.WebViewClient;
 
 import com.google.common.annotations.VisibleForTesting;
 
-import org.catrobat.catroid.BuildConfig;
 import org.catrobat.catroid.R;
 import org.catrobat.catroid.common.Constants;
 import org.catrobat.catroid.common.FlavoredConstants;
@@ -121,16 +120,6 @@ public class WebViewActivity extends AppCompatActivity {
 				fileUploadCallback = null;
 			});
 
-	private void configureUserAgent() {
-		String language = String.valueOf(Constants.CURRENT_CATROBAT_LANGUAGE_VERSION);
-		String flavor = Constants.FLAVOR_DEFAULT;
-		String version = Utils.getVersionName(getApplicationContext());
-		String platform = Constants.PLATFORM_DEFAULT;
-		String buildType = BuildConfig.FLAVOR.equals("pocketCodeBeta") ? "debug" : BuildConfig.BUILD_TYPE;
-		webView.getSettings().setUserAgentString("Catrobat/" + language + " " + flavor + "/"
-				+ version + " Platform/" + platform + " BuildType/" + buildType);
-	}
-
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
@@ -161,7 +150,7 @@ public class WebViewActivity extends AppCompatActivity {
 		});
 		webView.getSettings().setJavaScriptEnabled(true);
 		webView.getSettings().setDomStorageEnabled(true);
-		configureUserAgent();
+		webView.getSettings().setUserAgentString(CatrobatWebClient.USER_AGENT);
 
 		tokenStore = org.koin.java.KoinJavaComponent.inject(org.catrobat.catroid.web.JwtTokenStore.class).getValue();
 		loginRepository = org.koin.java.KoinJavaComponent.inject(org.catrobat.catroid.web.LoginRepository.class).getValue();
@@ -242,6 +231,8 @@ public class WebViewActivity extends AppCompatActivity {
 			try (okhttp3.Response httpResponse = CatrobatWebClient.INSTANCE.getClient()
 					.newCall(httpRequest).execute()) {
 				if (!httpResponse.isSuccessful()) {
+					Log.w(TAG, "Project download check answered " + httpResponse.code() + " for " + url);
+					showDownloadError();
 					return null;
 				}
 				Matcher idMatcher = PROJECT_DOWNLOAD_PATTERN.matcher(url);
@@ -260,22 +251,18 @@ public class WebViewActivity extends AppCompatActivity {
 								ProjectDownloadUtil.INSTANCE, finalName).download(WebViewActivity.this));
 			} catch (Exception e) {
 				Log.e(TAG, "Project download interception failed", e);
+				showDownloadError();
 			}
 			return null;
 		}
 
+		private void showDownloadError() {
+			new Handler(Looper.getMainLooper()).post(() ->
+					ToastUtil.showError(WebViewActivity.this, R.string.error_project_download));
+		}
+
 		@Override
 		public void onPageStarted(WebView view, String urlClient, Bitmap favicon) {
-			if (isLogoutUrl(urlClient)) {
-				// The web session ends here. The app's own JWT has to go with it: it is injected
-				// as BEARER cookie on every WebView visit, so without this the next visit
-				// silently signs the user back in.
-				// The local cleanup runs right away, because the logout redirect closes this screen.
-				String accessToken = tokenStore.getAccessToken();
-				String refreshToken = tokenStore.getRefreshToken();
-				Utils.logoutUser(WebViewActivity.this);
-				LoginHelper.revokeInBackground(loginRepository, accessToken, refreshToken);
-			}
 			if (webViewLoadingDialog == null && !allowGoBack) {
 				webViewLoadingDialog = new ProgressDialog(view.getContext(), R.style.WebViewLoadingCircle);
 				webViewLoadingDialog.setCancelable(true);
@@ -301,6 +288,12 @@ public class WebViewActivity extends AppCompatActivity {
 
 		@Override
 		public boolean shouldOverrideUrlLoading(WebView view, String url) {
+			// Logout is caught here, not in onPageStarted: /logout answers with a redirect, and
+			// onPageStarted only ever sees the page the redirect ends on.
+			if (isLogoutUrl(url)) {
+				onWebLogout();
+				return false;
+			}
 			if (url != null && url.startsWith(Constants.WHATSAPP_URI)) {
 				if (isWhatsappInstalled()) {
 					Uri uri = Uri.parse(url);
@@ -358,6 +351,18 @@ public class WebViewActivity extends AppCompatActivity {
 			return ("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme))
 					&& uri.getHost() != null && !uri.getHost().isEmpty();
 		}
+	}
+
+	/**
+	 * The web session ends here. The app's own JWT has to go with it: it is injected as BEARER
+	 * cookie on every WebView visit, so without this the next visit silently signs the user back in.
+	 * The local cleanup runs right away, because the logout redirect closes this screen.
+	 */
+	private void onWebLogout() {
+		String accessToken = tokenStore.getAccessToken();
+		String refreshToken = tokenStore.getRefreshToken();
+		Utils.logoutUser(this);
+		LoginHelper.revokeInBackground(loginRepository, accessToken, refreshToken);
 	}
 
 	/**
