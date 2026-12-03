@@ -88,8 +88,7 @@ private const val WIKI_URL =
     "<a href='https://catrobat.org/docs/brickdocumentation/data/send-web-request-to-and-store-answer-in/'>" + "https://catrobat.org/docs/brickdocumentation/data/send-web-request-to-and-store-answer-in/</a>"
 private const val LICENSE_TO_PLAY_URL =
     "<a href='https://share.catrobat.org/app/licenseToPlay'>" + "https://share.catrobat.org/app/licenseToPlay</a>"
-private const val PROGRAM_NAME_START_TAG = "<programName>"
-private const val PROGRAM_NAME_END_TAG = "</programName>"
+private val HEADER_REGEX = Regex("<header>.*?</header>", RegexOption.DOT_MATCHES_ALL)
 private const val THUMBNAIL_SIZE = 100
 private const val COMPLETE_PERCENT = 100
 private const val BYTES_PER_MB = 1024 * 1024
@@ -99,6 +98,21 @@ private val TAG = ProjectUploadActivity::class.java.simpleName
 const val PROJECT_DIR = "projectDir"
 const val SIGN_IN_CODE = 42
 const val NUMBER_OF_UPLOADED_PROJECTS = "number_of_uploaded_projects"
+
+/**
+ * The scripts of [backupXml], whose API keys were blanked only for the upload, under the header of
+ * [currentXml]. The header holds what the upload saved (name, description, notes, tags, share URL)
+ * and never an API key: only brick values are checked for those.
+ */
+internal fun restoreScripts(backupXml: String, currentXml: String): String {
+    val backupHeader = HEADER_REGEX.find(backupXml) ?: return currentXml
+    val currentHeader = HEADER_REGEX.find(currentXml) ?: return currentXml
+    return backupXml.replaceRange(backupHeader.range, currentHeader.value)
+}
+
+/** The tags of the last upload that the server still offers, so a re-upload starts with them checked. */
+internal fun preselectedTags(savedTags: List<String>, availableTags: List<String>): List<String> =
+    savedTags.filter { it in availableTags }.distinct().take(Constants.MAX_NUMBER_OF_CHECKED_TAGS)
 
 open class ProjectUploadActivity : BaseActivity(),
     ProjectLoadListener,
@@ -112,8 +126,8 @@ open class ProjectUploadActivity : BaseActivity(),
     private lateinit var project: Project
     private lateinit var xmlFile: File
     private lateinit var xml: String
-    private lateinit var originalProjectName: String
     private lateinit var backUpXml: String
+    private var secretsReplaced = false
     private lateinit var apiMatcher: Matcher
 
     private var uploadProgressDialog: AlertDialog? = null
@@ -208,7 +222,6 @@ open class ProjectUploadActivity : BaseActivity(),
         binding.inputProjectDescription.editText?.setText(project.description)
         binding.inputProjectNotesAndCredits.editText?.setText(project.notesAndCredits)
         binding.inputProjectName.editText?.addTextChangedListener(nameInputTextWatcher)
-        originalProjectName = project.name
 
         checkCodeForApiKey()
         setShowProgressBar(false)
@@ -348,6 +361,7 @@ open class ProjectUploadActivity : BaseActivity(),
     }
 
     private fun replaceSecret(secret: String) {
+        secretsReplaced = true
         xml = xml.replace(secret.toRegex(), getString(R.string.api_replacement))
         try {
             val stream = FileOutputStream(xmlFile)
@@ -369,20 +383,19 @@ open class ProjectUploadActivity : BaseActivity(),
         }
     }
 
+    /**
+     * Puts back the API keys the user blanked for the upload. Everything else in code.xml stays as
+     * the upload left it: restoring the whole old file used to drop the share URL, the server id
+     * link, the tags, the description and the notes.
+     */
     private fun loadBackup() {
-        val currentName = project.name
-        if (currentName != originalProjectName) {
-            val toReplace = PROGRAM_NAME_START_TAG + originalProjectName + PROGRAM_NAME_END_TAG
-            val replaceWith = PROGRAM_NAME_START_TAG + currentName + PROGRAM_NAME_END_TAG
-            xmlFile = File(project.directory, Constants.CODE_XML_FILE_NAME)
-            backUpXml = backUpXml.replace(toReplace, replaceWith)
-        }
-        try {
-            val stream = FileOutputStream(xmlFile)
-            stream.write(backUpXml.toByteArray(StandardCharsets.UTF_8))
-            stream.close()
-        } catch (exception: IOException) {
-            Log.e(TAG, Log.getStackTraceString(exception))
+        if (secretsReplaced) {
+            val codeXml = File(project.directory, Constants.CODE_XML_FILE_NAME)
+            try {
+                codeXml.writeText(restoreScripts(backUpXml, codeXml.readText()))
+            } catch (exception: IOException) {
+                Log.e(TAG, Log.getStackTraceString(exception))
+            }
         }
         reloadProject()
     }
@@ -419,14 +432,14 @@ open class ProjectUploadActivity : BaseActivity(),
     }
 
     private fun showSelectTagsDialog() {
-        val checkedTags: MutableList<String> = ArrayList()
         val availableTags = tags.toTypedArray()
+        val checkedTags = preselectedTags(project.tags, tags).toMutableList()
 
         AlertDialog.Builder(this)
             .setTitle(R.string.upload_tag_dialog_title)
             .setMultiChoiceItems(
                 availableTags,
-                null
+                availableTags.map { it in checkedTags }.toBooleanArray()
             ) { dialog: DialogInterface, indexSelected: Int, isChecked: Boolean ->
                 if (isChecked) {
                     if (checkedTags.size >= Constants.MAX_NUMBER_OF_CHECKED_TAGS) {
