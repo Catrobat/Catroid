@@ -94,7 +94,7 @@ object ProjectIdUtils {
             Files.move(tmpXml.toPath(), codeXml.toPath(), REPLACE_EXISTING, ATOMIC_MOVE)
             true
         } catch (_: IOException) {
-            tmpXml.delete()
+            runCatching { Files.deleteIfExists(tmpXml.toPath()) }
             false
         }
     }

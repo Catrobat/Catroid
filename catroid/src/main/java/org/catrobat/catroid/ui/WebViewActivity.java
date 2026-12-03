@@ -178,8 +178,8 @@ public class WebViewActivity extends AppCompatActivity {
 				}
 
 				File file = new File(MEDIA_LIBRARY_CACHE_DIRECTORY, fileName);
-				new MediaDownloader(WebViewActivity.this)
-						.startDownload(WebViewActivity.this, downloadUrl, fileName, file.getAbsolutePath());
+				new MediaDownloader(this)
+						.startDownload(this, downloadUrl, fileName, file.getAbsolutePath());
 			} else if (contentDisposition != null
 					&& getExtensionFromContentDisposition(contentDisposition).contains(Constants.CATROBAT_EXTENSION)) {
 				String projectName = extractProjectNameFromContentDisposition(contentDisposition);
@@ -254,6 +254,18 @@ public class WebViewActivity extends AppCompatActivity {
 				showDownloadError();
 			}
 			return null;
+		}
+
+		/**
+		 * The web session ends here. The app's own JWT has to go with it: it is injected as BEARER
+		 * cookie on every WebView visit, so without this the next visit silently signs the user back in.
+		 * The local cleanup runs right away, because the logout redirect closes this screen.
+		 */
+		private void onWebLogout() {
+			String accessToken = tokenStore.getAccessToken();
+			String refreshToken = tokenStore.getRefreshToken();
+			Utils.logoutUser(WebViewActivity.this);
+			LoginHelper.revokeInBackground(loginRepository, accessToken, refreshToken);
 		}
 
 		private void showDownloadError() {
@@ -351,18 +363,6 @@ public class WebViewActivity extends AppCompatActivity {
 			return ("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme))
 					&& uri.getHost() != null && !uri.getHost().isEmpty();
 		}
-	}
-
-	/**
-	 * The web session ends here. The app's own JWT has to go with it: it is injected as BEARER
-	 * cookie on every WebView visit, so without this the next visit silently signs the user back in.
-	 * The local cleanup runs right away, because the logout redirect closes this screen.
-	 */
-	private void onWebLogout() {
-		String accessToken = tokenStore.getAccessToken();
-		String refreshToken = tokenStore.getRefreshToken();
-		Utils.logoutUser(this);
-		LoginHelper.revokeInBackground(loginRepository, accessToken, refreshToken);
 	}
 
 	/**

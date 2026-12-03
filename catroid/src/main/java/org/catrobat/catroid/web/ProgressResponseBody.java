@@ -45,7 +45,7 @@ public class ProgressResponseBody extends ResponseBody {
 
 	private final ResponseBody responseBody;
 	private BufferedSource bufferedSource;
-	private DownloadProgressCallback progressCallback;
+	private final DownloadProgressCallback progressCallback;
 
 	ProgressResponseBody(ResponseBody responseBody,
 			DownloadProgressCallback progressCallback) {

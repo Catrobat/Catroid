@@ -1440,6 +1440,7 @@ needs read and write access to it. You can always change permissions through you
     <string formatted="false" name="error_project_upload_parental_consent">Your parents still have to confirm your account before you can share projects.</string>
     <string formatted="false" name="error_project_upload_complete_registration">Please complete your registration before sharing a project.</string>
     <string formatted="false" name="error_project_upload_login_required">Your session has expired. Please log in again and retry the upload.</string>
+    <string name="upload_debug_build_hint">This is a test version of the app. Projects you upload with it are only visible to you.</string>
     <string formatted="false" name="error_project_too_large_for_upload">Project size %1$s exceeds the %2$s MB upload limit. Please reduce the project size before sharing.</string>
     <string formatted="false" name="error_project_download">Something went wrong while downloading the project.</string>
     <string formatted="false" name="error_project_already_in_queue">"Project %s already in queue."</string>

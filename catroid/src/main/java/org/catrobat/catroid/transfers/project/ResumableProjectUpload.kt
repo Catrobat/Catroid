@@ -142,15 +142,7 @@ class ResumableProjectUpload(
     ): Response<ProjectUploadResponse>? {
         val received = chunksInRange(session.receivedChunks, session).toMutableSet()
         var failures = 0
-        var reportedPercent = -1
-        val reportBytes = { bytes: Long ->
-            // 100 % means "processing" in the dialog, so it waits until every chunk is confirmed.
-            val percent = minOf(bytes * PERCENT / session.fileSize, PERCENT - 1).toInt()
-            if (percent > reportedPercent) {
-                reportedPercent = percent
-                progressCallback?.invoke(percent)
-            }
-        }
+        val reportBytes = progressReporter(session, progressCallback)
 
         while (true) {
             val index = (0 until session.totalChunks).firstOrNull { it !in received } ?: return null
@@ -175,24 +167,42 @@ class ResumableProjectUpload(
 
             // The failed request may still have arrived: the server's list decides what to send next.
             sleep(retryDelay(failures, response))
-            val status = try {
-                webService.getProjectUpload(session.id).fetch()
-            } catch (ignored: IOException) {
-                null
-            }
-            when {
-                status == null || isRetryable(status.code()) -> Unit
-                !status.isSuccessful -> return failure(status)
-                else -> status.body()?.let {
-                    received.clear()
-                    received += chunksInRange(it.receivedChunks, session)
-                }
-            }
+            syncReceived(session, received)?.let { return it }
             // Only the answer got lost: that is no reason to give up on the upload.
             if (index in received) {
                 failures = 0
             }
         }
+    }
+
+    private fun progressReporter(session: ProjectUploadSession, progressCallback: ((percent: Int) -> Unit)?): (Long) -> Unit {
+        var reportedPercent = -1
+        return { bytes ->
+            // 100 % means "processing" in the dialog, so it waits until every chunk is confirmed.
+            val percent = minOf(bytes * PERCENT / session.fileSize, PERCENT - 1).toInt()
+            if (percent > reportedPercent) {
+                reportedPercent = percent
+                progressCallback?.invoke(percent)
+            }
+        }
+    }
+
+    /** Replaces [received] with the server's list. Returns the refusal if the server refused, else null. */
+    private fun syncReceived(session: ProjectUploadSession, received: MutableSet<Int>): Response<ProjectUploadResponse>? {
+        val status = try {
+            webService.getProjectUpload(session.id).fetch()
+        } catch (ignored: IOException) {
+            null
+        }
+        when {
+            status == null || isRetryable(status.code()) -> Unit
+            !status.isSuccessful -> return failure(status)
+            else -> status.body()?.let {
+                received.clear()
+                received += chunksInRange(it.receivedChunks, session)
+            }
+        }
+        return null
     }
 
     private fun sendChunk(
