@@ -32,6 +32,7 @@ import org.catrobat.catroid.common.ServiceProvider
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.Scene
 import org.catrobat.catroid.content.Sprite
+import org.catrobat.catroid.content.actions.FaceNameTrainAction
 import org.catrobat.catroid.embroidery.RunningStitchType
 import org.catrobat.catroid.ui.runtimepermissions.RequiresPermissionTask
 import org.junit.After
@@ -56,13 +57,42 @@ class StageLifeCycleControllerTest {
     fun setUp() {
         // Other tests may leave a stage behind, which would count as a newer, running stage here.
         StageActivity.activeStageActivity = null
+        FaceNameTrainAction.resetStateForTest(null)
     }
 
     @After
     fun tearDown() {
         StageActivity.stageListener = null
         StageActivity.activeStageActivity = null
+        FaceNameTrainAction.resetStateForTest(null)
     }
+
+    @Test
+    fun testStageDestroyOfALeftStageAfterNewerStageStartedDropsOnlyItsPickerResult() {
+        val leftStage = mock(StageActivity::class.java)
+        org.mockito.Mockito.`when`(leftStage.isFinishing).thenReturn(true)
+        val newerStage = mock(StageActivity::class.java)
+        StageActivity.activeStageActivity = WeakReference(newerStage)
+        // No brick runs on the current stage yet, so the photos the user picked wait for one.
+        FaceNameTrainAction.onPickerResult(FaceNameTrainAction.REQUEST_CODE, StageActivity.RESULT_CANCELED, null)
+        val newerStageBrick = mock(FaceNameTrainAction::class.java)
+        FaceNameTrainAction.currentInstance = newerStageBrick
+
+        StageLifeCycleController.stageDestroy(leftStage)
+
+        assertSame(newerStage, StageActivity.activeStageActivity?.get())
+        assertNull(
+            "The newer stage is no recreation of the left one, so the picker result of the left one is dropped",
+            waitingPickerResult()
+        )
+        assertSame("The brick of the newer stage stays", newerStageBrick, FaceNameTrainAction.currentInstance)
+    }
+
+    /** The picker result that waits for a training brick; private, so it is read by reflection. */
+    private fun waitingPickerResult(): Any? =
+        FaceNameTrainAction::class.java.getDeclaredField("pendingPickerResult")
+            .apply { isAccessible = true }
+            .get(null)
 
     @Test
     fun testStageDestroyAfterNewerStageStartedKeepsTheSharedStageState() {
