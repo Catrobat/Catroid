@@ -255,6 +255,19 @@ class CollisionInformation(private val lookData: LookData) {
                 return emptyList()
             }
 
+            return joinIntoPolygons(vertical, horizontal, lookData, absoluteBitmapPath)
+        }
+
+        /**
+         * Joins the edges into polygons: the end of the current polygon takes the connected horizontal
+         * edge and then the connected vertical edge. When neither connects, a new polygon starts.
+         */
+        private fun joinIntoPolygons(
+            vertical: ArrayList<CollisionPolygonVertex>,
+            horizontal: ArrayList<CollisionPolygonVertex>,
+            lookData: LookData,
+            absoluteBitmapPath: String
+        ): List<List<CollisionPolygonVertex>> {
             val polygons = ArrayList<ArrayList<CollisionPolygonVertex>>()
             polygons.add(arrayListOf(vertical.removeAt(0)))
 
@@ -263,24 +276,13 @@ class CollisionInformation(private val lookData: LookData) {
                     return emptyList()
                 }
 
-                val currentPolygon = polygons[polygons.size - 1]
-                var end = currentPolygon[currentPolygon.size - 1]
-                var found = false
+                val currentPolygon = polygons.last()
+                val nextHorizontal = horizontal.removeFirstConnectedTo(currentPolygon.last())
+                    ?.also { currentPolygon.add(it) }
+                val nextVertical = vertical.removeFirstConnectedTo(currentPolygon.last())
+                    ?.also { currentPolygon.add(it) }
 
-                val horizontalIndex = horizontal.indexOfFirst { end.isConnected(it) }
-                if (horizontalIndex >= 0) {
-                    end = horizontal.removeAt(horizontalIndex)
-                    currentPolygon.add(end)
-                    found = true
-                }
-
-                val verticalIndex = vertical.indexOfFirst { end.isConnected(it) }
-                if (verticalIndex >= 0) {
-                    currentPolygon.add(vertical.removeAt(verticalIndex))
-                    found = true
-                }
-
-                if (!found) {
+                if (nextHorizontal == null && nextVertical == null) {
                     if (vertical.isEmpty()) {
                         Log.e(TAG_COLLISION_POLYGON, "Unconnected outline in $absoluteBitmapPath")
                         break
@@ -289,6 +291,13 @@ class CollisionInformation(private val lookData: LookData) {
                 }
             } while (horizontal.isNotEmpty())
             return polygons
+        }
+
+        private fun MutableList<CollisionPolygonVertex>.removeFirstConnectedTo(
+            end: CollisionPolygonVertex
+        ): CollisionPolygonVertex? {
+            val index = indexOfFirst { end.isConnected(it) }
+            return if (index >= 0) removeAt(index) else null
         }
 
         @JvmStatic
@@ -442,7 +451,7 @@ class CollisionInformation(private val lookData: LookData) {
                 return emptyArray()
             }
 
-            if (metadata == null || !checkMetaDataString(metadata)) {
+            if (!checkMetaDataString(metadata)) {
                 return emptyArray()
             }
 
