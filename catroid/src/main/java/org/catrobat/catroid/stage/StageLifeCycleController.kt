@@ -195,6 +195,9 @@ object StageLifeCycleController {
             // state, such as the stage listener and the sensors, belongs to the newer stage now.
             Log.d(TAG, "A newer stage is running, so only the resources of this stage are released")
             releaseOwnResources(stageActivity)
+            if (stageActivity.isFinishing) {
+                FaceNameTrainAction.onReplacedStageLeft()
+            }
             return
         }
         val projectManager = ProjectManager.getInstance()
