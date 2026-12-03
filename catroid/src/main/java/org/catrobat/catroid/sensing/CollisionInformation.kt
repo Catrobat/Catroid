@@ -276,10 +276,10 @@ class CollisionInformation(private val lookData: LookData) {
                     return emptyList()
                 }
 
-                val currentPolygon = polygons.last()
-                val nextHorizontal = horizontal.removeFirstConnectedTo(currentPolygon.last())
+                val currentPolygon = polygons[polygons.size - 1]
+                val nextHorizontal = horizontal.removeFirstConnectedTo(currentPolygon[currentPolygon.size - 1])
                     ?.also { currentPolygon.add(it) }
-                val nextVertical = vertical.removeFirstConnectedTo(currentPolygon.last())
+                val nextVertical = vertical.removeFirstConnectedTo(currentPolygon[currentPolygon.size - 1])
                     ?.also { currentPolygon.add(it) }
 
                 if (nextHorizontal == null && nextVertical == null) {
