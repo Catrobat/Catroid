@@ -45,6 +45,7 @@ class GlideToPositionBrick(var destinationSprite: Sprite? = null) : FormulaBrick
         addAllowedBrickField(
             BrickField.DURATION_IN_SECONDS,
             R.id.brick_glide_to_position_edit_text_duration
+
         )
     }
 
@@ -77,6 +78,7 @@ class GlideToPositionBrick(var destinationSprite: Sprite? = null) : FormulaBrick
             view, items
         )
         spinner.setOnItemSelectedListener(this)
+
         when (spinnerSelection) {
             BrickValues.GLIDE_TO_OTHER_SPRITE_POSITION -> spinner.setSelection(0)
             BrickValues.GLIDE_TO_RANDOM_POSITION -> spinner.setSelection(1)
