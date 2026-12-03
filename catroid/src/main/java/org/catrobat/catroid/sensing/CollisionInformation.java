@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -121,8 +121,15 @@ public class CollisionInformation {
 	public void loadCollisionPolygon() {
 		isCalculationThreadCancelled = false;
 		String path = lookData.getFile().getAbsolutePath();
+		String mimeType = lookData.getImageMimeType();
 
-		if (!lookData.getImageMimeType().equals("image/png")) {
+		if (mimeType == null) {
+			Log.w(TAG, "Cannot decode the look file " + path + ", so it has no collision polygons.");
+			collisionPolygons = new Polygon[0];
+			return;
+		}
+
+		if (!mimeType.equals("image/png")) {
 			Bitmap bitmap = BitmapFactory.decodeFile(path);
 			collisionPolygons = createCollisionPolygonByHitbox(bitmap);
 			return;
