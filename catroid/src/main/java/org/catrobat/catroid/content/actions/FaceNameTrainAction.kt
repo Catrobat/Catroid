@@ -183,14 +183,19 @@ class FaceNameTrainAction : Action() {
 
         /**
          * The user left a stage only after a newer stage had started, so the newer
-         * stage is no recreation of the left one. A picker result that still waits
-         * is dropped, like in [onStageLeft]: a brick running on the newer stage
-         * takes its own results at once. Everything else may belong to the newer
-         * stage already and stays.
+         * stage is no recreation of the left one. Like in [onStageLeft], a picker
+         * result that still waits is dropped, and so is its name unless the picker
+         * is open: a brick of the newer stage may have taken the result already and
+         * handles it later, and without the name it trains nothing. A brick running
+         * on the newer stage takes its own results at once. Everything else may
+         * belong to the newer stage already and stays.
          */
         @JvmStatic
         fun onReplacedStageLeft() {
             synchronized(trainingLock) { pendingPickerResult = null }
+            if (!pickerOpen) {
+                pendingName = null
+            }
         }
 
         /** Releases the face models; the tests replace it. */
