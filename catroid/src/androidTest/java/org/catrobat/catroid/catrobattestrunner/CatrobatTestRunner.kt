@@ -116,7 +116,10 @@ class CatrobatTestRunner {
     @After
     @Throws(IOException::class)
     fun tearDown() {
-        finishRunningStage()
+        Assert.assertTrue(
+            "The stage was not destroyed within ${TIMEOUT}ms, so its files are kept",
+            finishRunningStage()
+        )
         StorageOperations.deleteDir(Constants.CACHE_DIRECTORY)
         TestUtils.deleteProjects(assetName.replace(Constants.CATROBAT_EXTENSION, ""))
     }
@@ -126,19 +129,21 @@ class CatrobatTestRunner {
      * the project is deleted only after Android has destroyed the stage, so the stage neither runs
      * on while its files are deleted nor overlaps with the stage of the next CLT. Based on the
      * proof of concept by Lukas Gauglhofer.
+     *
+     * @return false if the stage still exists after [TIMEOUT]
      */
-    private fun finishRunningStage() {
-        val stage: StageActivity = baseActivityTestRule.activity ?: return
+    private fun finishRunningStage(): Boolean {
+        val stage: StageActivity = baseActivityTestRule.activity ?: return true
         if (isDestroyed(stage)) {
-            return
+            return true
         }
         Log.i(TAG, "Finishing the stage that is still running")
         InstrumentationRegistry.getInstrumentation().runOnMainSync { stage.finish() }
-        if (waitUntilDestroyed(stage)) {
+        val destroyed = waitUntilDestroyed(stage)
+        if (destroyed) {
             Log.i(TAG, "The stage is destroyed")
-        } else {
-            Log.w(TAG, "The stage was not destroyed within ${TIMEOUT}ms")
         }
+        return destroyed
     }
 
     private fun waitUntilDestroyed(stage: StageActivity): Boolean {

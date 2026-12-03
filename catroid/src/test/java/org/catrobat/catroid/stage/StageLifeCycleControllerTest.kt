@@ -71,7 +71,8 @@ class StageLifeCycleControllerTest {
         olderStage.cameraManager = olderStageCamera
         val newerStageListener = mock(StageListener::class.java)
         StageActivity.stageListener = newerStageListener
-        StageActivity.activeStageActivity = WeakReference(mock(StageActivity::class.java))
+        val newerStage = mock(StageActivity::class.java)
+        StageActivity.activeStageActivity = WeakReference(newerStage)
         val mockProjectManager = mock(ProjectManager::class.java)
         val mockProject = mock(Project::class.java)
 
@@ -100,6 +101,8 @@ class StageLifeCycleControllerTest {
 
             StageLifeCycleController.stageDestroy(olderStage)
 
+            // Also keeps the newer stage reachable: a collected mock would empty the WeakReference.
+            assertSame(newerStage, StageActivity.activeStageActivity?.get())
             assertSame(newerStageListener, StageActivity.stageListener)
             verify(olderStage, never()).manageLoadAndFinish()
             verify(mockBluetoothDeviceService, never()).destroy()

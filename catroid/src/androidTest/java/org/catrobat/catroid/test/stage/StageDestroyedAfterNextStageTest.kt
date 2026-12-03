@@ -72,7 +72,8 @@ class StageDestroyedAfterNextStageTest {
 
     @After
     fun tearDown() {
-        startedStages.filterNot { isDestroyed(it) }.forEach { stage ->
+        // Also a stage that started but never got resumed, so it is not in startedStages.
+        (startedStages + stagesIn(*LIVE_STAGES)).distinct().filterNot { isDestroyed(it) }.forEach { stage ->
             instrumentation.runOnMainSync { stage.finish() }
             waitUntil("the stage is destroyed") { isDestroyed(stage) }
         }
@@ -121,7 +122,7 @@ class StageDestroyedAfterNextStageTest {
 
         var stage: StageActivity? = null
         waitUntil("the new stage is resumed") {
-            stage = resumedStages().firstOrNull { it !in startedStages }
+            stage = stagesIn(Stage.RESUMED).firstOrNull { it !in startedStages }
             stage != null
         }
         return checkNotNull(stage).also { startedStages += it }
@@ -137,12 +138,14 @@ class StageDestroyedAfterNextStageTest {
         return destroyed
     }
 
-    private fun resumedStages(): List<StageActivity> {
+    private fun stagesIn(vararg lifecycleStages: Stage): List<StageActivity> {
         var stages = emptyList<StageActivity>()
         instrumentation.runOnMainSync {
-            stages = ActivityLifecycleMonitorRegistry.getInstance()
-                .getActivitiesInStage(Stage.RESUMED)
+            val monitor = ActivityLifecycleMonitorRegistry.getInstance()
+            stages = lifecycleStages
+                .flatMap { monitor.getActivitiesInStage(it) }
                 .filterIsInstance<StageActivity>()
+                .distinct()
         }
         return stages
     }
@@ -166,5 +169,6 @@ class StageDestroyedAfterNextStageTest {
         const val PROJECT_NAME = "StageDestroyedAfterNextStageTest"
         const val TIMEOUT_MILLIS = 10_000L
         const val POLL_MILLIS = 20L
+        val LIVE_STAGES = Stage.values().filter { it != Stage.DESTROYED }.toTypedArray()
     }
 }
