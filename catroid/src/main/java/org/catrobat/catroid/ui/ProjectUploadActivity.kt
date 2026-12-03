@@ -59,6 +59,7 @@ import org.catrobat.catroid.io.asynctask.ProjectLoader.ProjectLoadListener
 import org.catrobat.catroid.io.asynctask.loadProject
 import org.catrobat.catroid.io.asynctask.renameProject
 import org.catrobat.catroid.retrofit.WebService
+import org.catrobat.catroid.web.CatrobatWebClient
 import org.catrobat.catroid.web.LoginRepository
 import org.catrobat.catroid.transfers.project.UploadFailureText
 import org.catrobat.catroid.transfers.project.ProjectUploadService
@@ -218,6 +219,9 @@ open class ProjectUploadActivity : BaseActivity(),
             showUploadIsUnchangedDialog()
         }
 
+        // Catroweb shows uploads from a debug build only to their owner; say so before they wonder.
+        binding.uploadDebugBuildHint.visibility =
+            if (CatrobatWebClient.USER_AGENT.endsWith("BuildType/debug")) View.VISIBLE else View.GONE
         binding.inputProjectName.editText?.setText(project.name)
         binding.inputProjectDescription.editText?.setText(project.description)
         binding.inputProjectNotesAndCredits.editText?.setText(project.notesAndCredits)

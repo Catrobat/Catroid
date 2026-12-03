@@ -24,6 +24,7 @@
 package org.catrobat.catroid.web
 
 import com.squareup.moshi.JsonDataException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.catrobat.catroid.retrofit.AuthService
@@ -40,7 +41,8 @@ import java.io.IOException
 class LoginRepository(
     private val authService: AuthService,
     private val tokenStore: JwtTokenStore,
-    private val refresher: TokenRefresher
+    private val refresher: TokenRefresher,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
 
     suspend fun login(username: String, password: String): Result<AuthResponse> {
@@ -102,7 +104,7 @@ class LoginRepository(
     }
 
     private suspend fun refreshBlocking(token: String) =
-        withContext(Dispatchers.IO) { refresher.refresh(token) }
+        withContext(ioDispatcher) { refresher.refresh(token) }
 
     fun clearLocalSession() {
         tokenStore.clearTokens()
