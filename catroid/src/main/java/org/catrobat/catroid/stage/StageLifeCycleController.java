@@ -246,19 +246,19 @@ public final class StageLifeCycleController {
 	}
 
 	static void stageDestroy(StageActivity stageActivity) {
+		if (isReplacedByNewerStage(stageActivity)) {
+			// Android destroys this stage only after a newer stage has started. The shared stage
+			// state, such as the stage listener and the sensors, belongs to the newer stage now.
+			Log.d(TAG, "A newer stage is running, so only the resources of this stage are released");
+			releaseOwnResources(stageActivity);
+			return;
+		}
 		Project project = ProjectManager.getInstance().getCurrentProject();
 		if (checkPermission(stageActivity, getProjectsRuntimePermissionList(Build.VERSION.SDK_INT))) {
-			if (stageActivity.brickDialogManager != null) {
-				stageActivity.brickDialogManager.dismissAllDialogs();
-			}
+			releaseOwnResources(stageActivity);
 			BluetoothDeviceService service = ServiceProvider.getService(CatroidService.BLUETOOTH_DEVICE_SERVICE);
 			if (service != null) {
 				service.destroy();
-			}
-			stageActivity.vibrationManager = null;
-			if (stageActivity.cameraManager != null) {
-				stageActivity.cameraManager.destroy();
-				stageActivity.cameraManager = null;
 			}
 			SensorHandler.destroy();
 			// The name of this run must not show in the formula editor afterwards.
@@ -275,6 +275,23 @@ public final class StageLifeCycleController {
 		}
 		resetProjectDrawingState(project);
 		ProjectManager.getInstance().setCurrentlyPlayingScene(ProjectManager.getInstance().getCurrentlyEditedScene());
+	}
+
+	private static boolean isReplacedByNewerStage(StageActivity stageActivity) {
+		StageActivity activeStage = StageActivity.activeStageActivity != null
+				? StageActivity.activeStageActivity.get() : null;
+		return activeStage != null && activeStage != stageActivity;
+	}
+
+	private static void releaseOwnResources(StageActivity stageActivity) {
+		if (stageActivity.brickDialogManager != null) {
+			stageActivity.brickDialogManager.dismissAllDialogs();
+		}
+		stageActivity.vibrationManager = null;
+		if (stageActivity.cameraManager != null) {
+			stageActivity.cameraManager.destroy();
+			stageActivity.cameraManager = null;
+		}
 	}
 
 	static void resetProjectDrawingState(Project project) {
