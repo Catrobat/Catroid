@@ -237,7 +237,7 @@ class DeleteProjectTest {
         )
         Espresso.onView(ViewMatchers.withText(R.string.delete)).perform(ViewActions.click())
 
-        RecyclerViewInteractionWrapper.onRecyclerView().atPosition(1).performCheckItemClick()
+        Espresso.onView(ViewMatchers.withText(projectToDelete)).perform(ViewActions.click())
 
         Espresso.onView(ViewMatchers.withId(R.id.confirm)).perform(ViewActions.click())
         Espresso.onView(

@@ -53,9 +53,6 @@ import org.catrobat.catroid.databinding.FragmentProjectOptionsBinding
 import org.catrobat.catroid.io.StorageOperations
 import org.catrobat.catroid.io.XstreamSerializer
 import org.catrobat.catroid.io.asynctask.ProjectExporter
-import org.catrobat.catroid.io.asynctask.ProjectSaver
-import org.catrobat.catroid.io.asynctask.loadProject
-import org.catrobat.catroid.io.asynctask.renameProject
 import org.catrobat.catroid.io.asynctask.saveProjectSerial
 import org.catrobat.catroid.merge.NewProjectNameTextWatcher
 import org.catrobat.catroid.ui.BottomBar.hideBottomBar
@@ -110,7 +107,7 @@ class ProjectOptionsFragment : Fragment() {
             addTextChangedListener(object : NewProjectNameTextWatcher<Nameable>() {
                 override fun afterTextChanged(s: Editable?) {
                     val error = if (s.toString() != project!!.name) {
-                        validateInput(s.toString(), context)
+                        validateInput(s.toString(), this@ProjectOptionsFragment.requireContext())
                     } else {
                         null
                     }

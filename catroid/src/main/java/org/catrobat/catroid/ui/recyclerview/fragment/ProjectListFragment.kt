@@ -39,13 +39,13 @@ import android.view.View
 import androidx.annotation.PluralsRes
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
-import androidx.core.graphics.drawable.toDrawable
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.catrobat.catroid.CatroidApplication
 import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.R
 import org.catrobat.catroid.common.Constants
@@ -79,6 +79,7 @@ import org.catrobat.catroid.utils.ToastUtil
 import org.koin.android.ext.android.inject
 import java.io.File
 import java.io.IOException
+import java.util.UUID
 import java.util.concurrent.locks.ReentrantLock
 
 @SuppressLint("NotifyDataSetChanged")
@@ -99,6 +100,7 @@ class ProjectListFragment(
     // Tracks a pending shortcut pin after returning from MIUI permission settings
     private var pendingShortcutProjectName: String? = null
     private var pendingShortcutIcon: android.graphics.Bitmap? = null
+    private var isRestoringDeletedProject = false
 
     private data class DeletedProjectRestorePlan(
         val backupDirectory: File,
@@ -471,9 +473,12 @@ class ProjectListFragment(
     }
 
     private fun restoreDeletedProject() {
+        if (isRestoringDeletedProject) return
+        isRestoringDeletedProject = true
         setShowProgressBar(true)
+        showUndo(false)
         val usedProjects = items.toMutableList()
-        val restorePlans = deletedProjectUndoDirectory.listFiles()
+        val restorePlans = deletedProjectBackupDirectory.listFiles()
             ?.filter { File(it, Constants.CODE_XML_FILE_NAME).exists() }
             ?.mapNotNull { backupDirectory ->
                 try {
@@ -511,37 +516,40 @@ class ProjectListFragment(
                 }
             }.orEmpty()
         viewLifecycleOwner.lifecycleScope.launch {
-            val restored = withContext(Dispatchers.IO) {
-                restoreDeletedProjectFromUndo(restorePlans)
-            }
-            withContext(mainDispatcher) {
-                if (restored) {
-                    ToastUtil.showSuccess(requireContext(), R.string.restored_project)
-                    showUndo(hasDeletedProjectUndo())
-                    val restoredItems = withContext(Dispatchers.IO) {
-                        val localProjects = mutableListOf<ProjectData>()
-                        lock.lock()
-                        try {
-                            getLocalProjectList(localProjects)
-                            localProjects.sortWith(
-                                Comparator { first, second ->
-                                    second.lastUsed.compareTo(first.lastUsed)
-                                }
-                            )
-                        } finally {
-                            lock.unlock()
-                        }
-                        localProjects
-                    }
-                    items = restoredItems
-                    setAdapterItems(adapter.projectsSorted)
-                    setShowProgressBar(false)
-                    checkForEmptyList()
-                } else {
-                    ToastUtil.showError(requireContext(), R.string.error_load_project)
-                    showUndo(hasDeletedProjectUndo())
-                    setShowProgressBar(false)
+            try {
+                val restored = withContext(Dispatchers.IO) {
+                    restoreDeletedProjectFromUndo(restorePlans)
                 }
+                withContext(mainDispatcher) {
+                    if (restored) {
+                        ToastUtil.showSuccess(requireContext(), R.string.restored_project)
+                        val restoredItems = withContext(Dispatchers.IO) {
+                            val localProjects = mutableListOf<ProjectData>()
+                            lock.lock()
+                            try {
+                                getLocalProjectList(localProjects)
+                                localProjects.sortWith(
+                                    Comparator { first, second ->
+                                        second.lastUsed.compareTo(first.lastUsed)
+                                    }
+                                )
+                            } finally {
+                                lock.unlock()
+                            }
+                            localProjects
+                        }
+                        items = restoredItems
+                        setAdapterItems(adapter.projectsSorted)
+                        setShowProgressBar(false)
+                        checkForEmptyList()
+                    } else {
+                        ToastUtil.showError(requireContext(), R.string.error_load_project)
+                        setShowProgressBar(false)
+                    }
+                    showUndo(hasDeletedProjectUndo())
+                }
+            } finally {
+                isRestoringDeletedProject = false
             }
         }
     }
@@ -550,6 +558,7 @@ class ProjectListFragment(
         var restoredAnyProject = false
         restorePlans.forEach { plan ->
             val backupProjectDir = plan.backupDirectory
+            var stagingDirectory: File? = null
             try {
                 val restoredProjectData = ProjectMetaDataParser(
                     File(backupProjectDir, Constants.CODE_XML_FILE_NAME)
@@ -559,43 +568,69 @@ class ProjectListFragment(
                     FlavoredConstants.DEFAULT_ROOT_DIRECTORY,
                     FileMetaDataExtractor.encodeSpecialCharsForFileSystem(destinationName)
                 )
-                StorageOperations.copyDir(backupProjectDir, destinationDir)
+                if (destinationDir.exists()) {
+                    throw IOException("Restore destination already exists: ${destinationDir.name}")
+                }
+                if (!restoreStagingDirectory.mkdirs() && !restoreStagingDirectory.isDirectory) {
+                    throw IOException("Cannot create restore staging directory.")
+                }
+                val staging = File(restoreStagingDirectory, UUID.randomUUID().toString())
+                stagingDirectory = staging
+                StorageOperations.copyDir(backupProjectDir, staging)
                 if (destinationName != restoredProjectData.name) {
                     XstreamSerializer.renameProject(
-                        File(destinationDir, Constants.CODE_XML_FILE_NAME),
+                        File(staging, Constants.CODE_XML_FILE_NAME),
                         destinationName
                     )
+                }
+                if (!staging.renameTo(destinationDir)) {
+                    throw IOException("Cannot publish restored project: ${destinationDir.name}")
                 }
                 projectManager.restoreDownloadedProjectInformation(
                     destinationName,
                     plan.originalChangedFlag
                 )
-                StorageOperations.deleteDir(backupProjectDir)
-                downloadedProjectFlagFile(backupProjectDir).delete()
                 restoredAnyProject = true
+                try {
+                    StorageOperations.deleteDir(backupProjectDir)
+                    downloadedProjectFlagFile(backupProjectDir).delete()
+                } catch (e: IOException) {
+                    Log.e(TAG, "Cannot remove restored project backup ${backupProjectDir.name}.", e)
+                }
             } catch (e: IOException) {
+                stagingDirectory?.let { staging ->
+                    try {
+                        if (staging.exists()) {
+                            StorageOperations.deleteDir(staging)
+                        }
+                    } catch (cleanupException: IOException) {
+                        Log.e(TAG, "Cannot clear restore staging directory ${staging.name}.", cleanupException)
+                    }
+                }
                 Log.e(TAG, "Cannot restore deleted project from ${backupProjectDir.name}.", e)
             }
-        }
-        if (deletedProjectUndoDirectory.listFiles().isNullOrEmpty()) {
-            deleteDeletedProjectUndoDirectory()
         }
         return restoredAnyProject
     }
 
     private fun moveProjectToUndoOption(projectData: ProjectData): Boolean {
-        if (!deletedProjectUndoDirectory.mkdirs() && !deletedProjectUndoDirectory.isDirectory) {
+        if (!deletedProjectBackupDirectory.mkdirs() && !deletedProjectBackupDirectory.isDirectory) {
             return false
         }
         val backupProjectDir = File(
-            deletedProjectUndoDirectory,
+            deletedProjectBackupDirectory,
             FileMetaDataExtractor.encodeSpecialCharsForFileSystem(projectData.name)
         )
         val downloadedFlagFile = downloadedProjectFlagFile(backupProjectDir)
         return try {
             val originalChangedFlag = projectManager.getDownloadedProjectInformation(projectData.name)
             if (originalChangedFlag != null) {
+                if (!downloadedProjectFlagsDirectory.mkdirs() && !downloadedProjectFlagsDirectory.isDirectory) {
+                    return false
+                }
                 downloadedFlagFile.writeText(originalChangedFlag.toString())
+            } else {
+                downloadedFlagFile.delete()
             }
             if (!projectData.directory.renameTo(backupProjectDir)) {
                 downloadedFlagFile.delete()
@@ -611,9 +646,10 @@ class ProjectListFragment(
     }
 
     private fun downloadedProjectFlagFile(backupProjectDir: File): File =
-        File(deletedProjectUndoDirectory, "${backupProjectDir.name}.downloadedFlag")
+        File(downloadedProjectFlagsDirectory, "${backupProjectDir.name}.flag")
 
     fun clearDeletedProjectUndo() {
+        if (isRestoringDeletedProject) return
         deleteDeletedProjectUndoDirectory()
         showUndo(false)
     }
@@ -629,11 +665,20 @@ class ProjectListFragment(
     }
 
     private fun hasDeletedProjectUndo(): Boolean =
-        deletedProjectUndoDirectory.listFiles()
+        deletedProjectBackupDirectory.listFiles()
             ?.any { File(it, Constants.CODE_XML_FILE_NAME).exists() } == true
 
     private val deletedProjectUndoDirectory: File
-        get() = File(FlavoredConstants.DEFAULT_ROOT_DIRECTORY, PROJECT_DELETION_UNDO_DIRECTORY)
+        get() = File(CatroidApplication.getAppContext().cacheDir, PROJECT_DELETION_UNDO_DIRECTORY)
+
+    private val deletedProjectBackupDirectory: File
+        get() = File(deletedProjectUndoDirectory, PROJECT_BACKUPS_DIRECTORY)
+
+    private val downloadedProjectFlagsDirectory: File
+        get() = File(deletedProjectUndoDirectory, PROJECT_FLAGS_DIRECTORY)
+
+    private val restoreStagingDirectory: File
+        get() = File(deletedProjectUndoDirectory, RESTORE_STAGING_DIRECTORY)
 
     fun checkForEmptyList() {
         if (adapter.items.isEmpty()) {
@@ -840,7 +885,10 @@ class ProjectListFragment(
         val TAG: String = ProjectListFragment::class.java.simpleName
         private const val PERMISSIONS_REQUEST_IMPORT_FROM_EXTERNAL_STORAGE = 801
         private const val REQUEST_IMPORT_PROJECT = 7
-        private const val PROJECT_DELETION_UNDO_DIRECTORY = ".projectDeletionUndo"
+        private const val PROJECT_DELETION_UNDO_DIRECTORY = "projectDeletionUndo"
+        private const val PROJECT_BACKUPS_DIRECTORY = "projects"
+        private const val PROJECT_FLAGS_DIRECTORY = "flags"
+        private const val RESTORE_STAGING_DIRECTORY = "restore-staging"
 
         @JvmStatic
         fun getLocalProjectList(items: MutableList<ProjectData>) {
