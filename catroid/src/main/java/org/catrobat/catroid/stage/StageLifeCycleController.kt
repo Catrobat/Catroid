@@ -44,6 +44,7 @@ import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.content.actions.FaceNameTrainAction
 import org.catrobat.catroid.content.bricks.Brick
 import org.catrobat.catroid.devices.mindstorms.MindstormsException
+import org.catrobat.catroid.devices.raspberrypi.RaspberryPiService
 import org.catrobat.catroid.formulaeditor.SensorHandler
 import org.catrobat.catroid.formulaeditor.UserDataWrapper
 import org.catrobat.catroid.io.SoundManager
@@ -198,6 +199,7 @@ object StageLifeCycleController {
             if (stageActivity.isFinishing) {
                 FaceNameTrainAction.onReplacedStageLeft()
             }
+            disconnectRaspberryPiUnlessCurrentProjectUsesIt()
             return
         }
         val projectManager = ProjectManager.getInstance()
@@ -258,6 +260,18 @@ object StageLifeCycleController {
     private fun isReplacedByNewerStage(stageActivity: StageActivity): Boolean {
         val activeStage = StageActivity.activeStageActivity?.get()
         return activeStage != null && activeStage !== stageActivity
+    }
+
+    /**
+     * All stages share one Raspberry Pi connection. A stage that a brick finishes keeps it open
+     * until it is destroyed. A newer stage whose project uses the Raspberry Pi connects it for
+     * itself, so the connection is closed only when the current project does not use it.
+     */
+    private fun disconnectRaspberryPiUnlessCurrentProjectUsesIt() {
+        val project = ProjectManager.getInstance()?.currentProject
+        if (project?.requiredResources?.contains(Brick.SOCKET_RASPI) != true) {
+            RaspberryPiService.getInstance().disconnect()
+        }
     }
 
     private fun releaseOwnResources(stageActivity: StageActivity) {
