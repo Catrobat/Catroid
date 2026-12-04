@@ -71,6 +71,7 @@ class BrickSearchFragment : ListFragment() {
     private var adapter: PrototypeBrickAdapter? = null
     @Volatile private var emptyQuery: Boolean = true
     @Volatile private var previousQuery: String = ""
+    private var searchDelayTimer: CountDownTimer? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         val view = inflater.inflate(R.layout.fragment_brick_search, container, false)
@@ -105,6 +106,11 @@ class BrickSearchFragment : ListFragment() {
         EdgeToEdge.applyBottomPadding(
             requireActivity().findViewById(R.id.fragment_brick_search)
         )
+    }
+
+    override fun onDestroyView() {
+        searchDelayTimer?.cancel()
+        super.onDestroyView()
     }
 
     override fun onDestroy() {
@@ -146,14 +152,14 @@ class BrickSearchFragment : ListFragment() {
 
         searchView = searchItem
         if (searchView != null) {
-                var countDownTimer: CountDownTimer
                 adapter = PrototypeBrickAdapter(searchResults)
                 listAdapter = adapter
                 queryTextListener = object : SearchView.OnQueryTextListener {
                     override fun onQueryTextChange(query: String): Boolean {
                         previousQuery = query
                         recentlyUsedTitle?.setVisibleOrGone(query.isEmpty())
-                        countDownTimer = object : CountDownTimer(
+                        searchDelayTimer?.cancel()
+                        val countDownTimer = object : CountDownTimer(
                             PROGESSIVE_INPUT_DELAY,
                             PROGESSIVE_INPUT_COUNTDOWN_INTERVALL
                         ) {
@@ -167,6 +173,7 @@ class BrickSearchFragment : ListFragment() {
                                 }
                             }
                         }
+                        searchDelayTimer = countDownTimer
                         emptyQuery = query.isEmpty()
                         if (query.isEmpty()) {
                             searchResults.clear()
@@ -252,6 +259,7 @@ class BrickSearchFragment : ListFragment() {
     }
 
     private fun searchBrick(query: String) {
+        val context = context ?: return
         availableBricks.forEach { brick ->
             val regexQuery = (".*" + query.lowercase(Locale.ROOT)
                 .replace("\\s".toRegex(), ".*") + ".*").toRegex()
