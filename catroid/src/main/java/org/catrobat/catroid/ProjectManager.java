@@ -679,6 +679,20 @@ public final class ProjectManager {
 
 	public void deleteDownloadedProjectInformation(String projectName) {
 		downloadedProjects.remove(projectName);
+		saveDownloadedProjects();
+	}
+
+	public Boolean getDownloadedProjectInformation(String projectName) {
+		return downloadedProjects.get(projectName);
+	}
+
+	public void restoreDownloadedProjectInformation(String projectName, Boolean changed) {
+		if (changed == null) {
+			downloadedProjects.remove(projectName);
+		} else {
+			downloadedProjects.put(projectName, changed);
+		}
+		saveDownloadedProjects();
 	}
 
 	public void changedProject(String projectName) {
