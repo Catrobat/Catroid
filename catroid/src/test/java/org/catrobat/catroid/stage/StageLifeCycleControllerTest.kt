@@ -33,6 +33,8 @@ import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.Scene
 import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.content.actions.FaceNameTrainAction
+import org.catrobat.catroid.content.bricks.Brick
+import org.catrobat.catroid.devices.raspberrypi.RaspberryPiService
 import org.catrobat.catroid.embroidery.RunningStitchType
 import org.catrobat.catroid.ui.runtimepermissions.RequiresPermissionTask
 import org.junit.After
@@ -180,6 +182,65 @@ class StageLifeCycleControllerTest {
             rpMock.close()
             srhMock.close()
             spMock.close()
+        }
+    }
+
+    @Test
+    fun testStageDestroyAfterNewerStageStartedClosesTheRaspberryPiConnectionTheNewerStageDoesNotUse() {
+        val leftStage = mock(StageActivity::class.java)
+        org.mockito.Mockito.`when`(leftStage.isFinishing).thenReturn(true)
+        val newerStage = mock(StageActivity::class.java)
+        StageActivity.activeStageActivity = WeakReference(newerStage)
+        val raspberryPiService = mock(RaspberryPiService::class.java)
+
+        // A stage finished by a brick does not disconnect when it is left, only when it is destroyed.
+        destroyWithNewerStageProject(leftStage, Brick.ResourcesSet(), raspberryPiService)
+
+        assertSame(newerStage, StageActivity.activeStageActivity?.get())
+        verify(raspberryPiService).disconnect()
+    }
+
+    @Test
+    fun testStageDestroyAfterNewerStageStartedKeepsTheRaspberryPiConnectionOfTheNewerStage() {
+        val leftStage = mock(StageActivity::class.java)
+        org.mockito.Mockito.`when`(leftStage.isFinishing).thenReturn(true)
+        val newerStage = mock(StageActivity::class.java)
+        StageActivity.activeStageActivity = WeakReference(newerStage)
+        val raspberryPiService = mock(RaspberryPiService::class.java)
+        val newerStageResources = Brick.ResourcesSet().apply { add(Brick.SOCKET_RASPI) }
+
+        destroyWithNewerStageProject(leftStage, newerStageResources, raspberryPiService)
+
+        assertSame(newerStage, StageActivity.activeStageActivity?.get())
+        verify(raspberryPiService, never()).disconnect()
+    }
+
+    /** Destroys [stage] while the current project, the one of the newer stage, needs [requiredResources]. */
+    private fun destroyWithNewerStageProject(
+        stage: StageActivity,
+        requiredResources: Brick.ResourcesSet,
+        raspberryPiService: RaspberryPiService
+    ) {
+        val mockProjectManager = mock(ProjectManager::class.java)
+        val mockProject = mock(Project::class.java)
+        org.mockito.Mockito.`when`(mockProjectManager.currentProject).thenReturn(mockProject)
+        org.mockito.Mockito.`when`(mockProject.requiredResources).thenReturn(requiredResources)
+
+        val pmMock = mockStatic(ProjectManager::class.java)
+        val rpiMock = mockStatic(RaspberryPiService::class.java)
+
+        try {
+            pmMock.`when`<Any> {
+                ProjectManager.getInstance()
+            }.thenReturn(mockProjectManager)
+            rpiMock.`when`<Any> {
+                RaspberryPiService.getInstance()
+            }.thenReturn(raspberryPiService)
+
+            StageLifeCycleController.stageDestroy(stage)
+        } finally {
+            pmMock.close()
+            rpiMock.close()
         }
     }
 
