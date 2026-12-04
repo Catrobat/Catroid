@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -70,6 +70,13 @@ public final class RaspberryPiService {
 	}
 
 	public boolean connect(String host, int port) {
+		// The connection of an earlier stage is still open if Android destroyed that stage only after a newer
+		// stage had started. The pin interrupts belong to the project that connects now, so they stay.
+		if (connection != null) {
+			closeInBackground(connection);
+			connection = null;
+		}
+
 		AsyncRPiTaskRunner rpi;
 		try {
 			rpi = new AsyncRPiTaskRunner();
@@ -94,6 +101,17 @@ public final class RaspberryPiService {
 			}
 		}
 		pinInterrupts.clear();
+	}
+
+	// Closing sends a command to the Raspberry Pi, which Android does not allow on the main thread.
+	private static void closeInBackground(RPiSocketConnection openConnection) {
+		new Thread(() -> {
+			try {
+				openConnection.disconnect();
+			} catch (IOException e) {
+				Log.e(TAG, "Exception while closing an earlier connection: " + e);
+			}
+		}, "RaspberryPiDisconnect").start();
 	}
 
 	public ArrayList<Integer> getGpioList(String revision) {
