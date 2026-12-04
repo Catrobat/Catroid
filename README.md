@@ -45,7 +45,7 @@ the behavior of the Catrobat language on every platform at once. Hence:
 ## AI code reviews ##
 
 [CodeRabbit](https://www.coderabbit.ai/) automatically reviews non-draft pull requests into *develop*.
-For a draft, the automatic review starts when the pull request is marked ready for review.
+After marking a draft ready, you can request a review by posting `@coderabbitai review` on its own line.
 It adds a summary to the description, a walkthrough comment and comments on single lines. Its
 settings and the Catroid rules it checks are in `.coderabbit.yaml`. Its comments are suggestions:
 fix what is right, and reply to explain what you do not change. Merging stays with the maintainers.
