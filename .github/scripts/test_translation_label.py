@@ -1,0 +1,297 @@
+"""Tests for translation_label.py. Run them with:
+
+    python3 -m unittest discover --start-directory .github/scripts
+"""
+
+import io
+import os
+import tempfile
+import unittest
+from contextlib import redirect_stdout
+from unittest import mock
+
+import translation_label
+from translation_label import (
+    DEFAULT_STRINGS,
+    LABEL,
+    Result,
+    changed_strings,
+    missing_translations,
+    parse_strings,
+    report,
+    update_label,
+)
+
+GERMAN = "catroid/src/main/res/values-de/strings.xml"
+FRENCH = "catroid/src/main/res/values-fr/strings.xml"
+
+
+def resources(*entries: str) -> bytes:
+    return (
+        '<?xml version="1.0" encoding="utf-8" standalone="no"?>\n'
+        '<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">\n'
+        + "\n".join(entries)
+        + "\n</resources>\n"
+    ).encode()
+
+
+def string(name: str, text: str) -> str:
+    return f'<string name="{name}">{text}</string>'
+
+
+class FakeGitHub:
+    """Serves files from a dictionary and records the calls that read files or change labels."""
+
+    def __init__(self, files, changed, locales=(GERMAN, FRENCH), labels=()):
+        self.files = files
+        self.changed = set(changed)
+        self.locales = list(locales)
+        self.labels = list(labels)
+        self.calls = []
+
+    def pull_request(self, number):
+        return {"head": {"sha": "head"}, "base": {"ref": "develop"}, "labels": [{"name": name} for name in self.labels]}
+
+    def changed_files(self, number):
+        return self.changed
+
+    def merge_base(self, base_ref, head_sha):
+        return "base"
+
+    def file(self, path, ref):
+        self.calls.append(("file", path, ref))
+        return self.files.get((path, ref))
+
+    def locale_files(self, ref):
+        return self.locales
+
+    def ensure_label(self):
+        self.calls.append(("ensure_label",))
+
+    def add_label(self, number):
+        self.calls.append(("add_label", number))
+
+    def remove_label(self, number):
+        self.calls.append(("remove_label", number))
+
+    def label_calls(self):
+        return [call for call in self.calls if call[0] != "file"]
+
+
+class ParseStringsTest(unittest.TestCase):
+    def test_reads_strings_plurals_and_string_arrays(self):
+        strings = parse_strings(resources(
+            string("greeting", "Hello"),
+            '<plurals name="bricks"><item quantity="one">%d brick</item><item quantity="other">%d bricks</item></plurals>',
+            '<string-array name="sizes"><item>small</item><item>large</item></string-array>',
+        ))
+
+        self.assertEqual(["bricks", "greeting", "sizes"], sorted(strings))
+        self.assertEqual("Hello", strings["greeting"])
+
+    def test_skips_untranslatable_strings_and_comments(self):
+        strings = parse_strings(resources(
+            "<!-- <string name=\"commented\">Old</string> -->",
+            '<string name="app_name" translatable="false">Pocket Code</string>',
+            string("greeting", "Hello"),
+        ))
+
+        self.assertEqual({"greeting": "Hello"}, strings)
+
+    def test_ignores_reformatting_but_not_markup(self):
+        compact = parse_strings(resources(string("count", 'Count: <xliff:g id="n">%1$d</xliff:g>')))
+        wrapped = parse_strings(resources(string("count", 'Count:\n        <xliff:g id="n">%1$d</xliff:g>\n    ')))
+        plain = parse_strings(resources(string("count", "Count: %1$d")))
+
+        self.assertEqual(compact, wrapped)
+        self.assertNotEqual(compact, plain)
+
+    def test_reads_nothing_from_a_missing_file(self):
+        self.assertEqual({}, parse_strings(None))
+        self.assertEqual({}, parse_strings(b""))
+
+    def test_rejects_entity_declarations(self):
+        xml = b'<?xml version="1.0"?><!DOCTYPE resources [<!ENTITY a "aaaa">]><resources/>'
+
+        with self.assertRaises(ValueError):
+            parse_strings(xml)
+
+
+class ChangedStringsTest(unittest.TestCase):
+    def test_finds_added_and_changed_strings(self):
+        base = resources(string("kept", "Kept"), string("edited", "Old"), string("removed", "Gone"))
+        head = resources(string("kept", "Kept"), string("edited", "New"), string("added", "Added"))
+
+        self.assertEqual(({"added"}, {"edited"}), changed_strings(base, head))
+
+    def test_treats_reformatting_as_unchanged(self):
+        base = resources(string("kept", "Two words"))
+        head = resources(string("kept", "\n        Two\n        words\n    "))
+
+        self.assertEqual((set(), set()), changed_strings(base, head))
+
+
+class MissingTranslationsTest(unittest.TestCase):
+    def test_lists_new_strings_the_language_lacks(self):
+        head = resources(string("added", "Hinzugefügt"))
+
+        self.assertEqual(["other"], missing_translations({"added", "other"}, set(), None, head))
+
+    def test_accepts_updated_translations_of_changed_strings(self):
+        base = resources(string("edited", "Alt"))
+        head = resources(string("edited", "Neu"))
+
+        self.assertEqual([], missing_translations(set(), {"edited"}, base, head))
+
+    def test_lists_changed_strings_with_an_old_or_missing_translation(self):
+        base = resources(string("kept_old", "Alt"), string("dropped", "Weg"))
+        head = resources(string("kept_old", "Alt"))
+
+        self.assertEqual(["dropped", "kept_old"], missing_translations(set(), {"kept_old", "dropped"}, base, head))
+
+
+class UpdateLabelTest(unittest.TestCase):
+    def test_reads_no_strings_when_values_strings_xml_is_unchanged(self):
+        github = FakeGitHub({}, changed={"README.md"})
+
+        result = update_label(github, 7)
+
+        self.assertEqual(Result([], {}, "unchanged"), result)
+        self.assertEqual([], github.calls)
+
+    def test_removes_the_label_once_no_string_needs_translation(self):
+        github = FakeGitHub({}, changed={"README.md"}, labels=[LABEL])
+
+        result = update_label(github, 7)
+
+        self.assertEqual("removed", result.action)
+        self.assertEqual([("remove_label", 7)], github.label_calls())
+
+    def test_adds_the_label_when_a_language_lacks_a_new_string(self):
+        github = FakeGitHub({
+            (DEFAULT_STRINGS, "base"): resources(string("kept", "Kept")),
+            (DEFAULT_STRINGS, "head"): resources(string("kept", "Kept"), string("added", "Added")),
+            (GERMAN, "head"): resources(string("kept", "Behalten"), string("added", "Hinzugefügt")),
+        }, changed={DEFAULT_STRINGS, GERMAN})
+
+        result = update_label(github, 7)
+
+        self.assertEqual(Result(["added"], {FRENCH: ["added"]}, "added"), result)
+        self.assertEqual([("ensure_label",), ("add_label", 7)], github.label_calls())
+
+    def test_reads_neither_untouched_nor_merge_base_language_files_for_new_strings(self):
+        github = FakeGitHub({
+            (DEFAULT_STRINGS, "head"): resources(string("added", "Added")),
+            (GERMAN, "head"): resources(string("added", "Hinzugefügt")),
+        }, changed={DEFAULT_STRINGS, GERMAN})
+
+        update_label(github, 7)
+
+        self.assertEqual(
+            [("file", DEFAULT_STRINGS, "base"), ("file", DEFAULT_STRINGS, "head"), ("file", GERMAN, "head")],
+            [call for call in github.calls if call[0] == "file"],
+        )
+
+    def test_compares_language_files_with_the_merge_base_for_changed_strings(self):
+        github = FakeGitHub({
+            (DEFAULT_STRINGS, "base"): resources(string("edited", "Old")),
+            (DEFAULT_STRINGS, "head"): resources(string("edited", "New")),
+            (GERMAN, "base"): resources(string("edited", "Alt")),
+            (GERMAN, "head"): resources(string("edited", "Neu")),
+            (FRENCH, "base"): resources(string("edited", "Ancien")),
+            (FRENCH, "head"): resources(string("edited", "Ancien")),
+        }, changed={DEFAULT_STRINGS, GERMAN, FRENCH})
+
+        result = update_label(github, 7)
+
+        self.assertEqual({FRENCH: ["edited"]}, result.missing)
+
+    def test_needs_no_label_when_every_language_is_translated(self):
+        github = FakeGitHub({
+            (DEFAULT_STRINGS, "head"): resources(string("added", "Added")),
+            (GERMAN, "head"): resources(string("added", "Hinzugefügt")),
+            (FRENCH, "head"): resources(string("added", "Ajouté")),
+        }, changed={DEFAULT_STRINGS, GERMAN, FRENCH})
+
+        result = update_label(github, 7)
+
+        self.assertEqual(Result(["added"], {}, "unchanged"), result)
+        self.assertEqual([], github.label_calls())
+
+    def test_keeps_the_label_while_translations_are_missing(self):
+        github = FakeGitHub({
+            (DEFAULT_STRINGS, "head"): resources(string("added", "Added")),
+        }, changed={DEFAULT_STRINGS}, labels=[LABEL])
+
+        result = update_label(github, 7)
+
+        self.assertEqual("unchanged", result.action)
+        self.assertEqual([], github.label_calls())
+
+    def test_dry_run_changes_no_label(self):
+        github = FakeGitHub({
+            (DEFAULT_STRINGS, "head"): resources(string("added", "Added")),
+        }, changed={DEFAULT_STRINGS})
+
+        result = update_label(github, 7, dry_run=True)
+
+        self.assertEqual("added", result.action)
+        self.assertEqual([], github.label_calls())
+
+
+class ReportTest(unittest.TestCase):
+    def test_lists_the_languages_that_need_translations(self):
+        text = report(Result(["added", "edited"], {FRENCH: ["added"], GERMAN: ["added", "edited"]}, "added"), False)
+
+        self.assertEqual(
+            "New or changed strings (2): added, edited\n"
+            "Languages that still need translations (2):\n"
+            "- de: added, edited\n"
+            "- fr: added\n"
+            'Label "Needs Translation": added',
+            text,
+        )
+
+    def test_says_when_nothing_needs_translation(self):
+        self.assertEqual(
+            "No new or changed translatable strings in values/strings.xml.\n"
+            'Label "Needs Translation": unchanged (dry run)',
+            report(Result([], {}, "unchanged"), True),
+        )
+
+    def test_says_when_every_language_is_translated(self):
+        self.assertIn("Every language has translations for them.", report(Result(["added"], {}, "unchanged"), False))
+
+
+class MainTest(unittest.TestCase):
+    def test_reads_the_pull_request_from_the_environment_and_writes_the_summary(self):
+        github = FakeGitHub({}, changed={"README.md"})
+        with tempfile.TemporaryDirectory() as directory:
+            summary = os.path.join(directory, "summary.md")
+            environment = {
+                "GITHUB_REPOSITORY": "Catrobat/Catroid",
+                "PR_NUMBER": "7",
+                "GITHUB_TOKEN": "token",
+                "GITHUB_STEP_SUMMARY": summary,
+            }
+            with mock.patch.dict(os.environ, environment), \
+                    mock.patch.object(translation_label, "GitHub", return_value=github) as create, \
+                    redirect_stdout(io.StringIO()) as output:
+                exit_code = translation_label.main([])
+
+            with open(summary, encoding="utf-8") as file:
+                written = file.read()
+
+        self.assertEqual(0, exit_code)
+        create.assert_called_once_with("Catrobat/Catroid", "token")
+        self.assertIn("No new or changed translatable strings", output.getvalue())
+        self.assertIn("No new or changed translatable strings", written)
+
+    def test_needs_a_token(self):
+        with mock.patch.dict(os.environ, {"GITHUB_TOKEN": ""}), redirect_stdout(io.StringIO()), \
+                mock.patch("sys.stderr", io.StringIO()), self.assertRaises(SystemExit):
+            translation_label.main(["--repo", "Catrobat/Catroid", "--pr", "7"])
+
+
+if __name__ == "__main__":
+    unittest.main()
