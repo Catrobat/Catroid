@@ -283,6 +283,9 @@ public final class CastManager {
 		stageViewDisplayedOnCast = stageView;
 		remoteLayout.setBackgroundColor(ContextCompat.getColor(initializingActivity, android.R.color.white));
 		remoteLayout.removeAllViews();
+		// The pause screen of an older stage is removed too, so the next pause adds a new one.
+		pausedView = null;
+		pausedScreenShowing = false;
 		remoteLayout.addView(stageViewDisplayedOnCast);
 		Project project = ProjectManager.getInstance().getCurrentProject();
 		stageView.surfaceChanged(stageView.getHolder(), 0, project.getXmlHeader().getVirtualScreenWidth(),
