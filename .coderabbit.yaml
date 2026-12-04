@@ -54,7 +54,8 @@ reviews:
     - path: "catroid/src/main/res/values/strings.xml"
       instructions: |
         Keep the file UTF-8 with its Unicode characters (ellipsis, curly apostrophes, degree sign, ...); flag mojibake.
-        New strings must be translated into all locales in the same PR. Apostrophes must be escaped as \'.
+        For PRs created with AI, require translations of new translatable strings in every locale in the same PR.
+        Apostrophes must be escaped as \'.
     - path: ".github/**"
       instructions: |
         Workflows: skip jobs with job-level `if:` conditions rather than workflow-level `paths:` filters, so required checks
@@ -65,14 +66,16 @@ reviews:
       mode: warning
       requirements: "Starts with the Jira ticket key, for example 'CATROID-1234 Add ...'."
     description:
-      mode: warning
+      # CodeRabbit skips this check when it generates the PR summary.
+      mode: "off"
     custom_checks:
       - name: "Catrobat Language Tests"
         mode: warning
         instructions: |
-          If the PR changes behavior of the Catrobat language (bricks, scripts, sensors, functions, actions, stage), it must
-          add or update CLTs under catroid/src/androidTest/assets/catrobatTests/. If it adds a brick, script, sensor or
-          function, it must also raise CURRENT_CATROBAT_LANGUAGE_VERSION. Pass if the PR does not change language behavior.
+          Require new or updated CLTs under catroid/src/androidTest/assets/catrobatTests/ for new or changed language behavior.
+          Whenever the Catrobat language changes, require an increase to CURRENT_CATROBAT_LANGUAGE_VERSION in Constants.java
+          in the same PR. This includes changes to existing constructs, such as adding a serialized input to an existing brick.
+          Pass when all applicable requirements are met or the PR does not affect the language.
       - name: "No silent test removal"
         mode: warning
         instructions: |
@@ -80,9 +83,9 @@ reviews:
           archives, unless the PR description explains for each removed test which other test covers the same behavior.
 
   tools:
+    # Catroid's "Code Analysis (detekt)" CI job loads the formatting plugin required by its ruleset.
     detekt:
-      enabled: true
-      config_file: "catroid/config/detekt.yml"
+      enabled: false
     # Off: catroid/config/pmd.xml uses rulesets that only Gradle's PMD 6 loads (CodeRabbit runs PMD 7);
     # the "Code Analysis (pmd)" CI job already applies Catroid's PMD rules.
     pmd:

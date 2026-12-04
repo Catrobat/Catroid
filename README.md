@@ -44,10 +44,13 @@ the behavior of the Catrobat language on every platform at once. Hence:
 
 ## AI code reviews ##
 
-[CodeRabbit](https://www.coderabbit.ai/) reviews every pull request into *develop* automatically.
+[CodeRabbit](https://www.coderabbit.ai/) automatically reviews non-draft pull requests into *develop*.
+For a draft, the automatic review starts when the pull request is marked ready for review.
 It adds a summary to the description, a walkthrough comment and comments on single lines. Its
 settings and the Catroid rules it checks are in `.coderabbit.yaml`. Its comments are suggestions:
 fix what is right, and reply to explain what you do not change. Merging stays with the maintainers.
+
+The `Code Analysis (detekt)` CI job checks Kotlin code with Catroid's detekt rules and formatting plugin.
 
 To talk to CodeRabbit, post one of these commands as plain text, in a comment of its own:
 
