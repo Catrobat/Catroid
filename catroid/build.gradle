@@ -24,6 +24,8 @@
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
+import javax.inject.Inject
+
 buildscript {
     repositories {
         google()
@@ -67,7 +69,6 @@ apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
 
 apply from: 'gradle/code_quality_tasks.gradle'
-apply from: 'gradle/release_crowdin_tasks.gradle'
 apply from: 'gradle/standalone_apk_tasks.gradle'
 apply from: 'gradle/setup_jacoco.gradle'
 apply from: 'gradle/emulator.gradle'
@@ -75,7 +76,10 @@ apply from: 'gradle/emulator.gradle'
 if (rootProject.hasProperty('independent')) {
     println "Independent build"
     def today = new Date()
-    appId += '.independent_' + today.format('YYYYMMdd_HHmm')
+    def independentPackageSuffix = rootProject.hasProperty('independentPackageSuffix')
+            ? rootProject.property('independentPackageSuffix')
+            : today.format('YYYYMMdd_HHmm')
+    appId += '.independent_' + independentPackageSuffix
     appName = rootProject.property('independent') ?: 'Code ' + today.format('MMdd HH:mm')
     manifestAppName = appName
 }
@@ -99,8 +103,46 @@ ext.copyGoogleServicesFile = { flavorName, flavorId ->
     }
 }
 
-def defaultVersionCode = 99
-def defaultVersionName = "1.3.2"
+def defaultVersionCode = 102
+def defaultVersionName = "1.4.1"
+
+// Face-recognition fixtures for the instrumented tests. The archive stays in
+// src/androidTest/assets; its contents are unpacked into a build directory that
+// AGP registers as a generated androidTest asset source. Nothing is written into
+// src/, so no other task reads this task's output without a declared dependency.
+abstract class UnpackFaceTestAssets extends DefaultTask {
+    @InputFile
+    @PathSensitive(PathSensitivity.NONE)
+    abstract RegularFileProperty getArchive()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @Inject
+    abstract FileSystemOperations getFileSystem()
+
+    @Inject
+    abstract ArchiveOperations getArchives()
+
+    @TaskAction
+    void unpack() {
+        File zip = archive.get().asFile
+        if (!zip.isFile()) {
+            throw new GradleException("Required face test archive is missing: $zip")
+        }
+        File target = outputDir.get().dir('faces').asFile
+        fileSystem.sync {
+            from(archives.zipTree(zip))
+            into(target)
+        }
+    }
+}
+
+def unpackFaceTestAssets = tasks.register('unpackFaceTestAssets', UnpackFaceTestAssets) {
+    group = 'verification'
+    description = 'Unpacks face-recognition fixtures for instrumented tests.'
+    archive.set(layout.projectDirectory.file('src/androidTest/assets/faces.zip'))
+}
 
 android {
     compileSdkVersion 35
@@ -124,7 +166,7 @@ android {
         manifestPlaceholders += [appName: manifestAppName,
                                  appIcon: manifestAppIcon,
                                  intentFilterScheme: "https",
-                                 intentFilterHost: "share.catrob.at",
+                                 intentFilterHost: "share.catrobat.org",
                                  intentFilterPathPattern: "/.*/project/.*"]
 
         buildConfigField "String", "GIT_COMMIT_INFO", "\"${getGitCommitInfo()}\""
@@ -154,6 +196,7 @@ android {
         buildConfigField "boolean", "FEATURE_NFC_ENABLED", "true"
         buildConfigField "boolean", "FEATURE_POCKETMUSIC_ENABLED", "true"
         buildConfigField "boolean", "FEATURE_RASPI_ENABLED", "true"
+        buildConfigField "boolean", "FEATURE_MQTT_ENABLED", "true"
         buildConfigField "boolean", "FEATURE_SCRATCH_CONVERTER_ENABLED", "true"
         buildConfigField "boolean", "FEATURE_USER_REPORTERS_ENABLED", "true"
         buildConfigField "boolean", "FEATURE_MULTIPLAYER_VARIABLES_ENABLED", "true"
@@ -350,6 +393,10 @@ dependencies {
     } else {
         implementation fileTree(dir: 'src/main/libs', include: ['*.aar'])
     }
+    // LiteRT is TensorFlow Lite under its new name (same org.tensorflow.lite API).
+    // 1.4.0 ships 16 KB aligned native libraries, which Android 15+ devices and
+    // Google Play need; tensorflow-lite 2.12.0 was aligned to 4 KB.
+    implementation 'com.google.ai.edge.litert:litert:1.4.0'
     implementation 'com.nostra13.universalimageloader:universal-image-loader:1.9.5'
     implementation ('com.esotericsoftware:kryo:5.1.1')
     implementation 'id.zelory:compressor:2.1.1'
@@ -362,6 +409,7 @@ dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
     implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutines_version"
     androidTestImplementation project(path: ':catroid')
+    testImplementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:$coroutines_version"
     androidTestImplementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:$coroutines_version"
     androidTestImplementation('androidx.arch.core:core-testing:2.2.0') {
         exclude group: 'org.mockito', module: 'mockito-core'
@@ -400,6 +448,7 @@ dependencies {
     // Lifecycle
     implementation "androidx.lifecycle:lifecycle-extensions:$lifecycle_version"
     implementation "androidx.lifecycle:lifecycle-livedata-ktx:$lifecycle_version"
+    implementation "androidx.lifecycle:lifecycle-runtime-ktx:$lifecycle_version"
 
     // Room
     implementation("androidx.room:room-runtime:$room_version")
@@ -419,6 +468,9 @@ dependencies {
 
     implementation 'com.google.guava:guava:28.2-android'
     implementation 'com.google.code.gson:gson:2.8.7'
+
+    // MQTT
+    implementation 'org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5'
 
     implementation 'com.koushikdutta.async:androidasync:2.2.1'
     implementation 'com.squareup.picasso:picasso:2.71828'
@@ -482,6 +534,7 @@ dependencies {
     testImplementation "io.mockk:mockk:${mockkVersion}"
 
     testImplementation 'org.hamcrest:hamcrest-library:1.3'
+    testImplementation 'androidx.test:core:1.5.0'
 
     testImplementation 'org.robolectric:robolectric:4.16.1'
 
@@ -510,6 +563,7 @@ dependencies {
 
     // Room Test helpers
     testImplementation("androidx.room:room-testing:$room_version")
+    androidTestImplementation("androidx.room:room-testing:$room_version")
 }
 
 static def getGitCommitInfo() {
@@ -550,6 +604,15 @@ tasks.register('copyAndroidNatives') {
 tasks.configureEach { packageTask ->
     if (packageTask.name.contains("package")) {
         packageTask.dependsOn 'copyAndroidNatives'
+    }
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        // Registers the unpacked fixtures as androidTest assets (served as
+        // assets/faces/...) and wires the task dependency for every consumer.
+        variant.androidTest?.sources?.assets?.addGeneratedSourceDirectory(
+                unpackFaceTestAssets, { UnpackFaceTestAssets task -> task.outputDir })
     }
 }
 

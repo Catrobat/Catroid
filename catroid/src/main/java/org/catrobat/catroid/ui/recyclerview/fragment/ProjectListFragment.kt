@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -38,6 +38,7 @@ import android.view.MenuItem
 import android.view.View
 import androidx.annotation.PluralsRes
 import androidx.annotation.RequiresApi
+import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -56,11 +57,11 @@ import org.catrobat.catroid.io.XstreamSerializer
 import org.catrobat.catroid.io.asynctask.ProjectCopier
 import org.catrobat.catroid.io.asynctask.ProjectLoader
 import org.catrobat.catroid.io.asynctask.ProjectLoader.ProjectLoadListener
-import org.catrobat.catroid.io.asynctask.ProjectRenamer
 import org.catrobat.catroid.io.asynctask.ProjectUnZipperAndImporter
 import org.catrobat.catroid.ui.BottomBar
 import org.catrobat.catroid.ui.ProjectActivity
 import org.catrobat.catroid.ui.ProjectListActivity
+import org.catrobat.catroid.ui.ProjectRenameHelper
 import org.catrobat.catroid.ui.UiUtils
 import org.catrobat.catroid.ui.filepicker.FilePickerActivity
 import org.catrobat.catroid.ui.fragment.ProjectOptionsFragment
@@ -69,6 +70,8 @@ import org.catrobat.catroid.ui.recyclerview.adapter.RVAdapter
 import org.catrobat.catroid.ui.recyclerview.adapter.multiselection.MultiSelectionManager
 import org.catrobat.catroid.ui.recyclerview.viewholder.CheckableViewHolder
 import org.catrobat.catroid.ui.runtimepermissions.RequiresPermissionTask
+import org.catrobat.catroid.ui.shortcut.ShortcutDialogHelper
+import org.catrobat.catroid.ui.shortcut.ShortcutHelper
 import org.catrobat.catroid.utils.ToastUtil
 import org.koin.android.ext.android.inject
 import java.io.File
@@ -89,6 +92,10 @@ class ProjectListFragment(
     private val projectManager: ProjectManager by inject()
 
     private val lock = ReentrantLock()
+
+    // Tracks a pending shortcut pin after returning from MIUI permission settings
+    private var pendingShortcutProjectName: String? = null
+    private var pendingShortcutIcon: android.graphics.Bitmap? = null
 
     override fun onActivityCreated(savedInstance: Bundle?) {
         super.onActivityCreated(savedInstance)
@@ -119,7 +126,7 @@ class ProjectListFragment(
             )
         }
 
-        getLocalProjectListAsync(object: LoadProjectsListener {
+        getLocalProjectListAsync(object : LoadProjectsListener {
             override fun onProjectsLoaded() {
                 setAdapterItems(adapter.projectsSorted)
                 filesForUnzipAndImportTask?.clear()
@@ -138,14 +145,15 @@ class ProjectListFragment(
                 filesForUnzipAndImportTask?.clear()
             }
 
-            getLocalProjectListAsync(object: LoadProjectsListener {
+            getLocalProjectListAsync(object : LoadProjectsListener {
                 override fun onProjectsLoaded() {
                     setAdapterItems(adapter.projectsSorted)
                     setShowProgressBar(false)
                 }
             })
         } else {
-            ToastUtil.showError(requireContext(), R.string.error_rename_incompatible_project)
+            setShowProgressBar(false)
+            ToastUtil.showError(requireContext(), R.string.error_rename_project)
         }
     }
 
@@ -159,7 +167,7 @@ class ProjectListFragment(
             checkForEmptyList()
         }
 
-        getLocalProjectListAsync(object: LoadProjectsListener {
+        getLocalProjectListAsync(object : LoadProjectsListener {
             override fun onProjectsLoaded() {
                 if (adapter != null) {
                     setAdapterItems(adapter.projectsSorted)
@@ -169,14 +177,29 @@ class ProjectListFragment(
             }
         })
 
+        // After returning from MIUI settings, re-open the dialog to check permission status
+        val projectName = pendingShortcutProjectName
+        if (projectName != null) {
+            val icon = pendingShortcutIcon
+            pendingShortcutProjectName = null
+            pendingShortcutIcon = null
+            coroutineScope.launch {
+                val isGranted = context?.let { ShortcutHelper.verifyShortcutPermission(it) } ?: true
+                withContext(mainDispatcher) {
+                    showPinShortcutDialog(projectName, icon, isGranted)
+                }
+            }
+        }
+
         BottomBar.showBottomBar(requireActivity())
         super.onResume()
     }
 
     override fun initializeAdapter() {
-        getLocalProjectListAsync(object: LoadProjectsListener {
+        getLocalProjectListAsync(object : LoadProjectsListener {
             override fun onProjectsLoaded() {
-                sharedPreferenceDetailsKey = SharedPreferenceKeys.SHOW_DETAILS_PROJECTS_PREFERENCE_KEY
+                sharedPreferenceDetailsKey =
+                    SharedPreferenceKeys.SHOW_DETAILS_PROJECTS_PREFERENCE_KEY
                 adapter = ProjectAdapter(items)
                 onAdapterReady()
             }
@@ -264,13 +287,18 @@ class ProjectListFragment(
             onImportError()
             return
         }
-        var uris: ArrayList<Uri> = ArrayList()
+        val uris: ArrayList<Uri> = ArrayList()
         if (data.data == null && !data.hasExtra(Intent.EXTRA_STREAM) && data.clipData == null) {
             onImportError()
             return
         }
         if (data.hasExtra(Intent.EXTRA_STREAM)) {
-            uris = data.extras?.get(Intent.EXTRA_STREAM) as ArrayList<Uri>
+            val streamExtra = data.extras?.get(Intent.EXTRA_STREAM)
+            if (streamExtra is ArrayList<*>) {
+                uris.addAll(streamExtra.filterIsInstance<Uri>())
+            } else if (streamExtra is Uri) {
+                uris.add(streamExtra)
+            }
         } else {
             extractAllUris(data, uris)
         }
@@ -361,7 +389,8 @@ class ProjectListFragment(
         val usedProjectNames = ArrayList(adapter.items)
         for (projectData in selectedItems) {
             projectData ?: continue
-            val name = uniqueNameProvider.getUniqueNameInNameables(projectData.name, usedProjectNames)
+            val name =
+                uniqueNameProvider.getUniqueNameInNameables(projectData.name, usedProjectNames)
             usedProjectNames.add(ProjectData(name, null, 0.0, false))
             val projectCopier = ProjectCopier(projectData.directory, name)
             projectCopier.copyProjectAsync({ success: Boolean -> onCopyProjectComplete(success) })
@@ -374,6 +403,7 @@ class ProjectListFragment(
     override fun deleteItems(selectedItems: MutableList<ProjectData?>?) {
         setShowProgressBar(true)
         var deletedItemCount = 0
+        val deletedProjectNames = mutableListOf<String>()
         selectedItems ?: return
         for (item in selectedItems) {
             item ?: continue
@@ -382,11 +412,15 @@ class ProjectListFragment(
                 ProjectUndoManager.clearUndoHistoryForProject(item.directory)
                 StorageOperations.deleteDir(item.directory)
                 items.remove(item)
+                deletedProjectNames.add(item.name)
             } catch (e: IOException) {
                 Log.e(TAG, Log.getStackTraceString(e))
             }
             adapter.remove(item)
             deletedItemCount++
+        }
+        if (deletedProjectNames.isNotEmpty()) {
+            ShortcutHelper.removeShortcutsForProjects(requireContext(), deletedProjectNames)
         }
         ToastUtil.showSuccess(
             requireContext(), resources.getQuantityString(
@@ -422,10 +456,15 @@ class ProjectListFragment(
         item ?: return
         name ?: return
         if (name != item.name) {
+            val context = requireContext()
             setShowProgressBar(true)
             ProjectUndoManager.clearUndoHistoryForProject(item.directory)
-            ProjectRenamer(item.directory, name)
-                .renameProjectAsync({ success: Boolean -> onRenameFinished(success) })
+            viewLifecycleOwner.lifecycleScope.launch {
+                val renamedDirectory = ProjectRenameHelper.renameProjectAsync(
+                    context, item.directory, item.name, name
+                )
+                onRenameFinished(renamedDirectory != null)
+            }
         }
     }
 
@@ -445,7 +484,7 @@ class ProjectListFragment(
 
     private fun onCopyProjectComplete(success: Boolean) {
         if (success) {
-            getLocalProjectListAsync(object: LoadProjectsListener {
+            getLocalProjectListAsync(object : LoadProjectsListener {
                 override fun onProjectsLoaded() {
                     setAdapterItems(adapter.projectsSorted)
                     setShowProgressBar(false)
@@ -462,11 +501,13 @@ class ProjectListFragment(
                 super.onItemClick(item, null)
                 return
             }
+
             NONE -> {
                 setShowProgressBar(true)
                 val directoryFile = item?.directory ?: return
                 ProjectLoader(directoryFile, requireContext()).setListener(this).loadProjectAsync()
             }
+
             IMPORT_LOCAL -> {
                 val intent = Intent()
                 intent.putExtra(
@@ -476,6 +517,7 @@ class ProjectListFragment(
                 requireActivity().setResult(RESULT_OK, intent)
                 requireActivity().finish()
             }
+
             else -> super.onItemClick(item, selectionManager)
         }
     }
@@ -487,13 +529,18 @@ class ProjectListFragment(
     override fun onSettingsClick(item: ProjectData?, view: View?) {
         val itemList: MutableList<ProjectData?> = ArrayList()
         itemList.add(item)
-        val hiddenMenuOptionIds = intArrayOf(
+
+        val hiddenMenuOptionIds = mutableListOf(
             R.id.new_group, R.id.new_scene, R.id.show_details,
             R.id.from_local, R.id.edit
         )
+        if (!ShortcutHelper.isShortcutSupported(requireContext())) {
+            hiddenMenuOptionIds.add(R.id.pin_to_home_screen)
+        }
+
         val popupMenu = UiUtils.createSettingsPopUpMenu(
             view, requireContext(),
-            R.menu.menu_project_activity, hiddenMenuOptionIds
+            R.menu.menu_project_activity, hiddenMenuOptionIds.toIntArray()
         )
         popupMenu.setOnMenuItemClickListener { menuItem: MenuItem ->
             when (menuItem.itemId) {
@@ -501,6 +548,7 @@ class ProjectListFragment(
                 R.id.rename -> showRenameDialog(item)
                 R.id.delete -> deleteItems(itemList)
                 R.id.project_options -> showProjectOptionsFragment(item)
+                R.id.pin_to_home_screen -> pinProjectToHomeScreen(item)
             }
             true
         }
@@ -544,7 +592,6 @@ class ProjectListFragment(
                     }
                 )
         }
-
     }
 
     private fun setAdapterItems(sortProjects: Boolean) {
@@ -562,7 +609,11 @@ class ProjectListFragment(
 
             lock.lock()
             getLocalProjectList(newItems)
-            newItems.sortWith(Comparator { project1: ProjectData, project2: ProjectData -> project2.lastUsed.compareTo(project1.lastUsed) })
+            newItems.sortWith(Comparator { project1: ProjectData, project2: ProjectData ->
+                project2.lastUsed.compareTo(
+                    project1.lastUsed
+                )
+            })
             items = newItems
             lock.unlock()
 
@@ -601,5 +652,58 @@ class ProjectListFragment(
                 }
             }
         }
+    }
+
+    private fun pinProjectToHomeScreen(item: ProjectData?) {
+        val context = context ?: return
+        item ?: return
+
+        if (!ShortcutHelper.isShortcutSupported(context)) {
+            val view = view ?: return
+            com.google.android.material.snackbar.Snackbar.make(
+                view,
+                R.string.shortcut_not_supported,
+                com.google.android.material.snackbar.Snackbar.LENGTH_LONG
+            ).show()
+            return
+        }
+
+        val projectName = item.name
+        coroutineScope.launch {
+            val icon = ShortcutHelper.loadProjectIcon(projectName)
+            val isGranted = ShortcutHelper.verifyShortcutPermission(context)
+            withContext(mainDispatcher) {
+                showPinShortcutDialog(projectName, icon, isGranted)
+            }
+        }
+    }
+
+    private fun showPinShortcutDialog(
+        projectName: String,
+        icon: android.graphics.Bitmap?,
+        isPermissionGranted: Boolean
+    ) {
+        val context = context ?: return
+        if (view == null) return
+        ShortcutDialogHelper.showPinShortcutDialog(
+            context,
+            projectName,
+            icon,
+            viewLifecycleOwner.lifecycleScope,
+            isPermissionGranted,
+            onSettingsClicked = {
+                pendingShortcutProjectName = projectName
+                pendingShortcutIcon = icon
+            },
+            onProjectRenamed = { _, _ ->
+                getLocalProjectListAsync(object : LoadProjectsListener {
+                    override fun onProjectsLoaded() {
+                        if (isAdded && adapter != null) {
+                            setAdapterItems(adapter.projectsSorted)
+                        }
+                    }
+                })
+            }
+        )
     }
 }

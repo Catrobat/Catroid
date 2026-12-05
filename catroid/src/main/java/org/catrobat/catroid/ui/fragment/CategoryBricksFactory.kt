@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -35,6 +35,7 @@ import org.catrobat.catroid.content.WhenGamepadButtonScript
 import org.catrobat.catroid.content.bricks.AddItemToUserListBrick
 import org.catrobat.catroid.content.bricks.ArduinoSendDigitalValueBrick
 import org.catrobat.catroid.content.bricks.ArduinoSendPWMValueBrick
+import org.catrobat.catroid.content.bricks.ArcBrick
 import org.catrobat.catroid.content.bricks.AskBrick
 import org.catrobat.catroid.content.bricks.AskSpeechBrick
 import org.catrobat.catroid.content.bricks.AssertEqualsBrick
@@ -78,9 +79,8 @@ import org.catrobat.catroid.content.bricks.DroneTakeOffLandBrick
 import org.catrobat.catroid.content.bricks.DroneTurnLeftBrick
 import org.catrobat.catroid.content.bricks.DroneTurnRightBrick
 import org.catrobat.catroid.content.bricks.EditLookBrick
-import org.catrobat.catroid.content.bricks.EmbroideryArcBrick
-import org.catrobat.catroid.content.bricks.EmbroideryThroughBrick
 import org.catrobat.catroid.content.bricks.ExitStageBrick
+import org.catrobat.catroid.content.bricks.FaceNameTrainBrick
 import org.catrobat.catroid.content.bricks.FadeParticleEffectBrick
 import org.catrobat.catroid.content.bricks.FinishStageBrick
 import org.catrobat.catroid.content.bricks.FlashBrick
@@ -90,6 +90,7 @@ import org.catrobat.catroid.content.bricks.ForeverBrick
 import org.catrobat.catroid.content.bricks.GlideToBrick
 import org.catrobat.catroid.content.bricks.GoNStepsBackBrick
 import org.catrobat.catroid.content.bricks.GoToBrick
+import org.catrobat.catroid.content.bricks.GoThroughBrick
 import org.catrobat.catroid.content.bricks.HideBrick
 import org.catrobat.catroid.content.bricks.HideTextBrick
 import org.catrobat.catroid.content.bricks.IfLogicBeginBrick
@@ -107,8 +108,6 @@ import org.catrobat.catroid.content.bricks.JumpingSumoRotateRightBrick
 import org.catrobat.catroid.content.bricks.JumpingSumoSoundBrick
 import org.catrobat.catroid.content.bricks.JumpingSumoTakingPictureBrick
 import org.catrobat.catroid.content.bricks.JumpingSumoTurnBrick
-import org.catrobat.catroid.content.bricks.LaserArcBrick
-import org.catrobat.catroid.content.bricks.LaserThroughBrick
 import org.catrobat.catroid.content.bricks.LegoEv3MotorMoveBrick
 import org.catrobat.catroid.content.bricks.LegoEv3MotorStopBrick
 import org.catrobat.catroid.content.bricks.LegoEv3MotorTurnAngleBrick
@@ -142,8 +141,6 @@ import org.catrobat.catroid.content.bricks.PlayNoteForBeatsBrick
 import org.catrobat.catroid.content.bricks.PlaySoundAndWaitBrick
 import org.catrobat.catroid.content.bricks.PlaySoundAtBrick
 import org.catrobat.catroid.content.bricks.PlaySoundBrick
-import org.catrobat.catroid.content.bricks.PlotArcBrick
-import org.catrobat.catroid.content.bricks.PlotThroughBrick
 import org.catrobat.catroid.content.bricks.PointInDirectionBrick
 import org.catrobat.catroid.content.bricks.PointToBrick
 import org.catrobat.catroid.content.bricks.PreviousLookBrick
@@ -201,6 +198,8 @@ import org.catrobat.catroid.content.bricks.ShareLaserBrick
 import org.catrobat.catroid.content.bricks.ShowBrick
 import org.catrobat.catroid.content.bricks.ShowTextBrick
 import org.catrobat.catroid.content.bricks.ShowTextColorSizeAlignmentBrick
+import org.catrobat.catroid.content.bricks.SimulateGamepadButtonBrick
+import org.catrobat.catroid.content.bricks.SimulateGamepadStickBrick
 import org.catrobat.catroid.content.bricks.SpeakAndWaitBrick
 import org.catrobat.catroid.content.bricks.SpeakBrick
 import org.catrobat.catroid.content.bricks.StampBrick
@@ -240,8 +239,10 @@ import org.catrobat.catroid.content.bricks.WhenBrick
 import org.catrobat.catroid.content.bricks.WhenClonedBrick
 import org.catrobat.catroid.content.bricks.WhenConditionBrick
 import org.catrobat.catroid.content.bricks.WhenGamepadButtonBrick
+import org.catrobat.catroid.content.bricks.WhenGamepadButtonPressedBrick
 import org.catrobat.catroid.content.bricks.WhenNfcBrick
 import org.catrobat.catroid.content.bricks.WhenRaspiPinChangedBrick
+import org.catrobat.catroid.content.bricks.WhenStageExitedBrick
 import org.catrobat.catroid.content.bricks.WhenStartedBrick
 import org.catrobat.catroid.content.bricks.WhenTouchDownBrick
 import org.catrobat.catroid.content.bricks.WriteEmbroideryToFileBrick
@@ -355,8 +356,12 @@ open class CategoryBricksFactory {
         eventBrickList.add(WhenClonedBrick())
         eventBrickList.add(CloneBrick())
         eventBrickList.add(DeleteThisCloneBrick())
+        eventBrickList.add(WhenStageExitedBrick())
         if (SettingsFragment.isNfcSharedPreferenceEnabled(context)) {
             eventBrickList.add(WhenNfcBrick())
+        }
+        if (SettingsFragment.isPhysicalGamepadSharedPreferenceEnabled(context)) {
+            eventBrickList.add(WhenGamepadButtonPressedBrick())
         }
         return eventBrickList
     }
@@ -474,6 +479,8 @@ open class CategoryBricksFactory {
         motionBrickList.add(TurnRightBrick(BrickValues.TURN_DEGREES))
         motionBrickList.add(PointInDirectionBrick(BrickValues.POINT_IN_DIRECTION))
         motionBrickList.add(PointToBrick(null))
+        motionBrickList.add(ArcBrick(ArcBrick.Directions.LEFT, 10.0f, 360.0f))
+        motionBrickList.add(GoThroughBrick(0, 0, 0, 0))
         motionBrickList.add(SetRotationStyleBrick())
         motionBrickList.add(
             GlideToBrick(
@@ -730,6 +737,14 @@ open class CategoryBricksFactory {
         return dataBrickList
     }
 
+    private fun createLookOrBackgroundRequestBrick(isBackgroundSprite: Boolean): Brick = when {
+        !isBackgroundSprite -> LookRequestBrick(BrickValues.LOOK_REQUEST)
+        ProjectManager.getInstance().currentProject.xmlHeader.islandscapeMode() ->
+            BackgroundRequestBrick(BrickValues.BACKGROUND_REQUEST_LANDSCAPE)
+
+        else -> BackgroundRequestBrick(BrickValues.BACKGROUND_REQUEST)
+    }
+
     @SuppressWarnings("ComplexMethod")
     protected fun setupDeviceCategoryList(
         context: Context,
@@ -739,19 +754,15 @@ open class CategoryBricksFactory {
         deviceBrickList.add(ResetTimerBrick())
         deviceBrickList.add(WhenBrick())
         deviceBrickList.add(WhenTouchDownBrick())
+        if (SettingsFragment.isPhysicalGamepadSharedPreferenceEnabled(context)) {
+            deviceBrickList.add(WhenGamepadButtonPressedBrick())
+        }
         if (SettingsFragment.isNfcSharedPreferenceEnabled(context)) {
             deviceBrickList.add(WhenNfcBrick())
             deviceBrickList.add(SetNfcTagBrick(context.getString(R.string.brick_set_nfc_tag_default_value)))
         }
         deviceBrickList.add(WebRequestBrick(context.getString(R.string.brick_web_request_default_value)))
-        when {
-            !isBackgroundSprite -> deviceBrickList.add(LookRequestBrick(BrickValues.LOOK_REQUEST))
-            ProjectManager.getInstance().currentProject.xmlHeader.islandscapeMode() -> deviceBrickList.add(
-                BackgroundRequestBrick(BrickValues.BACKGROUND_REQUEST_LANDSCAPE)
-            )
-
-            else -> deviceBrickList.add(BackgroundRequestBrick(BrickValues.BACKGROUND_REQUEST))
-        }
+        deviceBrickList.add(createLookOrBackgroundRequestBrick(isBackgroundSprite))
         deviceBrickList.add(OpenUrlBrick(BrickValues.OPEN_IN_BROWSER))
         deviceBrickList.add(VibrationBrick(BrickValues.VIBRATE_SECONDS))
 
@@ -769,6 +780,7 @@ open class CategoryBricksFactory {
             deviceBrickList.add(ChooseCameraBrick())
             deviceBrickList.add(FlashBrick())
         }
+        deviceBrickList.addAll(setupFaceNameBricks(context))
         deviceBrickList.add(WriteVariableOnDeviceBrick())
         deviceBrickList.add(ReadVariableFromDeviceBrick())
         deviceBrickList.add(WriteVariableToFileBrick(context.getString(R.string.brick_write_variable_to_file_default_value)))
@@ -821,6 +833,14 @@ open class CategoryBricksFactory {
         )
         return deviceBrickList
     }
+
+    // Behind the same AI setting as the face name sensor, like the other AI bricks.
+    private fun setupFaceNameBricks(context: Context): List<Brick> =
+        if (SettingsFragment.isAIFaceNameDetectionSharedPreferenceEnabled(context)) {
+            listOf(FaceNameTrainBrick())
+        } else {
+            emptyList()
+        }
 
     private fun setupLegoNxtCategoryList(): List<Brick> {
         val legoNXTBrickList: MutableList<Brick> = ArrayList()
@@ -1053,8 +1073,7 @@ open class CategoryBricksFactory {
         embroideryBrickList.add(SewUpBrick())
         embroideryBrickList.add(StopRunningStitchBrick())
         embroideryBrickList.add(WriteEmbroideryToFileBrick(context.getString(R.string.brick_default_embroidery_file)))
-        embroideryBrickList.add(EmbroideryArcBrick(PlotArcBrick.Directions.LEFT, 10.0f, 360.0f))
-        embroideryBrickList.add(EmbroideryThroughBrick(0, 0, 0, 0))
+        embroideryBrickList.addAll(setupPeripheralMotionBrickList())
         return embroideryBrickList
     }
 
@@ -1064,8 +1083,7 @@ open class CategoryBricksFactory {
         plotBrickList.add(StopPlotBrick())
         plotBrickList.add(SavePlotBrick(context.getString(R.string.brick_default_plot_file)))
         plotBrickList.add(SharePlotBrick(context.getString(R.string.brick_default_plot_file)))
-        plotBrickList.add(PlotArcBrick(PlotArcBrick.Directions.LEFT, 10.0f, 360.0f))
-        plotBrickList.add(PlotThroughBrick(0, 0, 0, 0))
+        plotBrickList.addAll(setupPeripheralMotionBrickList())
         return plotBrickList
     }
 
@@ -1077,9 +1095,24 @@ open class CategoryBricksFactory {
         laserBrickList.add(StopCutBrick())
         laserBrickList.add(SaveLaserBrick(context.getString(R.string.brick_default_laser_file)))
         laserBrickList.add(ShareLaserBrick(context.getString(R.string.brick_default_laser_file)))
-        laserBrickList.add(LaserArcBrick(PlotArcBrick.Directions.LEFT, 10.0f, 360.0f))
-        laserBrickList.add(LaserThroughBrick(0, 0, 0, 0))
+        laserBrickList.addAll(setupPeripheralMotionBrickList())
         return laserBrickList
+    }
+
+    private fun setupPeripheralMotionBrickList(): List<Brick> {
+        val peripheralMotionBrickList: MutableList<Brick> = ArrayList()
+        peripheralMotionBrickList.add(PlaceAtBrick(BrickValues.X_POSITION, BrickValues.Y_POSITION))
+        peripheralMotionBrickList.add(SetXBrick(Formula(BrickValues.X_POSITION)))
+        peripheralMotionBrickList.add(SetYBrick(BrickValues.Y_POSITION))
+        peripheralMotionBrickList.add(ChangeXByNBrick(BrickValues.CHANGE_X_BY))
+        peripheralMotionBrickList.add(ChangeYByNBrick(BrickValues.CHANGE_Y_BY))
+        peripheralMotionBrickList.add(MoveNStepsBrick(BrickValues.MOVE_STEPS))
+        peripheralMotionBrickList.add(TurnLeftBrick(BrickValues.TURN_DEGREES))
+        peripheralMotionBrickList.add(TurnRightBrick(BrickValues.TURN_DEGREES))
+        peripheralMotionBrickList.add(PointInDirectionBrick(BrickValues.POINT_IN_DIRECTION))
+        peripheralMotionBrickList.add(ArcBrick(ArcBrick.Directions.LEFT, 10.0f, 360.0f))
+        peripheralMotionBrickList.add(GoThroughBrick(0, 0, 0, 0))
+        return peripheralMotionBrickList
     }
 
     private fun setupAssertionsCategoryList(context: Context): List<Brick> {
@@ -1105,7 +1138,12 @@ open class CategoryBricksFactory {
                 BrickValues.TOUCH_DURATION
             )
         )
+        if (SettingsFragment.isPhysicalGamepadSharedPreferenceEnabled(context)) {
+            assertionsBrickList.add(SimulateGamepadButtonBrick())
+            assertionsBrickList.add(SimulateGamepadStickBrick())
+        }
         assertionsBrickList.add(FinishStageBrick())
+        assertionsBrickList.add(WhenStageExitedBrick())
         assertionsBrickList.add(
             StoreCSVIntoUserListBrick(
                 BrickValues.STORE_CSV_INTO_USERLIST_COLUMN,
@@ -1204,6 +1242,7 @@ open class CategoryBricksFactory {
         when (brick) {
             is AskBrick -> category = res.getString(R.string.category_looks)
             is AskSpeechBrick -> category = res.getString(R.string.category_sound)
+            is FaceNameTrainBrick -> category = res.getString(R.string.category_device)
             is LookRequestBrick -> category = res.getString(R.string.category_looks)
             is BackgroundRequestBrick -> category = res.getString(R.string.category_looks)
             is WhenClonedBrick -> category = res.getString(R.string.category_control)
@@ -1215,6 +1254,8 @@ open class CategoryBricksFactory {
             is UserDefinedReceiverBrick -> category = res.getString(R.string.category_user_bricks)
             is ParameterizedEndBrick -> category = res.getString(R.string.category_assertions)
             is WriteEmbroideryToFileBrick -> category = res.getString(R.string.category_embroidery)
+            is WhenGamepadButtonPressedBrick -> category = res.getString(R.string.category_device)
+            is WhenStageExitedBrick -> category = res.getString(R.string.category_event)
         }
 
         config.locale = savedLocale
