@@ -79,6 +79,9 @@ class RaspberryPiService private constructor() {
     }
 
     fun enableRaspberryInterruptPinsForProject(project: Project) {
+        // A replaced stage does not disconnect when the newer stage uses the Raspberry Pi too, so the pins of its
+        // project are still registered.
+        interruptPins.clear()
         project.sceneList
             .flatMap { scene -> scene.spriteList }
             .flatMap { sprite -> sprite.scriptList }
