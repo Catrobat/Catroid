@@ -22,6 +22,10 @@
  */
 package org.catrobat.catroid.devices.raspberrypi
 
+import org.catrobat.catroid.content.Project
+import org.catrobat.catroid.content.RaspiInterruptScript
+import org.catrobat.catroid.content.Scene
+import org.catrobat.catroid.content.Sprite
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -62,10 +66,32 @@ class RaspberryPiServiceTest {
         assertEquals(setOf(PIN), service.pinInterrupts)
     }
 
+    @Test
+    fun testEnablingThePinInterruptsOfAProjectDropsThePinsOfAnEarlierProject() {
+        // A replaced stage does not disconnect when the newer stage uses the Raspberry Pi too, so its pins stay.
+        service.addPinInterrupt(EARLIER_PROJECT_PIN)
+
+        service.enableRaspberryInterruptPinsForProject(createProjectWithInterruptPin(PIN))
+
+        assertEquals(setOf(PIN), service.pinInterrupts)
+    }
+
+    private fun createProjectWithInterruptPin(pin: Int): Project {
+        val project = Project()
+        val sprite = Sprite("sprite")
+        sprite.addScript(RaspiInterruptScript(pin.toString(), PIN_EVENT))
+        val scene = Scene("scene", project)
+        scene.addSprite(sprite)
+        project.addScene(scene)
+        return project
+    }
+
     companion object {
         private const val HOST = "localhost"
         private const val PORT = 1
         private const val PIN = 3
+        private const val EARLIER_PROJECT_PIN = 29
+        private const val PIN_EVENT = "pressed"
         private const val CLOSE_TIMEOUT_MS = 1000L
     }
 }
