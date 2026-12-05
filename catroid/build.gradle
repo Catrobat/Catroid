@@ -145,9 +145,9 @@ def unpackFaceTestAssets = tasks.register('unpackFaceTestAssets', UnpackFaceTest
 }
 
 android {
-    compileSdk = 35
+    compileSdkVersion 35
 
-    namespace = 'org.catrobat.catroid'
+    namespace 'org.catrobat.catroid'
 
     buildFeatures {
         buildConfig = true

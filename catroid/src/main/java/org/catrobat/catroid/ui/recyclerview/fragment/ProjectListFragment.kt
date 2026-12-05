@@ -409,6 +409,7 @@ class ProjectListFragment(
             item ?: continue
             try {
                 projectManager.deleteDownloadedProjectInformation(item.name)
+                ProjectUndoManager.clearUndoHistoryForProject(item.directory)
                 StorageOperations.deleteDir(item.directory)
                 items.remove(item)
                 deletedProjectNames.add(item.name)
@@ -457,6 +458,7 @@ class ProjectListFragment(
         if (name != item.name) {
             val context = requireContext()
             setShowProgressBar(true)
+            ProjectUndoManager.clearUndoHistoryForProject(item.directory)
             viewLifecycleOwner.lifecycleScope.launch {
                 val renamedDirectory = ProjectRenameHelper.renameProjectAsync(
                     context, item.directory, item.name, name

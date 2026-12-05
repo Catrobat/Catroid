@@ -62,6 +62,7 @@ import org.catrobat.catroid.ui.runtimepermissions.RequiresPermissionTask
 import org.catrobat.catroid.utils.ToastUtil
 import org.catrobat.catroid.utils.notifications.StatusBarNotificationManager
 import org.koin.android.ext.android.inject
+import org.catrobat.catroid.ui.recyclerview.fragment.ProjectUndoManager
 import java.io.File
 import java.io.IOException
 
@@ -237,6 +238,7 @@ class ProjectOptionsFragment : Fragment() {
         project ?: return
 
         if (project!!.name != name) {
+            ProjectUndoManager.clearUndoHistoryForProject(project!!.directory)
             val renamedDirectory = ProjectRenameHelper.renameProject(
                 requireContext(), project!!.directory, project!!.name, name
             )
@@ -357,6 +359,7 @@ class ProjectOptionsFragment : Fragment() {
 
     private fun deleteProject(selectedProject: ProjectData) {
         try {
+            ProjectUndoManager.clearUndoHistoryForProject(selectedProject.directory)
             StorageOperations.deleteDir(selectedProject.directory)
         } catch (exception: IOException) {
             Log.e(TAG, Log.getStackTraceString(exception))
