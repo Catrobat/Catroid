@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Settings and Catroid review rules for CodeRabbit AI code reviews (see README.md, "AI code reviews").
+# Pull requests from forks use the file from the base branch, so it only takes effect once it is merged into develop.
+
+language: en-US
+
+reviews:
+  # chill = fewer nitpicks; switch to "assertive" once the team is used to the reviews.
+  profile: chill
+  high_level_summary: true
+  poem: false
+  in_progress_fortune: false
+  auto_review:
+    enabled: true
+    drafts: false
+
+  path_filters:
+    # The 74 locale files are AI translations of values/strings.xml; reviewing them would use up the per-review file limit.
+    - "!catroid/src/main/res/values-*/strings.xml"
+    - "!catroid/config/lint-baseline.xml"
+
+  path_instructions:
+    - path: "**/*.kt"
+      instructions: &source_rules |
+        Catroid rules for source files:
+        - Every touched file needs the license header "Copyright (C) 2010-<current year> The Catrobat Team" with the current year.
+        - New source files are written in Kotlin, not Java.
+        - Kotlin: no `!!`. Prefer nullable types, safe calls with a scope function (`value?.let { ... }`), the Elvis operator
+          and early returns. Handle exceptions that can realistically occur instead of assuming they cannot happen.
+        - Keep changes small and focused; flag unrelated refactorings mixed into a fix or feature.
+    - path: "**/*.java"
+      instructions: *source_rules
+    - path: "catroid/src/main/java/**/*.java"
+      instructions: |
+        If this PR changes an existing Java production file substantially, the project expects a Kotlin rewrite of that file in
+        the same PR, as a separate behavior-preserving commit after the fix. Flag a substantial change without a rewrite and no
+        stated reason.
+    - path: "catroid/src/main/java/org/catrobat/catroid/content/bricks/**"
+      instructions: |
+        For a new or renamed brick, check that:
+        - its action is named consistently with the brick;
+        - it is registered in XstreamSerializer with xstream.alias("brick", ...) so it serializes as "brick";
+        - bricks with visual placement are added to VisualPlacementBrickTest;
+        - BricksHelpUrlTest has an entry for it;
+        - the PR adds Catrobat Language Tests (CLTs) under catroid/src/androidTest/assets/catrobatTests/ and raises
+          CURRENT_CATROBAT_LANGUAGE_VERSION in Constants.java (PR label "XML Change").
+    - path: "catroid/src/{test,androidTest}/**"
+      instructions: |
+        Tests:
+        - Flag every removed test file, removed @Test method, newly added @Ignore or @Flaky, and weakened assertions. Removing
+          a test is only fine when the PR description names the CLT or other test that covers the same behavior.
+        - Flag fixed sleeps and timing assumptions that make tests flaky.
+        - Catrobat Language Tests are preferred; flag new unit or Espresso tests that only duplicate an existing CLT.
+    - path: "catroid/src/main/res/values/strings.xml"
+      instructions: |
+        Keep the file UTF-8 with its Unicode characters (ellipsis, curly apostrophes, degree sign, ...); flag mojibake.
+        Apostrophes must be escaped as \'.
+        Translations are welcome but not required. If the PR adds or changes translatable strings but does not change the
+        strings.xml of every language (values-*/strings.xml, excluded from this review; go by the PR's list of changed files),
+        add one friendly reminder to translate them into every language with AI if possible. Never treat missing
+        translations as blocking: such PRs get the "Needs Translation" label.
+    - path: ".github/**"
+      instructions: |
+        Workflows: skip jobs with job-level `if:` conditions rather than workflow-level `paths:` filters, so required checks
+        never stay pending. Flag `pull_request_target` workflows that check out and execute pull request code.
+
+  pre_merge_checks:
+    title:
+      mode: warning
+      requirements: "Starts with the Jira ticket key, for example 'CATROID-1234 Add ...'."
+    description:
+      # CodeRabbit skips this check when it generates the PR summary.
+      mode: "off"
+    custom_checks:
+      - name: "Catrobat Language Tests"
+        mode: warning
+        instructions: |
+          Require new or updated CLTs under catroid/src/androidTest/assets/catrobatTests/ for new or changed language behavior.
+          Whenever the Catrobat language changes, require an increase to CURRENT_CATROBAT_LANGUAGE_VERSION in Constants.java
+          in the same PR. This includes changes to existing constructs, such as adding a serialized input to an existing brick.
+          Pass when all applicable requirements are met or the PR does not affect the language.
+      - name: "No silent test removal"
+        mode: warning
+        instructions: |
+          Fail if the PR deletes test files or @Test methods, adds @Ignore or @Flaky, or removes Catrobat Language Test
+          archives, unless the PR description explains for each removed test which other test covers the same behavior.
+
+  tools:
+    # Catroid's "Code Analysis (detekt)" CI job loads the formatting plugin required by its ruleset.
+    detekt:
+      enabled: false
+    # Off: catroid/config/pmd.xml uses rulesets that only Gradle's PMD 6 loads (CodeRabbit runs PMD 7);
+    # the "Code Analysis (pmd)" CI job already applies Catroid's PMD rules.
+    pmd:
+      enabled: false
+
+chat:
+  auto_reply: true
+
+knowledge_base:
+  code_guidelines:
+    enabled: true
