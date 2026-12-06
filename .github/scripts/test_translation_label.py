@@ -7,6 +7,7 @@ import io
 import os
 import tempfile
 import unittest
+import urllib.error
 from contextlib import redirect_stdout
 from unittest import mock
 
@@ -14,6 +15,7 @@ import translation_label
 from translation_label import (
     DEFAULT_STRINGS,
     LABEL,
+    LOCALE_STRINGS,
     Result,
     changed_strings,
     missing_translations,
@@ -37,6 +39,15 @@ def resources(*entries: str) -> bytes:
 
 def string(name: str, text: str) -> str:
     return f'<string name="{name}">{text}</string>'
+
+
+def plurals(name: str, one: str, other: str, layout: str = "") -> str:
+    return (f'<plurals name="{name}">{layout}<item quantity="one">{one}</item>{layout}'
+            f'<item quantity="other">{other}</item>{layout}</plurals>')
+
+
+def http_error(code: int) -> urllib.error.HTTPError:
+    return urllib.error.HTTPError("https://api.github.com", code, "error", {}, None)
 
 
 class FakeGitHub:
@@ -116,6 +127,12 @@ class ParseStringsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_strings(xml)
 
+    def test_rejects_names_that_are_no_resource_names(self):
+        # The names end up in the job log and its summary, where a line break or backticks could inject text.
+        for name in ("added&#10;::warning::injected", "added```"):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                parse_strings(resources(string(name, "Added")))
+
 
 class ChangedStringsTest(unittest.TestCase):
     def test_finds_added_and_changed_strings(self):
@@ -129,6 +146,30 @@ class ChangedStringsTest(unittest.TestCase):
         head = resources(string("kept", "\n        Two\n        words\n    "))
 
         self.assertEqual((set(), set()), changed_strings(base, head))
+
+    def test_treats_the_layout_of_plural_and_array_items_as_unchanged(self):
+        base = resources(
+            plurals("bricks", "%d brick", "%d bricks"),
+            '<string-array name="sizes"><item>small</item><item>large</item></string-array>',
+        )
+        head = resources(
+            plurals("bricks", "%d brick", "%d bricks", layout="\n        "),
+            '<string-array name="sizes">\n        <item>small</item>\n        <item>large</item>\n    </string-array>',
+        )
+
+        self.assertEqual((set(), set()), changed_strings(base, head))
+
+    def test_finds_changed_plural_and_array_items(self):
+        base = resources(
+            plurals("bricks", "%d brick", "%d bricks"),
+            '<string-array name="sizes"><item>small</item><item>large</item></string-array>',
+        )
+        head = resources(
+            plurals("bricks", "%d brick", "%d blocks"),
+            '<string-array name="sizes"><item>small</item><item>big</item></string-array>',
+        )
+
+        self.assertEqual((set(), {"bricks", "sizes"}), changed_strings(base, head))
 
 
 class MissingTranslationsTest(unittest.TestCase):
@@ -148,6 +189,12 @@ class MissingTranslationsTest(unittest.TestCase):
         head = resources(string("kept_old", "Alt"))
 
         self.assertEqual(["dropped", "kept_old"], missing_translations(set(), {"kept_old", "dropped"}, base, head))
+
+    def test_treats_a_reformatted_old_plural_translation_as_not_updated(self):
+        base = resources(plurals("bricks", "%d Baustein", "%d Bausteine"))
+        head = resources(plurals("bricks", "%d Baustein", "%d Bausteine", layout="\n        "))
+
+        self.assertEqual(["bricks"], missing_translations(set(), {"bricks"}, base, head))
 
 
 class UpdateLabelTest(unittest.TestCase):
@@ -261,6 +308,34 @@ class ReportTest(unittest.TestCase):
 
     def test_says_when_every_language_is_translated(self):
         self.assertIn("Every language has translations for them.", report(Result(["added"], {}, "unchanged"), False))
+
+
+class LocaleStringsTest(unittest.TestCase):
+    def test_matches_the_strings_xml_of_each_language(self):
+        for path in ("values-de/strings.xml", "values-zh-rCN/strings.xml", "values-b+sr+Latn/strings.xml"):
+            with self.subTest(path=path):
+                self.assertTrue(LOCALE_STRINGS.fullmatch(path))
+
+    def test_ignores_folders_whose_names_could_inject_text_into_the_report(self):
+        for path in ("values-de\n::warning::injected/strings.xml", "values-de```/strings.xml", "values/strings.xml"):
+            with self.subTest(path=path):
+                self.assertIsNone(LOCALE_STRINGS.fullmatch(path))
+
+
+class GitHubTest(unittest.TestCase):
+    def test_accepts_a_label_another_run_created_in_the_meantime(self):
+        github = translation_label.GitHub("Catrobat/Catroid", "token")
+        responses = [http_error(404), http_error(422), b"{}"]
+        with mock.patch.object(github, "_request", side_effect=responses) as request:
+            github.ensure_label()
+
+        self.assertEqual(["GET", "POST", "GET"], [call.args[0] for call in request.call_args_list])
+
+    def test_reports_a_failed_label_creation(self):
+        github = translation_label.GitHub("Catrobat/Catroid", "token")
+        responses = [http_error(404), http_error(422), http_error(404)]
+        with mock.patch.object(github, "_request", side_effect=responses), self.assertRaises(urllib.error.HTTPError):
+            github.ensure_label()
 
 
 class MainTest(unittest.TestCase):
