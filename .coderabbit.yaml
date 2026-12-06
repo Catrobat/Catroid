@@ -55,9 +55,10 @@ reviews:
       instructions: |
         Keep the file UTF-8 with its Unicode characters (ellipsis, curly apostrophes, degree sign, ...); flag mojibake.
         Apostrophes must be escaped as \'.
-        Translations are welcome but not required. If the PR adds or changes translatable strings but changes no locale
-        files (values-*/strings.xml, excluded from this review), add one friendly reminder to translate them into every
-        language with AI if possible. Never treat missing translations as blocking: such PRs get the "Needs Translation" label.
+        Translations are welcome but not required. If the PR adds or changes translatable strings but does not change the
+        strings.xml of every language (values-*/strings.xml, excluded from this review; go by the PR's list of changed files),
+        add one friendly reminder to translate them into every language with AI if possible. Never treat missing
+        translations as blocking: such PRs get the "Needs Translation" label.
     - path: ".github/**"
       instructions: |
         Workflows: skip jobs with job-level `if:` conditions rather than workflow-level `paths:` filters, so required checks
