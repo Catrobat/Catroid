@@ -29,7 +29,10 @@ LABEL_COLOR = "fbca04"
 LABEL_DESCRIPTION = "New or changed strings are not translated into every language yet"
 RES_DIR = "catroid/src/main/res"
 DEFAULT_STRINGS = f"{RES_DIR}/values/strings.xml"
-LOCALE_STRINGS = re.compile(r"values-[^/]+/strings\.xml")
+# Language folders and string names end up in the job log and its summary, so they may only contain characters that
+# cannot inject text there, which every valid Android resource folder and name does.
+LOCALE_STRINGS = re.compile(r"values-[A-Za-z0-9+-]+/strings\.xml")
+RESOURCE_NAME = re.compile(r"[A-Za-z0-9_.]+")
 TRANSLATABLE_TAGS = ("string", "plurals", "string-array")
 
 
@@ -53,11 +56,20 @@ def parse_strings(xml: bytes | None) -> dict[str, str]:
     for element in ElementTree.fromstring(xml):
         name = element.get("name")
         if element.tag in TRANSLATABLE_TAGS and name and element.get("translatable") != "false":
+            if not RESOURCE_NAME.fullmatch(name):
+                raise ValueError("A strings.xml file contains a string name that is not a valid resource name.")
             strings[name] = _content(element)
     return strings
 
 
 def _content(element: ElementTree.Element) -> str:
+    if element.tag == "string":
+        return _markup(element)
+    # Plurals and string arrays consist of their items; the layout between the items does not count.
+    return "\n".join(f'{item.get("quantity", "")}: {_markup(item)}' for item in element)
+
+
+def _markup(element: ElementTree.Element) -> str:
     markup = (element.text or "") + "".join(ElementTree.tostring(child, encoding="unicode") for child in element)
     return " ".join(markup.split())
 
@@ -191,12 +203,23 @@ class GitHub:
         return sorted(f"{RES_DIR}/{entry['path']}" for entry in tree["tree"] if LOCALE_STRINGS.fullmatch(entry["path"]))
 
     def ensure_label(self) -> None:
+        if self._label_exists():
+            return
+        try:
+            self._request("POST", "labels", {"name": LABEL, "color": LABEL_COLOR, "description": LABEL_DESCRIPTION})
+        except urllib.error.HTTPError as error:
+            # 422: the run of another pull request may have created the label in the meantime.
+            if error.code != 422 or not self._label_exists():
+                raise
+
+    def _label_exists(self) -> bool:
         try:
             self._request("GET", f"labels/{urllib.parse.quote(LABEL)}")
+            return True
         except urllib.error.HTTPError as error:
-            if error.code != 404:
-                raise
-            self._request("POST", "labels", {"name": LABEL, "color": LABEL_COLOR, "description": LABEL_DESCRIPTION})
+            if error.code == 404:
+                return False
+            raise
 
     def add_label(self, number: int) -> None:
         self._request("POST", f"issues/{number}/labels", {"labels": [LABEL]})
