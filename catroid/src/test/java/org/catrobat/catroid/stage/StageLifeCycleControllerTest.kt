@@ -52,6 +52,7 @@ import org.mockito.ArgumentMatchers.anyInt
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.mockStatic
 import org.mockito.Mockito.never
+import org.mockito.Mockito.timeout
 import org.mockito.Mockito.verify
 import java.lang.ref.WeakReference
 
@@ -200,7 +201,8 @@ class StageLifeCycleControllerTest {
         destroyWithNewerStageProject(leftStage, Brick.ResourcesSet())
 
         assertSame(newerStage, StageActivity.activeStageActivity?.get())
-        verify(leftStageConnection).disconnect()
+        // The connection closes in the background, because closing waits for the Raspberry Pi.
+        verify(leftStageConnection, timeout(CLOSE_TIMEOUT_MS)).disconnect()
         assertNull(RaspberryPiService.getInstance().connection)
     }
 
@@ -362,5 +364,9 @@ class StageLifeCycleControllerTest {
             srhMock.close()
             spMock.close()
         }
+    }
+
+    companion object {
+        private const val CLOSE_TIMEOUT_MS = 1000L
     }
 }

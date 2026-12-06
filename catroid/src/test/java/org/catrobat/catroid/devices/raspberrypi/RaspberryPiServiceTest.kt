@@ -28,10 +28,17 @@ import org.catrobat.catroid.content.Scene
 import org.catrobat.catroid.content.Sprite
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotSame
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.mockito.Mockito.doAnswer
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.timeout
 import org.mockito.Mockito.verify
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReference
 
 class RaspberryPiServiceTest {
 
@@ -64,6 +71,29 @@ class RaspberryPiServiceTest {
         service.connect(HOST, PORT)
 
         assertEquals(setOf(PIN), service.pinInterrupts)
+    }
+
+    @Test
+    fun testDisconnectClosesTheConnectionOnAnotherThread() {
+        // Closing sends "quit" and waits for the answer of the Raspberry Pi, and stages disconnect on the main thread.
+        val callingThread = Thread.currentThread()
+        val closingThread = AtomicReference<Thread>()
+        val closed = CountDownLatch(1)
+        val openConnection = mock(RPiSocketConnection::class.java)
+        doAnswer {
+            closingThread.set(Thread.currentThread())
+            closed.countDown()
+            null
+        }.`when`(openConnection).disconnect()
+        service.connection = openConnection
+        service.addPinInterrupt(PIN)
+
+        service.disconnect()
+
+        assertTrue(closed.await(CLOSE_TIMEOUT_MS, TimeUnit.MILLISECONDS))
+        assertNotSame(callingThread, closingThread.get())
+        assertNull(service.connection)
+        assertEquals(emptySet<Int>(), service.pinInterrupts)
     }
 
     @Test
