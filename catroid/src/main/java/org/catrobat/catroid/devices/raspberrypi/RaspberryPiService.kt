@@ -61,14 +61,8 @@ class RaspberryPiService private constructor() {
     }
 
     fun disconnect() {
-        connection?.let { openConnection ->
-            try {
-                openConnection.disconnect()
-                connection = null
-            } catch (e: IOException) {
-                Log.e(TAG, "Exception during disconnect", e)
-            }
-        }
+        connection?.let { openConnection -> closeInBackground(openConnection) }
+        connection = null
         interruptPins.clear()
     }
 
@@ -104,7 +98,7 @@ class RaspberryPiService private constructor() {
             try {
                 openConnection.disconnect()
             } catch (e: IOException) {
-                Log.e(TAG, "Exception while closing an earlier connection", e)
+                Log.e(TAG, "Exception while closing a connection", e)
             }
         }
     }
