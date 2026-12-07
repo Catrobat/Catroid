@@ -162,6 +162,9 @@ class StageLifeCycleControllerTest {
                 ProjectManager.getInstance()
             }.thenReturn(mockProjectManager)
             org.mockito.Mockito.`when`(mockProjectManager.currentProject).thenReturn(mockProject)
+            // The newer stage uses Bluetooth, so the connected devices are shared stage state too.
+            val newerStageResources = Brick.ResourcesSet().apply { add(Brick.BLUETOOTH_LEGO_NXT) }
+            org.mockito.Mockito.`when`(mockProject.requiredResources).thenReturn(newerStageResources)
 
             srhMock.`when`<Any> {
                 StageResourceHolder.getProjectsRuntimePermissionList(anyInt())
@@ -223,23 +226,62 @@ class StageLifeCycleControllerTest {
         assertSame(newerStageConnection, RaspberryPiService.getInstance().connection)
     }
 
+    @Test
+    fun testStageDestroyAfterNewerStageStartedDestroysTheBluetoothDevicesTheNewerStageDoesNotUse() {
+        val leftStage = mock(StageActivity::class.java)
+        val newerStage = mock(StageActivity::class.java)
+        StageActivity.activeStageActivity = WeakReference(newerStage)
+        // Pausing does not stop every device: an Arduino reports its sensors until it is destroyed.
+        val bluetoothDeviceService = mock(BluetoothDeviceService::class.java)
+        val newerStageResources = Brick.ResourcesSet().apply { add(Brick.TEXT_TO_SPEECH) }
+
+        destroyWithNewerStageProject(leftStage, newerStageResources, bluetoothDeviceService)
+
+        assertSame(newerStage, StageActivity.activeStageActivity?.get())
+        verify(bluetoothDeviceService).destroy()
+    }
+
+    @Test
+    fun testStageDestroyAfterNewerStageStartedKeepsTheBluetoothDevicesOfTheNewerStage() {
+        val leftStage = mock(StageActivity::class.java)
+        val newerStage = mock(StageActivity::class.java)
+        StageActivity.activeStageActivity = WeakReference(newerStage)
+        val bluetoothDeviceService = mock(BluetoothDeviceService::class.java)
+        // A stage that uses Bluetooth starts every connected device, not only those of its project.
+        val newerStageResources = Brick.ResourcesSet().apply { add(Brick.BLUETOOTH_SENSORS_ARDUINO) }
+
+        destroyWithNewerStageProject(leftStage, newerStageResources, bluetoothDeviceService)
+
+        assertSame(newerStage, StageActivity.activeStageActivity?.get())
+        verify(bluetoothDeviceService, never()).destroy()
+    }
+
     /** Destroys [stage] while the current project, the one of the newer stage, needs [requiredResources]. */
-    private fun destroyWithNewerStageProject(stage: StageActivity, requiredResources: Brick.ResourcesSet) {
+    private fun destroyWithNewerStageProject(
+        stage: StageActivity,
+        requiredResources: Brick.ResourcesSet,
+        bluetoothDeviceService: BluetoothDeviceService = mock(BluetoothDeviceService::class.java)
+    ) {
         val mockProjectManager = mock(ProjectManager::class.java)
         val mockProject = mock(Project::class.java)
         org.mockito.Mockito.`when`(mockProjectManager.currentProject).thenReturn(mockProject)
         org.mockito.Mockito.`when`(mockProject.requiredResources).thenReturn(requiredResources)
 
         val pmMock = mockStatic(ProjectManager::class.java)
+        val spMock = mockStatic(ServiceProvider::class.java)
 
         try {
             pmMock.`when`<Any> {
                 ProjectManager.getInstance()
             }.thenReturn(mockProjectManager)
+            spMock.`when`<Any> {
+                ServiceProvider.getService(CatroidService.BLUETOOTH_DEVICE_SERVICE)
+            }.thenReturn(bluetoothDeviceService)
 
             StageLifeCycleController.stageDestroy(stage)
         } finally {
             pmMock.close()
+            spMock.close()
         }
     }
 
