@@ -199,6 +199,7 @@ object StageLifeCycleController {
             if (stageActivity.isFinishing) {
                 FaceNameTrainAction.onReplacedStageLeft()
             }
+            destroyBluetoothDevicesUnlessCurrentProjectUsesThem()
             disconnectRaspberryPiUnlessCurrentProjectUsesIt()
             return
         }
@@ -260,6 +261,17 @@ object StageLifeCycleController {
     private fun isReplacedByNewerStage(stageActivity: StageActivity): Boolean {
         val activeStage = StageActivity.activeStageActivity?.get()
         return activeStage != null && activeStage !== stageActivity
+    }
+
+    /**
+     * All stages share the connected Bluetooth devices. A newer stage whose project uses Bluetooth
+     * starts all of them, so they are destroyed only when the current project does not use Bluetooth.
+     */
+    private fun destroyBluetoothDevicesUnlessCurrentProjectUsesThem() {
+        val resources = ProjectManager.getInstance()?.currentProject?.requiredResources
+        if (resources?.any { resource -> resource in bluetoothResources } != true) {
+            bluetoothDeviceService()?.destroy()
+        }
     }
 
     /**
