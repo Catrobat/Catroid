@@ -62,7 +62,9 @@ class ProjectListActivity : BaseCastActivity() {
             }
         }
 
-        loadFragment(projectListFragment)
+        if (savedInstanceState == null) {
+            loadFragment(projectListFragment)
+        }
     }
 
     private fun loadFragment(fragment: Fragment) {

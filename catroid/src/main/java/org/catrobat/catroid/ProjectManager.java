@@ -686,13 +686,23 @@ public final class ProjectManager {
 		return downloadedProjects.get(projectName);
 	}
 
-	public void restoreDownloadedProjectInformation(String projectName, Boolean changed) {
+	public boolean restoreDownloadedProjectInformation(String projectName, Boolean changed) {
+		boolean hadPreviousValue = downloadedProjects.containsKey(projectName);
+		Boolean previousValue = downloadedProjects.get(projectName);
 		if (changed == null) {
 			downloadedProjects.remove(projectName);
 		} else {
 			downloadedProjects.put(projectName, changed);
 		}
-		saveDownloadedProjects();
+		if (saveDownloadedProjects(true)) {
+			return true;
+		}
+		if (hadPreviousValue) {
+			downloadedProjects.put(projectName, previousValue);
+		} else {
+			downloadedProjects.remove(projectName);
+		}
+		return false;
 	}
 
 	public void changedProject(String projectName) {
@@ -704,12 +714,20 @@ public final class ProjectManager {
 	}
 
 	public void saveDownloadedProjects() {
+		saveDownloadedProjects(false);
+	}
+
+	private boolean saveDownloadedProjects(boolean synchronous) {
 		SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(applicationContext);
 		SharedPreferences.Editor editor = sharedPreferences.edit();
 		Gson gson = new Gson();
 		String json = gson.toJson(downloadedProjects);
 		editor.putString(downloadedProjectsName, json);
+		if (synchronous) {
+			return editor.commit();
+		}
 		editor.apply();
+		return true;
 	}
 
 	public void loadDownloadedProjects() {
