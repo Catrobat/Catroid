@@ -41,6 +41,7 @@ import org.catrobat.catroid.formulaeditor.InternTokenType
 import org.catrobat.catroid.formulaeditor.Operators
 import org.catrobat.catroid.formulaeditor.UserList
 import org.catrobat.catroid.formulaeditor.UserVariable
+import org.catrobat.catroid.formulaeditor.common.FormulaElementOperations.interpretOperatorEqual
 import org.catrobat.catroid.test.MockUtil
 import org.catrobat.catroid.test.formulaeditor.FormulaEditorTestUtil.assertEqualsTokenLists
 import org.junit.Before
@@ -317,5 +318,27 @@ class FormulaElementTest {
             FormulaElement(ElementType.USER_LIST, "testList", null)
         )
         assertEquals(0.0, indexFunction.interpretRecursive(scope))
+    }
+
+    @Test
+    fun testInterpretFunctionIndexOfItemInNonExistingList() {
+        val indexFunction = FormulaElement(
+            ElementType.FUNCTION, Functions.INDEX_OF_ITEM.name, null,
+            FormulaElement(ElementType.NUMBER, "1", null),
+            FormulaElement(ElementType.USER_LIST, "notExistingList", null)
+        )
+        assertEquals(0.0, indexFunction.interpretRecursive(scope))
+    }
+
+    @Test
+    fun testInterpretOperatorEqualConvertsOnlyBooleans() {
+        assertTrue(interpretOperatorEqual(true, 1.0))
+        assertTrue(interpretOperatorEqual(false, 0.0))
+        assertFalse(interpretOperatorEqual(true, 0.0))
+        assertFalse(interpretOperatorEqual(5L, 0.0))
+        assertFalse(interpretOperatorEqual(Double.POSITIVE_INFINITY, Double.MAX_VALUE))
+        assertFalse(interpretOperatorEqual(Double.NEGATIVE_INFINITY, -Double.MAX_VALUE))
+        assertTrue(interpretOperatorEqual("500", 500.0))
+        assertTrue(interpretOperatorEqual("abc", "abc"))
     }
 }

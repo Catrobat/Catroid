@@ -66,16 +66,20 @@ object FormulaElementOperations {
 
     @JvmStatic
     fun interpretOperatorEqual(left: Any, right: Any): Boolean {
-        val leftNormalized = normalizeDegeneratedDoubleValues(left)
-        val rightNormalized = normalizeDegeneratedDoubleValues(right)
-        val leftString = leftNormalized.toString()
-        val rightString = rightNormalized.toString()
+        val leftString = booleanToDoubleForComparison(left).toString()
+        val rightString = booleanToDoubleForComparison(right).toString()
         return try {
             equalsDoubleIEEE754(leftString.toDouble(), rightString.toDouble())
         } catch (_: NumberFormatException) {
             leftString == rightString
         }
     }
+
+    // Lists and variables store booleans as Boolean, while formulas such as TRUE or 5 > 3
+    // evaluate to 1.0 or 0.0. Only booleans are converted, so every other value keeps its
+    // own text and is compared as before.
+    private fun booleanToDoubleForComparison(value: Any): Any =
+        if (value is Boolean) Conversions.booleanToDouble(value) else value
 
     @JvmStatic
     fun tryInterpretDoubleValue(obj: Any): Double {
