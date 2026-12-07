@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025  The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -55,9 +55,11 @@ import org.catrobat.catroid.content.WhenBackgroundChangesScript;
 import org.catrobat.catroid.content.WhenBounceOffScript;
 import org.catrobat.catroid.content.WhenClonedScript;
 import org.catrobat.catroid.content.WhenConditionScript;
+import org.catrobat.catroid.content.WhenGamepadButtonPressedScript;
 import org.catrobat.catroid.content.WhenGamepadButtonScript;
 import org.catrobat.catroid.content.WhenNfcScript;
 import org.catrobat.catroid.content.WhenScript;
+import org.catrobat.catroid.content.WhenStageExitedScript;
 import org.catrobat.catroid.content.WhenTouchDownScript;
 import org.catrobat.catroid.content.XmlHeader;
 import org.catrobat.catroid.content.backwardcompatibility.LegacyDataContainer;
@@ -66,6 +68,7 @@ import org.catrobat.catroid.content.backwardcompatibility.ProjectMetaDataParser;
 import org.catrobat.catroid.content.backwardcompatibility.ProjectUntilLanguageVersion0999;
 import org.catrobat.catroid.content.backwardcompatibility.SceneUntilLanguageVersion0999;
 import org.catrobat.catroid.content.bricks.AddItemToUserListBrick;
+import org.catrobat.catroid.content.bricks.ArcBrick;
 import org.catrobat.catroid.content.bricks.ArduinoSendDigitalValueBrick;
 import org.catrobat.catroid.content.bricks.ArduinoSendPWMValueBrick;
 import org.catrobat.catroid.content.bricks.AskBrick;
@@ -112,6 +115,7 @@ import org.catrobat.catroid.content.bricks.DroneTurnRightBrick;
 import org.catrobat.catroid.content.bricks.EditLookBrick;
 import org.catrobat.catroid.content.bricks.EmptyEventBrick;
 import org.catrobat.catroid.content.bricks.ExitStageBrick;
+import org.catrobat.catroid.content.bricks.FaceNameTrainBrick;
 import org.catrobat.catroid.content.bricks.FadeParticleEffectBrick;
 import org.catrobat.catroid.content.bricks.FinishStageBrick;
 import org.catrobat.catroid.content.bricks.FlashBrick;
@@ -120,6 +124,7 @@ import org.catrobat.catroid.content.bricks.ForVariableFromToBrick;
 import org.catrobat.catroid.content.bricks.ForeverBrick;
 import org.catrobat.catroid.content.bricks.GlideToBrick;
 import org.catrobat.catroid.content.bricks.GoNStepsBackBrick;
+import org.catrobat.catroid.content.bricks.GoThroughBrick;
 import org.catrobat.catroid.content.bricks.GoToBrick;
 import org.catrobat.catroid.content.bricks.HideBrick;
 import org.catrobat.catroid.content.bricks.HideTextBrick;
@@ -191,6 +196,8 @@ import org.catrobat.catroid.content.bricks.ReplaceItemInUserListBrick;
 import org.catrobat.catroid.content.bricks.ReportBrick;
 import org.catrobat.catroid.content.bricks.ResetTimerBrick;
 import org.catrobat.catroid.content.bricks.RunningStitchBrick;
+import org.catrobat.catroid.content.bricks.SaveLaserBrick;
+import org.catrobat.catroid.content.bricks.SavePlotBrick;
 import org.catrobat.catroid.content.bricks.SayBubbleBrick;
 import org.catrobat.catroid.content.bricks.SayForBubbleBrick;
 import org.catrobat.catroid.content.bricks.SceneStartBrick;
@@ -227,15 +234,25 @@ import org.catrobat.catroid.content.bricks.SetVolumeToBrick;
 import org.catrobat.catroid.content.bricks.SetXBrick;
 import org.catrobat.catroid.content.bricks.SetYBrick;
 import org.catrobat.catroid.content.bricks.SewUpBrick;
+import org.catrobat.catroid.content.bricks.ShareLaserBrick;
+import org.catrobat.catroid.content.bricks.SharePlotBrick;
 import org.catrobat.catroid.content.bricks.ShowBrick;
 import org.catrobat.catroid.content.bricks.ShowTextBrick;
 import org.catrobat.catroid.content.bricks.ShowTextColorSizeAlignmentBrick;
+import org.catrobat.catroid.content.bricks.SimulateGamepadButtonBrick;
+import org.catrobat.catroid.content.bricks.SimulateGamepadStickBrick;
 import org.catrobat.catroid.content.bricks.SpeakAndWaitBrick;
 import org.catrobat.catroid.content.bricks.SpeakBrick;
 import org.catrobat.catroid.content.bricks.StampBrick;
+import org.catrobat.catroid.content.bricks.StartCutBrick;
+import org.catrobat.catroid.content.bricks.StartEngraveBrick;
 import org.catrobat.catroid.content.bricks.StartListeningBrick;
+import org.catrobat.catroid.content.bricks.StartPlotBrick;
 import org.catrobat.catroid.content.bricks.StitchBrick;
 import org.catrobat.catroid.content.bricks.StopAllSoundsBrick;
+import org.catrobat.catroid.content.bricks.StopCutBrick;
+import org.catrobat.catroid.content.bricks.StopEngraveBrick;
+import org.catrobat.catroid.content.bricks.StopPlotBrick;
 import org.catrobat.catroid.content.bricks.StopRunningStitchBrick;
 import org.catrobat.catroid.content.bricks.StopScriptBrick;
 import org.catrobat.catroid.content.bricks.StopSoundBrick;
@@ -265,8 +282,10 @@ import org.catrobat.catroid.content.bricks.WhenBrick;
 import org.catrobat.catroid.content.bricks.WhenClonedBrick;
 import org.catrobat.catroid.content.bricks.WhenConditionBrick;
 import org.catrobat.catroid.content.bricks.WhenGamepadButtonBrick;
+import org.catrobat.catroid.content.bricks.WhenGamepadButtonPressedBrick;
 import org.catrobat.catroid.content.bricks.WhenNfcBrick;
 import org.catrobat.catroid.content.bricks.WhenRaspiPinChangedBrick;
+import org.catrobat.catroid.content.bricks.WhenStageExitedBrick;
 import org.catrobat.catroid.content.bricks.WhenStartedBrick;
 import org.catrobat.catroid.content.bricks.WhenTouchDownBrick;
 import org.catrobat.catroid.content.bricks.WriteEmbroideryToFileBrick;
@@ -310,6 +329,18 @@ public final class XstreamSerializer {
 
 	private BackwardCompatibleCatrobatLanguageXStream xstream;
 	private Lock loadSaveLock = new ReentrantLock();
+
+	/**
+	 * Guards every write to a project directory. Saving and renaming a project both hold this
+	 * monitor, so a save can never run between moving a project folder and updating the
+	 * in-memory project, which would recreate the old folder. The monitor is re-entrant, so a
+	 * rename may save the project while holding it.
+	 */
+	private static final Object SAVE_LOCK = new Object();
+
+	public static Object getSaveLock() {
+		return SAVE_LOCK;
+	}
 
 	private XstreamSerializer() {
 		prepareXstream(Project.class, Scene.class);
@@ -413,6 +444,7 @@ public final class XstreamSerializer {
 		xstream.alias("script", EmptyScript.class);
 
 		xstream.alias("brick", AddItemToUserListBrick.class);
+		xstream.alias("brick", ArcBrick.class);
 		xstream.alias("brick", AskBrick.class);
 		xstream.alias("brick", AskSpeechBrick.class);
 		xstream.alias("brick", BroadcastBrick.class);
@@ -472,6 +504,7 @@ public final class XstreamSerializer {
 		xstream.alias("brick", PenDownBrick.class);
 		xstream.alias("brick", PenUpBrick.class);
 		xstream.alias("brick", PlaceAtBrick.class);
+		xstream.alias("brick", GoThroughBrick.class);
 		xstream.alias("brick", GoToBrick.class);
 		xstream.alias("brick", PlaySoundBrick.class);
 		xstream.alias("brick", PlaySoundAndWaitBrick.class);
@@ -582,6 +615,9 @@ public final class XstreamSerializer {
 		xstream.alias("script", WhenGamepadButtonScript.class);
 		xstream.alias("brick", WhenGamepadButtonBrick.class);
 
+		xstream.alias("script", WhenGamepadButtonPressedScript.class);
+		xstream.alias("brick", WhenGamepadButtonPressedBrick.class);
+
 		xstream.alias("brick", AssertEqualsBrick.class);
 		xstream.alias("brick", FinishStageBrick.class);
 		xstream.alias("brick", AssertUserListsBrick.class);
@@ -593,6 +629,10 @@ public final class XstreamSerializer {
 		xstream.alias("brick", TapAtBrick.class);
 		xstream.alias("brick", TapForBrick.class);
 		xstream.alias("brick", TouchAndSlideBrick.class);
+		xstream.alias("brick", SimulateGamepadButtonBrick.class);
+		xstream.alias("brick", SimulateGamepadStickBrick.class);
+		xstream.alias("script", WhenStageExitedScript.class);
+		xstream.alias("brick", WhenStageExitedBrick.class);
 		xstream.alias("brick", DroneFlipBrick.class);
 		xstream.alias("brick", JumpingSumoAnimationsBrick.class);
 		xstream.alias("brick", JumpingSumoJumpHighBrick.class);
@@ -620,6 +660,18 @@ public final class XstreamSerializer {
 		xstream.alias("brick", WhenRaspiPinChangedBrick.class);
 		xstream.alias("brick", WhenTouchDownBrick.class);
 
+		xstream.alias("brick", StartPlotBrick.class);
+		xstream.alias("brick", StopPlotBrick.class);
+		xstream.alias("brick", SavePlotBrick.class);
+		xstream.alias("brick", SharePlotBrick.class);
+
+		xstream.alias("brick", StartCutBrick.class);
+		xstream.alias("brick", StopCutBrick.class);
+		xstream.alias("brick", StartEngraveBrick.class);
+		xstream.alias("brick", StopEngraveBrick.class);
+		xstream.alias("brick", SaveLaserBrick.class);
+		xstream.alias("brick", ShareLaserBrick.class);
+
 		xstream.alias("script", WhenBounceOffScript.class);
 		xstream.alias("brick", WhenBounceOffBrick.class);
 
@@ -641,6 +693,8 @@ public final class XstreamSerializer {
 		xstream.alias("brick", FadeParticleEffectBrick.class);
 		xstream.alias("brick", ParticleEffectAdditivityBrick.class);
 		xstream.alias("brick", SetParticleColorBrick.class);
+
+		xstream.alias("brick", FaceNameTrainBrick.class);
 	}
 
 	public Project loadProject(File projectDir, Context context) throws IOException, LoadingProjectException {
@@ -781,76 +835,104 @@ public final class XstreamSerializer {
 		return false;
 	}
 
+	/** Outcome of {@link #saveProjectWithResult(Project)}. */
+	public enum SaveResult {
+		/** code.xml was written. */
+		SAVED,
+		/** code.xml already matched the project, nothing was written. */
+		UNCHANGED,
+		/** The project could not be written. */
+		FAILED
+	}
+
+	/**
+	 * Saves the project. Returns true only if code.xml was written. Use
+	 * {@link #saveProjectWithResult(Project)} to tell an unchanged project apart from a failure.
+	 */
 	public boolean saveProject(Project project) {
+		return saveProjectWithResult(project) == SaveResult.SAVED;
+	}
+
+	public SaveResult saveProjectWithResult(Project project) {
 		if (project == null) {
-			return false;
+			return SaveResult.FAILED;
 		}
 
-		try {
-			cleanUpTmpCodeFile(project.getDirectory());
-		} catch (LoadingProjectException e) {
-			return false;
-		}
+		synchronized (SAVE_LOCK) {
+			try {
+				cleanUpTmpCodeFile(project.getDirectory());
+			} catch (LoadingProjectException e) {
+				return SaveResult.FAILED;
+			}
 
-		loadSaveLock.lock();
-		if (BuildConfig.FLAVOR.equals("pocketCodeBeta")) {
-			project.getXmlHeader().setApplicationBuildType("debug");
-		} else {
-			project.getXmlHeader().setApplicationBuildType(BuildConfig.BUILD_TYPE);
-		}
+			loadSaveLock.lock();
+			if (BuildConfig.FLAVOR.equals("pocketCodeBeta")) {
+				project.getXmlHeader().setApplicationBuildType("debug");
+			} else {
+				project.getXmlHeader().setApplicationBuildType(BuildConfig.BUILD_TYPE);
+			}
 
-		try {
-			String currentXml = XML_HEADER.concat(xstream.toXML(project));
-			File tmpCodeFile = new File(project.getDirectory(), TMP_CODE_XML_FILE_NAME);
-			File currentCodeFile = new File(project.getDirectory(), CODE_XML_FILE_NAME);
+			try {
+				String currentXml = XML_HEADER.concat(xstream.toXML(project));
+				File tmpCodeFile = new File(project.getDirectory(), TMP_CODE_XML_FILE_NAME);
+				File currentCodeFile = new File(project.getDirectory(), CODE_XML_FILE_NAME);
 
-			if (currentCodeFile.exists()) {
-				try {
-					String previousXml = Files.asCharSource(currentCodeFile, Charsets.UTF_8).read();
-
-					if (previousXml.equals(currentXml)) {
-						Log.d(TAG, "Project version is the same. Do not update " + currentCodeFile.getName());
-						return false;
-					} else {
-						String languageRegex = "<catrobatLanguageVersion>.*</catrobatLanguageVersion>";
-						Pattern languagePattern = Pattern.compile(languageRegex, Pattern.CASE_INSENSITIVE);
-						Matcher currentLanguageMatcher = languagePattern.matcher(currentXml);
-						Matcher previousLanguageMatcher = languagePattern.matcher(previousXml);
-						currentLanguageMatcher.find();
-						previousLanguageMatcher.find();
-						if (Objects.equals(currentLanguageMatcher.group(0),
-								previousLanguageMatcher.group(0)) && (!unnecessaryChanges(currentXml, previousXml))) {
-							ProjectManager.getInstance().changedProject(project.getName());
-						}
-					}
-				} catch (Exception e) {
-					Log.e(TAG, "Opening project at " + currentCodeFile.getAbsolutePath() + " failed.", e);
-					return false;
+				SaveResult existingCheck = checkExistingCodeXml(project, currentCodeFile, currentXml);
+				if (existingCheck != null) {
+					return existingCheck;
 				}
+
+				StorageOperations.createDir(DEFAULT_ROOT_DIRECTORY);
+				StorageOperations.createDir(project.getDirectory());
+
+				for (Scene scene : project.getSceneList()) {
+					StorageOperations.createSceneDirectory(scene.getDirectory());
+				}
+				StorageOperations.writeToFile(tmpCodeFile, currentXml);
+
+				if (currentCodeFile.exists() && !currentCodeFile.delete()) {
+					Log.e(TAG, "Cannot delete " + currentCodeFile.getName());
+				}
+
+				if (!tmpCodeFile.renameTo(currentCodeFile)) {
+					Log.e(TAG, "Cannot rename code.xml for " + project.getName());
+					return SaveResult.FAILED;
+				}
+
+				return SaveResult.SAVED;
+			} catch (Exception exception) {
+				Log.e(TAG, "Saving project " + project.getName() + " failed.", exception);
+				return SaveResult.FAILED;
+			} finally {
+				loadSaveLock.unlock();
 			}
+		}
+	}
 
-			StorageOperations.createDir(DEFAULT_ROOT_DIRECTORY);
-			StorageOperations.createDir(project.getDirectory());
-
-			for (Scene scene : project.getSceneList()) {
-				StorageOperations.createSceneDirectory(scene.getDirectory());
+	private SaveResult checkExistingCodeXml(Project project, File currentCodeFile, String currentXml) {
+		if (!currentCodeFile.exists()) {
+			return null;
+		}
+		try {
+			String previousXml = Files.asCharSource(currentCodeFile, Charsets.UTF_8).read();
+			if (previousXml.equals(currentXml)) {
+				Log.d(TAG, "Project version is the same. Do not update " + currentCodeFile.getName());
+				return SaveResult.UNCHANGED;
 			}
-			StorageOperations.writeToFile(tmpCodeFile, currentXml);
-
-			if (currentCodeFile.exists() && !currentCodeFile.delete()) {
-				Log.e(TAG, "Cannot delete " + currentCodeFile.getName());
+			String languageRegex = "<catrobatLanguageVersion>.*</catrobatLanguageVersion>";
+			Pattern languagePattern = Pattern.compile(languageRegex, Pattern.CASE_INSENSITIVE);
+			Matcher currentLanguageMatcher = languagePattern.matcher(currentXml);
+			Matcher previousLanguageMatcher = languagePattern.matcher(previousXml);
+			currentLanguageMatcher.find();
+			previousLanguageMatcher.find();
+			if (Objects.equals(currentLanguageMatcher.group(0),
+					previousLanguageMatcher.group(0)) && (!unnecessaryChanges(currentXml, previousXml))) {
+				ProjectManager.getInstance().changedProject(project.getName());
 			}
-
-			if (!tmpCodeFile.renameTo(currentCodeFile)) {
-				Log.e(TAG, "Cannot rename code.xml for " + project.getName());
-			}
-
-			return true;
-		} catch (Exception exception) {
-			Log.e(TAG, "Saving project " + project.getName() + " failed.", exception);
-			return false;
-		} finally {
-			loadSaveLock.unlock();
+			return null;
+		} catch (Exception e) {
+			Log.e(TAG, "Opening project at " + currentCodeFile.getAbsolutePath() + " failed.", e);
+			return SaveResult.FAILED;
 		}
 	}
 

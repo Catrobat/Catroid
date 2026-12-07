@@ -932,7 +932,7 @@ public class FormulaEditorFragment extends Fragment implements ViewTreeObserver.
 
 		XstreamSerializer.getInstance().saveProject(ProjectManager.getInstance().getCurrentProject());
 
-		if (hasFileChanged() || fragment.checkVariables()) {
+		if (hasFileChanged() || (fragment != null && fragment.checkVariables())) {
 			((SpriteActivity) getActivity()).setUndoMenuItemVisibility(true);
 		}
 	}
@@ -1017,6 +1017,17 @@ public class FormulaEditorFragment extends Fragment implements ViewTreeObserver.
 		if (requiresCollisionPolygons) {
 			ProjectManager.getInstance().getCurrentSprite().createCollisionPolygons();
 		}
+	}
+
+	/**
+	 * Offers to change the button of the selected physical gamepad button sensor, see
+	 * {@link GamepadButtonSensorMenu}. Does nothing for any other selection.
+	 */
+	public void showGamepadButtonSensorMenuIfSelected() {
+		new GamepadButtonSensorMenu(sensorNameResId -> {
+			addResourceToActiveFormula(sensorNameResId);
+			updateButtonsOnKeyboardAndInvalidateOptionsMenu();
+		}).showIfGamepadButtonSensorSelected(requireActivity(), formulaEditorEditText.getSelectedTokens());
 	}
 
 	public void addUserListToActiveFormula(String userListName) {

@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -276,7 +276,9 @@ object FormulaElementOperations {
         currentProject: Project,
         value: String?
     ): Any {
-        val sensor = Sensors.getSensorByValue(value)
+        // A sensor a project names but this version does not have reads 0, like
+        // other undefined values, instead of stopping the program.
+        val sensor = Sensors.getSensorByValue(value) ?: return Conversions.FALSE
         return if (sensor.isObjectSensor) {
             interpretObjectSensor(sensor, sprite, currentlyEditedScene, currentProject)
         } else {

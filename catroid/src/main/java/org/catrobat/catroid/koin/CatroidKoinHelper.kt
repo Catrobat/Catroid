@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025  The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,6 +27,8 @@ import android.app.Application
 import com.google.android.gms.common.GoogleApiAvailability
 import com.huawei.hms.api.HuaweiApiAvailability
 import androidx.room.Room
+import androidx.security.crypto.EncryptedSharedPreferences
+import androidx.security.crypto.MasterKeys
 import androidx.work.WorkManager
 import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.db.AppDatabase
@@ -47,7 +49,13 @@ import org.catrobat.catroid.ui.recyclerview.repository.DefaultLocalHashVersionRe
 import org.catrobat.catroid.ui.recyclerview.repository.DefaultFeaturedProjectsRepository
 import org.catrobat.catroid.ui.recyclerview.repository.DefaultProjectCategoriesRepository
 import org.catrobat.catroid.ui.recyclerview.repository.FeaturedProjectsRepository
+import org.catrobat.catroid.ui.recyclerview.repository.MqttPasswordRepository
+import org.catrobat.catroid.ui.recyclerview.repository.DefaultMqttPasswordRepository
+import org.catrobat.catroid.devices.mqtt.MqttClientFactory
+import org.catrobat.catroid.devices.mqtt.DefaultMqttClientFactory
+import org.catrobat.catroid.devices.mqtt.MqttManager
 import org.catrobat.catroid.ui.recyclerview.repository.ProjectCategoriesRepository
+import org.catrobat.catroid.ui.settingsfragments.SettingsFragment.MQTT_ENCRYPTED_PREFS
 import org.catrobat.catroid.ui.recyclerview.viewmodel.MainFragmentViewModel
 import org.catrobat.catroid.utils.MobileServiceAvailability
 import org.catrobat.catroid.utils.NetworkConnectionMonitor
@@ -63,15 +71,19 @@ val componentsModules = module(createdAtStart = true, override = false) {
     single {
         Room.databaseBuilder(androidContext(), AppDatabase::class.java, "app_database")
             .addMigrations(DatabaseMigrations.MIGRATION_1_2)
+            .addMigrations(DatabaseMigrations.MIGRATION_2_3)
             .build()
     }
-    single { CatroidWebServer.getWebService("https://share.catrob.at/api/") }
+    single { CatroidWebServer.getWebService("https://share.catrobat.org/api/") }
     factory { WorkManager.getInstance(androidContext()) }
     single { ProjectManager(androidContext()) }
     single { NetworkConnectionMonitor(androidContext()) }
     factory { HuaweiApiAvailability.getInstance() }
     factory { GoogleApiAvailability.getInstance() }
     factory { MobileServiceAvailability(get(), get()) }
+
+    single<MqttClientFactory> { DefaultMqttClientFactory }
+    single { MqttManager(get()) }
 
     single { BackpackListManager.getInstance() }
     single {
@@ -94,6 +106,18 @@ val viewModelModules = module {
 val repositoryModules = module {
     single {
         DefaultLocalHashVersionRepository(androidContext()) as LocalHashVersionRepository
+    }
+
+    single<MqttPasswordRepository> {
+        DefaultMqttPasswordRepository(
+            EncryptedSharedPreferences.create(
+                MQTT_ENCRYPTED_PREFS,
+                MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC),
+                androidContext(),
+                EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+                EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+            )
+        )
     }
 
     single {
