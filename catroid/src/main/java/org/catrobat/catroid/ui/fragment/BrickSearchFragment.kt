@@ -152,41 +152,41 @@ class BrickSearchFragment : ListFragment() {
 
         searchView = searchItem
         if (searchView != null) {
-                adapter = PrototypeBrickAdapter(searchResults)
-                listAdapter = adapter
-                queryTextListener = object : SearchView.OnQueryTextListener {
-                    override fun onQueryTextChange(query: String): Boolean {
-                        previousQuery = query
-                        recentlyUsedTitle?.setVisibleOrGone(query.isEmpty())
-                        searchDelayTimer?.cancel()
-                        val countDownTimer = object : CountDownTimer(
-                            PROGESSIVE_INPUT_DELAY,
-                            PROGESSIVE_INPUT_COUNTDOWN_INTERVALL
-                        ) {
-                            @SuppressWarnings("EmptyFunctionBlock")
-                            override fun onTick(millisUntilFinished: Long) {
-                            }
+            adapter = PrototypeBrickAdapter(searchResults)
+            listAdapter = adapter
+            queryTextListener = object : SearchView.OnQueryTextListener {
+                override fun onQueryTextChange(query: String): Boolean {
+                    previousQuery = query
+                    recentlyUsedTitle?.setVisibleOrGone(query.isEmpty())
+                    searchDelayTimer?.cancel()
+                    val countDownTimer = object : CountDownTimer(
+                        PROGESSIVE_INPUT_DELAY,
+                        PROGESSIVE_INPUT_COUNTDOWN_INTERVALL
+                    ) {
+                        @SuppressWarnings("EmptyFunctionBlock")
+                        override fun onTick(millisUntilFinished: Long) {
+                        }
 
-                            override fun onFinish() {
-                                when (query) {
-                                    previousQuery -> searchAndFillBrickList(query)
-                                }
+                        override fun onFinish() {
+                            when (query) {
+                                previousQuery -> searchAndFillBrickList(query)
                             }
                         }
-                        searchDelayTimer = countDownTimer
-                        emptyQuery = query.isEmpty()
-                        if (query.isEmpty()) {
-                            searchResults.clear()
-                            searchResults.addAll(recentlyUsedBricks)
-                            adapter?.replaceList(searchResults)
-                            countDownTimer.cancel()
-                            setShowProgressBar(false)
-                        } else {
-                            countDownTimer.start()
-                            setShowProgressBar(true)
-                        }
-                        return true
                     }
+                    searchDelayTimer = countDownTimer
+                    emptyQuery = query.isEmpty()
+                    if (query.isEmpty()) {
+                        searchResults.clear()
+                        searchResults.addAll(recentlyUsedBricks)
+                        adapter?.replaceList(searchResults)
+                        countDownTimer.cancel()
+                        setShowProgressBar(false)
+                    } else {
+                        countDownTimer.start()
+                        setShowProgressBar(true)
+                    }
+                    return true
+                }
 
                 override fun onQueryTextSubmit(query: String): Boolean {
                     searchResults.clear()

@@ -37,6 +37,7 @@ import org.catrobat.catroid.ui.SpriteActivity
 import org.catrobat.catroid.ui.fragment.BrickSearchFragment
 import org.catrobat.catroid.ui.recyclerview.fragment.ScriptFragment
 import org.junit.After
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -86,12 +87,19 @@ class BrickSearchFragmentTest {
 
     @Test
     fun theSearchRunsOnceTheSearchDelayHasPassed() {
-        searchView().setQuery("wait", false)
-
-        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(PROGESSIVE_INPUT_DELAY))
-
+        val search = searchView()
+        // Replace recent bricks with known results before starting the delayed search.
+        search.setQuery(activity.getString(R.string.brick_forever), true)
         val results = requireNotNull(searchFragment().listAdapter)
-        assertTrue((0 until results.count).any { results.getItem(it) is WaitBrick })
+        fun containsWaitBrick() = (0 until results.count).any { results.getItem(it) is WaitBrick }
+
+        search.setQuery(activity.getString(R.string.brick_wait), false)
+        val mainLooper = shadowOf(Looper.getMainLooper())
+        mainLooper.idleFor(Duration.ofMillis(PROGESSIVE_INPUT_DELAY - 1))
+        assertFalse(containsWaitBrick())
+
+        mainLooper.idleFor(Duration.ofMillis(1))
+        assertTrue(containsWaitBrick())
     }
 
     /**
