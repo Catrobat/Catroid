@@ -84,7 +84,8 @@ import java.util.concurrent.locks.ReentrantLock
 
 @SuppressLint("NotifyDataSetChanged")
 class ProjectListFragment(
-    private val mainDispatcher: CoroutineDispatcher = Dispatchers.Main
+    private val mainDispatcher: CoroutineDispatcher = Dispatchers.Main,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : RecyclerViewFragment<ProjectData?>(), ProjectLoadListener {
     private var items: MutableList<ProjectData> = ArrayList()
 
@@ -517,13 +518,13 @@ class ProjectListFragment(
             }.orEmpty()
         viewLifecycleOwner.lifecycleScope.launch {
             try {
-                val restored = withContext(Dispatchers.IO) {
+                val restored = withContext(ioDispatcher) {
                     restoreDeletedProjectFromUndo(restorePlans)
                 }
                 withContext(mainDispatcher) {
                     if (restored) {
                         ToastUtil.showSuccess(requireContext(), R.string.restored_project)
-                        val restoredItems = withContext(Dispatchers.IO) {
+                        val restoredItems = withContext(ioDispatcher) {
                             val localProjects = mutableListOf<ProjectData>()
                             lock.lock()
                             try {
@@ -614,9 +615,7 @@ class ProjectListFragment(
         try {
             StorageOperations.deleteDir(backupProjectDir)
             val flagFile = downloadedProjectFlagFile(backupProjectDir)
-            if (flagFile.exists() && !flagFile.delete()) {
-                Log.e(TAG, "Cannot remove restored project flag ${flagFile.name}.")
-            }
+            deleteDownloadedProjectFlagFile(flagFile)
         } catch (e: IOException) {
             Log.e(TAG, "Cannot remove restored project backup ${backupProjectDir.name}.", e)
         }
@@ -648,16 +647,16 @@ class ProjectListFragment(
                 }
                 downloadedFlagFile.writeText(originalChangedFlag.toString())
             } else {
-                downloadedFlagFile.delete()
+                deleteDownloadedProjectFlagFile(downloadedFlagFile)
             }
             if (!projectData.directory.renameTo(backupProjectDir)) {
-                downloadedFlagFile.delete()
+                deleteDownloadedProjectFlagFile(downloadedFlagFile)
                 Log.e(TAG, "Cannot move project ${projectData.name} to the undo directory.")
                 return false
             }
             true
         } catch (e: IOException) {
-            downloadedFlagFile.delete()
+            deleteDownloadedProjectFlagFile(downloadedFlagFile)
             Log.e(TAG, "Cannot move project ${projectData.name} to the undo directory.", e)
             false
         }
@@ -665,6 +664,12 @@ class ProjectListFragment(
 
     private fun downloadedProjectFlagFile(backupProjectDir: File): File =
         File(downloadedProjectFlagsDirectory, "${backupProjectDir.name}.flag")
+
+    private fun deleteDownloadedProjectFlagFile(flagFile: File) {
+        if (flagFile.exists() && !flagFile.delete()) {
+            Log.e(TAG, "Cannot remove downloaded project flag ${flagFile.name}.")
+        }
+    }
 
     fun clearDeletedProjectUndo() {
         if (isRestoringDeletedProject) return
