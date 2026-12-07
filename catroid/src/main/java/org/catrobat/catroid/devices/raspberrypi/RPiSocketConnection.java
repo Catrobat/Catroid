@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -40,6 +40,7 @@ import java.util.ArrayList;
 public class RPiSocketConnection {
 
 	private static final String TAG = AsyncRPiTaskRunner.class.getSimpleName();
+	private static final int QUIT_ANSWER_TIMEOUT_IN_MS = 2000;
 	private Socket clientSocket;
 	private String rpiVersion;
 	private String host;
@@ -51,6 +52,7 @@ public class RPiSocketConnection {
 	private ArrayList<Integer> availableGPIOs;
 	private int interruptReceiverPort;
 	private Thread receiverThread;
+	private volatile Socket receiverSocket;
 
 	public RPiSocketConnection() {
 	}
@@ -89,14 +91,19 @@ public class RPiSocketConnection {
 		}
 
 		try {
+			clientSocket.setSoTimeout(QUIT_ANSWER_TIMEOUT_IN_MS);
 			processCommand("quit");
 		} catch (NoConnectionException e) {
 			Log.d(TAG, "Error during quit, this should not happen!");
+		} finally {
+			isConnected = false;
+			clientSocket.close();
+			receiverThread.interrupt();
+			Socket socket = receiverSocket;
+			if (socket != null) {
+				socket.close();
+			}
 		}
-
-		isConnected = false;
-		clientSocket.close();
-		receiverThread.interrupt();
 	}
 
 	private void respondVersion() throws Exception {
@@ -211,7 +218,6 @@ public class RPiSocketConnection {
 
 		@Override
 		public void run() {
-			Socket receiverSocket = null;
 			try {
 				receiverSocket = new Socket(host, interruptReceiverPort);
 				BufferedReader receiverReader = new BufferedReader(new InputStreamReader(receiverSocket.getInputStream()));
