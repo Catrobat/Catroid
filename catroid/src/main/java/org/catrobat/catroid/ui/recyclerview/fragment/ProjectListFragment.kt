@@ -557,60 +557,78 @@ class ProjectListFragment(
     private fun restoreDeletedProjectFromUndo(restorePlans: List<DeletedProjectRestorePlan>): Boolean {
         var restoredAnyProject = false
         restorePlans.forEach { plan ->
-            val backupProjectDir = plan.backupDirectory
-            var stagingDirectory: File? = null
-            try {
-                val restoredProjectData = ProjectMetaDataParser(
-                    File(backupProjectDir, Constants.CODE_XML_FILE_NAME)
-                ).projectMetaData
-                val destinationName = plan.destinationName
-                val destinationDir = File(
-                    FlavoredConstants.DEFAULT_ROOT_DIRECTORY,
-                    FileMetaDataExtractor.encodeSpecialCharsForFileSystem(destinationName)
-                )
-                if (destinationDir.exists()) {
-                    throw IOException("Restore destination already exists: ${destinationDir.name}")
-                }
-                if (!restoreStagingDirectory.mkdirs() && !restoreStagingDirectory.isDirectory) {
-                    throw IOException("Cannot create restore staging directory.")
-                }
-                val staging = File(restoreStagingDirectory, UUID.randomUUID().toString())
-                stagingDirectory = staging
-                StorageOperations.copyDir(backupProjectDir, staging)
-                if (destinationName != restoredProjectData.name) {
-                    XstreamSerializer.renameProject(
-                        File(staging, Constants.CODE_XML_FILE_NAME),
-                        destinationName
-                    )
-                }
-                if (!staging.renameTo(destinationDir)) {
-                    throw IOException("Cannot publish restored project: ${destinationDir.name}")
-                }
-                projectManager.restoreDownloadedProjectInformation(
-                    destinationName,
-                    plan.originalChangedFlag
-                )
-                restoredAnyProject = true
-                try {
-                    StorageOperations.deleteDir(backupProjectDir)
-                    downloadedProjectFlagFile(backupProjectDir).delete()
-                } catch (e: IOException) {
-                    Log.e(TAG, "Cannot remove restored project backup ${backupProjectDir.name}.", e)
-                }
-            } catch (e: IOException) {
-                stagingDirectory?.let { staging ->
-                    try {
-                        if (staging.exists()) {
-                            StorageOperations.deleteDir(staging)
-                        }
-                    } catch (cleanupException: IOException) {
-                        Log.e(TAG, "Cannot clear restore staging directory ${staging.name}.", cleanupException)
-                    }
-                }
-                Log.e(TAG, "Cannot restore deleted project from ${backupProjectDir.name}.", e)
-            }
+            if (restoreDeletedProject(plan)) restoredAnyProject = true
         }
         return restoredAnyProject
+    }
+
+    private fun restoreDeletedProject(plan: DeletedProjectRestorePlan): Boolean {
+        val backupProjectDir = plan.backupDirectory
+        var stagingDirectory: File? = null
+        return try {
+            val metadata = ProjectMetaDataParser(
+                File(backupProjectDir, Constants.CODE_XML_FILE_NAME)
+            ).projectMetaData
+            val destinationDir = File(
+                FlavoredConstants.DEFAULT_ROOT_DIRECTORY,
+                FileMetaDataExtractor.encodeSpecialCharsForFileSystem(plan.destinationName)
+            )
+            ensureRestoreDestinationAvailable(destinationDir)
+            ensureRestoreStagingDirectoryExists()
+            val staging = File(restoreStagingDirectory, UUID.randomUUID().toString())
+            stagingDirectory = staging
+            StorageOperations.copyDir(backupProjectDir, staging)
+            if (plan.destinationName != metadata.name) {
+                val renamed = XstreamSerializer.renameProject(
+                    File(staging, Constants.CODE_XML_FILE_NAME),
+                    plan.destinationName
+                )
+                if (!renamed) throw IOException("Cannot rename restored project metadata: ${plan.destinationName}")
+            }
+            if (!staging.renameTo(destinationDir)) {
+                throw IOException("Cannot publish restored project: ${destinationDir.name}")
+            }
+            projectManager.restoreDownloadedProjectInformation(plan.destinationName, plan.originalChangedFlag)
+            removeRestoredProjectBackup(backupProjectDir)
+            true
+        } catch (e: IOException) {
+            cleanupRestoreStagingDirectory(stagingDirectory)
+            Log.e(TAG, "Cannot restore deleted project from ${backupProjectDir.name}.", e)
+            false
+        }
+    }
+
+    private fun ensureRestoreDestinationAvailable(destinationDir: File) {
+        if (destinationDir.exists()) {
+            throw IOException("Restore destination already exists: ${destinationDir.name}")
+        }
+    }
+
+    private fun ensureRestoreStagingDirectoryExists() {
+        if (!restoreStagingDirectory.mkdirs() && !restoreStagingDirectory.isDirectory) {
+            throw IOException("Cannot create restore staging directory.")
+        }
+    }
+
+    private fun removeRestoredProjectBackup(backupProjectDir: File) {
+        try {
+            StorageOperations.deleteDir(backupProjectDir)
+            val flagFile = downloadedProjectFlagFile(backupProjectDir)
+            if (flagFile.exists() && !flagFile.delete()) {
+                Log.e(TAG, "Cannot remove restored project flag ${flagFile.name}.")
+            }
+        } catch (e: IOException) {
+            Log.e(TAG, "Cannot remove restored project backup ${backupProjectDir.name}.", e)
+        }
+    }
+
+    private fun cleanupRestoreStagingDirectory(staging: File?) {
+        if (staging == null || !staging.exists()) return
+        try {
+            StorageOperations.deleteDir(staging)
+        } catch (cleanupException: IOException) {
+            Log.e(TAG, "Cannot clear restore staging directory ${staging.name}.", cleanupException)
+        }
     }
 
     private fun moveProjectToUndoOption(projectData: ProjectData): Boolean {
