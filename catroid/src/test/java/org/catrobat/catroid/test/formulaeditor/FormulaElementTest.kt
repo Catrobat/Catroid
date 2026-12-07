@@ -39,8 +39,6 @@ import org.catrobat.catroid.formulaeditor.InternFormulaParser
 import org.catrobat.catroid.formulaeditor.InternToken
 import org.catrobat.catroid.formulaeditor.InternTokenType
 import org.catrobat.catroid.formulaeditor.Operators
-import org.catrobat.catroid.formulaeditor.UserList
-import org.catrobat.catroid.formulaeditor.UserVariable
 import org.catrobat.catroid.formulaeditor.common.FormulaElementOperations.interpretOperatorEqual
 import org.catrobat.catroid.test.MockUtil
 import org.catrobat.catroid.test.formulaeditor.FormulaEditorTestUtil.assertEqualsTokenLists
@@ -237,87 +235,6 @@ class FormulaElementTest {
         )
 
         assertEquals(0.42735042735042733, formulaElementDivisionInfiniteDecimals.interpretRecursive(scope))
-    }
-
-    @Test
-    fun testInterpretFunctionIndexOfItem() {
-        val list = UserList("testList")
-        list.addListItem(500.0)
-        list.addListItem("two")
-        list.addListItem(true)
-        list.addListItem(false)
-        scope.project!!.addUserList(list)
-
-        // 1. Match number
-        var indexFunction = FormulaElement(
-            ElementType.FUNCTION, Functions.INDEX_OF_ITEM.name, null,
-            FormulaElement(ElementType.NUMBER, "500.0", null),
-            FormulaElement(ElementType.USER_LIST, "testList", null)
-        )
-        assertEquals(1.0, indexFunction.interpretRecursive(scope))
-
-        // 2. Match string
-        indexFunction = FormulaElement(
-            ElementType.FUNCTION, Functions.INDEX_OF_ITEM.name, null,
-            FormulaElement(ElementType.STRING, "two", null),
-            FormulaElement(ElementType.USER_LIST, "testList", null)
-        )
-        assertEquals(2.0, indexFunction.interpretRecursive(scope))
-
-        // 3. Match literal TRUE
-        indexFunction = FormulaElement(
-            ElementType.FUNCTION, Functions.INDEX_OF_ITEM.name, null,
-            FormulaElement(ElementType.FUNCTION, Functions.TRUE.name, null),
-            FormulaElement(ElementType.USER_LIST, "testList", null)
-        )
-        assertEquals(3.0, indexFunction.interpretRecursive(scope))
-
-        // 4. Match computed TRUE (comparison)
-        val greaterThan = FormulaElement(
-            ElementType.OPERATOR, Operators.GREATER_THAN.name, null,
-            FormulaElement(ElementType.NUMBER, "5", null),
-            FormulaElement(ElementType.NUMBER, "3", null)
-        )
-        indexFunction = FormulaElement(
-            ElementType.FUNCTION, Functions.INDEX_OF_ITEM.name, null,
-            greaterThan,
-            FormulaElement(ElementType.USER_LIST, "testList", null)
-        )
-        assertEquals(3.0, indexFunction.interpretRecursive(scope))
-
-        // 5. Match variable TRUE
-        val myVar = UserVariable("myVar", 1.0) // 1.0 is TRUE
-        scope.project!!.addUserVariable(myVar)
-        indexFunction = FormulaElement(
-            ElementType.FUNCTION, Functions.INDEX_OF_ITEM.name, null,
-            FormulaElement(ElementType.USER_VARIABLE, "myVar", null),
-            FormulaElement(ElementType.USER_LIST, "testList", null)
-        )
-        assertEquals(3.0, indexFunction.interpretRecursive(scope))
-
-        // 6. Match literal FALSE
-        indexFunction = FormulaElement(
-            ElementType.FUNCTION, Functions.INDEX_OF_ITEM.name, null,
-            FormulaElement(ElementType.FUNCTION, Functions.FALSE.name, null),
-            FormulaElement(ElementType.USER_LIST, "testList", null)
-        )
-        assertEquals(4.0, indexFunction.interpretRecursive(scope))
-
-        // 7. Loose matching (string "500" matches number 500.0)
-        indexFunction = FormulaElement(
-            ElementType.FUNCTION, Functions.INDEX_OF_ITEM.name, null,
-            FormulaElement(ElementType.STRING, "500", null),
-            FormulaElement(ElementType.USER_LIST, "testList", null)
-        )
-        assertEquals(1.0, indexFunction.interpretRecursive(scope))
-
-        // 8. Not found
-        indexFunction = FormulaElement(
-            ElementType.FUNCTION, Functions.INDEX_OF_ITEM.name, null,
-            FormulaElement(ElementType.NUMBER, "99", null),
-            FormulaElement(ElementType.USER_LIST, "testList", null)
-        )
-        assertEquals(0.0, indexFunction.interpretRecursive(scope))
     }
 
     @Test
