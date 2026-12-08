@@ -25,6 +25,8 @@ package org.catrobat.catroid.test.robolectric
 
 import android.os.Build
 import android.os.Looper
+import android.view.View
+import android.widget.ProgressBar
 import androidx.appcompat.widget.SearchView
 import androidx.appcompat.widget.Toolbar
 import org.catrobat.catroid.ProjectManager
@@ -37,6 +39,7 @@ import org.catrobat.catroid.ui.SpriteActivity
 import org.catrobat.catroid.ui.fragment.BrickSearchFragment
 import org.catrobat.catroid.ui.recyclerview.fragment.ScriptFragment
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -47,6 +50,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowToast
 import java.time.Duration
 
 /**
@@ -76,7 +80,10 @@ class BrickSearchFragmentTest {
 
     @Test
     fun aResultTappedBeforeTheSearchDelayHasPassedDoesNotCrashTheApp() {
-        searchView().setQuery("wait", true)
+        val search = searchView()
+        search.setQuery(activity.getString(R.string.brick_wait), true)
+        // Typing again starts a delayed search that is still pending when the result is tapped.
+        search.setQuery(activity.getString(R.string.brick_forever), false)
         val results = searchFragment().listView
         results.performItemClick(results.adapter.getView(0, null, results), 0, 0)
         shadowOf(Looper.getMainLooper()).idle()
@@ -100,6 +107,23 @@ class BrickSearchFragmentTest {
 
         mainLooper.idleFor(Duration.ofMillis(1))
         assertTrue(containsWaitBrick())
+    }
+
+    @Test
+    fun aSubmittedSearchDoesNotRunAgainAfterTheSearchDelay() {
+        searchView().setQuery(QUERY_WITHOUT_RESULTS, true)
+        assertEquals(1, ShadowToast.shownToastCount())
+
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(PROGESSIVE_INPUT_DELAY))
+        assertEquals(1, ShadowToast.shownToastCount())
+    }
+
+    @Test
+    fun theProgressBarIsHiddenOnceASearchIsSubmitted() {
+        searchView().setQuery(activity.getString(R.string.brick_wait), true)
+
+        val progressBar = searchFragment().requireView().findViewById<ProgressBar>(R.id.progress_bar)
+        assertEquals(View.INVISIBLE, progressBar.visibility)
     }
 
     /**
@@ -135,5 +159,9 @@ class BrickSearchFragmentTest {
         ProjectManager.getInstance().currentProject = project
         ProjectManager.getInstance().currentSprite = sprite
         ProjectManager.getInstance().currentlyEditedScene = project.defaultScene
+    }
+
+    companion object {
+        private const val QUERY_WITHOUT_RESULTS = "no brick matches this query"
     }
 }
