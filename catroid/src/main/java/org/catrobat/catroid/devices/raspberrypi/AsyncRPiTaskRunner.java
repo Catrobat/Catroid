@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -99,6 +99,9 @@ public class AsyncRPiTaskRunner {
 					connection.activatePinInterrupt(pin);
 				}
 				return true;
+			} catch (InterruptedException e) {
+				// The caller timed out and cancelled this task, so it does not connect any more.
+				Thread.currentThread().interrupt();
 			} catch (UnknownHostException e) {
 				Log.e(TAG, "RPi: Host not found!");
 			} catch (ConnectException e) {
