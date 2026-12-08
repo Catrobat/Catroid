@@ -189,6 +189,8 @@ class BrickSearchFragment : ListFragment() {
                 }
 
                 override fun onQueryTextSubmit(query: String): Boolean {
+                    searchDelayTimer?.cancel()
+                    setShowProgressBar(false)
                     searchResults.clear()
                     searchBrick(query)
                     adapter?.replaceList(searchResults)
