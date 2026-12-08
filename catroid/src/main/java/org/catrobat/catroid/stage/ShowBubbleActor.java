@@ -95,7 +95,8 @@ public class ShowBubbleActor extends Actor {
 	}
 
 	private Image getImageForDraw() {
-		LookData lookData = sprite.look.getLookData();
+		Look look = sprite.look;
+		LookData lookData = look.getLookData();
 
 		if (lookData != null) {
 			CollisionInformation collisionInformation = lookData.getCollisionInformation();
@@ -107,23 +108,19 @@ public class ShowBubbleActor extends Actor {
 			Pair<Integer, Integer> bubblePosRight = collisionInformation.getRightBubblePos();
 			Pair<Integer, Integer> bubblePosLeft = collisionInformation.getLeftBubblePos();
 
-			imageLeft.setX(calculateLeftImageX(bubblePosLeft.first));
-			imageLeft.setY(calculateImageY(bubblePosLeft.second));
-			imageRight.setX(calculateRightImageX(bubblePosRight.first));
-			imageRight.setY(calculateImageY(bubblePosRight.second));
-		} else {
-			Look look = sprite.look;
-			if (drawRight) {
-				image.setX(look.getXInUserInterfaceDimensionUnit()
-						+ (look.getWidthInUserInterfaceDimensionUnit() / 2));
-			} else {
-				image.setX(look.getXInUserInterfaceDimensionUnit()
-						- look.getWidthInUserInterfaceDimensionUnit() / 2 - image.getWidth());
+			if (bubblePosLeft != null && bubblePosRight != null) {
+				imageLeft.setX(calculateLeftImageX(bubblePosLeft.first));
+				imageLeft.setY(calculateImageY(bubblePosLeft.second));
+				imageRight.setX(calculateRightImageX(bubblePosRight.first));
+				imageRight.setY(calculateImageY(bubblePosRight.second));
+				return image;
 			}
-			image.setY(look.getYInUserInterfaceDimensionUnit()
-					+ (look.getHeightInUserInterfaceDimensionUnit() / 2));
 		}
 
+		float halfWidth = look.getWidthInUserInterfaceDimensionUnit() / 2;
+		float x = look.getXInUserInterfaceDimensionUnit();
+		image.setX(drawRight ? x + halfWidth : x - halfWidth - image.getWidth());
+		image.setY(look.getYInUserInterfaceDimensionUnit() + look.getHeightInUserInterfaceDimensionUnit() / 2);
 		return image;
 	}
 

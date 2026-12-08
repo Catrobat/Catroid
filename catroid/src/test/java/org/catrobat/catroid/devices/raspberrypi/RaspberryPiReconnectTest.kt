@@ -54,6 +54,28 @@ class RaspberryPiReconnectTest {
     @Test
     fun connectWaitsForAnAlreadyStartedDisconnect() = checkReconnect(disconnectFirst = true)
 
+    @Test
+    fun aPiThatDoesNotFinishDisconnectingDoesNotBlockAnotherPi() {
+        val release = CountDownLatch(1)
+        mockConstruction(RPiSocketConnection::class.java) { socket, _ ->
+            `when`(socket.isConnected).thenReturn(true)
+        }.use { sockets ->
+            assertTrue(service.connect(HOST, PORT))
+            val previous = sockets.constructed().single()
+            doAnswer {
+                release.await()
+                null
+            }.`when`(previous).disconnect()
+            try {
+                service.disconnect()
+                assertTrue(service.connect("other-pi", PORT))
+                verify(sockets.constructed().last()).connect("other-pi", PORT)
+            } finally {
+                release.countDown()
+            }
+        }
+    }
+
     private fun checkReconnect(disconnectFirst: Boolean) {
         val handshake = CountDownLatch(1)
         val closed = CountDownLatch(1)
@@ -86,6 +108,6 @@ class RaspberryPiReconnectTest {
 
     companion object {
         private const val HOST = "localhost"
-        private const val PORT = 12345
+        private const val PORT = 12_345
     }
 }

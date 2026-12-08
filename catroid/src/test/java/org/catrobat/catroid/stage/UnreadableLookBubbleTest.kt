@@ -65,18 +65,22 @@ class UnreadableLookBubbleTest {
 
         mockStatic(ProjectManager::class.java).use { managers ->
             managers.`when`<ProjectManager> { ProjectManager.getInstance() }.thenReturn(manager)
-            mockConstruction(Pixmap::class.java).use {
-                mockConstruction(Texture::class.java).use {
-                    mockConstruction(Image::class.java).use { images ->
-                        ShowBubbleActor("Hello", sprite, Constants.SAY_BRICK).draw(batch, 1f)
 
-                        val right = images.constructed().first()
-                        verify(right).setX(40f)
-                        verify(right).setY(70f)
-                        verify(right).draw(batch, 1f)
-                    }
+            val right = drawWithMockTextures(sprite, batch)
+
+            verify(right).setX(40f)
+            verify(right).setY(70f)
+            verify(right).draw(batch, 1f)
+        }
+    }
+
+    private fun drawWithMockTextures(sprite: Sprite, batch: Batch): Image =
+        mockConstruction(Pixmap::class.java).use {
+            mockConstruction(Texture::class.java).use {
+                mockConstruction(Image::class.java).use { images ->
+                    ShowBubbleActor("Hello", sprite, Constants.SAY_BRICK).draw(batch, 1f)
+                    images.constructed().first()
                 }
             }
         }
-    }
 }

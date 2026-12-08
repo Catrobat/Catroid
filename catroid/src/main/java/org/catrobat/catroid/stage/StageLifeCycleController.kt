@@ -191,6 +191,7 @@ object StageLifeCycleController {
 
     @JvmStatic
     fun stageDestroy(stageActivity: StageActivity) {
+        TextToSpeechHolder.instance.shutDownTextToSpeech(stageActivity)
         if (isReplacedByNewerStage(stageActivity)) {
             // Android destroys this stage only after a newer stage has started. The shared stage
             // state, such as the stage listener and the sensors, belongs to the newer stage now.

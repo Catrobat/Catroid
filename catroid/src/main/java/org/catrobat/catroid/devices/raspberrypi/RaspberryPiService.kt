@@ -33,6 +33,8 @@ class RaspberryPiService private constructor() {
     @JvmField
     var connection: RPiSocketConnection? = null
 
+    private var connectionAddress: Pair<String?, Int>? = null
+    private val pendingDisconnects = mutableMapOf<Pair<String?, Int>?, Thread>()
     private val interruptPins = HashSet<Int>()
 
     val pinInterrupts: Set<Int>
@@ -49,20 +51,22 @@ class RaspberryPiService private constructor() {
     fun connect(host: String?, port: Int): Boolean {
         // The connection of an earlier stage is still open if Android destroyed that stage only after a newer
         // stage had started. The pin interrupts belong to the project that connects now, so they stay.
-        connection?.let { earlierConnection -> closeInBackground(earlierConnection) }
-        connection = null
+        closeCurrentConnection()
 
+        val address = host to port
+        pendingDisconnects.entries.removeAll { !it.value.isAlive }
+        // A socket supplied directly through the public connection field has no recorded address.
+        val previousDisconnect = pendingDisconnects[address] ?: pendingDisconnects[null]
         // The runner catches the exceptions of connecting, so a connection that failed is not connected.
         val runner = AsyncRPiTaskRunner()
-        runner.connect(host, port)
-        val newConnection: RPiSocketConnection = runner.connection
-        connection = newConnection
-        return newConnection.isConnected
+        if (!runner.connect(host, port, previousDisconnect)) return false
+        connection = runner.connection.takeIf { it.isConnected }
+        if (connection != null) connectionAddress = address
+        return connection != null
     }
 
     fun disconnect() {
-        connection?.let { openConnection -> closeInBackground(openConnection) }
-        connection = null
+        closeCurrentConnection()
         interruptPins.clear()
     }
 
@@ -93,14 +97,18 @@ class RaspberryPiService private constructor() {
     fun isValidPin(revision: String?, pinNumber: Int): Boolean = pinNumber in getGpioList(revision)
 
     /** Closing sends a command to the Raspberry Pi, which Android does not allow on the main thread. */
-    private fun closeInBackground(openConnection: RPiSocketConnection) {
-        thread(name = DISCONNECT_THREAD_NAME) {
+    private fun closeCurrentConnection() {
+        // A stage may already have started closing this socket in disconnect().
+        val openConnection = connection ?: return
+        connection = null
+        pendingDisconnects[connectionAddress] = thread(name = DISCONNECT_THREAD_NAME) {
             try {
                 openConnection.disconnect()
             } catch (e: IOException) {
                 Log.e(TAG, "Exception while closing a connection", e)
             }
         }
+        connectionAddress = null
     }
 
     companion object {
