@@ -24,6 +24,7 @@
 package org.catrobat.catroid.stage
 
 import android.graphics.PointF
+import android.speech.tts.TextToSpeech
 import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.bluetooth.base.BluetoothDeviceService
 import org.catrobat.catroid.camera.CameraManager
@@ -50,6 +51,7 @@ import org.junit.Test
 import org.mockito.ArgumentMatchers.any
 import org.mockito.ArgumentMatchers.anyInt
 import org.mockito.Mockito.mock
+import org.mockito.Mockito.mockConstruction
 import org.mockito.Mockito.mockStatic
 import org.mockito.Mockito.never
 import org.mockito.Mockito.timeout
@@ -188,6 +190,40 @@ class StageLifeCycleControllerTest {
             rpMock.close()
             srhMock.close()
             spMock.close()
+        }
+    }
+
+    @Test
+    fun destroyingAReplacedSpeakingStageShutsDownItsEngine() {
+        val older = mock(StageActivity::class.java)
+        val newer = mock(StageActivity::class.java)
+        org.mockito.Mockito.`when`(older.isFinishing).thenReturn(true)
+        mockConstruction(TextToSpeech::class.java).use { engines ->
+            TextToSpeechHolder.instance.initTextToSpeech(older, mock(StageResourceHolder::class.java))
+            StageActivity.activeStageActivity = WeakReference(newer)
+
+            destroyWithNewerStageProject(older, Brick.ResourcesSet())
+
+            verify(engines.constructed().single()).shutdown()
+            assertSame(newer, StageActivity.activeStageActivity?.get())
+        }
+    }
+
+    @Test
+    fun destroyingAReplacedSpeakingStageKeepsTheNewSpeechEngine() {
+        val older = mock(StageActivity::class.java)
+        val newer = mock(StageActivity::class.java)
+        val speech = Brick.ResourcesSet().apply { add(Brick.TEXT_TO_SPEECH) }
+        mockConstruction(TextToSpeech::class.java).use { engines ->
+            TextToSpeechHolder.instance.initTextToSpeech(older, mock(StageResourceHolder::class.java))
+            TextToSpeechHolder.instance.initTextToSpeech(newer, mock(StageResourceHolder::class.java))
+            StageActivity.activeStageActivity = WeakReference(newer)
+
+            destroyWithNewerStageProject(older, speech)
+
+            verify(engines.constructed().first()).shutdown()
+            verify(engines.constructed().last(), never()).shutdown()
+            assertSame(newer, StageActivity.activeStageActivity?.get())
         }
     }
 
