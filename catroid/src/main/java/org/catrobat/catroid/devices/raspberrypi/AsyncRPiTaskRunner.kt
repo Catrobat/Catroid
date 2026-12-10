@@ -61,10 +61,10 @@ class AsyncRPiTaskRunner {
         private val host: String?,
         private val port: Int,
         private val previousDisconnect: Thread?
-    ) : AsyncTask<Void, Void, Boolean>() {
+    ) : AsyncTask<Unit, Unit, Boolean>() {
 
         @Suppress("TooGenericExceptionCaught")
-        override fun doInBackground(vararg params: Void?): Boolean {
+        override fun doInBackground(vararg params: Unit?): Boolean {
             try {
                 // The Pi serves one client. The caller's timeout also bounds this wait.
                 previousDisconnect?.join()
