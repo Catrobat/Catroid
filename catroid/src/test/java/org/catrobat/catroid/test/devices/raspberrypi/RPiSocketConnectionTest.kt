@@ -160,8 +160,12 @@ class RPiSocketConnectionTest {
     fun disconnectStopsWaitingForASilentPiAndClosesBothConnections() {
         pi.receiveAndStaySilent("quit")
 
-        disconnectAndWait()
+        val failure = disconnectAndWait()
 
+        assertTrue(
+            "disconnect() reports that the Pi did not answer in time, got $failure",
+            failure is SocketTimeoutException
+        )
         assertDisconnected()
     }
 
