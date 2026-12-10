@@ -73,8 +73,10 @@ class RPiSocketConnection {
             respondVersion()
             val interruptReceiverPort = readServerPort()
 
-            receiverThread = Thread { receiveInterrupts(host, interruptReceiverPort) }
-                .apply { start() }
+            val receiver = Thread { receiveInterrupts(host, interruptReceiverPort) }
+            // Stored before it starts, so a disconnect() from another thread cannot miss a running receiver.
+            receiverThread = receiver
+            receiver.start()
         }
     }
 
