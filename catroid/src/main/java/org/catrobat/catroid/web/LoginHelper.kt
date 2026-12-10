@@ -28,7 +28,6 @@ import androidx.annotation.StringRes
 import androidx.annotation.VisibleForTesting
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.ensureActive
@@ -36,6 +35,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import org.catrobat.catroid.R
+import org.catrobat.catroid.utils.DefaultDispatcherProvider
+import org.catrobat.catroid.utils.DispatcherProvider
 import java.io.IOException
 import java.util.function.IntConsumer
 
@@ -44,6 +45,9 @@ import java.util.function.IntConsumer
  * it when its screen goes away, so one screen never cancels another screen's login.
  */
 object LoginHelper {
+    @VisibleForTesting
+    var dispatchers: DispatcherProvider = DefaultDispatcherProvider()
+
 
     private const val TAG = "LoginHelper"
     private const val SESSION_CHECK_TIMEOUT_MS = 3000L
@@ -59,9 +63,9 @@ object LoginHelper {
         onSuccess: Runnable,
         onError: IntConsumer
     ): Job =
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+        CoroutineScope(SupervisorJob() + dispatchers.io).launch {
             val result = loginRepository.login(username, password)
-            withContext(Dispatchers.Main) {
+            withContext(dispatchers.main) {
                 coroutineContext.ensureActive()
                 result.fold(
                     onSuccess = { onSuccess.run() },
@@ -77,9 +81,9 @@ object LoginHelper {
         onSuccess: Runnable,
         onError: IntConsumer
     ): Job =
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+        CoroutineScope(SupervisorJob() + dispatchers.io).launch {
             val result = loginRepository.loginWithGoogle(idToken)
-            withContext(Dispatchers.Main) {
+            withContext(dispatchers.main) {
                 coroutineContext.ensureActive()
                 result.fold(
                     onSuccess = { onSuccess.run() },
@@ -96,7 +100,7 @@ object LoginHelper {
     @JvmStatic
     @Suppress("TooGenericExceptionCaught") // any failure of the check must still load the page
     fun prepareWebSession(loginRepository: LoginRepository, isSharePage: Boolean, onReady: Runnable): Job =
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+        CoroutineScope(SupervisorJob() + dispatchers.io).launch {
             try {
                 if (isSharePage && loginRepository.isLoggedIn()) {
                     withTimeoutOrNull(SESSION_CHECK_TIMEOUT_MS) { loginRepository.validateToken() }
@@ -106,7 +110,7 @@ object LoginHelper {
             } catch (e: Exception) {
                 Log.w(TAG, "Session check before the web view failed", e)
             }
-            withContext(Dispatchers.Main) {
+            withContext(dispatchers.main) {
                 coroutineContext.ensureActive()
                 onReady.run()
             }
@@ -118,7 +122,7 @@ object LoginHelper {
      */
     @JvmStatic
     fun revokeInBackground(loginRepository: LoginRepository, accessToken: String?, refreshToken: String?) {
-        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+        CoroutineScope(SupervisorJob() + dispatchers.io).launch {
             loginRepository.revoke(accessToken, refreshToken)
         }
     }

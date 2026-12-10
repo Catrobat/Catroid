@@ -41,6 +41,7 @@ import org.catrobat.catroid.retrofit.models.MediaAssetResponse
 import org.catrobat.catroid.retrofit.models.MediaCategoryPreview
 import org.catrobat.catroid.retrofit.models.SurveyResponse
 import org.catrobat.catroid.retrofit.models.TagsResponse
+import org.catrobat.catroid.web.CatrobatWebClient
 import retrofit2.Call
 import retrofit2.Retrofit
 import com.squareup.moshi.Moshi
@@ -161,6 +162,7 @@ class CatroidWebServer private constructor() {
                 .readTimeout(RETROFIT_READ_TIMEOUT, TimeUnit.SECONDS)
                 .writeTimeout(RETROFIT_WRITE_TIMEOUT, TimeUnit.SECONDS)
                 .connectionSpecs(listOf(ConnectionSpec.MODERN_TLS))
+                .addInterceptor(CatrobatWebClient.userAgentInterceptor)
                 .addInterceptor { chain ->
                     if (isProjectUpload(chain.request())) {
                         chain.withWriteTimeout(RETROFIT_UPLOAD_TIMEOUT.toInt(), TimeUnit.SECONDS)

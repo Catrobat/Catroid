@@ -26,6 +26,9 @@ package org.catrobat.catroid.utils
 import org.catrobat.catroid.common.Constants
 import java.io.File
 import java.io.IOException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption.ATOMIC_MOVE
+import java.nio.file.StandardCopyOption.REPLACE_EXISTING
 
 object ProjectIdUtils {
     val UUID_REGEX = Regex("[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}")
@@ -86,11 +89,14 @@ object ProjectIdUtils {
         // Written next to it and swapped, so a process death mid-write cannot cut code.xml off.
         val tmpXml = File(projectDir, "upload_" + Constants.CODE_XML_FILE_NAME)
         tmpXml.writeText(updatedContent)
-        if (tmpXml.renameTo(codeXml)) {
-            return true
+        return try {
+            // File.renameTo does not replace an existing file on every platform (Windows refuses).
+            Files.move(tmpXml.toPath(), codeXml.toPath(), REPLACE_EXISTING, ATOMIC_MOVE)
+            true
+        } catch (_: IOException) {
+            runCatching { Files.deleteIfExists(tmpXml.toPath()) }
+            false
         }
-        tmpXml.delete()
-        return false
     }
 
     private fun codeXml(projectDir: File) = File(projectDir, Constants.CODE_XML_FILE_NAME)

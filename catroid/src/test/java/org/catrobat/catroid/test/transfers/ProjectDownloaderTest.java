@@ -40,6 +40,8 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -62,8 +64,8 @@ public class ProjectDownloaderTest {
 
 	@Before
 	public void setUp() {
-		queueMock = Mockito.mock(ProjectDownloader.ProjectDownloadQueue.class);
-		contextMock = Mockito.mock(Context.class);
+		queueMock = mock(ProjectDownloader.ProjectDownloadQueue.class);
+		contextMock = mock(Context.class);
 	}
 
 	@Test
@@ -84,35 +86,35 @@ public class ProjectDownloaderTest {
 	@Test
 	public void testResolvedProjectNameIsUsedForDownload() {
 		ProjectDownloader downloader =
-				Mockito.spy(new ProjectDownloader(queueMock, API_URL, null, RESOLVED_NAME));
+				spy(new ProjectDownloader(queueMock, API_URL, null, RESOLVED_NAME));
 		doNothing().when(downloader).startService(anyString(), any(Context.class));
 
 		downloader.downloadOverwriteExistingProject(contextMock, RESOLVED_NAME);
 
-		verify(downloader, times(1)).startService(eq(RESOLVED_NAME), eq(contextMock));
-		verify(queueMock, times(1)).enqueue(eq(RESOLVED_NAME));
+		verify(downloader, times(1)).startService(RESOLVED_NAME, contextMock);
+		verify(queueMock, times(1)).enqueue(RESOLVED_NAME);
 	}
 
 	@Test
 	public void testDownloadOverwriteExistingProjectProjectNotInDownloadQueue() {
 		ProjectDownloader downloader =
-				Mockito.spy(new ProjectDownloader(queueMock, LEGACY_URL, null));
+				spy(new ProjectDownloader(queueMock, LEGACY_URL, null));
 		doNothing().when(downloader).startService(anyString(), any(Context.class));
 
 		downloader.downloadOverwriteExistingProject(contextMock, PROJECT_NAME);
 
-		verify(downloader, times(1)).startService(eq(PROJECT_NAME), eq(contextMock));
-		verify(queueMock, times(1)).alreadyInQueue(eq(PROJECT_NAME));
-		verify(queueMock, times(1)).enqueue(eq(PROJECT_NAME));
+		verify(downloader, times(1)).startService(PROJECT_NAME, contextMock);
+		verify(queueMock, times(1)).alreadyInQueue(PROJECT_NAME);
+		verify(queueMock, times(1)).enqueue(PROJECT_NAME);
 		verifyNoMoreInteractions(queueMock);
 	}
 
 	@Test
 	public void testDownloadOverwriteExistingProjectProjectInDownloadQueue() {
 		ProjectDownloader downloader =
-				Mockito.spy(new ProjectDownloader(queueMock, LEGACY_URL, null));
+				spy(new ProjectDownloader(queueMock, LEGACY_URL, null));
 		doNothing().when(downloader).startService(anyString(), any(Context.class));
-		when(queueMock.alreadyInQueue(eq(PROJECT_NAME))).thenReturn(true);
+		when(queueMock.alreadyInQueue(PROJECT_NAME)).thenReturn(true);
 
 		String errorMessage = "test error";
 		when(contextMock.getString(eq(R.string.error_project_already_in_queue), anyString()))
@@ -124,7 +126,7 @@ public class ProjectDownloaderTest {
 			toastUtil.verify(() -> ToastUtil.showError(contextMock, errorMessage), times(1));
 		}
 
-		verify(queueMock, times(1)).alreadyInQueue(eq(PROJECT_NAME));
+		verify(queueMock, times(1)).alreadyInQueue(PROJECT_NAME);
 		verify(downloader, never()).startService(anyString(), any(Context.class));
 		verifyNoMoreInteractions(queueMock);
 	}
