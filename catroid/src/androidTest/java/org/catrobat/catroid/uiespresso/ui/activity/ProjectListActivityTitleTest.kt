@@ -23,6 +23,8 @@
 
 package org.catrobat.catroid.uiespresso.ui.activity
 
+import android.os.SystemClock
+import androidx.recyclerview.widget.RecyclerView
 import androidx.test.core.app.ApplicationProvider.getApplicationContext
 import androidx.test.espresso.Espresso.closeSoftKeyboard
 import androidx.test.espresso.Espresso.onView
@@ -46,15 +48,19 @@ import org.catrobat.catroid.uiespresso.ui.fragment.rvutils.RecyclerViewInteracti
 import org.catrobat.catroid.uiespresso.util.rules.BaseActivityTestRule
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.experimental.categories.Category
 import org.junit.runner.RunWith
+import org.koin.java.KoinJavaComponent.inject
 
 @Category(AppUi::class, Smoke::class)
 @RunWith(AndroidJUnit4::class)
 class ProjectListActivityTitleTest {
+
+    private val projectManager: ProjectManager by inject(ProjectManager::class.java)
 
     @get:Rule
     var activityTestRule = BaseActivityTestRule(ProjectListActivity::class.java, false, false)
@@ -75,6 +81,7 @@ class ProjectListActivityTitleTest {
     fun titleIsRestoredAfterLeavingProjectOptions() {
         assertTitle(R.string.project_list_title)
 
+        waitUntilProjectIsListed()
         onRecyclerView().atPosition(0).onChildView(R.id.settings_button).perform(click())
         onView(withText(R.string.project_options)).perform(click())
         onView(withId(R.id.project_options_layout)).check(matches(isDisplayed()))
@@ -83,6 +90,7 @@ class ProjectListActivityTitleTest {
         closeSoftKeyboard()
         pressBack()
 
+        waitUntilProjectIsListed()
         onRecyclerView().atPosition(0).onChildView(R.id.title_view)
             .check(matches(withText(PROJECT_NAME)))
         assertTitle(R.string.project_list_title)
@@ -94,15 +102,35 @@ class ProjectListActivityTitleTest {
         assertEquals(activity.getString(titleId), activity.supportActionBar?.title?.toString())
     }
 
+    private fun waitUntilProjectIsListed() {
+        val deadline = SystemClock.uptimeMillis() + TIMEOUT_MILLIS
+        while (!isProjectListed()) {
+            assertTrue("The project list did not load", SystemClock.uptimeMillis() < deadline)
+            SystemClock.sleep(POLL_INTERVAL_MILLIS)
+        }
+    }
+
+    private fun isProjectListed(): Boolean {
+        var itemCount = 0
+        getInstrumentation().runOnMainSync {
+            val recyclerView =
+                activityTestRule.activity.findViewById<RecyclerView>(R.id.recycler_view)
+            itemCount = recyclerView?.adapter?.itemCount ?: 0
+        }
+        return itemCount > 0
+    }
+
     private fun createProject() {
         val project = Project(getApplicationContext(), PROJECT_NAME)
         project.defaultScene.addSprite(Sprite("sprite"))
-        ProjectManager.getInstance().currentProject = project
-        ProjectManager.getInstance().currentlyEditedScene = project.defaultScene
+        projectManager.currentProject = project
+        projectManager.currentlyEditedScene = project.defaultScene
         XstreamSerializer.getInstance().saveProject(project)
     }
 
     companion object {
         private const val PROJECT_NAME = "titleTestProject"
+        private const val TIMEOUT_MILLIS = 10_000L
+        private const val POLL_INTERVAL_MILLIS = 50L
     }
 }
