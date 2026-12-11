@@ -24,7 +24,6 @@ package org.catrobat.catroid.common;
 
 import com.badlogic.gdx.math.Vector2;
 
-import org.catrobat.catroid.content.PenColor;
 import org.catrobat.catroid.physics.PhysicsObject;
 import org.catrobat.catroid.physics.PhysicsObject.Type;
 import org.catrobat.catroid.physics.PhysicsWorld;
@@ -75,7 +74,6 @@ public final class BrickValues {
 	public static final int PEN_COLOR_R = 0;
 	public static final int PEN_COLOR_G = 0;
 	public static final int PEN_COLOR_B = 255;
-	public static final PenColor PEN_COLOR = new PenColor(0, 0, 1, 1);
 
 	//constants Sounds
 	public static final double SET_VOLUME_TO = 60;
@@ -96,7 +94,6 @@ public final class BrickValues {
 	public static final int USER_DEFINED_BRICK_WITH_SCREEN_REFRESH = 0;
 
 	//Constants Lego
-	public static final String LEGO_MOTOR = "A";
 	public static final int LEGO_ANGLE = 180;
 	public static final int LEGO_SPEED = 100;
 	public static final double LEGO_DURATION = 1.0;
@@ -106,27 +103,7 @@ public final class BrickValues {
 	//Constants Drone
 	public static final int DRONE_MOVE_BRICK_DEFAULT_TIME_MILLISECONDS = 1000;
 	public static final int DRONE_MOVE_BRICK_DEFAULT_POWER_PERCENT = 20;
-	public static final String STRING_VALUE = "default";
-
-	public static final int DRONE_ALTITUDE_MIN = 3;
-	public static final int DRONE_ALTITUDE_INDOOR = 5;
-	public static final int DRONE_ALTITUDE_OUTDOOR = 10;
-	public static final int DRONE_ALTITUDE_MAX = 100;
-
-	public static final int DRONE_VERTICAL_MIN = 200;
-	public static final int DRONE_VERTICAL_INDOOR = 700;
-	public static final int DRONE_VERTICAL_OUTDOOR = 1000;
-	public static final int DRONE_VERTICAL_MAX = 2000;
-
-	public static final int DRONE_ROTATION_MIN = 40;
-	public static final int DRONE_ROTATION_INDOOR = 100;
-	public static final int DRONE_ROTATION_OUTDOOR = 200;
 	public static final int DRONE_ROTATION_MAX = 350;
-
-	public static final int DRONE_TILT_MIN = 5;
-	public static final int DRONE_TILT_INDOOR = 12;
-	public static final int DRONE_TILT_OUTDOOR = 20;
-	public static final int DRONE_TILT_MAX = 30;
 
 	//Constants Jumping Sumo
 	public static final int JUMPING_SUMO_MOVE_BRICK_DEFAULT_TIME_MILLISECONDS = 1000;
@@ -154,7 +131,6 @@ public final class BrickValues {
 	public static final int PHIRO_VALUE_RED = 0;
 	public static final int PHIRO_VALUE_GREEN = 255;
 	public static final int PHIRO_VALUE_BLUE = 255;
-	public static final String PHIRO_IF_SENSOR_DEFAULT_VALUE = "Front Left Sensor";
 
 	//Constants Arduino
 	public static final int ARDUINO_PWM_INITIAL_PIN_VALUE = 255;
