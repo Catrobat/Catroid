@@ -21,28 +21,29 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package org.catrobat.catroid.test.io.asynctask;
+package org.catrobat.catroid.test.io.asynctask
 
-import org.catrobat.catroid.ProjectManager;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.catrobat.catroid.ProjectManager
+import org.catrobat.catroid.io.asynctask.saveProjectSerial
+import org.junit.Assert.assertFalse
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.koin.java.KoinJavaComponent.inject
 
-import androidx.test.core.app.ApplicationProvider;
-import androidx.test.ext.junit.runners.AndroidJUnit4;
+@RunWith(AndroidJUnit4::class)
+class InvalidProjectSaveTest {
+    private val projectManager: ProjectManager by inject(ProjectManager::class.java)
 
-import static org.catrobat.catroid.io.asynctask.ProjectSaverKt.saveProjectSerial;
-import static org.junit.Assert.assertFalse;
+    @Before
+    fun setUp() {
+        projectManager.currentProject = null
+    }
 
-@RunWith(AndroidJUnit4.class)
-public class InvalidProjectSaveTest {
-	@Before
-	public void setUp() {
-		ProjectManager.getInstance().setCurrentProject(null);
-	}
-
-	@Test
-	public void invalidProjectSaveTaskTest() {
-		assertFalse(saveProjectSerial(null, ApplicationProvider.getApplicationContext()));
-	}
+    @Test
+    fun invalidProjectSaveTaskTest() {
+        assertFalse(saveProjectSerial(null, ApplicationProvider.getApplicationContext()))
+    }
 }
