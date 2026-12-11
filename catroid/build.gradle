@@ -103,7 +103,9 @@ ext.copyGoogleServicesFile = { flavorName, flavorId ->
     }
 }
 
-def defaultVersionCode = 102
+def defaultVersionCode = rootProject.hasProperty('versionCodeOverride')
+        ? rootProject.property('versionCodeOverride').toInteger()
+        : 102
 def defaultVersionName = "1.4.1"
 
 // Face-recognition fixtures for the instrumented tests. The archive stays in
@@ -278,6 +280,14 @@ android {
         signedRelease {
             initWith buildTypes.release
             signingConfig = signingConfigs.signedRelease
+        }
+
+        updateTest {
+            initWith buildTypes.release
+            matchingFallbacks = ['release']
+            // Both update smoke APKs are built locally, so they share the debug signing key.
+            signingConfig = signingConfigs.debug
+            enableAndroidTestCoverage = false
         }
     }
 
