@@ -144,7 +144,7 @@ class WhenStageExitedBrickTest {
     @Test
     fun `help page is named after the brick`() {
         assertEquals(
-            "https://wiki.catrobat.org/bin/view/Documentation/BrickDocumentation/WhenStageExitedBrick",
+            "https://share.catrobat.org/app/docs/reference/bricks/by-class/WhenStageExitedBrick",
             WhenStageExitedBrick().getHelpUrl("Testing")
         )
     }
