@@ -76,9 +76,9 @@ class ShowBubbleActor(text: String, private val sprite: Sprite, private val type
         }
     }
 
-    private fun fitsOnTheRight() = imageRight.x + imageRight.width < halfScreenWidth()
+    private fun fitsOnTheRight() = imageRight.x + imageRight.width <= halfScreenWidth()
 
-    private fun fitsOnTheLeft() = imageLeft.x > -halfScreenWidth()
+    private fun fitsOnTheLeft() = imageLeft.x >= -halfScreenWidth()
 
     private fun halfScreenWidth() = ProjectManager.getInstance().currentProject.xmlHeader.virtualScreenWidth / 2
 
