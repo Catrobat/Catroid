@@ -304,7 +304,10 @@ import org.catrobat.catroid.utils.StringFinder;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
@@ -343,17 +346,42 @@ public final class XstreamSerializer {
 	}
 
 	/**
-	 * While an undo or redo restore is loading, the in-memory project is stale. Saving it would
-	 * overwrite the restored code.xml, so saves of that project are skipped until the restore ends.
+	 * Project objects replaced by an undo or redo restore. Saving one, even from a save queued
+	 * earlier, would overwrite the restored code.xml, so they are never saved again.
 	 */
-	private static volatile File savesBlockedFor;
+	private static final List<WeakReference<Project>> STALE_PROJECTS = new ArrayList<>();
 
-	public static void blockSavesFor(File projectDirectory) {
-		savesBlockedFor = projectDirectory.getAbsoluteFile();
+	public static void markStale(Project project) {
+		synchronized (STALE_PROJECTS) {
+			STALE_PROJECTS.add(new WeakReference<>(project));
+		}
 	}
 
-	public static void unblockSaves() {
-		savesBlockedFor = null;
+	public static void unmarkStale(Project project) {
+		synchronized (STALE_PROJECTS) {
+			Iterator<WeakReference<Project>> iterator = STALE_PROJECTS.iterator();
+			while (iterator.hasNext()) {
+				Project stale = iterator.next().get();
+				if (stale == null || stale == project) {
+					iterator.remove();
+				}
+			}
+		}
+	}
+
+	private static boolean isStale(Project project) {
+		synchronized (STALE_PROJECTS) {
+			Iterator<WeakReference<Project>> iterator = STALE_PROJECTS.iterator();
+			while (iterator.hasNext()) {
+				Project stale = iterator.next().get();
+				if (stale == null) {
+					iterator.remove();
+				} else if (stale == project) {
+					return true;
+				}
+			}
+			return false;
+		}
 	}
 
 	private XstreamSerializer() {
@@ -873,10 +901,8 @@ public final class XstreamSerializer {
 		}
 
 		synchronized (SAVE_LOCK) {
-			File blocked = savesBlockedFor;
-			if (blocked != null && project.getDirectory() != null
-					&& blocked.equals(project.getDirectory().getAbsoluteFile())) {
-				Log.w(TAG, "Skipping save while an undo or redo is being restored");
+			if (isStale(project)) {
+				Log.w(TAG, "Skipping save of a project replaced by undo or redo");
 				return SaveResult.UNCHANGED;
 			}
 			try {

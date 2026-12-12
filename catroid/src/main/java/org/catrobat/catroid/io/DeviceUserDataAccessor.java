@@ -26,6 +26,7 @@ package org.catrobat.catroid.io;
 import android.util.Log;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonParseException;
 import com.google.gson.reflect.TypeToken;
 
 import org.catrobat.catroid.content.Project;
@@ -40,6 +41,7 @@ import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.IOException;
 import java.lang.reflect.Type;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -129,19 +131,17 @@ public abstract class DeviceUserDataAccessor {
 		return getDeviceFileName();
 	}
 
-	/** Adds the entries of [savedDeviceFile] whose keys are missing from the device file. */
+	/**
+	 * Adds the entries of savedDeviceFile whose keys are missing from the device file.
+	 * Unlike the other writers it reports every read or write failure.
+	 */
 	public void addMissingValuesFrom(File savedDeviceFile) throws IOException {
 		synchronized (getLock()) {
-			Type mapType = new TypeToken<HashMap<UUID, Object>>() {
-			}.getType();
-			Map<UUID, Object> saved;
-			try (FileReader reader = new FileReader(savedDeviceFile)) {
-				saved = new Gson().fromJson(reader, mapType);
-			}
+			Map<UUID, Object> saved = readMapStrictly(savedDeviceFile);
 			if (saved == null || saved.isEmpty()) {
 				return;
 			}
-			Map<UUID, Object> current = deviceFile.exists() ? readMapFromJson() : null;
+			Map<UUID, Object> current = deviceFile.exists() ? readMapStrictly(deviceFile) : null;
 			if (current == null) {
 				current = new HashMap<>();
 			}
@@ -152,9 +152,25 @@ public abstract class DeviceUserDataAccessor {
 					changed = true;
 				}
 			}
-			if (changed) {
-				writeMapToJson(current);
+			if (!changed) {
+				return;
 			}
+			Type mapType = new TypeToken<HashMap<UUID, Object>>() {
+			}.getType();
+			try (FileOutputStream outputStream = new FileOutputStream(deviceFile)) {
+				outputStream.write(new Gson().toJson(current, mapType).getBytes(StandardCharsets.UTF_8));
+				outputStream.getFD().sync();
+			}
+		}
+	}
+
+	private static Map<UUID, Object> readMapStrictly(File file) throws IOException {
+		Type mapType = new TypeToken<HashMap<UUID, Object>>() {
+		}.getType();
+		try (FileReader reader = new FileReader(file)) {
+			return new Gson().fromJson(reader, mapType);
+		} catch (JsonParseException e) {
+			throw new IOException("Cannot parse " + file.getAbsolutePath(), e);
 		}
 	}
 

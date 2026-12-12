@@ -31,7 +31,6 @@ import org.catrobat.catroid.io.DeviceListAccessor
 import org.catrobat.catroid.io.DeviceUserDataAccessor
 import org.catrobat.catroid.io.DeviceVariableAccessor
 import org.catrobat.catroid.io.StorageOperations
-import org.catrobat.catroid.io.XstreamSerializer
 import java.io.File
 import java.io.IOException
 
@@ -165,9 +164,7 @@ class ProjectUndoManager @JvmOverloads constructor(
         val counterpart = createEntry(counterpartPrefix, sceneName, spriteName, variableSnapshot)
             ?: return null
 
-        XstreamSerializer.blockSavesFor(projectDir)
         if (!restoreSnapshot(entry)) {
-            XstreamSerializer.unblockSaves()
             deleteSnapshotFile(counterpart)
             return null
         }
@@ -184,25 +181,24 @@ class ProjectUndoManager @JvmOverloads constructor(
     fun confirmRestore() {
         val pending = pendingRestore ?: return
         pendingRestore = null
-        XstreamSerializer.unblockSaves()
         deleteSnapshotFile(pending.entry)
     }
 
     /**
-     * Puts code.xml and both stacks back to the state before the last undo or redo. If this
-     * fails the restore stays pending, so it can be retried and saves stay blocked meanwhile.
+     * Puts code.xml and both stacks back to the state before the last undo or redo, and returns
+     * the state that was put back so its variable values can be applied. If this fails the
+     * restore stays pending and can be retried.
      */
-    fun revertRestore(): Boolean {
-        val pending = pendingRestore ?: return false
+    fun revertRestore(): UndoEntry? {
+        val pending = pendingRestore ?: return null
         if (!restoreSnapshot(pending.counterpart)) {
-            return false
+            return null
         }
         pendingRestore = null
-        XstreamSerializer.unblockSaves()
         (if (pending.isUndo) redoStack else undoStack).remove(pending.counterpart)
         deleteSnapshotFile(pending.counterpart)
         (if (pending.isUndo) undoStack else redoStack).add(pending.entry)
-        return true
+        return pending.counterpart.copy(variableSnapshot = deepCopy(pending.counterpart.variableSnapshot))
     }
 
     private fun createEntry(
@@ -248,10 +244,11 @@ class ProjectUndoManager @JvmOverloads constructor(
             if (stagingFile.length() != snapshotFile.length()) {
                 throw IOException("Incomplete copy of ${snapshotFile.absolutePath}")
             }
+            // Only adds missing values, so it is harmless if replacing code.xml fails afterwards.
+            restoreDeviceValues(entry.snapshotFileName)
             if (!stagingFile.renameTo(currentCodeFile)) {
                 throw IOException("Cannot replace ${currentCodeFile.absolutePath}")
             }
-            restoreDeviceValues(entry.snapshotFileName)
             true
         } catch (e: IOException) {
             Log.e(TAG, "Failed to restore snapshot ${entry.snapshotFileName}", e)
@@ -265,19 +262,16 @@ class ProjectUndoManager @JvmOverloads constructor(
     /**
      * The loader drops device values of variables and lists the restored code.xml lacks. Adding
      * back the values saved with the snapshot lets a later undo or redo recover them, without
-     * reverting values the program stored since.
+     * reverting values the program stored since. Throws if they cannot be written, so the
+     * restore fails and the snapshot is kept.
      */
+    @Throws(IOException::class)
     private fun restoreDeviceValues(snapshotFileName: String) {
         listOf<DeviceUserDataAccessor>(DeviceVariableAccessor(projectDir), DeviceListAccessor(projectDir))
             .forEach { accessor ->
                 val saved = deviceDataSnapshot(snapshotFileName, accessor.deviceFileName())
-                if (!saved.exists()) {
-                    return@forEach
-                }
-                try {
+                if (saved.exists()) {
                     accessor.addMissingValuesFrom(saved)
-                } catch (e: IOException) {
-                    Log.e(TAG, "Failed to restore device values from ${saved.absolutePath}", e)
                 }
             }
     }
@@ -310,9 +304,6 @@ class ProjectUndoManager @JvmOverloads constructor(
     fun hasHistory(): Boolean = canUndo() || canRedo()
 
     fun clearHistory() {
-        if (pendingRestore != null) {
-            XstreamSerializer.unblockSaves()
-        }
         pendingRestore = null
         undoStack.clear()
         redoStack.clear()

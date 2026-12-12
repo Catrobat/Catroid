@@ -90,6 +90,10 @@ class LookFileGarbageCollector {
     companion object {
         val LOCK = Object()
         private val FILE_NAME_ATTRIBUTE = Regex("fileName=\"([^\"]*)\"")
+        private val XML_REFERENCE = Regex("&(#x[0-9a-fA-F]+|#[0-9]+|amp|lt|gt|quot|apos);")
+        private val NAMED_REFERENCES =
+            mapOf("amp" to "&", "lt" to "<", "gt" to ">", "quot" to "\"", "apos" to "'")
+        private const val HEX_RADIX = 16
 
         /**
          * Reads code.xml once and lists the image files it does not reference, such as looks kept
@@ -136,12 +140,18 @@ class LookFileGarbageCollector {
             null
         }
 
-        private fun unescapeXml(value: String): String = value
-            .replace("&quot;", "\"")
-            .replace("&apos;", "'")
-            .replace("&lt;", "<")
-            .replace("&gt;", ">")
-            .replace("&amp;", "&")
+        // Decodes in one pass, so "&amp;#xd;" stays the literal text "&#xd;".
+        private fun unescapeXml(value: String): String = XML_REFERENCE.replace(value) { match ->
+            val reference = match.groupValues[1]
+            when {
+                reference.startsWith("#x") -> codePointToString(reference.substring(2).toIntOrNull(HEX_RADIX))
+                reference.startsWith("#") -> codePointToString(reference.substring(1).toIntOrNull())
+                else -> NAMED_REFERENCES[reference]
+            } ?: match.value
+        }
+
+        private fun codePointToString(codePoint: Int?): String? =
+            codePoint?.takeIf { Character.isValidCodePoint(it) }?.let { String(Character.toChars(it)) }
     }
 }
 

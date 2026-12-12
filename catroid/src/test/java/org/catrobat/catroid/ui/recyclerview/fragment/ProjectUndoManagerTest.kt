@@ -127,7 +127,7 @@ class ProjectUndoManagerTest {
         assertNotNull(undoManager.popUndo("scene", "sprite", emptySnapshot))
         assertEquals("<xml>before</xml>", codeFile.readText())
 
-        assertTrue(undoManager.revertRestore())
+        assertNotNull(undoManager.revertRestore())
         assertEquals("<xml>after</xml>", codeFile.readText())
         assertTrue(undoManager.canUndo())
         assertFalse(undoManager.canRedo())
@@ -142,7 +142,7 @@ class ProjectUndoManagerTest {
         undoManager.popUndo("scene", "sprite", emptySnapshot)
         undoManager.confirmRestore()
 
-        assertFalse(undoManager.revertRestore())
+        assertNull(undoManager.revertRestore())
         assertTrue(undoManager.canRedo())
         assertEquals(1, historyDir.listFiles()!!.size)
     }
@@ -278,6 +278,32 @@ class ProjectUndoManagerTest {
         undoManager.popUndo("scene", "sprite", emptySnapshot)
 
         assertEquals("new", accessor.readMapFromJson()[key])
+    }
+
+    @Test
+    fun testFailedDeviceValueRestoreKeepsCodeXmlAndSnapshot() {
+        val codeFile = File(projectDir, "code.xml")
+        codeFile.writeText("<xml>before</xml>")
+        DeviceVariableAccessor(projectDir).writeMapToJson(hashMapOf(UUID.randomUUID() to "stored"))
+        undoManager.pushState("scene", "sprite", emptySnapshot)
+        codeFile.writeText("<xml>after</xml>")
+        File(projectDir, "DeviceVariables.json").writeText("not json")
+
+        assertNull(undoManager.popUndo("scene", "sprite", emptySnapshot))
+        assertEquals("<xml>after</xml>", codeFile.readText())
+        assertTrue(undoManager.canUndo())
+    }
+
+    @Test
+    fun testRevertReturnsValuesOfRevertedState() {
+        val list = UserList("list", mutableListOf<Any>("before undo"))
+        undoManager.pushState("scene", "sprite", emptySnapshot)
+        undoManager.popUndo("scene", "sprite", snapshotWithList(list))
+
+        val reverted = undoManager.revertRestore()
+
+        assertNotNull(reverted)
+        assertEquals(listOf<Any>("before undo"), reverted!!.variableSnapshot.savedUserLists[0].value)
     }
 
     @Test
