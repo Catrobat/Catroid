@@ -238,7 +238,6 @@ class ProjectOptionsFragment : Fragment() {
         project ?: return
 
         if (project!!.name != name) {
-            ProjectUndoManager.clearUndoHistoryForProject(project!!.directory)
             val renamedDirectory = ProjectRenameHelper.renameProject(
                 requireContext(), project!!.directory, project!!.name, name
             )
@@ -247,6 +246,7 @@ class ProjectOptionsFragment : Fragment() {
                 ToastUtil.showError(requireContext(), R.string.error_rename_project)
                 return
             }
+            ProjectUndoManager.clearUndoHistoryForProject(renamedDirectory)
             project = projectManager.currentProject
             projectManager.currentlyEditedScene = project!!.getSceneByName(sceneName)
         }

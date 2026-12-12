@@ -32,6 +32,7 @@ import androidx.test.espresso.matcher.ViewMatchers.isEnabled
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import org.catrobat.catroid.ProjectManager
+import org.catrobat.catroid.content.StartScript
 import org.catrobat.catroid.R
 import org.catrobat.catroid.WaitForConditionAction
 import org.catrobat.catroid.content.bricks.IfLogicBeginBrick
@@ -45,6 +46,7 @@ import org.catrobat.catroid.uiespresso.util.rules.FragmentActivityTestRule
 import org.hamcrest.Matchers.not
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -143,6 +145,11 @@ class UndoTest {
         compositeBrick.addBrickToIfBranch(SetXBrick())
         compositeBrick.addBrickToElseBranch(SetXBrick())
         script.addBrick(compositeBrick)
+        // Second delete targets for testMultiStepUndo
+        script.addBrick(SetXBrick())
+        val secondScript = StartScript()
+        secondScript.addBrick(SetXBrick())
+        ProjectManager.getInstance().currentSprite.addScript(secondScript)
 
         XstreamSerializer.getInstance()
             .saveProject(ProjectManager.getInstance().currentProject)
@@ -154,31 +161,38 @@ class UndoTest {
         // 1. Delete first brick
         onBrickAtPosition(brickPosition).performDeleteBrick()
         onView(withId(R.id.menu_undo)).check(matches(isEnabled()))
+        val projectAfterFirstDelete = getProjectAsXmlString()
 
         // 2. Delete second brick
         onBrickAtPosition(brickPosition).performDeleteBrick()
+        val projectAfterSecondDelete = getProjectAsXmlString()
+        assertNotEquals(projectAfterFirstDelete, projectAfterSecondDelete)
 
         // 3. Undo first time
         onView(withId(R.id.menu_undo)).perform(click())
         onView(withId(R.id.menu_undo)).perform(WaitForConditionAction.waitFor(isEnabled(), waitThreshold))
         onView(withId(R.id.menu_undo)).check(matches(isEnabled()))
         onView(withId(R.id.menu_redo)).check(matches(isEnabled()))
+        assertEquals(projectAfterFirstDelete, getProjectAsXmlString())
 
         // 4. Undo second time
         onView(withId(R.id.menu_undo)).perform(click())
         onView(withId(R.id.menu_redo)).perform(WaitForConditionAction.waitFor(isEnabled(), waitThreshold))
         onView(withId(R.id.menu_undo)).check(matches(not(isEnabled())))
         onView(withId(R.id.menu_redo)).check(matches(isEnabled()))
+        assertEquals(initialProject, getProjectAsXmlString())
 
         // 5. Redo first time
         onView(withId(R.id.menu_redo)).perform(click())
         onView(withId(R.id.menu_undo)).perform(WaitForConditionAction.waitFor(isEnabled(), waitThreshold))
         onView(withId(R.id.menu_undo)).check(matches(isEnabled()))
+        assertEquals(projectAfterFirstDelete, getProjectAsXmlString())
 
         // 6. Redo second time
         onView(withId(R.id.menu_redo)).perform(click())
         onView(withId(R.id.menu_undo)).perform(WaitForConditionAction.waitFor(isEnabled(), waitThreshold))
         onView(withId(R.id.menu_redo)).check(matches(not(isEnabled())))
+        assertEquals(projectAfterSecondDelete, getProjectAsXmlString())
     }
 
     @Test

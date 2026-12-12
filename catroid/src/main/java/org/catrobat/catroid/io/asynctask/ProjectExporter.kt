@@ -67,7 +67,10 @@ class ProjectExporter(
             projectZip.delete()
         }
         try {
-            ZipArchiver().zip(projectZip, projectDir.listFiles())
+            val filesToExport = projectDir.listFiles()
+                ?.filter { it.name != Constants.UNDO_DIRECTORY_NAME }
+                ?.toTypedArray()
+            ZipArchiver().zip(projectZip, filesToExport)
             StorageOperations.copyFileContentToUri(
                 context.contentResolver,
                 projectDestination,

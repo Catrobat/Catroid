@@ -23,6 +23,7 @@
 package org.catrobat.catroid.ui.recyclerview.fragment
 
 import android.util.Log
+import androidx.annotation.VisibleForTesting
 import org.catrobat.catroid.common.Constants
 import org.catrobat.catroid.formulaeditor.UserList
 import org.catrobat.catroid.formulaeditor.UserVariable
@@ -35,6 +36,13 @@ class ProjectUndoManager(private val projectDir: File) {
     private val undoDir: File = File(projectDir, Constants.UNDO_DIRECTORY_NAME)
     private val undoStack = mutableListOf<UndoEntry>()
     private val redoStack = mutableListOf<UndoEntry>()
+    private var pendingRestore: PendingRestore? = null
+
+    private data class PendingRestore(
+        val entry: UndoEntry,
+        val counterpart: UndoEntry,
+        val isUndo: Boolean
+    )
 
     data class VariableSnapshot(
         @JvmField val savedUserVariables: List<UserVariable>,
@@ -69,178 +77,104 @@ class ProjectUndoManager(private val projectDir: File) {
         spriteName: String,
         variableSnapshot: VariableSnapshot
     ) {
-        val currentCodeFile = File(projectDir, Constants.CODE_XML_FILE_NAME)
-        if (!currentCodeFile.exists()) {
-            return
-        }
-
-        var snapshotFile: File? = null
-        try {
-            snapshotFile = File.createTempFile("snap_", ".xml", undoDir)
-            val snapshotName = snapshotFile.name
-
-            StorageOperations.copyFile(currentCodeFile, snapshotFile)
-            val variables = VariableSnapshot(
-                ArrayList(variableSnapshot.savedUserVariables),
-                ArrayList(variableSnapshot.savedMultiplayerVariables),
-                ArrayList(variableSnapshot.savedUserLists),
-                ArrayList(variableSnapshot.savedLocalUserVariables),
-                ArrayList(variableSnapshot.savedLocalLists)
-            )
-            undoStack.add(UndoEntry(snapshotName, sceneName, spriteName, variables))
-            for (redoEntry in redoStack) {
-                val redoFile = File(undoDir, redoEntry.snapshotFileName)
-                if (redoFile.exists() && !redoFile.delete()) {
-                    Log.w(TAG, "Failed to delete redo snapshot: ${redoFile.absolutePath}")
-                }
-            }
-            redoStack.clear()
-
-            if (undoStack.size > MAX_UNDO_STEPS) {
-                val oldest = undoStack.removeAt(0)
-                val oldestFile = File(undoDir, oldest.snapshotFileName)
-                if (oldestFile.exists() && !oldestFile.delete()) {
-                    Log.w(TAG, "Failed to delete oldest snapshot: ${oldestFile.absolutePath}")
-                }
-            }
-        } catch (e: IOException) {
-            if (snapshotFile != null && snapshotFile.exists() && !snapshotFile.delete()) {
-                Log.w(TAG, "Failed to delete orphaned snapshot: ${snapshotFile.absolutePath}")
-            }
-            Log.e(TAG, "Failed to push undo state", e)
-        }
+        confirmRestore()
+        val entry = createEntry(SNAPSHOT_PREFIX, sceneName, spriteName, variableSnapshot) ?: return
+        undoStack.add(entry)
+        redoStack.forEach { deleteSnapshotFile(it) }
+        redoStack.clear()
+        trim(undoStack)
     }
+
+    fun peekUndo(): UndoEntry? = undoStack.lastOrNull()
+
+    fun peekRedo(): UndoEntry? = redoStack.lastOrNull()
 
     fun popUndo(
         sceneName: String,
         spriteName: String,
         variableSnapshot: VariableSnapshot
-    ): UndoEntry? {
-        if (undoStack.isEmpty()) {
-            return null
-        }
-
-        val redoEntry = pushCurrentToRedo(sceneName, spriteName, variableSnapshot) ?: return null
-
-        val entry = undoStack.removeAt(undoStack.size - 1)
-        return if (restoreSnapshot(entry)) {
-            val snapshotFile = File(undoDir, entry.snapshotFileName)
-            if (snapshotFile.exists() && !snapshotFile.delete()) {
-                Log.w(TAG, "Failed to delete undo snapshot file: ${snapshotFile.absolutePath}")
-            }
-            entry
-        } else {
-            undoStack.add(entry)
-            redoStack.removeAt(redoStack.size - 1)
-            val redoFile = File(undoDir, redoEntry.snapshotFileName)
-            if (redoFile.exists() && !redoFile.delete()) {
-                Log.w(TAG, "Failed to delete redundant redo snapshot: ${redoFile.absolutePath}")
-            }
-            null
-        }
-    }
+    ): UndoEntry? = pop(true, sceneName, spriteName, variableSnapshot)
 
     fun popRedo(
         sceneName: String,
         spriteName: String,
         variableSnapshot: VariableSnapshot
+    ): UndoEntry? = pop(false, sceneName, spriteName, variableSnapshot)
+
+    /**
+     * Writes the newest entry of [from] to code.xml and records the current state on [to].
+     * On failure nothing changes. Until [confirmRestore] the step can be taken back with
+     * [revertRestore], for example when the restored project fails to load.
+     */
+    private fun pop(
+        isUndo: Boolean,
+        sceneName: String,
+        spriteName: String,
+        variableSnapshot: VariableSnapshot
     ): UndoEntry? {
-        if (redoStack.isEmpty()) {
+        confirmRestore()
+        val from = if (isUndo) undoStack else redoStack
+        val to = if (isUndo) redoStack else undoStack
+        val counterpartPrefix = if (isUndo) REDO_PREFIX else SNAPSHOT_PREFIX
+        val entry = from.lastOrNull() ?: return null
+        val counterpart = createEntry(counterpartPrefix, sceneName, spriteName, variableSnapshot)
+            ?: return null
+
+        if (!restoreSnapshot(entry)) {
+            deleteSnapshotFile(counterpart)
             return null
         }
 
-        val undoEntry = pushCurrentToUndoInternal(sceneName, spriteName, variableSnapshot) ?: return null
-
-        val entry = redoStack.removeAt(redoStack.size - 1)
-        return if (restoreSnapshot(entry)) {
-            val snapshotFile = File(undoDir, entry.snapshotFileName)
-            if (snapshotFile.exists() && !snapshotFile.delete()) {
-                Log.w(TAG, "Failed to delete redo snapshot file: ${snapshotFile.absolutePath}")
-            }
-            entry
-        } else {
-            redoStack.add(entry)
-            undoStack.removeAt(undoStack.size - 1)
-            val undoFile = File(undoDir, undoEntry.snapshotFileName)
-            if (undoFile.exists() && !undoFile.delete()) {
-                Log.w(TAG, "Failed to delete redundant undo snapshot: ${undoFile.absolutePath}")
-            }
-            null
-        }
+        from.removeAt(from.size - 1)
+        to.add(counterpart)
+        trim(to)
+        pendingRestore = PendingRestore(entry, counterpart, isUndo)
+        return entry.copy(variableSnapshot = deepCopy(entry.variableSnapshot))
     }
 
-    private fun pushCurrentToRedo(
+    fun confirmRestore() {
+        val pending = pendingRestore ?: return
+        pendingRestore = null
+        deleteSnapshotFile(pending.entry)
+    }
+
+    /** Puts code.xml and both stacks back to the state before the last undo or redo. */
+    fun revertRestore(): Boolean {
+        val pending = pendingRestore ?: return false
+        if (!restoreSnapshot(pending.counterpart)) {
+            return false
+        }
+        pendingRestore = null
+        (if (pending.isUndo) redoStack else undoStack).remove(pending.counterpart)
+        deleteSnapshotFile(pending.counterpart)
+        (if (pending.isUndo) undoStack else redoStack).add(pending.entry)
+        return true
+    }
+
+    private fun createEntry(
+        prefix: String,
         sceneName: String,
         spriteName: String,
         variableSnapshot: VariableSnapshot
     ): UndoEntry? {
         val currentCodeFile = File(projectDir, Constants.CODE_XML_FILE_NAME)
-        var snapshotFile: File? = null
-        return try {
-            snapshotFile = File.createTempFile("redo_", ".xml", undoDir)
-            val snapshotName = snapshotFile.name
-
-            StorageOperations.copyFile(currentCodeFile, snapshotFile)
-            if (redoStack.size >= MAX_UNDO_STEPS) {
-                val oldest = redoStack.removeAt(0)
-                val oldestFile = File(undoDir, oldest.snapshotFileName)
-                if (oldestFile.exists() && !oldestFile.delete()) {
-                    Log.w(TAG, "Failed to delete oldest redo snapshot: ${oldestFile.absolutePath}")
-                }
-            }
-            val variables = VariableSnapshot(
-                ArrayList(variableSnapshot.savedUserVariables),
-                ArrayList(variableSnapshot.savedMultiplayerVariables),
-                ArrayList(variableSnapshot.savedUserLists),
-                ArrayList(variableSnapshot.savedLocalUserVariables),
-                ArrayList(variableSnapshot.savedLocalLists)
-            )
-            val entry = UndoEntry(snapshotName, sceneName, spriteName, variables)
-            redoStack.add(entry)
-            entry
-        } catch (e: IOException) {
-            if (snapshotFile != null && snapshotFile.exists() && !snapshotFile.delete()) {
-                Log.w(TAG, "Failed to delete orphaned redo snapshot: ${snapshotFile.absolutePath}")
-            }
-            Log.e(TAG, "Failed to push redo state", e)
-            null
+        if (!currentCodeFile.exists()) {
+            return null
         }
-    }
-
-    private fun pushCurrentToUndoInternal(
-        sceneName: String,
-        spriteName: String,
-        variableSnapshot: VariableSnapshot
-    ): UndoEntry? {
-        val currentCodeFile = File(projectDir, Constants.CODE_XML_FILE_NAME)
+        if (!undoDir.exists() && !undoDir.mkdirs()) {
+            Log.e(TAG, "Failed to create undo history directory: ${undoDir.absolutePath}")
+            return null
+        }
         var snapshotFile: File? = null
         return try {
-            snapshotFile = File.createTempFile("snap_", ".xml", undoDir)
-            val snapshotName = snapshotFile.name
-
+            snapshotFile = File.createTempFile(prefix, ".xml", undoDir)
             StorageOperations.copyFile(currentCodeFile, snapshotFile)
-            if (undoStack.size >= MAX_UNDO_STEPS) {
-                val oldest = undoStack.removeAt(0)
-                val oldestFile = File(undoDir, oldest.snapshotFileName)
-                if (oldestFile.exists() && !oldestFile.delete()) {
-                    Log.w(TAG, "Failed to delete oldest undo internal snapshot: ${oldestFile.absolutePath}")
-                }
-            }
-            val variables = VariableSnapshot(
-                ArrayList(variableSnapshot.savedUserVariables),
-                ArrayList(variableSnapshot.savedMultiplayerVariables),
-                ArrayList(variableSnapshot.savedUserLists),
-                ArrayList(variableSnapshot.savedLocalUserVariables),
-                ArrayList(variableSnapshot.savedLocalLists)
-            )
-            val entry = UndoEntry(snapshotName, sceneName, spriteName, variables)
-            undoStack.add(entry)
-            entry
+            UndoEntry(snapshotFile.name, sceneName, spriteName, deepCopy(variableSnapshot))
         } catch (e: IOException) {
             if (snapshotFile != null && snapshotFile.exists() && !snapshotFile.delete()) {
-                Log.w(TAG, "Failed to delete orphaned undo snapshot: ${snapshotFile.absolutePath}")
+                Log.w(TAG, "Failed to delete orphaned snapshot: ${snapshotFile.absolutePath}")
             }
-            Log.e(TAG, "Failed to push undo internal state", e)
+            Log.e(TAG, "Failed to record undo state", e)
             null
         }
     }
@@ -248,20 +182,44 @@ class ProjectUndoManager(private val projectDir: File) {
     private fun restoreSnapshot(entry: UndoEntry): Boolean {
         val snapshotFile = File(undoDir, entry.snapshotFileName)
         val currentCodeFile = File(projectDir, Constants.CODE_XML_FILE_NAME)
+        val stagingFile = File(projectDir, Constants.CODE_XML_FILE_NAME + RESTORE_SUFFIX)
         return try {
-            StorageOperations.copyFile(snapshotFile, currentCodeFile)
+            StorageOperations.copyFile(snapshotFile, stagingFile)
+            if (!stagingFile.renameTo(currentCodeFile)) {
+                throw IOException("Cannot replace ${currentCodeFile.absolutePath}")
+            }
             true
         } catch (e: IOException) {
             Log.e(TAG, "Failed to restore snapshot ${entry.snapshotFileName}", e)
+            if (stagingFile.exists() && !stagingFile.delete()) {
+                Log.w(TAG, "Failed to delete staging file: ${stagingFile.absolutePath}")
+            }
             false
         }
     }
+
+    private fun trim(stack: MutableList<UndoEntry>) {
+        while (stack.size > MAX_UNDO_STEPS) {
+            deleteSnapshotFile(stack.removeAt(0))
+        }
+    }
+
+    private fun deleteSnapshotFile(entry: UndoEntry) {
+        val file = File(undoDir, entry.snapshotFileName)
+        if (file.exists() && !file.delete()) {
+            Log.w(TAG, "Failed to delete snapshot file: ${file.absolutePath}")
+        }
+    }
+
+    private fun hasAllSnapshotFiles(): Boolean =
+        (undoStack + redoStack).all { File(undoDir, it.snapshotFileName).exists() }
 
     fun canUndo(): Boolean = undoStack.isNotEmpty()
 
     fun canRedo(): Boolean = redoStack.isNotEmpty()
 
     fun clearHistory() {
+        pendingRestore = null
         undoStack.clear()
         redoStack.clear()
         undoDir.listFiles()?.forEach { file ->
@@ -272,12 +230,51 @@ class ProjectUndoManager(private val projectDir: File) {
     }
 
     companion object {
+        private fun deepCopy(snapshot: VariableSnapshot): VariableSnapshot = VariableSnapshot(
+            copyVariables(snapshot.savedUserVariables),
+            copyVariables(snapshot.savedMultiplayerVariables),
+            copyLists(snapshot.savedUserLists),
+            copyVariables(snapshot.savedLocalUserVariables),
+            copyLists(snapshot.savedLocalLists)
+        )
+
+        private fun copyVariables(variables: List<UserVariable>): List<UserVariable> =
+            variables.mapTo(ArrayList(variables.size)) { UserVariable(it.name, it.value) }
+
+        private fun copyLists(lists: List<UserList>): List<UserList> =
+            lists.mapTo(ArrayList(lists.size)) { UserList(it) }
+
         private val TAG = ProjectUndoManager::class.java.simpleName
         private const val MAX_UNDO_STEPS = 20
         private const val UNDO_SNAPSHOT_TTL_MS = 60 * 60 * 1000L // 1 hour
+        private const val SNAPSHOT_PREFIX = "snap_"
+        private const val REDO_PREFIX = "redo_"
+        private const val RESTORE_SUFFIX = ".restore"
+
+        private var current: ProjectUndoManager? = null
+
+        /** One history per open project, shared by all sprite screens of that project. */
+        @JvmStatic
+        @Synchronized
+        fun forProject(projectDir: File): ProjectUndoManager {
+            val manager = current
+            if (manager != null && manager.projectDir.absoluteFile == projectDir.absoluteFile &&
+                manager.hasAllSnapshotFiles()
+            ) {
+                return manager
+            }
+            manager?.clearHistory()
+            return ProjectUndoManager(projectDir).also { current = it }
+        }
 
         @JvmStatic
+        @Synchronized
         fun clearUndoHistoryForProject(projectDir: File) {
+            val manager = current
+            if (manager != null && manager.projectDir.absoluteFile == projectDir.absoluteFile) {
+                manager.clearHistory()
+                current = null
+            }
             val undoDir = File(projectDir, Constants.UNDO_DIRECTORY_NAME)
             if (undoDir.exists()) {
                 undoDir.listFiles()?.forEach { file ->
@@ -289,6 +286,13 @@ class ProjectUndoManager(private val projectDir: File) {
                     Log.w(TAG, "Failed to delete undo directory: ${undoDir.absolutePath}")
                 }
             }
+        }
+
+        @VisibleForTesting
+        @JvmStatic
+        @Synchronized
+        fun resetForTesting() {
+            current = null
         }
     }
 }

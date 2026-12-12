@@ -27,6 +27,7 @@ import android.content.SharedPreferences
 import android.util.Log
 import org.catrobat.catroid.common.Constants
 import org.catrobat.catroid.common.Constants.DEVICE_VARIABLE_JSON_FILE_NAME
+import org.catrobat.catroid.common.Constants.UNDO_DIRECTORY_NAME
 import org.catrobat.catroid.common.Constants.UPLOAD_IMAGE_SCALE_HEIGHT
 import org.catrobat.catroid.common.Constants.UPLOAD_IMAGE_SCALE_WIDTH
 import org.catrobat.catroid.io.ProjectAndSceneScreenshotLoader
@@ -118,7 +119,9 @@ class ProjectUpload(
     private fun zipProjectToArchive(projectDirectory: File, archiveDirectory: File): File? {
         return try {
             val fileList = projectDirectory.listFiles()
-            val filteredFileList = fileList.filter { file -> file.name != DEVICE_VARIABLE_JSON_FILE_NAME }
+            val filteredFileList = fileList.filter { file ->
+                file.name != DEVICE_VARIABLE_JSON_FILE_NAME && file.name != UNDO_DIRECTORY_NAME
+            }
 
             zipArchiver.zip(archiveDirectory, filteredFileList.toTypedArray())
             archiveDirectory

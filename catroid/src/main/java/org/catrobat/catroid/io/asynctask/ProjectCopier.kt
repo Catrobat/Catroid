@@ -63,6 +63,7 @@ class ProjectCopier(
         )
         return try {
             copyDir(sourceDir, destinationDir)
+            File(destinationDir, Constants.UNDO_DIRECTORY_NAME).deleteRecursively()
             renameProject(File(destinationDir, Constants.CODE_XML_FILE_NAME), destinationName)
             ProjectManager.getInstance().addNewDownloadedProject(destinationName)
             true

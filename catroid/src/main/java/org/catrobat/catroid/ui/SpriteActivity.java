@@ -109,18 +109,15 @@ import static org.catrobat.catroid.visualplacement.VisualPlacementActivity.X_COO
 import static org.catrobat.catroid.visualplacement.VisualPlacementActivity.Y_COORDINATE_BUNDLE_ARGUMENT;
 
 public class SpriteActivity extends BaseActivity {
-	private ProjectUndoManager undoManager;
-
 	public static final String TAG = SpriteActivity.class.getSimpleName();
 
+	@Nullable
 	public ProjectUndoManager getUndoManager() {
-		if (undoManager == null) {
-			Project project = ProjectManager.getInstance().getCurrentProject();
-			if (project != null) {
-				undoManager = new ProjectUndoManager(project.getDirectory());
-			}
+		Project project = ProjectManager.getInstance().getCurrentProject();
+		if (project == null || project.getDirectory() == null) {
+			return null;
 		}
-		return undoManager;
+		return ProjectUndoManager.forProject(project.getDirectory());
 	}
 
 	public static final int FRAGMENT_SCRIPTS = 0;
@@ -343,12 +340,6 @@ public class SpriteActivity extends BaseActivity {
 	protected void onSaveInstanceState(Bundle outState) {
 		super.onSaveInstanceState(outState);
 		outState.putBoolean(BUNDLE_IS_UNDO_MENU_ITEM_VISIBLE, isUndoMenuItemVisible);
-	}
-
-	@Override
-	protected void onDestroy() {
-		super.onDestroy();
-		undoManager = null;
 	}
 
 	@Override

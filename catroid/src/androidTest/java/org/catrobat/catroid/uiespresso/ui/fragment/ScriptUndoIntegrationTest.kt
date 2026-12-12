@@ -39,7 +39,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.R
 import org.catrobat.catroid.WaitForConditionAction.Companion.waitFor
+import org.catrobat.catroid.content.bricks.Brick
 import org.catrobat.catroid.content.bricks.IfLogicBeginBrick
+import org.catrobat.catroid.content.bricks.PlaceAtBrick
 import org.catrobat.catroid.content.bricks.SetXBrick
 import org.catrobat.catroid.io.XstreamSerializer
 import org.catrobat.catroid.test.utils.TestUtils
@@ -53,6 +55,7 @@ import org.hamcrest.Matchers.allOf
 import org.hamcrest.Matchers.not
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -135,15 +138,67 @@ class ScriptUndoIntegrationTest {
 
         onView(withId(R.id.menu_undo))
             .perform(waitFor(isEnabled(), waitThreshold))
-        onView(withId(R.id.menu_undo))
-            .check(matches(isEnabled()))
 
+        // The brick appears after placement
+        val placedPosition = findBrickPosition(PlaceAtBrick::class.java)
+        assertNotEquals("Placed brick must be in the script", -1, placedPosition)
+        onBrickAtPosition(placedPosition).checkShowsText(R.string.brick_place_at)
+        val projectAfterAdd = getProjectAsXmlString()
+
+        // It disappears after Undo
         onView(withId(R.id.menu_undo)).perform(click())
         onView(withId(R.id.menu_redo))
             .perform(waitFor(isEnabled(), waitThreshold))
+        assertEquals(-1, findBrickPosition(PlaceAtBrick::class.java))
+        assertEquals(initialProject, getProjectAsXmlString())
 
-        val projectAfterUndo = getProjectAsXmlString()
-        assertEquals(initialProject, projectAfterUndo)
+        // It returns at the same position after Redo
+        onView(withId(R.id.menu_redo)).perform(click())
+        onView(withId(R.id.menu_undo))
+            .perform(waitFor(isEnabled(), waitThreshold))
+        onView(withId(R.id.menu_redo)).check(matches(not(isEnabled())))
+        assertEquals(placedPosition, findBrickPosition(PlaceAtBrick::class.java))
+        onBrickAtPosition(placedPosition).checkShowsText(R.string.brick_place_at)
+        assertEquals(projectAfterAdd, getProjectAsXmlString())
+    }
+
+    @Test
+    fun testCancelInsertKeepsRedo() {
+        onBrickAtPosition(6).performDeleteBrick()
+        onView(withId(R.id.menu_undo)).perform(waitFor(isEnabled(), waitThreshold))
+        onView(withId(R.id.menu_undo)).perform(click())
+        onView(withId(R.id.menu_redo)).perform(waitFor(isEnabled(), waitThreshold))
+
+        onView(withId(R.id.button_add)).perform(click())
+        onView(withText(R.string.category_motion)).perform(click())
+        onView(withText(R.string.brick_place_at)).perform(click())
+
+        // Discard the hovering brick instead of placing it
+        pressBack()
+
+        onView(withId(R.id.menu_redo)).check(matches(isEnabled()))
+        onView(withId(R.id.menu_undo)).check(matches(not(isEnabled())))
+        assertEquals(-1, findBrickPosition(PlaceAtBrick::class.java))
+        assertEquals(initialProject, getProjectAsXmlString())
+    }
+
+    @Test
+    fun testCancelCopyKeepsRedo() {
+        onBrickAtPosition(6).performDeleteBrick()
+        onView(withId(R.id.menu_undo)).perform(waitFor(isEnabled(), waitThreshold))
+        onView(withId(R.id.menu_undo)).perform(click())
+        onView(withId(R.id.menu_redo)).perform(waitFor(isEnabled(), waitThreshold))
+
+        onBrickAtPosition(6).performClick()
+        onView(withText(R.string.brick_context_dialog_copy_brick))
+            .perform(click())
+
+        // Discard the hovering copy instead of placing it
+        pressBack()
+
+        onView(withId(R.id.menu_redo)).check(matches(isEnabled()))
+        onView(withId(R.id.menu_undo)).check(matches(not(isEnabled())))
+        assertEquals(initialProject, getProjectAsXmlString())
     }
 
     @Test
@@ -307,6 +362,26 @@ class ScriptUndoIntegrationTest {
                     uiController.loopMainThreadUntilIdle()
                 }
             })
+    }
+
+    /** Returns the adapter position of the first brick of [brickClass], or -1. */
+    private fun findBrickPosition(brickClass: Class<out Brick>): Int {
+        var position = -1
+        onView(allOf(isAssignableFrom(BrickListView::class.java), isDisplayed()))
+            .perform(object : ViewAction {
+                override fun getConstraints(): Matcher<View> =
+                    allOf(isAssignableFrom(BrickListView::class.java), isDisplayed())
+
+                override fun getDescription(): String = "find position of ${brickClass.simpleName}"
+
+                override fun perform(uiController: UiController, view: View) {
+                    val adapter = (view as BrickListView).adapter
+                    position = (0 until adapter.count).firstOrNull {
+                        brickClass.isInstance(adapter.getItem(it))
+                    } ?: -1
+                }
+            })
+        return position
     }
 
     private fun getProjectAsXmlString(): String =

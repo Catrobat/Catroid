@@ -34,13 +34,39 @@ import java.io.IOException
 class LookFileGarbageCollector {
     fun cleanUpUnusedLookFiles(project: Project) {
         synchronized(LOCK) {
+            val fileNamesInUndoHistory = getFileNamesReferencedByUndoHistory(project.directory)
             project.sceneList.forEach { scene ->
-                deleteUnusedLookFiles(scene, getAllFileNamesToKeep(scene))
+                deleteUnusedLookFiles(scene, (getAllFileNamesToKeep(scene) + fileNamesInUndoHistory).toSet())
             }
         }
     }
 
     private fun getAllFileNamesToKeep(scene: Scene): List<String> = getLookDataFileNames(scene) + getOtherFileNamesToKeep()
+
+    // Looks referenced only by an undo/redo snapshot must keep their files until it is dropped.
+    private fun getFileNamesReferencedByUndoHistory(projectDirectory: File?): Set<String> {
+        projectDirectory ?: return emptySet()
+        val snapshots = File(projectDirectory, Constants.UNDO_DIRECTORY_NAME)
+            .listFiles { file -> file.isFile && file.name.endsWith(".xml") } ?: return emptySet()
+        val fileNames = mutableSetOf<String>()
+        snapshots.forEach { snapshot ->
+            try {
+                FILE_NAME_ATTRIBUTE.findAll(snapshot.readText()).forEach { match ->
+                    fileNames.add(unescapeXml(match.groupValues[1]))
+                }
+            } catch (e: IOException) {
+                Log.e(ProjectLoader.TAG, "Cannot read undo snapshot ${snapshot.name}", e)
+            }
+        }
+        return fileNames
+    }
+
+    private fun unescapeXml(value: String): String = value
+        .replace("&quot;", "\"")
+        .replace("&apos;", "'")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&amp;", "&")
 
     private fun getLookDataFileNames(scene: Scene): List<String> {
         return scene.spriteList.flatMap { sprite ->
@@ -52,7 +78,7 @@ class LookFileGarbageCollector {
 
     private fun getOtherFileNamesToKeep(): List<String> = listOf(".nomedia")
 
-    private fun deleteUnusedLookFiles(scene: Scene, fileNamesToKeep: List<String>) {
+    private fun deleteUnusedLookFiles(scene: Scene, fileNamesToKeep: Collection<String>) {
         val imageDirectory = File(scene.directory, Constants.IMAGE_DIRECTORY_NAME)
         val imageDirectoryFileList = imageDirectory.listFiles() ?: return
         imageDirectoryFileList.filter { file -> !fileNamesToKeep.contains(file.name) }
@@ -72,5 +98,6 @@ class LookFileGarbageCollector {
 
     companion object {
         val LOCK = Object()
+        private val FILE_NAME_ATTRIBUTE = Regex("fileName=\"([^\"]*)\"")
     }
 }
