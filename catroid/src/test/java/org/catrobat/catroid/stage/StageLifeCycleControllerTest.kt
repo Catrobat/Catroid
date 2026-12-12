@@ -292,11 +292,46 @@ class StageLifeCycleControllerTest {
         verify(bluetoothDeviceService, never()).destroy()
     }
 
+    @Test
+    fun testStageDestroyWhileNewerStageWaitsForItsPermissionsClosesTheRaspberryPiConnection() {
+        val leftStage = mock(StageActivity::class.java)
+        org.mockito.Mockito.`when`(leftStage.isFinishing).thenReturn(true)
+        val newerStage = mock(StageActivity::class.java)
+        StageActivity.activeStageActivity = WeakReference(newerStage)
+        // The newer stage connects only with its permissions, so this connection is still the one of the left stage.
+        val leftStageConnection = mock(RPiSocketConnection::class.java)
+        RaspberryPiService.getInstance().connection = leftStageConnection
+        val newerStageResources = Brick.ResourcesSet().apply { add(Brick.SOCKET_RASPI) }
+
+        destroyWithNewerStageProject(leftStage, newerStageResources, newerStageHasPermissions = false)
+
+        assertSame(newerStage, StageActivity.activeStageActivity?.get())
+        verify(leftStageConnection, timeout(CLOSE_TIMEOUT_MS)).disconnect()
+        assertNull(RaspberryPiService.getInstance().connection)
+    }
+
+    @Test
+    fun testStageDestroyWhileNewerStageWaitsForItsPermissionsDestroysTheBluetoothDevices() {
+        val leftStage = mock(StageActivity::class.java)
+        val newerStage = mock(StageActivity::class.java)
+        StageActivity.activeStageActivity = WeakReference(newerStage)
+        val bluetoothDeviceService = mock(BluetoothDeviceService::class.java)
+        val newerStageResources = Brick.ResourcesSet().apply { add(Brick.BLUETOOTH_SENSORS_ARDUINO) }
+
+        destroyWithNewerStageProject(
+            leftStage, newerStageResources, bluetoothDeviceService, newerStageHasPermissions = false
+        )
+
+        assertSame(newerStage, StageActivity.activeStageActivity?.get())
+        verify(bluetoothDeviceService).destroy()
+    }
+
     /** Destroys [stage] while the current project, the one of the newer stage, needs [requiredResources]. */
     private fun destroyWithNewerStageProject(
         stage: StageActivity,
         requiredResources: Brick.ResourcesSet,
-        bluetoothDeviceService: BluetoothDeviceService = mock(BluetoothDeviceService::class.java)
+        bluetoothDeviceService: BluetoothDeviceService = mock(BluetoothDeviceService::class.java),
+        newerStageHasPermissions: Boolean = true
     ) {
         val mockProjectManager = mock(ProjectManager::class.java)
         val mockProject = mock(Project::class.java)
@@ -304,6 +339,8 @@ class StageLifeCycleControllerTest {
         org.mockito.Mockito.`when`(mockProject.requiredResources).thenReturn(requiredResources)
 
         val pmMock = mockStatic(ProjectManager::class.java)
+        val rpMock = mockStatic(RequiresPermissionTask::class.java)
+        val srhMock = mockStatic(StageResourceHolder::class.java)
         val spMock = mockStatic(ServiceProvider::class.java)
 
         try {
@@ -313,10 +350,18 @@ class StageLifeCycleControllerTest {
             spMock.`when`<Any> {
                 ServiceProvider.getService(CatroidService.BLUETOOTH_DEVICE_SERVICE)
             }.thenReturn(bluetoothDeviceService)
+            srhMock.`when`<Any> {
+                StageResourceHolder.getProjectsRuntimePermissionList(anyInt())
+            }.thenReturn(emptyList<String>())
+            rpMock.`when`<Any> {
+                RequiresPermissionTask.checkPermission(any(), any())
+            }.thenReturn(newerStageHasPermissions)
 
             StageLifeCycleController.stageDestroy(stage)
         } finally {
             pmMock.close()
+            rpMock.close()
+            srhMock.close()
             spMock.close()
         }
     }
