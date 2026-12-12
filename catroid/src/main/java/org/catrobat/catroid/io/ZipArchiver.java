@@ -80,27 +80,29 @@ public class ZipArchiver {
 			if (file.isDirectory()) {
 				writeZipEntriesToStream(zipOutputStream, Arrays.asList(file.listFiles()), parentDir
 						+ file.getName() + "/", excluded, replacements);
-				continue;
+			} else {
+				writeFileEntry(zipOutputStream, file, parentDir, replacements.get(file));
 			}
+		}
+	}
 
-			zipOutputStream.putNextEntry(new ZipEntry(parentDir + file.getName()));
-
-			byte[] replacement = replacements.get(file);
+	private void writeFileEntry(ZipOutputStream zipOutputStream, File file, String parentDir,
+			byte[] replacement) throws IOException {
+		zipOutputStream.putNextEntry(new ZipEntry(parentDir + file.getName()));
+		try {
 			if (replacement != null) {
 				zipOutputStream.write(replacement);
-				zipOutputStream.closeEntry();
-				continue;
+				return;
 			}
-
 			try (FileInputStream fileInputStream = new FileInputStream(file)) {
 				byte[] b = new byte[Constants.BUFFER_8K];
 				int len;
 				while ((len = fileInputStream.read(b)) != -1) {
 					zipOutputStream.write(b, 0, len);
 				}
-			} finally {
-				zipOutputStream.closeEntry();
 			}
+		} finally {
+			zipOutputStream.closeEntry();
 		}
 	}
 

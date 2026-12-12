@@ -1186,54 +1186,96 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			return active != null;
 		}
 
+		private static void setActive(@Nullable RestoreLoadListener listener) {
+			active = listener;
+		}
+
 		void start() {
 			XstreamSerializer.markStale(replacedProject);
-			active = this;
+			setActive(this);
 			new ProjectLoader(projectDir, appContext).setListener(this).loadProjectAsync();
 		}
 
 		@Override
 		public void onLoadFinished(boolean success) {
-			active = null;
+			setActive(null);
 			SpriteActivity activity = activityReference.get();
 			boolean activityAlive = activity != null && !activity.isFinishing() && !activity.isDestroyed();
-			if (!success) {
-				ToastUtil.showError(activityAlive ? activity : appContext, R.string.error_load_project);
+			if (success) {
 				if (!isRollback) {
-					ProjectUndoManager.UndoEntry reverted = undoManager.revertRestore();
-					if (reverted != null) {
-						new RestoreLoadListener(this, reverted).start();
-						return;
-					}
-					// The restore stays pending; the next edit attempt retries the rollback.
-				} else {
-					// code.xml again holds the state of the replaced project, so it may be saved.
-					XstreamSerializer.unmarkStale(replacedProject);
+					undoManager.confirmRestore();
 				}
-			} else if (!isRollback) {
-				undoManager.confirmRestore();
+			} else {
+				ToastUtil.showError(activityAlive ? activity : appContext, R.string.error_load_project);
+				if (startRollbackAfterFailure()) {
+					return;
+				}
 			}
 
 			Project project = ProjectManager.getInstance().getCurrentProject();
-			if (project == null || project.getDirectory() == null
-					|| !project.getDirectory().getAbsoluteFile().equals(projectDir.getAbsoluteFile())) {
+			if (!isRestoredProject(project)) {
 				return;
 			}
 			if (success) {
 				restoreVariables(project, entry);
 			}
 			showLocation();
-			if (!activityAlive) {
-				return;
+			if (activityAlive) {
+				refreshScreen(activity);
 			}
+		}
+
+		/** Returns true if a rollback load was started. */
+		private boolean startRollbackAfterFailure() {
+			if (isRollback) {
+				// code.xml again holds the state of the replaced project, so it may be saved.
+				XstreamSerializer.unmarkStale(replacedProject);
+				return false;
+			}
+			ProjectUndoManager.UndoEntry reverted = undoManager.revertRestore();
+			if (reverted == null) {
+				// The restore stays pending; the next edit attempt retries the rollback.
+				return false;
+			}
+			new RestoreLoadListener(this, reverted).start();
+			return true;
+		}
+
+		private boolean isRestoredProject(@Nullable Project project) {
+			return project != null && project.getDirectory() != null
+					&& project.getDirectory().getAbsoluteFile().equals(projectDir.getAbsoluteFile());
+		}
+
+		private void refreshScreen(SpriteActivity activity) {
 			activity.syncWithProjectManager();
-			Fragment current = activity.getCurrentFragment();
-			ScriptFragment fragment = current instanceof ScriptFragment
-					? (ScriptFragment) current : fragmentReference.get();
+			ScriptFragment fragment = activity.getCurrentFragment() instanceof ScriptFragment current
+					? current : fragmentReference.get();
 			if (fragment != null) {
 				fragment.onRestoreFinished();
 			}
 			activity.invalidateOptionsMenu();
+		}
+
+		private static void restoreVariables(Project project, ProjectUndoManager.UndoEntry entry) {
+			ProjectUndoManager.VariableSnapshot values = entry.variableSnapshot;
+			if (project.getUserVariables() != null) {
+				project.restoreUserDataValues(project.getUserVariables(), values.savedUserVariables);
+			}
+			if (project.getMultiplayerVariables() != null) {
+				project.restoreUserDataValues(project.getMultiplayerVariables(), values.savedMultiplayerVariables);
+			}
+			if (project.getUserLists() != null) {
+				project.restoreUserDataValues(project.getUserLists(), values.savedUserLists);
+			}
+			Sprite sprite = findSprite(project, entry.sceneName, entry.spriteName);
+			if (sprite != null) {
+				if (sprite.getUserVariables() != null) {
+					sprite.restoreUserDataValues(sprite.getUserVariables(), values.savedLocalUserVariables);
+				}
+				if (sprite.getUserLists() != null) {
+					sprite.restoreUserDataValues(sprite.getUserLists(), values.savedLocalLists);
+				}
+			}
 		}
 
 		private void showLocation() {
@@ -1258,28 +1300,6 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 				project.getUserListsCopy(),
 				sprite != null ? sprite.getUserVariablesCopy() : new ArrayList<>(),
 				sprite != null ? sprite.getUserListsCopy() : new ArrayList<>());
-	}
-
-	private static void restoreVariables(Project project, ProjectUndoManager.UndoEntry entry) {
-		ProjectUndoManager.VariableSnapshot values = entry.variableSnapshot;
-		if (project.getUserVariables() != null) {
-			project.restoreUserDataValues(project.getUserVariables(), values.savedUserVariables);
-		}
-		if (project.getMultiplayerVariables() != null) {
-			project.restoreUserDataValues(project.getMultiplayerVariables(), values.savedMultiplayerVariables);
-		}
-		if (project.getUserLists() != null) {
-			project.restoreUserDataValues(project.getUserLists(), values.savedUserLists);
-		}
-		Sprite sprite = findSprite(project, entry.sceneName, entry.spriteName);
-		if (sprite != null) {
-			if (sprite.getUserVariables() != null) {
-				sprite.restoreUserDataValues(sprite.getUserVariables(), values.savedLocalUserVariables);
-			}
-			if (sprite.getUserLists() != null) {
-				sprite.restoreUserDataValues(sprite.getUserLists(), values.savedLocalLists);
-			}
-		}
 	}
 
 	private void saveVariables() {

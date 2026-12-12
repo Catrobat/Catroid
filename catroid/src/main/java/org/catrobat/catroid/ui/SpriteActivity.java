@@ -220,10 +220,10 @@ public class SpriteActivity extends BaseActivity {
 	}
 
 	public void syncWithProjectManager() {
-		ProjectManager projectManager = ProjectManager.getInstance();
-		currentProject = projectManager.getCurrentProject();
-		currentScene = projectManager.getCurrentlyEditedScene();
-		currentSprite = projectManager.getCurrentSprite();
+		ProjectManager manager = ProjectManager.getInstance();
+		currentProject = manager.getCurrentProject();
+		currentScene = manager.getCurrentlyEditedScene();
+		currentSprite = manager.getCurrentSprite();
 		if (getSupportActionBar() != null && currentSprite != null && currentScene != null) {
 			getSupportActionBar().setTitle(createActionBarTitle());
 		}
