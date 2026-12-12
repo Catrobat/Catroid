@@ -78,7 +78,7 @@ def changed_clts(base: str, head: str) -> list[Clt]:
 
 def node_export(folder: str) -> Export:
     """Runs the export as its README describes: with Node's permission model and an empty environment."""
-    node, export = shutil.which("node"), Path(folder).resolve()
+    node, export = shutil.which("node") or "node", Path(folder).resolve()
 
     def run(code_xml: bytes, as_text: bool) -> str:
         with tempfile.TemporaryDirectory() as folder_of_code:
@@ -101,8 +101,8 @@ def show(archive: bytes, export: Export) -> Code:
     try:
         with zipfile.ZipFile(io.BytesIO(archive)) as catrobat:
             code_xml = catrobat.read("code.xml")
-    except (KeyError, zipfile.BadZipFile) as error:
-        return Code("", f"This is not a Catrobat project: {error}")
+    except Exception as error:  # A damaged archive can raise many types, for example zlib.error or ValueError.
+        return Code("", f"The archive's code.xml cannot be read: {error}")
     try:
         code = json.loads(export(code_xml, False))
         if "error" in code:
@@ -135,6 +135,11 @@ def fenced(text: str, language: str = "text") -> str:
     return f"{fence}{language}\n{text.rstrip()}\n{fence}"
 
 
+def fenced_code(code: Code) -> str:
+    """What the export cannot load or show of a CLT, if anything, and then its code."""
+    return "\n\n".join(fenced(text) for text in (code.problem, code.text) if text)
+
+
 def details(summary: str, content: str) -> str:
     return f"<details>\n<summary>{summary}</summary>\n\n{content}\n\n</details>"
 
@@ -143,12 +148,12 @@ def block(clt: Clt, new: Code, old: Code | None) -> str:
     """The collapsed block of a CLT, with the old version in a block of its own if the pull request changes it."""
     folder, _, name = clt.title.rpartition("/")
     where = ", ".join(filter(None, [html.escape(folder), "new" if clt.is_new else "changed"]))
-    content = [fenced(text) for text in (new.problem, new.text) if text]
+    content = [fenced_code(new)]
     if old == new:
         content.append("The code shown is the same as before. The change is elsewhere in the archive, "
                        "for example in an image or the language version.")
     elif old is not None:
-        content.append(details("Before", fenced(old.text or old.problem)))
+        content.append(details("Before", fenced_code(old)))
     return details(f"<code>{html.escape(name)}</code> ({where})", "\n\n".join(content))
 
 

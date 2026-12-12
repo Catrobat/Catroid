@@ -19,13 +19,11 @@ from clt_pseudocode import (CLT_DIR, Clt, Code, ExportError, block, changed_clts
                             pseudocode, section, show, unknown_bricks)
 
 
-def archive(code: str, **files: str) -> bytes:
+def archive(code: str) -> bytes:
     """A .catrobat archive whose code.xml is the given text."""
     content = io.BytesIO()
-    with zipfile.ZipFile(content, "w") as catrobat:
+    with zipfile.ZipFile(content, "w", zipfile.ZIP_DEFLATED) as catrobat:
         catrobat.writestr("code.xml", code)
-        for name, text in files.items():
-            catrobat.writestr(name, text)
     return content.getvalue()
 
 
@@ -143,13 +141,20 @@ class ShowTest(unittest.TestCase):
             list(unknown_bricks([code])),
         )
 
-    def test_rejects_files_that_are_no_catrobat_archive(self):
+    def test_says_why_it_cannot_read_an_archive(self):
         empty = io.BytesIO()
         zipfile.ZipFile(empty, "w").close()
+        damaged = bytearray(archive("Wait"))
+        damaged[30 + len("code.xml")] = 7  # the first byte of the compressed code, after 30 other bytes and the name
 
-        for name, content in (("no zip", b"text"), ("no code.xml", empty.getvalue())):
+        for name, content in (
+            ("no zip", b"text"),
+            ("no code.xml", empty.getvalue()),
+            ("damaged code.xml", bytes(damaged)),
+            ("missing first byte", archive("Wait")[1:]),
+        ):
             with self.subTest(name):
-                self.assertIn("not a Catrobat project", show(content, fake_export).problem)
+                self.assertIn("code.xml cannot be read: ", show(content, fake_export).problem)
 
 
 class NodeExportTest(unittest.TestCase):
@@ -208,10 +213,13 @@ class BlockTest(unittest.TestCase):
         self.assertIn("The code shown is the same as before.", text)
 
     def test_shows_why_a_clt_or_its_old_version_cannot_be_shown(self):
-        broken, reason = Code("", "Invalid reference"), "```text\nInvalid reference\n```"
-
-        self.assertIn(reason, block(self.new, broken, None))
-        self.assertIn(reason, block(self.changed, Code("Hide\n"), broken))
+        for code, shown in (
+            (Code("", "Invalid reference"), "```text\nInvalid reference\n```"),
+            (Code("Show\n", "Unknown brick NewBrick"), "```text\nUnknown brick NewBrick\n```\n\n```text\nShow\n```"),
+        ):
+            with self.subTest(code.problem):
+                self.assertIn(f"new)</summary>\n\n{shown}", block(self.new, code, None))
+                self.assertIn(f"<summary>Before</summary>\n\n{shown}", block(self.changed, Code("Hide\n"), code))
 
     def test_keeps_names_and_texts_inside_the_block(self):
         self.assertIn("<code>test&lt;b&gt;</code>", block(Clt(f"{CLT_DIR}/test<b>.catrobat", True), Code("Hide"), None))
