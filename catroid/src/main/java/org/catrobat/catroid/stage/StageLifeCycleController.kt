@@ -200,8 +200,7 @@ object StageLifeCycleController {
             if (stageActivity.isFinishing) {
                 FaceNameTrainAction.onReplacedStageLeft()
             }
-            destroyBluetoothDevicesUnlessCurrentProjectUsesThem()
-            disconnectRaspberryPiUnlessCurrentProjectUsesIt()
+            releaseSharedDevicesUnlessNewerStageUsesThem(stageActivity)
             return
         }
         val projectManager = ProjectManager.getInstance()
@@ -265,24 +264,19 @@ object StageLifeCycleController {
     }
 
     /**
-     * All stages share the connected Bluetooth devices. A newer stage whose project uses Bluetooth
-     * starts all of them, so they are destroyed only when the current project does not use Bluetooth.
+     * All stages share the connected Bluetooth devices and one Raspberry Pi connection, which a stage that a brick
+     * finishes keeps open until it is destroyed. A newer stage takes over what its project uses: it starts all
+     * connected Bluetooth devices and connects the Raspberry Pi for itself. It does neither before it has its
+     * permissions, so until then everything still belongs to the replaced stage.
      */
-    private fun destroyBluetoothDevicesUnlessCurrentProjectUsesThem() {
-        val resources = ProjectManager.getInstance()?.currentProject?.requiredResources
-        if (resources?.any { resource -> resource in bluetoothResources } != true) {
+    private fun releaseSharedDevicesUnlessNewerStageUsesThem(replacedStage: StageActivity) {
+        val newerProjectResources = ProjectManager.getInstance()?.currentProject?.requiredResources
+        val resourcesInUse: Set<Int> =
+            newerProjectResources?.takeIf { hasRuntimePermissions(replacedStage) }.orEmpty()
+        if (resourcesInUse.none { resource -> resource in bluetoothResources }) {
             bluetoothDeviceService()?.destroy()
         }
-    }
-
-    /**
-     * All stages share one Raspberry Pi connection. A stage that a brick finishes keeps it open
-     * until it is destroyed. A newer stage whose project uses the Raspberry Pi connects it for
-     * itself, so the connection is closed only when the current project does not use it.
-     */
-    private fun disconnectRaspberryPiUnlessCurrentProjectUsesIt() {
-        val project = ProjectManager.getInstance()?.currentProject
-        if (project?.requiredResources?.contains(Brick.SOCKET_RASPI) != true) {
+        if (Brick.SOCKET_RASPI !in resourcesInUse) {
             RaspberryPiService.getInstance().disconnect()
         }
     }
