@@ -41,6 +41,13 @@ the behavior of the Catrobat language on every platform at once. Hence:
    is `CURRENT_CATROBAT_LANGUAGE_VERSION` in `Constants.java`. The new CLTs must already carry
    the new version, so it cannot wait until the release. Mark such pull requests with the
    *XML Change* label.
+4. **Show the code of new and changed CLTs in the description.** A CLT is a binary archive, so the
+   diff of a pull request does not show what it does. The *CLT Pseudocode* workflow writes a "CLT
+   pseudocode" section into the summary of its run, ready to copy, with one collapsed `<details>`
+   block per CLT. Each block starts with the variables and lists for all actors and objects, and
+   each object with its own. A changed CLT also has its old version in its block. The workflow
+   fails for a CLT that Catroid cannot load, for example because of a broken XML reference, and
+   for one with a brick that cannot be shown.
 
 ## AI code reviews ##
 
