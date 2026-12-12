@@ -83,16 +83,15 @@ class UnreadableLookBubbleTest {
         withMockTextures {
             val bubble = ShowBubbleActor("Hello", sprite, Constants.SAY_BRICK)
 
-            assertEquals(LEFT_OF_RIGHT_EDGE_LOOK, bubble.drawTwiceWithLookAt(RIGHT_EDGE))
-            assertEquals(RIGHT_OF_LEFT_EDGE_LOOK, bubble.drawTwiceWithLookAt(LEFT_EDGE))
-            assertEquals(LEFT_OF_RIGHT_EDGE_LOOK, bubble.drawTwiceWithLookAt(RIGHT_EDGE))
+            assertEquals(LEFT_OF_RIGHT_EDGE_LOOK, bubble.drawWithLookAt(RIGHT_EDGE))
+            assertEquals(RIGHT_OF_LEFT_EDGE_LOOK, bubble.drawWithLookAt(LEFT_EDGE))
+            assertEquals(LEFT_OF_RIGHT_EDGE_LOOK, bubble.drawWithLookAt(RIGHT_EDGE))
         }
     }
 
-    /** The bubble changes sides one draw after its look moved. Returns the x position of the second draw. */
-    private fun ShowBubbleActor.drawTwiceWithLookAt(x: Float): Float {
+    /** Returns the x position of the first draw after the look moved to [x]. */
+    private fun ShowBubbleActor.drawWithLookAt(x: Float): Float {
         `when`(look.xInUserInterfaceDimensionUnit).thenReturn(x)
-        draw(batch, 1f)
         clearInvocations(batch)
         draw(batch, 1f)
 
