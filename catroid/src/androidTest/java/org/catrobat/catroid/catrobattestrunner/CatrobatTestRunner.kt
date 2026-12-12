@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,6 +23,8 @@
 package org.catrobat.catroid.catrobattestrunner
 
 import android.app.Instrumentation.ActivityResult
+import android.os.SystemClock
+import android.util.Log
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.ActivityTestRule
@@ -64,8 +66,10 @@ class CatrobatTestRunner {
     var assetName: String = ""
 
     companion object {
+        private const val TAG = "CatrobatTestRunner"
         private const val TEST_ASSETS_ROOT = "catrobatTests"
         private const val TIMEOUT = 10_000
+        private const val POLL_INTERVAL_MILLIS = 10L
 
         @JvmStatic
         @Parameterized.Parameters(name = "{0} - {1}")
@@ -112,8 +116,55 @@ class CatrobatTestRunner {
     @After
     @Throws(IOException::class)
     fun tearDown() {
+        Assert.assertTrue(
+            "The stage was not destroyed within ${TIMEOUT}ms, so its files are kept",
+            finishRunningStage()
+        )
         StorageOperations.deleteDir(Constants.CACHE_DIRECTORY)
         TestUtils.deleteProjects(assetName.replace(Constants.CATROBAT_EXTENSION, ""))
+    }
+
+    /**
+     * A CLT that runs into its timeout leaves its stage running. The stage is finished here, and
+     * the project is deleted only after Android has destroyed the stage, so the stage neither runs
+     * on while its files are deleted nor overlaps with the stage of the next CLT. Based on the
+     * proof of concept by Lukas Gauglhofer.
+     *
+     * @return false if the stage still exists after [TIMEOUT]
+     */
+    private fun finishRunningStage(): Boolean {
+        val stage: StageActivity = baseActivityTestRule.activity ?: return true
+        if (isDestroyed(stage)) {
+            return true
+        }
+        Log.i(TAG, "Finishing the stage that is still running")
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { stage.finish() }
+        val destroyed = waitUntilDestroyed(stage)
+        if (destroyed) {
+            Log.i(TAG, "The stage is destroyed")
+        }
+        return destroyed
+    }
+
+    private fun waitUntilDestroyed(stage: StageActivity): Boolean {
+        val deadline = SystemClock.uptimeMillis() + TIMEOUT
+        while (!isDestroyed(stage)) {
+            if (SystemClock.uptimeMillis() >= deadline) {
+                return false
+            }
+            SystemClock.sleep(POLL_INTERVAL_MILLIS)
+        }
+        return true
+    }
+
+    /**
+     * Activity.isDestroyed() turns true before onDestroy() runs. Asked on the main thread, it is
+     * true only after onDestroy() has finished.
+     */
+    private fun isDestroyed(stage: StageActivity): Boolean {
+        var destroyed = false
+        InstrumentationRegistry.getInstrumentation().runOnMainSync { destroyed = stage.isDestroyed }
+        return destroyed
     }
 
     @Test

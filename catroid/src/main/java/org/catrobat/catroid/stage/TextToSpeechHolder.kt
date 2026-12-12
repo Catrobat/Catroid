@@ -37,39 +37,55 @@ import java.util.HashMap
 
 class TextToSpeechHolder private constructor() {
 
+    private var owner: StageActivity? = null
+    private var textToSpeech: TextToSpeech? = null
+    private var utteranceProgressListenerContainer: UtteranceProgressListenerContainer? = null
+
     fun initTextToSpeech(stageActivity: StageActivity, stageResourceHolder: StageResourceHolder) {
+        releaseEngine()
+        owner = stageActivity
         textToSpeech = TextToSpeech(stageActivity, OnInitListener { status ->
-                if (status == TextToSpeech.SUCCESS) {
-                    utteranceProgressListenerContainer = UtteranceProgressListenerContainer()
-                    textToSpeech?.setOnUtteranceProgressListener(utteranceProgressListenerContainer)
-                    stageResourceHolder.resourceInitialized()
-                } else {
-                    val builder = AlertDialog.Builder(ContextThemeWrapper(stageActivity, R.style.Theme_AppCompat_Dialog))
-                    builder.setMessage(R.string.prestage_text_to_speech_engine_not_installed)
-                        .setCancelable(false)
-                        .setPositiveButton(R.string.yes) { _, _ ->
-                            val installIntent = Intent()
-                            installIntent.action = TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA
-                            stageActivity.startActivity(installIntent)
-                            stageResourceHolder.resourceFailed(Brick.TEXT_TO_SPEECH)
-                        }
-                        .setNegativeButton(R.string.no) { _, _ ->
-                            stageResourceHolder.resourceFailed(Brick.TEXT_TO_SPEECH)
-                        }
-                    val alert = builder.create()
-                    alert.show()
+            stageActivity.runOnUiThread {
+                if (owner === stageActivity) {
+                    onInitialized(status, stageActivity, stageResourceHolder)
                 }
-            })
+            }
+        })
     }
 
-    fun shutDownTextToSpeech() {
-            textToSpeech?.stop()
-            textToSpeech?.shutdown()
+    private fun onInitialized(status: Int, stageActivity: StageActivity, stageResourceHolder: StageResourceHolder) {
+        if (status == TextToSpeech.SUCCESS) {
+            utteranceProgressListenerContainer = UtteranceProgressListenerContainer()
+            textToSpeech?.setOnUtteranceProgressListener(utteranceProgressListenerContainer)
+            stageResourceHolder.resourceInitialized()
+        } else {
+            AlertDialog.Builder(ContextThemeWrapper(stageActivity, R.style.Theme_AppCompat_Dialog))
+                .setMessage(R.string.prestage_text_to_speech_engine_not_installed)
+                .setCancelable(false)
+                .setPositiveButton(R.string.yes) { _, _ ->
+                    stageActivity.startActivity(Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA))
+                    stageResourceHolder.resourceFailed(Brick.TEXT_TO_SPEECH)
+                }
+                .setNegativeButton(R.string.no) { _, _ -> stageResourceHolder.resourceFailed(Brick.TEXT_TO_SPEECH) }
+                .show()
+        }
+    }
+
+    fun shutDownTextToSpeech(stageActivity: StageActivity) {
+        if (owner === stageActivity) releaseEngine()
+    }
+
+    private fun releaseEngine() {
+        owner = null
+        utteranceProgressListenerContainer = null
+        textToSpeech?.stop()
+        textToSpeech?.shutdown()
+        textToSpeech = null
     }
 
     fun textToSpeech(text: String?, speechFile: File, listener: UtteranceProgressListener, speakParameter: HashMap<String, String?>) {
-        if (utteranceProgressListenerContainer?.addUtteranceProgressListener(speechFile, listener,
-            speakParameter[TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID]) == true) {
+        val utteranceId = speakParameter[TextToSpeech.Engine.KEY_PARAM_UTTERANCE_ID]
+        if (utteranceProgressListenerContainer?.addUtteranceProgressListener(speechFile, listener, utteranceId) == true) {
             val status = textToSpeech?.synthesizeToFile(text ?: "", speakParameter, speechFile.absolutePath)
             if (status == TextToSpeech.ERROR) {
                 Log.e(TAG, "File synthesizing failed")
@@ -88,8 +104,6 @@ class TextToSpeechHolder private constructor() {
 
     companion object {
         private val TAG = TextToSpeechHolder::class.java.simpleName
-        private var textToSpeech: TextToSpeech? = null
-        private var utteranceProgressListenerContainer: UtteranceProgressListenerContainer? = null
         @JvmStatic
         var instance = TextToSpeechHolder()
     }
