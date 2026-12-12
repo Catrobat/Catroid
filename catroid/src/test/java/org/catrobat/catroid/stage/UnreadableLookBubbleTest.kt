@@ -89,6 +89,25 @@ class UnreadableLookBubbleTest {
         }
     }
 
+    @Test
+    fun keepsTheRightBubbleThatEndsExactlyAtTheStageEdge() = withProjectOfWidth(SCREEN_WIDTH) {
+        withMockTextures {
+            val bubble = ShowBubbleActor("Hello", sprite, Constants.SAY_BRICK)
+
+            assertEquals(92f, bubble.drawWithLookAt(82f))
+        }
+    }
+
+    @Test
+    fun switchesToTheLeftBubbleThatEndsExactlyAtTheStageEdge() = withProjectOfWidth(SCREEN_WIDTH) {
+        `when`(look.widthInUserInterfaceDimensionUnit).thenReturn(200f)
+        withMockTextures {
+            val bubble = ShowBubbleActor("Hello", sprite, Constants.SAY_BRICK)
+
+            assertEquals(-240f, bubble.drawWithLookAt(8f))
+        }
+    }
+
     /** Returns the x position of the first draw after the look moved to [x]. */
     private fun ShowBubbleActor.drawWithLookAt(x: Float): Float {
         `when`(look.xInUserInterfaceDimensionUnit).thenReturn(x)
