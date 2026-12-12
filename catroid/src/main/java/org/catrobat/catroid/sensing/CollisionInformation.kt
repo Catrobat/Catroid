@@ -57,6 +57,9 @@ class CollisionInformation(private val lookData: LookData) {
     var rightBubblePos: Pair<Int, Int>? = null
         private set
 
+    /** Also true for an image without bubble positions, so that its bubble does not decode it at every draw. */
+    private var hasCalculatedBubblePositions = false
+
     fun calculate() {
         isCalculationThreadCancelled = false
         val thread = Thread(CollisionPolygonCreationTask(lookData))
@@ -67,7 +70,11 @@ class CollisionInformation(private val lookData: LookData) {
     fun getNumberOfVertices(): Int = countVertices(collisionPolygons.orEmpty())
 
     fun calculateBubblePositions() {
+        if (hasCalculatedBubblePositions) {
+            return
+        }
         val path = lookData.file?.absolutePath ?: return
+        hasCalculatedBubblePositions = true
         val bitmap = BitmapFactory.decodeFile(path)
         if (bitmap == null) {
             Log.w(TAG, "Cannot decode the look file $path, so it has no bubble positions.")
