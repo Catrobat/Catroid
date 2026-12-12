@@ -397,6 +397,12 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		BottomBar.showPlayButton(getActivity());
 		BottomBar.showAddButton(getActivity());
 
+		SpriteActivity spriteActivity = (SpriteActivity) getActivity();
+		ProjectUndoManager undoManager = spriteActivity.getUndoManager();
+		if (undoManager != null && undoManager.isRestoring() && !RestoreLoadListener.isLoading()) {
+			retryRollback(spriteActivity, undoManager);
+		}
+
 		if (BuildConfig.FEATURE_AI_ASSIST_ENABLED) {
 			BottomBar.showAiAssistButton(getActivity());
 		}
@@ -1023,10 +1029,9 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		return RestoreLoadListener.isLoading() || undoManager.isRestoring();
 	}
 
-	/** True while an undo or redo is being applied; other screens must not edit meanwhile. */
-	public static boolean isRestoreInProgress(@Nullable SpriteActivity activity) {
-		ProjectUndoManager undoManager = activity != null ? activity.getUndoManager() : null;
-		return RestoreLoadListener.isLoading() || (undoManager != null && undoManager.isRestoring());
+	/** True while an undo or redo, or its rollback, is loading. */
+	public static boolean isRestoreLoading() {
+		return RestoreLoadListener.isLoading();
 	}
 
 	/** Returns true, and tells the user, if an undo or redo is still being applied. */
@@ -1076,25 +1081,30 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			return;
 		}
 		SpriteActivity spriteActivity = (SpriteActivity) getActivity();
-		if (!saveProjectForUndo()) {
-			ToastUtil.showError(spriteActivity, R.string.error_undo_save_project);
-			return;
-		}
-
 		ProjectManager projectManager = ProjectManager.getInstance();
 		Project project = projectManager.getCurrentProject();
 		String viewedSceneName = projectManager.getCurrentlyEditedScene().getName();
 		String viewedSpriteName = projectManager.getCurrentSprite().getName();
 
-		// Record the counterpart for the sprite this step changes, with that sprite's variables.
-		Sprite targetSprite = findSprite(project, target.sceneName, target.spriteName);
-		ProjectUndoManager.VariableSnapshot snapshot = createVariableSnapshot(project, targetSprite);
-		XstreamSerializer.markStale(project);
-		ProjectUndoManager.UndoEntry entry = undo
-				? undoManager.popUndo(target.sceneName, target.spriteName, snapshot)
-				: undoManager.popRedo(target.sceneName, target.spriteName, snapshot);
+		ProjectUndoManager.UndoEntry entry;
+		// Holding the save lock keeps a queued save from writing the old project between these steps.
+		synchronized (XstreamSerializer.getSaveLock()) {
+			if (!saveProjectForUndo()) {
+				ToastUtil.showError(spriteActivity, R.string.error_undo_save_project);
+				return;
+			}
+			// Record the counterpart for the sprite this step changes, with that sprite's variables.
+			Sprite targetSprite = findSprite(project, target.sceneName, target.spriteName);
+			ProjectUndoManager.VariableSnapshot snapshot = createVariableSnapshot(project, targetSprite);
+			XstreamSerializer.markStale(project);
+			entry = undo
+					? undoManager.popUndo(target.sceneName, target.spriteName, snapshot)
+					: undoManager.popRedo(target.sceneName, target.spriteName, snapshot);
+			if (entry == null) {
+				XstreamSerializer.unmarkStale(project);
+			}
+		}
 		if (entry == null) {
-			XstreamSerializer.unmarkStale(project);
 			ToastUtil.showError(spriteActivity, R.string.error_load_project);
 			spriteActivity.invalidateOptionsMenu();
 			return;

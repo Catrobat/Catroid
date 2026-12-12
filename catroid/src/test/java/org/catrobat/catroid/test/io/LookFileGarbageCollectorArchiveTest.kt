@@ -60,6 +60,15 @@ class LookFileGarbageCollectorArchiveTest {
     }
 
     @Test
+    fun testSingleQuotesAndSpacesAroundEqualsAreRecognized() {
+        image("a.png")
+        image("b.png")
+        File(projectDir, "code.xml").writeText("<look fileName='a.png'/><look fileName = \"b.png\"/>")
+
+        assertEquals(emptySet<File>(), LookFileGarbageCollector.selectForArchive(projectDir).excludedFiles)
+    }
+
+    @Test
     fun testXmlReferencesInFileNamesAreDecoded() {
         image("photo\r.png")
         image("a&b.png")

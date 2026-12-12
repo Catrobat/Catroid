@@ -291,6 +291,7 @@ class ProjectUndoManagerTest {
 
         assertNull(undoManager.popUndo("scene", "sprite", emptySnapshot))
         assertEquals("<xml>after</xml>", codeFile.readText())
+        assertEquals("not json", File(projectDir, "DeviceVariables.json").readText())
         assertTrue(undoManager.canUndo())
     }
 

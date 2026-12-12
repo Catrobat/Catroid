@@ -75,7 +75,7 @@ fun Activity?.addTabLayout(selectedTabPosition: Int) {
 
 fun SpriteActivity.loadFragment(fragmentPosition: Int) {
     val fragmentTransaction: FragmentTransaction = supportFragmentManager.beginTransaction()
-    if (unableToSelectNewFragmentFromCurrent(currentFragment) || ScriptFragment.isRestoreInProgress(this)) {
+    if (unableToSelectNewFragmentFromCurrent(currentFragment) || ScriptFragment.isRestoreLoading()) {
         setTabSelection(currentFragment)
         return
     }

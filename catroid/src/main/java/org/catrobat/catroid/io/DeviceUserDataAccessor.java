@@ -157,9 +157,20 @@ public abstract class DeviceUserDataAccessor {
 			}
 			Type mapType = new TypeToken<HashMap<UUID, Object>>() {
 			}.getType();
-			try (FileOutputStream outputStream = new FileOutputStream(deviceFile)) {
-				outputStream.write(new Gson().toJson(current, mapType).getBytes(StandardCharsets.UTF_8));
-				outputStream.getFD().sync();
+			// Write a temporary file first, so a failed write leaves the device file untouched.
+			File tempFile = new File(deviceFile.getParentFile(), deviceFile.getName() + ".tmp");
+			try {
+				try (FileOutputStream outputStream = new FileOutputStream(tempFile)) {
+					outputStream.write(new Gson().toJson(current, mapType).getBytes(StandardCharsets.UTF_8));
+					outputStream.getFD().sync();
+				}
+				if (!tempFile.renameTo(deviceFile)) {
+					throw new IOException("Cannot replace " + deviceFile.getAbsolutePath());
+				}
+			} finally {
+				if (tempFile.exists() && !tempFile.delete()) {
+					Log.w(TAG, "Cannot delete " + tempFile.getAbsolutePath());
+				}
 			}
 		}
 	}

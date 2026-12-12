@@ -89,7 +89,7 @@ class LookFileGarbageCollector {
 
     companion object {
         val LOCK = Object()
-        private val FILE_NAME_ATTRIBUTE = Regex("fileName=\"([^\"]*)\"")
+        private val FILE_NAME_ATTRIBUTE = Regex("\\bfileName\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)')")
         private val XML_REFERENCE = Regex("&(#x[0-9a-fA-F]+|#[0-9]+|amp|lt|gt|quot|apos);")
         private val NAMED_REFERENCES =
             mapOf("amp" to "&", "lt" to "<", "gt" to ">", "quot" to "\"", "apos" to "'")
@@ -121,7 +121,8 @@ class LookFileGarbageCollector {
         }
 
         private fun referencedFileNames(xml: String): Set<String> =
-            FILE_NAME_ATTRIBUTE.findAll(xml).map { unescapeXml(it.groupValues[1]) }.toSet()
+            FILE_NAME_ATTRIBUTE.findAll(xml)
+                .map { unescapeXml(it.groupValues[1].ifEmpty { it.groupValues[2] }) }.toSet()
 
         /** True if an undo or redo snapshot of the project owning [lookFile] still references it. */
         @JvmStatic
