@@ -23,11 +23,17 @@
 
 package org.catrobat.catroid.test.physics.collision
 
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.mockkStatic
+import io.mockk.unmockkStatic
+import io.mockk.verify
 import org.catrobat.catroid.common.LookData
 import org.catrobat.catroid.sensing.CollisionInformation
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.junit.runners.JUnit4
@@ -48,5 +54,36 @@ class CollisionInformationUnreadableFileTest {
         collisionInformation.loadCollisionPolygon()
 
         assertEquals(0, collisionInformation.collisionPolygons?.size)
+    }
+
+    @Test
+    fun `a look file that cannot be decoded is decoded only once for the bubble positions`() {
+        assertDecodedOnceWithoutBubblePositions(null)
+    }
+
+    @Test
+    fun `a transparent look file is decoded only once for the bubble positions`() {
+        // A mocked bitmap leaves the pixels at 0, which is transparent.
+        val transparentBitmap = mockk<Bitmap>(relaxed = true) {
+            every { width } returns 2
+            every { height } returns 2
+        }
+        assertDecodedOnceWithoutBubblePositions(transparentBitmap)
+    }
+
+    private fun assertDecodedOnceWithoutBubblePositions(bitmap: Bitmap?) {
+        val collisionInformation = CollisionInformation(LookData("look", File("look.png")))
+        mockkStatic(BitmapFactory::class)
+        try {
+            every { BitmapFactory.decodeFile(any()) } returns bitmap
+
+            repeat(2) { collisionInformation.calculateBubblePositions() }
+
+            verify(exactly = 1) { BitmapFactory.decodeFile(any()) }
+            assertNull(collisionInformation.leftBubblePos)
+            assertNull(collisionInformation.rightBubblePos)
+        } finally {
+            unmockkStatic(BitmapFactory::class)
+        }
     }
 }
