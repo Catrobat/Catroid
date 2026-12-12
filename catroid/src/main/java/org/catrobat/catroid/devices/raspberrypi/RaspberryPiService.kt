@@ -30,6 +30,10 @@ import kotlin.concurrent.thread
 
 class RaspberryPiService private constructor() {
 
+    /** Guards [connection], [connectionAddress] and [pendingDisconnects]: stages also disconnect in the background. */
+    private val connectionLock = Any()
+
+    @Volatile
     @JvmField
     var connection: RPiSocketConnection? = null
 
@@ -49,24 +53,28 @@ class RaspberryPiService private constructor() {
     }
 
     fun connect(host: String?, port: Int): Boolean {
-        // The connection of an earlier stage is still open if Android destroyed that stage only after a newer
-        // stage had started. The pin interrupts belong to the project that connects now, so they stay.
-        closeCurrentConnection()
-
         val address = host to port
-        pendingDisconnects.entries.removeAll { !it.value.isAlive }
-        // A socket supplied directly through the public connection field has no recorded address.
-        val previousDisconnect = pendingDisconnects[address] ?: pendingDisconnects[null]
+        val previousDisconnect = synchronized(connectionLock) {
+            // The connection of an earlier stage is still open if Android destroyed that stage only after a newer
+            // stage had started. The pin interrupts belong to the project that connects now, so they stay.
+            closeCurrentConnection()
+            pendingDisconnects.entries.removeAll { !it.value.isAlive }
+            // A socket supplied directly through the public connection field has no recorded address.
+            pendingDisconnects[address] ?: pendingDisconnects[null]
+        }
+        // Connecting can take until its timeout, so it must not keep a disconnect on the main thread waiting.
         // The runner catches the exceptions of connecting, so a connection that failed is not connected.
         val runner = AsyncRPiTaskRunner()
-        if (!runner.connect(host, port, previousDisconnect)) return false
-        connection = runner.connection.takeIf { it.isConnected }
-        if (connection != null) connectionAddress = address
-        return connection != null
+        if (!runner.connect(host, port, previousDisconnect) || !runner.connection.isConnected) return false
+        synchronized(connectionLock) {
+            connection = runner.connection
+            connectionAddress = address
+        }
+        return true
     }
 
     fun disconnect() {
-        closeCurrentConnection()
+        synchronized(connectionLock) { closeCurrentConnection() }
         interruptPins.clear()
     }
 
@@ -96,7 +104,10 @@ class RaspberryPiService private constructor() {
 
     fun isValidPin(revision: String?, pinNumber: Int): Boolean = pinNumber in getGpioList(revision)
 
-    /** Closing sends a command to the Raspberry Pi, which Android does not allow on the main thread. */
+    /**
+     * Closing sends a command to the Raspberry Pi, which Android does not allow on the main thread.
+     * Callers hold [connectionLock].
+     */
     private fun closeCurrentConnection() {
         // A stage may already have started closing this socket in disconnect().
         val openConnection = connection ?: return
