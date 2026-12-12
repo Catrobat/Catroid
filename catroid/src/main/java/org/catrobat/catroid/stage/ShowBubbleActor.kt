@@ -54,8 +54,8 @@ class ShowBubbleActor(text: String, private val sprite: Sprite, private val type
     private var drawRight = true
 
     override fun draw(batch: Batch, parentAlpha: Float) {
-        switchSideIfNeeded()
         placeImages()
+        switchSideIfNeeded()
         val image = if (drawRight) imageRight else imageLeft
         image.draw(batch, parentAlpha)
     }
