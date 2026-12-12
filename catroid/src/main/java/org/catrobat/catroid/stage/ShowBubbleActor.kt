@@ -31,6 +31,7 @@ import android.graphics.Path
 import android.graphics.Rect
 import android.graphics.RectF
 import androidx.annotation.VisibleForTesting
+import androidx.core.graphics.createBitmap
 import com.badlogic.gdx.graphics.Pixmap
 import com.badlogic.gdx.graphics.Texture
 import com.badlogic.gdx.graphics.g2d.Batch
@@ -122,7 +123,7 @@ class ShowBubbleActor(text: String, private val sprite: Sprite, private val type
 
     private fun drawBubble(right: Boolean): Pixmap {
         val textBox = drawTextBox()
-        val bubble = Bitmap.createBitmap(textBox.width, textBox.height + TAIL_HEIGHT, Bitmap.Config.ARGB_8888)
+        val bubble = createBitmap(textBox.width, textBox.height + TAIL_HEIGHT)
         val canvas = Canvas(bubble)
         canvas.drawBitmap(textBox, 0f, 0f, null)
         if (type == Constants.SAY_BRICK) {
@@ -150,7 +151,7 @@ class ShowBubbleActor(text: String, private val sprite: Sprite, private val type
         val textHeight = lineBounds.sumOf { it.height() + Constants.LINE_SPACING_BUBBLES }
         val height = textHeight + VERTICAL_PADDING
 
-        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        val bitmap = createBitmap(width, height)
         val canvas = Canvas(bitmap)
         val box = RectF(0f, 0f, width.toFloat(), height.toFloat())
         canvas.drawRoundRect(box, OUTER_CORNER_RADIUS, OUTER_CORNER_RADIUS, paint)
@@ -191,7 +192,7 @@ class ShowBubbleActor(text: String, private val sprite: Sprite, private val type
     }
 
     private fun drawThinkBubbles(right: Boolean): Bitmap {
-        val bitmap = Bitmap.createBitmap(THINK_BUBBLES_WIDTH, TAIL_HEIGHT, Bitmap.Config.ARGB_8888)
+        val bitmap = createBitmap(THINK_BUBBLES_WIDTH, TAIL_HEIGHT)
         val canvas = Canvas(bitmap)
         val paint = Paint().apply { style = Paint.Style.FILL }
         repeat(THINK_BUBBLES) { i ->
