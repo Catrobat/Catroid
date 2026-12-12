@@ -36,9 +36,12 @@ import org.mockito.Mockito.doAnswer
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.timeout
 import org.mockito.Mockito.verify
+import org.mockito.Mockito.withSettings
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicReference
+import kotlin.concurrent.thread
 
 class RaspberryPiServiceTest {
 
@@ -97,6 +100,33 @@ class RaspberryPiServiceTest {
     }
 
     @Test
+    fun testDisconnectsAtTheSameTimeCloseTheConnectionOnce() {
+        // Leaving the stage through its menu disconnects on a background thread and, when Android destroys the stage,
+        // on the main thread too. The overlap cannot be forced, so many rounds give it many chances to happen.
+        val closes = AtomicInteger()
+        val openConnection = mock(RPiSocketConnection::class.java, withSettings().stubOnly())
+        doAnswer { closes.incrementAndGet() }.`when`(openConnection).disconnect()
+
+        repeat(OVERLAP_ROUNDS) {
+            service.connection = openConnection
+            val ready = AtomicInteger()
+            val disconnects = List(2) {
+                thread {
+                    ready.incrementAndGet()
+                    while (ready.get() < 2) Thread.yield()
+                    service.disconnect()
+                }
+            }
+            disconnects.forEach { it.join() }
+        }
+        Thread.getAllStackTraces().keys
+            .filter { it.name == DISCONNECT_THREAD_NAME }
+            .forEach { it.join(CLOSE_TIMEOUT_MS) }
+
+        assertEquals(OVERLAP_ROUNDS, closes.get())
+    }
+
+    @Test
     fun testEnablingThePinInterruptsOfAProjectDropsThePinsOfAnEarlierProject() {
         // A replaced stage does not disconnect when the newer stage uses the Raspberry Pi too, so its pins stay.
         service.addPinInterrupt(EARLIER_PROJECT_PIN)
@@ -123,5 +153,7 @@ class RaspberryPiServiceTest {
         private const val EARLIER_PROJECT_PIN = 29
         private const val PIN_EVENT = "pressed"
         private const val CLOSE_TIMEOUT_MS = 1000L
+        private const val OVERLAP_ROUNDS = 500
+        private const val DISCONNECT_THREAD_NAME = "RaspberryPiDisconnect"
     }
 }
