@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -119,8 +119,11 @@ public class ShowBubbleActor extends Actor {
 
 		float halfWidth = look.getWidthInUserInterfaceDimensionUnit() / 2;
 		float x = look.getXInUserInterfaceDimensionUnit();
-		image.setX(drawRight ? x + halfWidth : x - halfWidth - image.getWidth());
-		image.setY(look.getYInUserInterfaceDimensionUnit() + look.getHeightInUserInterfaceDimensionUnit() / 2);
+		float y = look.getYInUserInterfaceDimensionUnit() + look.getHeightInUserInterfaceDimensionUnit() / 2;
+		imageLeft.setX(x - halfWidth - imageLeft.getWidth());
+		imageLeft.setY(y);
+		imageRight.setX(x + halfWidth);
+		imageRight.setY(y);
 		return image;
 	}
 
