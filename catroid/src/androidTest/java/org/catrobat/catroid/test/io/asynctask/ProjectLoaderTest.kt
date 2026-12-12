@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -180,7 +180,9 @@ class ProjectLoaderTest {
         sprite1.userLists.clear()
         // Check Look Count (2 used, 2 unused, 1 nomediaOffset)
         val imageDirectoryPre = File(scene1.directory, Constants.IMAGE_DIRECTORY_NAME)
-        assertEquals(2 + 2 + 1, imageDirectoryPre.listFiles()!!.size)
+        val filesPre = imageDirectoryPre.listFiles()
+        assertNotNull(filesPre)
+        assertEquals(2 + 2 + 1, filesPre?.size)
 
         // save changes of project
         assertTrue(XstreamSerializer.getInstance().saveProject(project))
