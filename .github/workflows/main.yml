@@ -109,6 +109,16 @@ jobs:
           path: |
             catroid/build/reports/tests/testCatroidDebugUnitTest
 
+  script-tests:
+    needs: repo-check
+    name: Script Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run the tests of the scripts in .github/scripts
+        run: python3 -m unittest discover --start-directory .github/scripts --verbose
+
   code-analysis:
     needs: repo-check
     name: Code Analysis
