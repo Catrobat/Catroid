@@ -36,6 +36,7 @@ import org.catrobat.catroid.io.XstreamSerializer
 import org.catrobat.catroid.io.XstreamSerializer.SaveResult
 import org.catrobat.catroid.io.asynctask.loadProject
 import org.catrobat.catroid.io.asynctask.saveProjectSerialWithResult
+import org.catrobat.catroid.ui.recyclerview.fragment.ProjectUndoManager
 import org.catrobat.catroid.ui.shortcut.ShortcutHelper
 import org.catrobat.catroid.utils.Utils
 import java.io.File
@@ -76,6 +77,7 @@ object ProjectRenameHelper {
             renameAndReload(appContext, projectDirectory, oldName, newName)
         } ?: return null
 
+        ProjectUndoManager.clearUndoHistoryForProject(projectDirectory)
         updateLastUsedProjectName(appContext, oldName, newName)
         ShortcutHelper.updateShortcutOnRename(appContext, oldName, newName)
         return renamedDirectory

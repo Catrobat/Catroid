@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,6 +26,7 @@ package org.catrobat.catroid.io;
 import android.util.Log;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonParseException;
 import com.google.gson.reflect.TypeToken;
 
 import org.catrobat.catroid.content.Project;
@@ -40,6 +41,7 @@ import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.IOException;
 import java.lang.reflect.Type;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -122,6 +124,64 @@ public abstract class DeviceUserDataAccessor {
 			} catch (Exception e) {
 				Log.e(TAG, e.getMessage());
 			}
+		}
+	}
+
+	public String deviceFileName() {
+		return getDeviceFileName();
+	}
+
+	/**
+	 * Adds the entries of savedDeviceFile whose keys are missing from the device file.
+	 * Unlike the other writers it reports every read or write failure.
+	 */
+	public void addMissingValuesFrom(File savedDeviceFile) throws IOException {
+		synchronized (getLock()) {
+			Map<UUID, Object> saved = readMapStrictly(savedDeviceFile);
+			if (saved == null || saved.isEmpty()) {
+				return;
+			}
+			Map<UUID, Object> current = deviceFile.exists() ? readMapStrictly(deviceFile) : null;
+			if (current == null) {
+				current = new HashMap<>();
+			}
+			boolean changed = false;
+			for (Map.Entry<UUID, Object> entry : saved.entrySet()) {
+				if (!current.containsKey(entry.getKey())) {
+					current.put(entry.getKey(), entry.getValue());
+					changed = true;
+				}
+			}
+			if (!changed) {
+				return;
+			}
+			Type mapType = new TypeToken<HashMap<UUID, Object>>() {
+			}.getType();
+			// Write a temporary file first, so a failed write leaves the device file untouched.
+			File tempFile = new File(deviceFile.getParentFile(), deviceFile.getName() + ".tmp");
+			try {
+				try (FileOutputStream outputStream = new FileOutputStream(tempFile)) {
+					outputStream.write(new Gson().toJson(current, mapType).getBytes(StandardCharsets.UTF_8));
+					outputStream.getFD().sync();
+				}
+				if (!tempFile.renameTo(deviceFile)) {
+					throw new IOException("Cannot replace " + deviceFile.getAbsolutePath());
+				}
+			} finally {
+				if (tempFile.exists() && !tempFile.delete()) {
+					Log.w(TAG, "Cannot delete " + tempFile.getAbsolutePath());
+				}
+			}
+		}
+	}
+
+	private static Map<UUID, Object> readMapStrictly(File file) throws IOException {
+		Type mapType = new TypeToken<HashMap<UUID, Object>>() {
+		}.getType();
+		try (FileReader reader = new FileReader(file)) {
+			return new Gson().fromJson(reader, mapType);
+		} catch (JsonParseException e) {
+			throw new IOException("Cannot parse " + file.getAbsolutePath(), e);
 		}
 	}
 

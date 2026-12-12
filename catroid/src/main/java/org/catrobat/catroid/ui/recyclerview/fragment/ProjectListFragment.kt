@@ -410,6 +410,7 @@ class ProjectListFragment(
             try {
                 projectManager.deleteDownloadedProjectInformation(item.name)
                 StorageOperations.deleteDir(item.directory)
+                ProjectUndoManager.clearUndoHistoryForProject(item.directory)
                 items.remove(item)
                 deletedProjectNames.add(item.name)
             } catch (e: IOException) {

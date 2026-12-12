@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025  The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -247,7 +247,15 @@ public final class StorageOperations {
 
 	public static void transferData(File sourceFile, File destinationFile) throws IOException {
 		try (FileChannel ic = new FileInputStream(sourceFile).getChannel(); FileChannel oc = new FileOutputStream(destinationFile).getChannel()) {
-			ic.transferTo(0, ic.size(), oc);
+			long size = ic.size();
+			long position = 0;
+			while (position < size) {
+				long transferred = ic.transferTo(position, size - position, oc);
+				if (transferred <= 0) {
+					throw new IOException("Copying " + sourceFile.getAbsolutePath() + " stopped at byte " + position);
+				}
+				position += transferred;
+			}
 		}
 	}
 

@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -31,6 +31,7 @@ import kotlinx.coroutines.launch
 import org.catrobat.catroid.R
 import org.catrobat.catroid.common.Constants
 import org.catrobat.catroid.io.StorageOperations
+import org.catrobat.catroid.io.LookFileGarbageCollector
 import org.catrobat.catroid.io.ZipArchiver
 import org.catrobat.catroid.utils.notifications.NotificationData
 import org.catrobat.catroid.utils.notifications.StatusBarNotificationManager
@@ -67,7 +68,15 @@ class ProjectExporter(
             projectZip.delete()
         }
         try {
-            ZipArchiver().zip(projectZip, projectDir.listFiles())
+            val selection = LookFileGarbageCollector.selectForArchive(projectDir)
+            if (selection.hasExclusions) {
+                ZipArchiver().zip(
+                    projectZip, projectDir.listFiles(), { it in selection.excludedFiles },
+                    mapOf(selection.codeXml!!)
+                )
+            } else {
+                ZipArchiver().zip(projectZip, projectDir.listFiles())
+            }
             StorageOperations.copyFileContentToUri(
                 context.contentResolver,
                 projectDestination,

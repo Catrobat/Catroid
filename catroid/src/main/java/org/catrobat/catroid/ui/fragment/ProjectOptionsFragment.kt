@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -58,6 +58,7 @@ import org.catrobat.catroid.io.asynctask.saveProjectSerial
 import org.catrobat.catroid.merge.NewProjectNameTextWatcher
 import org.catrobat.catroid.ui.BottomBar.hideBottomBar
 import org.catrobat.catroid.ui.ProjectRenameHelper
+import org.catrobat.catroid.ui.recyclerview.fragment.ProjectUndoManager
 import org.catrobat.catroid.ui.runtimepermissions.RequiresPermissionTask
 import org.catrobat.catroid.utils.ToastUtil
 import org.catrobat.catroid.utils.notifications.StatusBarNotificationManager
@@ -358,6 +359,7 @@ class ProjectOptionsFragment : Fragment() {
     private fun deleteProject(selectedProject: ProjectData) {
         try {
             StorageOperations.deleteDir(selectedProject.directory)
+            ProjectUndoManager.clearUndoHistoryForProject(selectedProject.directory)
         } catch (exception: IOException) {
             Log.e(TAG, Log.getStackTraceString(exception))
         }
