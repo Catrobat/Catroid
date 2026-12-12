@@ -26,6 +26,7 @@ package org.catrobat.catroid.transfers.project
 import android.content.SharedPreferences
 import android.util.Log
 import org.catrobat.catroid.common.Constants
+import org.catrobat.catroid.common.Constants.DEVICE_LIST_JSON_FILE_NAME
 import org.catrobat.catroid.common.Constants.DEVICE_VARIABLE_JSON_FILE_NAME
 import org.catrobat.catroid.common.Constants.UPLOAD_IMAGE_SCALE_HEIGHT
 import org.catrobat.catroid.common.Constants.UPLOAD_IMAGE_SCALE_WIDTH
@@ -119,13 +120,18 @@ class ProjectUpload(
     private fun zipProjectToArchive(projectDirectory: File, archiveDirectory: File): File? {
         return try {
             val fileList = projectDirectory.listFiles()
-            val filteredFileList = fileList.filter { file -> file.name != DEVICE_VARIABLE_JSON_FILE_NAME }
-            val unreferencedLooks = LookFileGarbageCollector.getUnreferencedLookFiles(projectDirectory)
+            val filteredFileList = fileList.filter { file ->
+                file.name != DEVICE_VARIABLE_JSON_FILE_NAME && file.name != DEVICE_LIST_JSON_FILE_NAME
+            }
+            val selection = LookFileGarbageCollector.selectForArchive(projectDirectory)
 
-            if (unreferencedLooks.isEmpty()) {
-                zipArchiver.zip(archiveDirectory, filteredFileList.toTypedArray())
+            if (selection.hasExclusions) {
+                zipArchiver.zip(
+                    archiveDirectory, filteredFileList.toTypedArray(), { it in selection.excludedFiles },
+                    mapOf(selection.codeXml!!)
+                )
             } else {
-                zipArchiver.zip(archiveDirectory, filteredFileList.toTypedArray()) { it in unreferencedLooks }
+                zipArchiver.zip(archiveDirectory, filteredFileList.toTypedArray())
             }
             archiveDirectory
         } catch (ioException: IOException) {

@@ -92,25 +92,45 @@ class LookFileGarbageCollector {
         private val FILE_NAME_ATTRIBUTE = Regex("fileName=\"([^\"]*)\"")
 
         /**
-         * Image files of the project in [projectDirectory] that its saved code.xml does not
-         * reference, such as looks kept only for undo. Exports and uploads leave them out.
+         * Reads code.xml once and lists the image files it does not reference, such as looks kept
+         * only for undo. Archives leave those out and store [ArchiveSelection.codeXml], so the
+         * archived code.xml always matches the selected images even if code.xml changes meanwhile.
          */
         @JvmStatic
-        fun getUnreferencedLookFiles(projectDirectory: File): Set<File> {
+        fun selectForArchive(projectDirectory: File): ArchiveSelection {
             val imageFiles = projectDirectory.listFiles()
                 ?.filter { it.isDirectory }
                 ?.flatMap { File(it, Constants.IMAGE_DIRECTORY_NAME).listFiles()?.toList().orEmpty() }
                 ?.filter { it.isFile && it.name != ".nomedia" }
             if (imageFiles.isNullOrEmpty()) {
-                return emptySet()
+                return ArchiveSelection(null, emptySet())
             }
-            val referenced = readReferencedFileNames(File(projectDirectory, Constants.CODE_XML_FILE_NAME))
-                ?: return emptySet()
-            return imageFiles.filter { it.name !in referenced }.toSet()
+            val codeFile = File(projectDirectory, Constants.CODE_XML_FILE_NAME)
+            val codeXml = try {
+                codeFile.readBytes()
+            } catch (e: IOException) {
+                Log.e(ProjectLoader.TAG, "Cannot read ${codeFile.absolutePath}", e)
+                return ArchiveSelection(null, emptySet())
+            }
+            val referenced = referencedFileNames(String(codeXml, Charsets.UTF_8))
+            return ArchiveSelection(codeFile to codeXml, imageFiles.filter { it.name !in referenced }.toSet())
+        }
+
+        private fun referencedFileNames(xml: String): Set<String> =
+            FILE_NAME_ATTRIBUTE.findAll(xml).map { unescapeXml(it.groupValues[1]) }.toSet()
+
+        /** True if an undo or redo snapshot of the project owning [lookFile] still references it. */
+        @JvmStatic
+        fun isKeptForUndo(lookFile: File): Boolean {
+            val projectDirectory = lookFile.parentFile?.parentFile?.parentFile ?: return false
+            val snapshots = ProjectUndoManager.snapshotFilesFor(projectDirectory)
+            return snapshots.any { snapshot ->
+                readReferencedFileNames(snapshot)?.contains(lookFile.name) ?: true
+            }
         }
 
         private fun readReferencedFileNames(xmlFile: File): Set<String>? = try {
-            FILE_NAME_ATTRIBUTE.findAll(xmlFile.readText()).map { unescapeXml(it.groupValues[1]) }.toSet()
+            referencedFileNames(xmlFile.readText())
         } catch (e: IOException) {
             Log.e(ProjectLoader.TAG, "Cannot read ${xmlFile.absolutePath}", e)
             null
@@ -123,4 +143,9 @@ class LookFileGarbageCollector {
             .replace("&gt;", ">")
             .replace("&amp;", "&")
     }
+}
+
+data class ArchiveSelection(val codeXml: Pair<File, ByteArray>?, val excludedFiles: Set<File>) {
+    val hasExclusions: Boolean
+        get() = codeXml != null && excludedFiles.isNotEmpty()
 }

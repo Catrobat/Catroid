@@ -33,7 +33,9 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
@@ -44,16 +46,21 @@ public class ZipArchiver {
 	private static final int COMPRESSION_LEVEL = 0;
 
 	public void zip(File archive, File[] files) throws IOException {
-		zip(archive, files, file -> false);
+		zip(archive, files, file -> false, Collections.emptyMap());
 	}
 
-	public void zip(File archive, File[] files, FileFilter excluded) throws IOException {
+	/**
+	 * Skips files [excluded] accepts and writes the given bytes in place of the files that are
+	 * keys of [replacements].
+	 */
+	public void zip(File archive, File[] files, FileFilter excluded, Map<File, byte[]> replacements)
+			throws IOException {
 		archive.createNewFile();
 		FileOutputStream fileOutputStream = new FileOutputStream(archive);
 		ZipOutputStream zipOutputStream = new ZipOutputStream(fileOutputStream);
 		try {
 			zipOutputStream.setLevel(COMPRESSION_LEVEL);
-			writeZipEntriesToStream(zipOutputStream, Arrays.asList(files), "", excluded);
+			writeZipEntriesToStream(zipOutputStream, Arrays.asList(files), "", excluded, replacements);
 		} finally {
 			zipOutputStream.close();
 			fileOutputStream.close();
@@ -61,7 +68,7 @@ public class ZipArchiver {
 	}
 
 	private void writeZipEntriesToStream(ZipOutputStream zipOutputStream, List<File> files, String parentDir,
-			FileFilter excluded) throws IOException {
+			FileFilter excluded, Map<File, byte[]> replacements) throws IOException {
 		for (File file : files) {
 			if (excluded.accept(file)) {
 				continue;
@@ -72,11 +79,18 @@ public class ZipArchiver {
 
 			if (file.isDirectory()) {
 				writeZipEntriesToStream(zipOutputStream, Arrays.asList(file.listFiles()), parentDir
-						+ file.getName() + "/", excluded);
+						+ file.getName() + "/", excluded, replacements);
 				continue;
 			}
 
 			zipOutputStream.putNextEntry(new ZipEntry(parentDir + file.getName()));
+
+			byte[] replacement = replacements.get(file);
+			if (replacement != null) {
+				zipOutputStream.write(replacement);
+				zipOutputStream.closeEntry();
+				continue;
+			}
 
 			try (FileInputStream fileInputStream = new FileInputStream(file)) {
 				byte[] b = new byte[Constants.BUFFER_8K];

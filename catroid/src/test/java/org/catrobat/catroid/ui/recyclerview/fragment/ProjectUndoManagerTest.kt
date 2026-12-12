@@ -25,6 +25,7 @@ package org.catrobat.catroid.ui.recyclerview.fragment
 
 import org.catrobat.catroid.formulaeditor.UserList
 import org.catrobat.catroid.formulaeditor.UserVariable
+import org.catrobat.catroid.io.DeviceVariableAccessor
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -38,6 +39,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
+import java.util.UUID
 
 class ProjectUndoManagerTest {
 
@@ -250,6 +252,45 @@ class ProjectUndoManagerTest {
         File(projectDir, "code.xml").delete()
         assertFalse(undoManager.pushState("scene", "sprite", emptySnapshot))
         assertFalse(undoManager.canUndo())
+    }
+
+    @Test
+    fun testUndoBringsBackDeviceValuesRemovedSince() {
+        val key = UUID.randomUUID()
+        val accessor = DeviceVariableAccessor(projectDir)
+        accessor.writeMapToJson(hashMapOf(key to "stored"))
+        undoManager.pushState("scene", "sprite", emptySnapshot)
+
+        accessor.writeMapToJson(hashMapOf<UUID, Any>())
+        undoManager.popUndo("scene", "sprite", emptySnapshot)
+
+        assertEquals("stored", accessor.readMapFromJson()[key])
+    }
+
+    @Test
+    fun testUndoKeepsDeviceValuesStoredSince() {
+        val key = UUID.randomUUID()
+        val accessor = DeviceVariableAccessor(projectDir)
+        accessor.writeMapToJson(hashMapOf(key to "old"))
+        undoManager.pushState("scene", "sprite", emptySnapshot)
+
+        accessor.writeMapToJson(hashMapOf(key to "new"))
+        undoManager.popUndo("scene", "sprite", emptySnapshot)
+
+        assertEquals("new", accessor.readMapFromJson()[key])
+    }
+
+    @Test
+    fun testPushCapturedClearsRedoWithoutComparing() {
+        undoManager.pushState("scene", "sprite", emptySnapshot)
+        undoManager.popUndo("scene", "sprite", emptySnapshot)
+        assertTrue(undoManager.canRedo())
+
+        val captured = undoManager.captureState("scene", "sprite", emptySnapshot)!!
+        undoManager.pushCaptured(captured)
+
+        assertTrue(undoManager.canUndo())
+        assertFalse(undoManager.canRedo())
     }
 
     @Test

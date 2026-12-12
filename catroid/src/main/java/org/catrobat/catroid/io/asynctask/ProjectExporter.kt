@@ -68,8 +68,15 @@ class ProjectExporter(
             projectZip.delete()
         }
         try {
-            val unreferencedLooks = LookFileGarbageCollector.getUnreferencedLookFiles(projectDir)
-            ZipArchiver().zip(projectZip, projectDir.listFiles()) { it in unreferencedLooks }
+            val selection = LookFileGarbageCollector.selectForArchive(projectDir)
+            if (selection.hasExclusions) {
+                ZipArchiver().zip(
+                    projectZip, projectDir.listFiles(), { it in selection.excludedFiles },
+                    mapOf(selection.codeXml!!)
+                )
+            } else {
+                ZipArchiver().zip(projectZip, projectDir.listFiles())
+            }
             StorageOperations.copyFileContentToUri(
                 context.contentResolver,
                 projectDestination,

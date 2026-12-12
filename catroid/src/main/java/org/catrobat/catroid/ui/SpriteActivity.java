@@ -238,7 +238,7 @@ public class SpriteActivity extends BaseActivity {
 		}
 	}
 
-	Fragment getCurrentFragment() {
+	public Fragment getCurrentFragment() {
 		return getSupportFragmentManager().findFragmentById(R.id.fragment_container);
 	}
 

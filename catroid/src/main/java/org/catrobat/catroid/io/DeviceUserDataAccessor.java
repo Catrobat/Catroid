@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -121,6 +121,39 @@ public abstract class DeviceUserDataAccessor {
 				writeMapToJson(deviceVariableMap);
 			} catch (Exception e) {
 				Log.e(TAG, e.getMessage());
+			}
+		}
+	}
+
+	public String deviceFileName() {
+		return getDeviceFileName();
+	}
+
+	/** Adds the entries of [savedDeviceFile] whose keys are missing from the device file. */
+	public void addMissingValuesFrom(File savedDeviceFile) throws IOException {
+		synchronized (getLock()) {
+			Type mapType = new TypeToken<HashMap<UUID, Object>>() {
+			}.getType();
+			Map<UUID, Object> saved;
+			try (FileReader reader = new FileReader(savedDeviceFile)) {
+				saved = new Gson().fromJson(reader, mapType);
+			}
+			if (saved == null || saved.isEmpty()) {
+				return;
+			}
+			Map<UUID, Object> current = deviceFile.exists() ? readMapFromJson() : null;
+			if (current == null) {
+				current = new HashMap<>();
+			}
+			boolean changed = false;
+			for (Map.Entry<UUID, Object> entry : saved.entrySet()) {
+				if (!current.containsKey(entry.getKey())) {
+					current.put(entry.getKey(), entry.getValue());
+					changed = true;
+				}
+			}
+			if (changed) {
+				writeMapToJson(current);
 			}
 		}
 	}

@@ -234,6 +234,10 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 	}
 
 	private void handleContextualAction() {
+		if (rejectEditWhileRestoring()) {
+			actionMode.finish();
+			return;
+		}
 		if (adapter.isEmpty()) {
 			actionMode.finish();
 		}
@@ -437,6 +441,9 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		if (listView.isCurrentlyHighlighted()) {
 			listView.cancelHighlighting();
 		}
+		if (item.getItemId() != R.id.find && rejectEditWhileRestoring()) {
+			return true;
+		}
 		switch (item.getItemId()) {
 			case R.id.menu_undo:
 				loadProjectAfterUndoOption();
@@ -504,11 +511,12 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		}
 		Project project = ProjectManager.getInstance().getCurrentProject();
 		if (XstreamSerializer.getInstance().saveProjectWithResult(project) == XstreamSerializer.SaveResult.FAILED) {
-			undoManager.discardCaptured(entry);
-			return;
+			// The move is applied in memory, so the old Redo branch no longer fits it.
+			undoManager.pushCaptured(entry);
+		} else {
+			// Dropping a brick where it was leaves the script unchanged and must not clear Redo.
+			undoManager.pushCapturedIfChanged(entry);
 		}
-		// Dropping a brick where it was leaves the script unchanged and must not clear Redo.
-		undoManager.pushCapturedIfChanged(entry);
 		if (getActivity() instanceof SpriteActivity spriteActivity) {
 			spriteActivity.invalidateOptionsMenu();
 		}
@@ -557,6 +565,9 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 	}
 
 	protected void prepareActionMode(int type) {
+		if (rejectEditWhileRestoring()) {
+			return;
+		}
 		if (adapter.getCount() == 1) {
 			switch (type) {
 				case COPY:
@@ -632,13 +643,16 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		}
 		if (listView.isCurrentlyMoving()) {
 			listView.highlightMovingItem();
-		} else {
+		} else if (!rejectEditWhileRestoring()) {
 			((SpriteActivity) getActivity()).setUndoMenuItemVisibility(false);
 			showCategoryFragment();
 		}
 	}
 
 	public void addBrick(Brick brick) {
+		if (rejectEditWhileRestoring()) {
+			return;
+		}
 		if (willHoverBeforeInsert(brick, adapter)) {
 			pendingMoveUndoSnapshot = true;
 		} else {
@@ -689,6 +703,9 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 	public void onBrickClick(Brick brick, int position) {
 		if (listView.isCurrentlyHighlighted()) {
 			listView.cancelHighlighting();
+			return;
+		}
+		if (rejectEditWhileRestoring()) {
 			return;
 		}
 
@@ -766,6 +783,9 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 	}
 
 	private void handleContextMenuItemClick(int itemId, Brick brick, int position) {
+		if (rejectEditWhileRestoring()) {
+			return;
+		}
 		switch (itemId) {
 			case R.string.backpack_add:
 				List<Brick> bricksToPack = new ArrayList<>();
@@ -847,7 +867,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 	public boolean onBrickLongClick(Brick brick, int position) {
 		if (listView.isCurrentlyHighlighted()) {
 			listView.cancelHighlighting();
-		} else {
+		} else if (!rejectEditWhileRestoring()) {
 			pendingMoveUndoSnapshot = true;
 			listView.startMoving(brick);
 		}
@@ -993,10 +1013,38 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 	private ProjectUndoManager getUndoManagerForEdit() {
 		SpriteActivity spriteActivity = (SpriteActivity) getActivity();
 		ProjectUndoManager undoManager = spriteActivity != null ? spriteActivity.getUndoManager() : null;
-		if (undoManager == null || undoManager.isRestoring() || RestoreLoadListener.isLoading()) {
+		if (undoManager == null || isRestoreInProgress(undoManager)) {
 			return null;
 		}
 		return undoManager;
+	}
+
+	private static boolean isRestoreInProgress(ProjectUndoManager undoManager) {
+		return RestoreLoadListener.isLoading() || undoManager.isRestoring();
+	}
+
+	/** Returns true, and tells the user, if an undo or redo is still being applied. */
+	private boolean rejectEditWhileRestoring() {
+		SpriteActivity spriteActivity = (SpriteActivity) getActivity();
+		ProjectUndoManager undoManager = spriteActivity != null ? spriteActivity.getUndoManager() : null;
+		if (undoManager == null || !isRestoreInProgress(undoManager)) {
+			return false;
+		}
+		if (!RestoreLoadListener.isLoading()) {
+			retryRollback(spriteActivity, undoManager);
+		}
+		ToastUtil.showError(spriteActivity, R.string.undo_restore_in_progress);
+		return true;
+	}
+
+	/** A failed load whose rollback also failed stays pending; try the rollback again. */
+	private void retryRollback(SpriteActivity spriteActivity, ProjectUndoManager undoManager) {
+		if (undoManager.revertRestore()) {
+			Project project = ProjectManager.getInstance().getCurrentProject();
+			new RestoreLoadListener(spriteActivity, this, undoManager, project.getDirectory(), null,
+					ProjectManager.getInstance().getCurrentlyEditedScene().getName(),
+					ProjectManager.getInstance().getCurrentSprite().getName()).start();
+		}
 	}
 
 	public void loadProjectAfterUndoOption() {
@@ -1008,6 +1056,9 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 	}
 
 	private void restoreFromHistory(boolean undo) {
+		if (rejectEditWhileRestoring()) {
+			return;
+		}
 		ProjectUndoManager undoManager = getUndoManagerForEdit();
 		if (undoManager == null) {
 			return;
@@ -1107,27 +1158,37 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		@Override
 		public void onLoadFinished(boolean success) {
 			active = null;
+			SpriteActivity activity = activityReference.get();
+			boolean activityAlive = activity != null && !activity.isFinishing() && !activity.isDestroyed();
 			if (!success) {
-				ToastUtil.showError(appContext, R.string.error_load_project);
+				ToastUtil.showError(activityAlive ? activity : appContext, R.string.error_load_project);
 				if (entry != null && undoManager.revertRestore()) {
-					RestoreLoadListener rollback = new RestoreLoadListener(this, null);
-					rollback.start();
+					new RestoreLoadListener(this, null).start();
 					return;
 				}
 			} else if (entry != null) {
 				undoManager.confirmRestore();
-				restoreVariables(ProjectManager.getInstance().getCurrentProject(), entry);
+			}
+			Project project = ProjectManager.getInstance().getCurrentProject();
+			if (project == null || project.getDirectory() == null
+					|| !project.getDirectory().getAbsoluteFile().equals(projectDir.getAbsoluteFile())) {
+				return;
+			}
+			if (success && entry != null) {
+				restoreVariables(project, entry);
 			}
 			showLocation();
-			ScriptFragment fragment = fragmentReference.get();
+			if (!activityAlive) {
+				return;
+			}
+			activity.syncWithProjectManager();
+			Fragment current = activity.getCurrentFragment();
+			ScriptFragment fragment = current instanceof ScriptFragment
+					? (ScriptFragment) current : fragmentReference.get();
 			if (fragment != null) {
 				fragment.onRestoreFinished();
 			}
-			SpriteActivity activity = activityReference.get();
-			if (activity != null) {
-				activity.syncWithProjectManager();
-				activity.invalidateOptionsMenu();
-			}
+			activity.invalidateOptionsMenu();
 		}
 
 		private RestoreLoadListener(RestoreLoadListener other, @Nullable ProjectUndoManager.UndoEntry entry) {

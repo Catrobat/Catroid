@@ -342,6 +342,20 @@ public final class XstreamSerializer {
 		return SAVE_LOCK;
 	}
 
+	/**
+	 * While an undo or redo restore is loading, the in-memory project is stale. Saving it would
+	 * overwrite the restored code.xml, so saves of that project are skipped until the restore ends.
+	 */
+	private static volatile File savesBlockedFor;
+
+	public static void blockSavesFor(File projectDirectory) {
+		savesBlockedFor = projectDirectory.getAbsoluteFile();
+	}
+
+	public static void unblockSaves() {
+		savesBlockedFor = null;
+	}
+
 	private XstreamSerializer() {
 		prepareXstream(Project.class, Scene.class);
 	}
@@ -859,6 +873,12 @@ public final class XstreamSerializer {
 		}
 
 		synchronized (SAVE_LOCK) {
+			File blocked = savesBlockedFor;
+			if (blocked != null && project.getDirectory() != null
+					&& blocked.equals(project.getDirectory().getAbsoluteFile())) {
+				Log.w(TAG, "Skipping save while an undo or redo is being restored");
+				return SaveResult.UNCHANGED;
+			}
 			try {
 				cleanUpTmpCodeFile(project.getDirectory());
 			} catch (LoadingProjectException e) {
