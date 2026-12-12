@@ -31,9 +31,15 @@ import org.catrobat.catroid.io.StorageOperations
 import java.io.File
 import java.io.IOException
 
-class ProjectUndoManager(private val projectDir: File) {
+/**
+ * Undo/redo history of one project. Snapshots live in the app cache, outside the project
+ * directory, so they never end up in copies, exports or uploads and cannot collide with scenes.
+ */
+class ProjectUndoManager @JvmOverloads constructor(
+    private val projectDir: File,
+    private val undoDir: File = historyDirectoryFor(projectDir)
+) {
 
-    private val undoDir: File = File(projectDir, Constants.UNDO_DIRECTORY_NAME)
     private val undoStack = mutableListOf<UndoEntry>()
     private val redoStack = mutableListOf<UndoEntry>()
     private var pendingRestore: PendingRestore? = null
@@ -60,25 +66,57 @@ class ProjectUndoManager(private val projectDir: File) {
     )
 
     init {
-        if (undoDir.exists()) {
-            val currentTime = System.currentTimeMillis()
-            undoDir.listFiles()?.forEach { file ->
-                if (currentTime - file.lastModified() > UNDO_SNAPSHOT_TTL_MS && file.exists() && !file.delete()) {
-                    Log.w(TAG, "Failed to delete stale snapshot on init: ${file.absolutePath}")
-                }
+        // History metadata is kept in memory only, so files left by an earlier process are orphans.
+        undoDir.listFiles()?.forEach { file ->
+            if (!file.deleteRecursively()) {
+                Log.w(TAG, "Failed to delete stale snapshot on init: ${file.absolutePath}")
             }
-        } else if (!undoDir.mkdirs()) {
+        }
+        if (!undoDir.exists() && !undoDir.mkdirs()) {
             Log.e(TAG, "Failed to create undo history directory: ${undoDir.absolutePath}")
         }
     }
 
+    /** Records the current code.xml as a new undo step. Returns false if nothing was recorded. */
     fun pushState(
         sceneName: String,
         spriteName: String,
         variableSnapshot: VariableSnapshot
-    ) {
+    ): Boolean {
+        val entry = captureState(sceneName, spriteName, variableSnapshot) ?: return false
+        addUndoStep(entry)
+        return true
+    }
+
+    /** Takes a snapshot without publishing it; see [pushCapturedIfChanged] and [discardCaptured]. */
+    fun captureState(
+        sceneName: String,
+        spriteName: String,
+        variableSnapshot: VariableSnapshot
+    ): UndoEntry? = createEntry(SNAPSHOT_PREFIX, sceneName, spriteName, variableSnapshot)
+
+    /** Publishes [entry] only if code.xml has changed since it was captured. */
+    fun pushCapturedIfChanged(entry: UndoEntry): Boolean {
+        val snapshot = File(undoDir, entry.snapshotFileName)
+        val currentCodeFile = File(projectDir, Constants.CODE_XML_FILE_NAME)
+        val changed = try {
+            !snapshot.readBytes().contentEquals(currentCodeFile.readBytes())
+        } catch (e: IOException) {
+            Log.e(TAG, "Cannot compare snapshot with code.xml", e)
+            true
+        }
+        if (!changed) {
+            discardCaptured(entry)
+            return false
+        }
+        addUndoStep(entry)
+        return true
+    }
+
+    fun discardCaptured(entry: UndoEntry) = deleteSnapshotFile(entry)
+
+    private fun addUndoStep(entry: UndoEntry) {
         confirmRestore()
-        val entry = createEntry(SNAPSHOT_PREFIX, sceneName, spriteName, variableSnapshot) ?: return
         undoStack.add(entry)
         redoStack.forEach { deleteSnapshotFile(it) }
         redoStack.clear()
@@ -102,8 +140,8 @@ class ProjectUndoManager(private val projectDir: File) {
     ): UndoEntry? = pop(false, sceneName, spriteName, variableSnapshot)
 
     /**
-     * Writes the newest entry of [from] to code.xml and records the current state on [to].
-     * On failure nothing changes. Until [confirmRestore] the step can be taken back with
+     * Writes the newest entry of one stack to code.xml and records the current state on the
+     * other. On failure nothing changes. Until [confirmRestore] the step can be taken back with
      * [revertRestore], for example when the restored project fails to load.
      */
     private fun pop(
@@ -131,6 +169,8 @@ class ProjectUndoManager(private val projectDir: File) {
         pendingRestore = PendingRestore(entry, counterpart, isUndo)
         return entry.copy(variableSnapshot = deepCopy(entry.variableSnapshot))
     }
+
+    fun isRestoring(): Boolean = pendingRestore != null
 
     fun confirmRestore() {
         val pending = pendingRestore ?: return
@@ -161,7 +201,7 @@ class ProjectUndoManager(private val projectDir: File) {
         if (!currentCodeFile.exists()) {
             return null
         }
-        if (!undoDir.exists() && !undoDir.mkdirs()) {
+        if (!undoDir.isDirectory && !undoDir.mkdirs()) {
             Log.e(TAG, "Failed to create undo history directory: ${undoDir.absolutePath}")
             return null
         }
@@ -182,9 +222,12 @@ class ProjectUndoManager(private val projectDir: File) {
     private fun restoreSnapshot(entry: UndoEntry): Boolean {
         val snapshotFile = File(undoDir, entry.snapshotFileName)
         val currentCodeFile = File(projectDir, Constants.CODE_XML_FILE_NAME)
-        val stagingFile = File(projectDir, Constants.CODE_XML_FILE_NAME + RESTORE_SUFFIX)
+        val stagingFile = File(undoDir, RESTORE_FILE_NAME)
         return try {
             StorageOperations.copyFile(snapshotFile, stagingFile)
+            if (stagingFile.length() != snapshotFile.length()) {
+                throw IOException("Incomplete copy of ${snapshotFile.absolutePath}")
+            }
             if (!stagingFile.renameTo(currentCodeFile)) {
                 throw IOException("Cannot replace ${currentCodeFile.absolutePath}")
             }
@@ -218,18 +261,29 @@ class ProjectUndoManager(private val projectDir: File) {
 
     fun canRedo(): Boolean = redoStack.isNotEmpty()
 
+    fun hasHistory(): Boolean = canUndo() || canRedo()
+
     fun clearHistory() {
         pendingRestore = null
         undoStack.clear()
         redoStack.clear()
         undoDir.listFiles()?.forEach { file ->
-            if (file.exists() && !file.delete()) {
+            if (!file.deleteRecursively()) {
                 Log.w(TAG, "Failed to delete snapshot file: ${file.absolutePath}")
             }
         }
     }
 
     companion object {
+        private val TAG = ProjectUndoManager::class.java.simpleName
+        private const val MAX_UNDO_STEPS = 20
+        private const val SNAPSHOT_PREFIX = "snap_"
+        private const val REDO_PREFIX = "redo_"
+        private const val RESTORE_FILE_NAME = "restore.tmp"
+
+        private var historyRoot: File? = null
+        private var current: ProjectUndoManager? = null
+
         private fun deepCopy(snapshot: VariableSnapshot): VariableSnapshot = VariableSnapshot(
             copyVariables(snapshot.savedUserVariables),
             copyVariables(snapshot.savedMultiplayerVariables),
@@ -244,26 +298,36 @@ class ProjectUndoManager(private val projectDir: File) {
         private fun copyLists(lists: List<UserList>): List<UserList> =
             lists.mapTo(ArrayList(lists.size)) { UserList(it) }
 
-        private val TAG = ProjectUndoManager::class.java.simpleName
-        private const val MAX_UNDO_STEPS = 20
-        private const val UNDO_SNAPSHOT_TTL_MS = 60 * 60 * 1000L // 1 hour
-        private const val SNAPSHOT_PREFIX = "snap_"
-        private const val REDO_PREFIX = "redo_"
-        private const val RESTORE_SUFFIX = ".restore"
+        @JvmStatic
+        @Synchronized
+        fun historyDirectoryFor(projectDir: File): File {
+            val root = historyRoot ?: File(Constants.CACHE_DIRECTORY, Constants.UNDO_DIRECTORY_NAME)
+            return File(root, projectDir.name)
+        }
 
-        private var current: ProjectUndoManager? = null
+        /** Snapshot files that still back an undo or redo step of the project in [projectDir]. */
+        @JvmStatic
+        @Synchronized
+        fun snapshotFilesFor(projectDir: File): List<File> {
+            val manager = activeManagerFor(projectDir) ?: return emptyList()
+            return (manager.undoStack + manager.redoStack + listOfNotNull(manager.pendingRestore?.entry))
+                .map { File(manager.undoDir, it.snapshotFileName) }
+        }
+
+        @JvmStatic
+        @Synchronized
+        fun hasHistory(projectDir: File): Boolean = activeManagerFor(projectDir)?.hasHistory() == true
+
+        private fun activeManagerFor(projectDir: File): ProjectUndoManager? = current?.takeIf {
+            it.projectDir.absoluteFile == projectDir.absoluteFile && it.hasAllSnapshotFiles()
+        }
 
         /** One history per open project, shared by all sprite screens of that project. */
         @JvmStatic
         @Synchronized
         fun forProject(projectDir: File): ProjectUndoManager {
-            val manager = current
-            if (manager != null && manager.projectDir.absoluteFile == projectDir.absoluteFile &&
-                manager.hasAllSnapshotFiles()
-            ) {
-                return manager
-            }
-            manager?.clearHistory()
+            activeManagerFor(projectDir)?.let { return it }
+            current?.clearHistory()
             return ProjectUndoManager(projectDir).also { current = it }
         }
 
@@ -275,23 +339,17 @@ class ProjectUndoManager(private val projectDir: File) {
                 manager.clearHistory()
                 current = null
             }
-            val undoDir = File(projectDir, Constants.UNDO_DIRECTORY_NAME)
-            if (undoDir.exists()) {
-                undoDir.listFiles()?.forEach { file ->
-                    if (file.exists() && !file.delete()) {
-                        Log.w(TAG, "Failed to delete project snapshot file: ${file.absolutePath}")
-                    }
-                }
-                if (undoDir.exists() && !undoDir.delete()) {
-                    Log.w(TAG, "Failed to delete undo directory: ${undoDir.absolutePath}")
-                }
+            val undoDir = historyDirectoryFor(projectDir)
+            if (undoDir.exists() && !undoDir.deleteRecursively()) {
+                Log.w(TAG, "Failed to delete undo directory: ${undoDir.absolutePath}")
             }
         }
 
         @VisibleForTesting
         @JvmStatic
         @Synchronized
-        fun resetForTesting() {
+        fun setHistoryRootForTesting(root: File?) {
+            historyRoot = root
             current = null
         }
     }

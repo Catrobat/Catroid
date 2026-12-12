@@ -219,6 +219,16 @@ public class SpriteActivity extends BaseActivity {
 				&& manager.getCurrentSprite() != null;
 	}
 
+	public void syncWithProjectManager() {
+		ProjectManager projectManager = ProjectManager.getInstance();
+		currentProject = projectManager.getCurrentProject();
+		currentScene = projectManager.getCurrentlyEditedScene();
+		currentSprite = projectManager.getCurrentSprite();
+		if (getSupportActionBar() != null && currentSprite != null && currentScene != null) {
+			getSupportActionBar().setTitle(createActionBarTitle());
+		}
+	}
+
 	public String createActionBarTitle() {
 		if (currentProject != null && currentProject.getSceneList() != null
 				&& currentProject.getSceneList().size() == 1) {

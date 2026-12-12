@@ -1494,6 +1494,7 @@ needs read and write access to it. You can always change permissions through you
     <string formatted="false" name="error_new_project">Something went wrong while creating a new project.</string>
     <string formatted="false" name="error_rename_scene">Something went wrong while renaming the scene.</string>
     <string formatted="false" name="error_load_project">Something went wrong while loading the project.</string>
+    <string name="error_undo_save_project">Could not save the project. Undo and redo are not available right now.</string>
     <string formatted="false" name="error_screenshot_failed">Something went wrong while saving the preview image.</string>
     <string formatted="false" name="error_internet_connection">An unknown error occurred. Check your Internet connection.</string>
     <string formatted="false" name="error_project_compatibility">The project is not compatible with this version of the app.</string>

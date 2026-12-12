@@ -54,8 +54,9 @@ private const val Y_TRANSLATION_CONSTANT = 10
 
 class BrickListView : ListView {
 
-    fun interface OnMoveCommittedListener {
+    interface OnMoveCommittedListener {
         fun onMoveCommitted()
+        fun onMoveFinished()
     }
 
     private var upperScrollBound = 0
@@ -159,6 +160,7 @@ class BrickListView : ListView {
         onMoveCommittedListener?.onMoveCommitted()
         brickAdapterInterface?.moveItemTo(currentPositionOfHoveringBrick, brickToMove)
         cancelMove()
+        onMoveCommittedListener?.onMoveFinished()
     }
 
     fun cancelMove() {

@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,6 +28,7 @@ import org.catrobat.catroid.common.Constants
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.Scene
 import org.catrobat.catroid.io.asynctask.ProjectLoader
+import org.catrobat.catroid.ui.recyclerview.fragment.ProjectUndoManager
 import java.io.File
 import java.io.IOException
 
@@ -35,6 +36,10 @@ class LookFileGarbageCollector {
     fun cleanUpUnusedLookFiles(project: Project) {
         synchronized(LOCK) {
             val fileNamesInUndoHistory = getFileNamesReferencedByUndoHistory(project.directory)
+            if (fileNamesInUndoHistory == null) {
+                Log.w(ProjectLoader.TAG, "Undo history unreadable, skipping look file cleanup")
+                return
+            }
             project.sceneList.forEach { scene ->
                 deleteUnusedLookFiles(scene, (getAllFileNamesToKeep(scene) + fileNamesInUndoHistory).toSet())
             }
@@ -43,30 +48,16 @@ class LookFileGarbageCollector {
 
     private fun getAllFileNamesToKeep(scene: Scene): List<String> = getLookDataFileNames(scene) + getOtherFileNamesToKeep()
 
-    // Looks referenced only by an undo/redo snapshot must keep their files until it is dropped.
-    private fun getFileNamesReferencedByUndoHistory(projectDirectory: File?): Set<String> {
+    // Looks referenced only by an undo/redo snapshot keep their files until it is dropped.
+    // Returns null if a snapshot cannot be read, so no file is deleted on incomplete information.
+    private fun getFileNamesReferencedByUndoHistory(projectDirectory: File?): Set<String>? {
         projectDirectory ?: return emptySet()
-        val snapshots = File(projectDirectory, Constants.UNDO_DIRECTORY_NAME)
-            .listFiles { file -> file.isFile && file.name.endsWith(".xml") } ?: return emptySet()
         val fileNames = mutableSetOf<String>()
-        snapshots.forEach { snapshot ->
-            try {
-                FILE_NAME_ATTRIBUTE.findAll(snapshot.readText()).forEach { match ->
-                    fileNames.add(unescapeXml(match.groupValues[1]))
-                }
-            } catch (e: IOException) {
-                Log.e(ProjectLoader.TAG, "Cannot read undo snapshot ${snapshot.name}", e)
-            }
+        ProjectUndoManager.snapshotFilesFor(projectDirectory).forEach { snapshot ->
+            fileNames += readReferencedFileNames(snapshot) ?: return null
         }
         return fileNames
     }
-
-    private fun unescapeXml(value: String): String = value
-        .replace("&quot;", "\"")
-        .replace("&apos;", "'")
-        .replace("&lt;", "<")
-        .replace("&gt;", ">")
-        .replace("&amp;", "&")
 
     private fun getLookDataFileNames(scene: Scene): List<String> {
         return scene.spriteList.flatMap { sprite ->
@@ -99,5 +90,37 @@ class LookFileGarbageCollector {
     companion object {
         val LOCK = Object()
         private val FILE_NAME_ATTRIBUTE = Regex("fileName=\"([^\"]*)\"")
+
+        /**
+         * Image files of the project in [projectDirectory] that its saved code.xml does not
+         * reference, such as looks kept only for undo. Exports and uploads leave them out.
+         */
+        @JvmStatic
+        fun getUnreferencedLookFiles(projectDirectory: File): Set<File> {
+            val imageFiles = projectDirectory.listFiles()
+                ?.filter { it.isDirectory }
+                ?.flatMap { File(it, Constants.IMAGE_DIRECTORY_NAME).listFiles()?.toList().orEmpty() }
+                ?.filter { it.isFile && it.name != ".nomedia" }
+            if (imageFiles.isNullOrEmpty()) {
+                return emptySet()
+            }
+            val referenced = readReferencedFileNames(File(projectDirectory, Constants.CODE_XML_FILE_NAME))
+                ?: return emptySet()
+            return imageFiles.filter { it.name !in referenced }.toSet()
+        }
+
+        private fun readReferencedFileNames(xmlFile: File): Set<String>? = try {
+            FILE_NAME_ATTRIBUTE.findAll(xmlFile.readText()).map { unescapeXml(it.groupValues[1]) }.toSet()
+        } catch (e: IOException) {
+            Log.e(ProjectLoader.TAG, "Cannot read ${xmlFile.absolutePath}", e)
+            null
+        }
+
+        private fun unescapeXml(value: String): String = value
+            .replace("&quot;", "\"")
+            .replace("&apos;", "'")
+            .replace("&lt;", "<")
+            .replace("&gt;", ">")
+            .replace("&amp;", "&")
     }
 }

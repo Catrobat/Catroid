@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -33,6 +33,7 @@ import org.catrobat.catroid.exceptions.ProjectException
 import org.catrobat.catroid.io.DeviceListAccessor
 import org.catrobat.catroid.io.DeviceVariableAccessor
 import org.catrobat.catroid.io.LookFileGarbageCollector
+import org.catrobat.catroid.ui.recyclerview.fragment.ProjectUndoManager
 import java.io.File
 import java.lang.ref.WeakReference
 
@@ -71,8 +72,11 @@ fun loadProject(projectDir: File?, context: Context): Boolean {
     return try {
         ProjectManager.getInstance().loadProject(projectDir, context)
         val project = ProjectManager.getInstance().currentProject
-        DeviceVariableAccessor(projectDir).cleanUpDeletedUserData(project)
-        DeviceListAccessor(projectDir).cleanUpDeletedUserData(project)
+        // Undo/redo can bring deleted variables back, so keep their device values while history exists.
+        if (projectDir == null || !ProjectUndoManager.hasHistory(projectDir)) {
+            DeviceVariableAccessor(projectDir).cleanUpDeletedUserData(project)
+            DeviceListAccessor(projectDir).cleanUpDeletedUserData(project)
+        }
         LookFileGarbageCollector().cleanUpUnusedLookFiles(project)
         true
     } catch (e: ProjectException) {

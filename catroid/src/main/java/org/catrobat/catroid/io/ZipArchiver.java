@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,6 +26,7 @@ package org.catrobat.catroid.io;
 import org.catrobat.catroid.common.Constants;
 
 import java.io.File;
+import java.io.FileFilter;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -43,27 +44,35 @@ public class ZipArchiver {
 	private static final int COMPRESSION_LEVEL = 0;
 
 	public void zip(File archive, File[] files) throws IOException {
+		zip(archive, files, file -> false);
+	}
+
+	public void zip(File archive, File[] files, FileFilter excluded) throws IOException {
 		archive.createNewFile();
 		FileOutputStream fileOutputStream = new FileOutputStream(archive);
 		ZipOutputStream zipOutputStream = new ZipOutputStream(fileOutputStream);
 		try {
 			zipOutputStream.setLevel(COMPRESSION_LEVEL);
-			writeZipEntriesToStream(zipOutputStream, Arrays.asList(files), "");
+			writeZipEntriesToStream(zipOutputStream, Arrays.asList(files), "", excluded);
 		} finally {
 			zipOutputStream.close();
 			fileOutputStream.close();
 		}
 	}
 
-	private void writeZipEntriesToStream(ZipOutputStream zipOutputStream, List<File> files, String parentDir) throws IOException {
+	private void writeZipEntriesToStream(ZipOutputStream zipOutputStream, List<File> files, String parentDir,
+			FileFilter excluded) throws IOException {
 		for (File file : files) {
+			if (excluded.accept(file)) {
+				continue;
+			}
 			if (!file.exists()) {
 				throw new FileNotFoundException("File: " + file.getAbsolutePath() + " does NOT exist.");
 			}
 
 			if (file.isDirectory()) {
 				writeZipEntriesToStream(zipOutputStream, Arrays.asList(file.listFiles()), parentDir
-						+ file.getName() + "/");
+						+ file.getName() + "/", excluded);
 				continue;
 			}
 

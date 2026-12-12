@@ -409,8 +409,8 @@ class ProjectListFragment(
             item ?: continue
             try {
                 projectManager.deleteDownloadedProjectInformation(item.name)
-                ProjectUndoManager.clearUndoHistoryForProject(item.directory)
                 StorageOperations.deleteDir(item.directory)
+                ProjectUndoManager.clearUndoHistoryForProject(item.directory)
                 items.remove(item)
                 deletedProjectNames.add(item.name)
             } catch (e: IOException) {
@@ -462,7 +462,6 @@ class ProjectListFragment(
                 val renamedDirectory = ProjectRenameHelper.renameProjectAsync(
                     context, item.directory, item.name, name
                 )
-                renamedDirectory?.let { ProjectUndoManager.clearUndoHistoryForProject(it) }
                 onRenameFinished(renamedDirectory != null)
             }
         }

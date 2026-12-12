@@ -45,18 +45,21 @@ class ProjectUndoManagerTest {
     val tempFolder = TemporaryFolder()
 
     private lateinit var projectDir: File
+    private lateinit var historyDir: File
     private lateinit var undoManager: ProjectUndoManager
 
     @Before
     fun setUp() {
         projectDir = tempFolder.newFolder("testProject")
         File(projectDir, "code.xml").createNewFile()
+        ProjectUndoManager.setHistoryRootForTesting(tempFolder.newFolder("history"))
+        historyDir = ProjectUndoManager.historyDirectoryFor(projectDir)
         undoManager = ProjectUndoManager(projectDir)
     }
 
     @After
     fun tearDown() {
-        ProjectUndoManager.resetForTesting()
+        ProjectUndoManager.setHistoryRootForTesting(null)
     }
 
     private val emptySnapshot = ProjectUndoManager.VariableSnapshot(
@@ -103,13 +106,13 @@ class ProjectUndoManagerTest {
         codeFile.writeText("<xml>after</xml>")
 
         // Make the restore fail by removing the snapshot it would copy from.
-        File(projectDir, "undo_history").listFiles()!!.forEach { it.delete() }
+        historyDir.listFiles()!!.forEach { it.delete() }
 
         assertNull(undoManager.popUndo("scene", "sprite", emptySnapshot))
         assertEquals("code.xml must stay intact", "<xml>after</xml>", codeFile.readText())
         assertTrue("The undo entry must stay available", undoManager.canUndo())
         assertFalse("No redo entry may be left behind", undoManager.canRedo())
-        assertFalse(File(projectDir, "code.xml.restore").exists())
+        assertFalse(File(historyDir, "restore.tmp").exists())
     }
 
     @Test
@@ -139,7 +142,7 @@ class ProjectUndoManagerTest {
 
         assertFalse(undoManager.revertRestore())
         assertTrue(undoManager.canRedo())
-        assertEquals(1, File(projectDir, "undo_history").listFiles()!!.size)
+        assertEquals(1, historyDir.listFiles()!!.size)
     }
 
     @Test
@@ -171,7 +174,7 @@ class ProjectUndoManagerTest {
     fun testForProjectDropsHistoryWhoseFilesAreGone() {
         val first = ProjectUndoManager.forProject(projectDir)
         first.pushState("scene", "sprite", emptySnapshot)
-        File(projectDir, "undo_history").deleteRecursively()
+        historyDir.deleteRecursively()
 
         val second = ProjectUndoManager.forProject(projectDir)
 
@@ -205,25 +208,57 @@ class ProjectUndoManagerTest {
     }
 
     @Test
-    fun testInitPrunesOldHistoryOnly() {
-        val undoDir = File(projectDir, "undo_history")
-        if (!undoDir.exists()) {
-            undoDir.mkdirs()
-        }
-        val oldFile = File(undoDir, "old_snap.xml")
-        oldFile.createNewFile()
-        // Set last modified to 2 hours ago
-        oldFile.setLastModified(System.currentTimeMillis() - 2 * 60 * 60 * 1000L)
-
-        val recentFile = File(undoDir, "recent_snap.xml")
-        recentFile.createNewFile()
-        // Recent file is current
+    fun testInitDeletesOrphanedSnapshots() {
+        val orphan = File(historyDir, "snap_orphan.xml")
+        orphan.createNewFile()
 
         undoManager = ProjectUndoManager(projectDir)
 
-        assertTrue("Recent file should NOT be deleted during initialization", recentFile.exists())
-        assertFalse("Old file should be deleted during initialization", oldFile.exists())
-        assertTrue("Undo directory should still exist after initialization", undoDir.exists())
+        assertFalse("Snapshots without history metadata must be deleted", orphan.exists())
+        assertTrue(historyDir.exists())
+    }
+
+    @Test
+    fun testHistoryIsOutsideProjectDirectory() {
+        undoManager.pushState("scene", "sprite", emptySnapshot)
+
+        assertEquals(listOf("code.xml"), projectDir.list()!!.toList())
+        assertEquals(1, historyDir.listFiles()!!.size)
+    }
+
+    @Test
+    fun testDropInOriginalPlaceDoesNotClearRedo() {
+        val codeFile = File(projectDir, "code.xml")
+        codeFile.writeText("<xml>a</xml>")
+        undoManager.pushState("scene", "sprite", emptySnapshot)
+        codeFile.writeText("<xml>b</xml>")
+        undoManager.popUndo("scene", "sprite", emptySnapshot)
+        assertTrue(undoManager.canRedo())
+
+        val captured = undoManager.captureState("scene", "sprite", emptySnapshot)!!
+        assertFalse(undoManager.pushCapturedIfChanged(captured))
+        assertTrue("An unchanged script must keep Redo", undoManager.canRedo())
+
+        val capturedAgain = undoManager.captureState("scene", "sprite", emptySnapshot)!!
+        codeFile.writeText("<xml>c</xml>")
+        assertTrue(undoManager.pushCapturedIfChanged(capturedAgain))
+        assertFalse(undoManager.canRedo())
+    }
+
+    @Test
+    fun testPushStateReportsFailure() {
+        File(projectDir, "code.xml").delete()
+        assertFalse(undoManager.pushState("scene", "sprite", emptySnapshot))
+        assertFalse(undoManager.canUndo())
+    }
+
+    @Test
+    fun testIsRestoringUntilConfirmed() {
+        undoManager.pushState("scene", "sprite", emptySnapshot)
+        undoManager.popUndo("scene", "sprite", emptySnapshot)
+        assertTrue(undoManager.isRestoring())
+        undoManager.confirmRestore()
+        assertFalse(undoManager.isRestoring())
     }
 
     @Test

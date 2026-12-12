@@ -82,6 +82,10 @@ class LookFileGarbageCollectorUndoHistoryTest {
         LookFileGarbageCollector().cleanUpUnusedLookFiles(project)
 
         assertTrue("Image referenced by the undo history must be kept", lookFile.exists())
+        assertTrue(
+            "Exports must leave out images only the undo history uses",
+            LookFileGarbageCollector.getUnreferencedLookFiles(project.directory).contains(lookFile)
+        )
 
         undoManager.clearHistory()
         LookFileGarbageCollector().cleanUpUnusedLookFiles(project)
