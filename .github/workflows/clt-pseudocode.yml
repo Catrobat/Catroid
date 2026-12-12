@@ -1,0 +1,121 @@
+# Writes the code of every Catrobat Language Test (CLT) that a pull request adds or changes as readable text into the
+# summary of its run: the "CLT pseudocode" section for the description (README.md, "Catrobat Language Tests"). It fails
+# for a CLT that Catroid cannot load, for example because of a broken XML reference.
+#
+# The text comes from Catroweb's code view export (Catrobat/Catroweb, player/README.md), which consists of Catroid's
+# own loader and bricks. It is built from the merge commit of the pull request, so it knows the bricks the pull request
+# adds. That takes about 15 minutes. Pushes to develop cache the export, and a pull request that changes only tests uses
+# that one.
+#
+# The job builds and runs pull request code. It therefore runs on pull_request, with a read-only token and no secrets.
+name: CLT Pseudocode
+
+on:
+  pull_request:
+  push:
+    branches:
+      - "develop"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clt-pseudocode-${{ github.ref }}
+  # A push to develop waits for the build before it, which often caches the export that it needs too.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # The commit of Catroweb's main branch whose player/ builds the export
+  CATROWEB_COMMIT: 98515cc163fb54836f01fa9a398b3d3be4db9266
+
+jobs:
+  changes:
+    name: Find added and changed CLTs
+    if: ${{ github.repository == 'Catrobat/Catroid' && github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    outputs:
+      clts: ${{ steps.diff.outputs.clts }}
+    steps:
+      - name: Check out the merge commit and the base branch's commit before it
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+
+      - name: Compare them
+        id: diff
+        run: |
+          clts=$(git diff --name-only --no-renames --diff-filter=AM HEAD^1 HEAD -- 'catroid/src/androidTest/assets/catrobatTests/*.catrobat')
+          echo "${clts:-No CLT added or changed}"
+          echo "clts=${clts:+true}" >> "$GITHUB_OUTPUT"
+
+  pseudocode:
+    name: Show the CLTs as pseudocode
+    needs: changes
+    # A push to develop only caches the export.
+    if: ${{ !cancelled() && github.repository == 'Catrobat/Catroid' && (github.event_name == 'push' || needs.changes.outputs.clts == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out Catroweb's player
+        uses: actions/checkout@v4
+        with:
+          repository: Catrobat/Catroweb
+          ref: ${{ env.CATROWEB_COMMIT }}
+          sparse-checkout: player
+          persist-credentials: false
+
+      - name: Check out Catroid where the player's scripts look for it
+        uses: actions/checkout@v4
+        with:
+          path: player/build/catroid
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Hash the files the export is built from
+        id: sources
+        working-directory: player/build/catroid
+        run: |
+          hash=$(git ls-files --stage -- . ':!.*' ':!*.md' ':!catroid/src/androidTest' ':!catroid/src/test' | sha256sum | cut -c 1-20)
+          echo "hash=$hash" >> "$GITHUB_OUTPUT"
+
+      - name: Restore an export built from the same files
+        id: export
+        uses: actions/cache/restore@v4
+        with:
+          path: player/build/dist/js/webapp/code-export
+          key: clt-pseudocode-${{ env.CATROWEB_COMMIT }}-${{ steps.sources.outputs.hash }}
+
+      - name: Setup JDK 21
+        if: steps.export.outputs.cache-hit != 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: 21
+
+      - name: Setup Node 26
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+
+      - name: Build the export
+        if: steps.export.outputs.cache-hit != 'true'
+        working-directory: player
+        run: |
+          ./scripts/prepare.sh
+          ./scripts/build.sh
+        env:
+          CATROID_COMMIT: ${{ github.sha }}
+
+      - name: Cache the export
+        if: steps.export.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: player/build/dist/js/webapp/code-export
+          key: clt-pseudocode-${{ env.CATROWEB_COMMIT }}-${{ steps.sources.outputs.hash }}
+
+      - name: Write the pseudocode into the job summary
+        if: github.event_name == 'pull_request'
+        working-directory: player/build/catroid
+        run: python3 .github/scripts/clt_pseudocode.py --base HEAD^1 --export ../dist/js/webapp/code-export
