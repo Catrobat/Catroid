@@ -225,7 +225,12 @@ class GitHub:
         self._request("POST", f"issues/{number}/labels", {"labels": [LABEL]})
 
     def remove_label(self, number: int) -> None:
-        self._request("DELETE", f"issues/{number}/labels/{urllib.parse.quote(LABEL)}")
+        try:
+            self._request("DELETE", f"issues/{number}/labels/{urllib.parse.quote(LABEL)}")
+        except urllib.error.HTTPError as error:
+            # 404: someone removed the label in the meantime.
+            if error.code != 404:
+                raise
 
 
 def main(argv: list[str] | None = None) -> int:
