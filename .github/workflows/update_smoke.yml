@@ -58,7 +58,7 @@ jobs:
         with:
           distribution: "temurin"
           java-version: ${{ env.BASELINE_JAVA_VERSION }}
-          cache: gradle
+          # No "cache: gradle" here: it stops setup-gradle from restoring its own cache.
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
