@@ -5,6 +5,9 @@ A pull request needs translation when it adds or changes translatable strings in
 strings.xml of a language lacks them or keeps their old translation. Translations are welcome but not required, so
 the label only marks pull requests whose strings someone can translate later.
 
+It only checks catroid/src/main/res. The strings.xml files of the single apps, such as
+catroid/src/phiro/res/values/strings.xml, only contain the name of the app.
+
 The script runs in a pull_request_target workflow. It reads the files of the pull request through the GitHub API as
 data and never runs pull request code.
 
