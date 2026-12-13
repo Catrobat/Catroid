@@ -23,6 +23,8 @@
 package org.catrobat.catroid.test.io
 
 import org.catrobat.catroid.io.LookFileGarbageCollector
+import org.catrobat.catroid.ui.recyclerview.fragment.ProjectUndoManager
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
@@ -37,49 +39,79 @@ class LookFileGarbageCollectorArchiveTest {
 
     private lateinit var projectDir: File
     private lateinit var imageDir: File
+    private lateinit var codeFile: File
+
+    private val emptySnapshot = ProjectUndoManager.VariableSnapshot(
+        emptyList(), emptyList(), emptyList(), emptyList(), emptyList()
+    )
 
     @Before
     fun setUp() {
         projectDir = tempFolder.newFolder("project")
         imageDir = File(projectDir, "Scene 1/images").apply { mkdirs() }
+        codeFile = File(projectDir, "code.xml")
+        ProjectUndoManager.setHistoryRootForTesting(tempFolder.newFolder("history"))
+    }
+
+    @After
+    fun tearDown() {
+        ProjectUndoManager.setHistoryRootForTesting(null)
     }
 
     private fun image(name: String) = File(imageDir, name).apply { createNewFile() }
 
+    /** Records [before] as an undo step and makes [after] the current code.xml. */
+    private fun editCodeXml(before: String, after: String) {
+        codeFile.writeText(before)
+        ProjectUndoManager.forProject(projectDir).pushState("scene", "sprite", emptySnapshot)
+        codeFile.writeText(after)
+    }
+
+    private fun excludedFiles() = LookFileGarbageCollector.selectForArchive(projectDir).excludedFiles
+
     @Test
-    fun testUnreferencedImagesAreExcluded() {
-        val used = image("used.png")
-        val unused = image("unused.png")
-        image(".nomedia")
-        File(projectDir, "code.xml").writeText("<look fileName=\"used.png\" name=\"a\"/>")
+    fun testNothingIsExcludedWithoutHistory() {
+        image("unused.png")
+        codeFile.writeText("<look fileName=\"used.png\"/>")
 
-        val selection = LookFileGarbageCollector.selectForArchive(projectDir)
-
-        assertEquals(setOf(unused), selection.excludedFiles)
-        assertEquals(false, selection.excludedFiles.contains(used))
+        assertEquals(emptySet<File>(), excludedFiles())
     }
 
     @Test
-    fun testSingleQuotesAndSpacesAroundEqualsAreRecognized() {
-        image("a.png")
-        image("b.png")
-        File(projectDir, "code.xml").writeText("<look fileName='a.png'/><look fileName = \"b.png\"/>")
+    fun testOnlyImagesKeptForUndoAreExcluded() {
+        image("used.png")
+        val keptForUndo = image("deleted.png")
+        image("unknown.png")
+        editCodeXml(
+            "<look fileName=\"used.png\"/><look fileName=\"deleted.png\"/>",
+            "<look fileName=\"used.png\"/>"
+        )
 
-        assertEquals(emptySet<File>(), LookFileGarbageCollector.selectForArchive(projectDir).excludedFiles)
+        assertEquals(setOf(keptForUndo), excludedFiles())
     }
 
     @Test
     fun testXmlReferencesInFileNamesAreDecoded() {
-        image("photo\r.png")
-        image("a&b.png")
-        image("x&#xd;y.png")
-        File(projectDir, "code.xml").writeText(
-            "<look fileName=\"photo&#xd;.png\"/><look fileName=\"a&amp;b.png\"/>" +
-                "<look fileName=\"x&amp;#xd;y.png\"/>"
-        )
+        val files = setOf(image("photo\r.png"), image("a&b.png"), image("x&#xd;y.png"))
+        val looks = "<look fileName=\"photo&#xd;.png\"/><look fileName=\"a&amp;b.png\"/>" +
+            "<look fileName=\"x&amp;#xd;y.png\"/>"
 
-        val selection = LookFileGarbageCollector.selectForArchive(projectDir)
+        editCodeXml(looks, "<scenes/>")
+        assertEquals(files, excludedFiles())
 
-        assertEquals(emptySet<File>(), selection.excludedFiles)
+        editCodeXml("<scenes/>", looks)
+        assertEquals(emptySet<File>(), excludedFiles())
+    }
+
+    @Test
+    fun testSingleQuotesAndSpacesAroundEqualsAreRecognized() {
+        val files = setOf(image("a.png"), image("b.png"))
+        val looks = "<look fileName='a.png'/><look fileName = \"b.png\"/>"
+
+        editCodeXml(looks, "<scenes/>")
+        assertEquals(files, excludedFiles())
+
+        editCodeXml("<scenes/>", looks)
+        assertEquals(emptySet<File>(), excludedFiles())
     }
 }

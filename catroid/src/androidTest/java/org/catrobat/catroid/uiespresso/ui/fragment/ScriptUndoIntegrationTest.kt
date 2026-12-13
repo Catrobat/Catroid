@@ -23,6 +23,8 @@
 
 package org.catrobat.catroid.uiespresso.ui.fragment
 
+import android.os.SystemClock
+import android.view.MotionEvent
 import android.view.View
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
@@ -66,10 +68,8 @@ import org.junit.runner.RunWith
  * for each undo-able script action: copy, move, comment out, comment in,
  * delete, and cancel-move.
  *
- * Unlike [ScriptUndoRegressionTest][org.catrobat.catroid.test.ui.ScriptUndoRegressionTest]
- * (which drives ProjectUndoManager directly via pushState / popUndo), these tests
- * go through the real UI layer and verify that the undo button becomes enabled
- * through the actual ScriptFragment / BrickListView / ProjectUndoManager chain.
+ * Unlike ProjectUndoManagerTest, which drives the manager directly, these tests go through
+ * the real UI layer: ScriptFragment, BrickListView and ProjectUndoManager together.
  *
  * Project layout after setUp (brick positions):
  *   0: WhenStartedBrick (script header)
@@ -114,17 +114,7 @@ class ScriptUndoIntegrationTest {
         // Commit the hovering brick by calling stopMoving on the BrickListView
         dropHoveringBrick()
 
-        onView(withId(R.id.menu_undo))
-            .perform(waitFor(isEnabled(), waitThreshold))
-        onView(withId(R.id.menu_undo))
-            .check(matches(isEnabled()))
-
-        onView(withId(R.id.menu_undo)).perform(click())
-        onView(withId(R.id.menu_redo))
-            .perform(waitFor(isEnabled(), waitThreshold))
-
-        val projectAfterUndo = getProjectAsXmlString()
-        assertEquals(initialProject, projectAfterUndo)
+        assertUndoRedoRoundTrip()
     }
 
     @Test
@@ -209,15 +199,7 @@ class ScriptUndoIntegrationTest {
 
         dropHoveringBrick()
 
-        onView(withId(R.id.menu_undo))
-            .perform(waitFor(isEnabled(), waitThreshold))
-
-        onView(withId(R.id.menu_undo)).perform(click())
-        onView(withId(R.id.menu_redo))
-            .perform(waitFor(isEnabled(), waitThreshold))
-
-        val projectAfterUndo = getProjectAsXmlString()
-        assertEquals(initialProject, projectAfterUndo)
+        assertUndoRedoRoundTrip()
     }
 
     @Test
@@ -226,17 +208,7 @@ class ScriptUndoIntegrationTest {
         onView(withText(R.string.brick_context_dialog_comment_out))
             .perform(click())
 
-        onView(withId(R.id.menu_undo))
-            .perform(waitFor(isEnabled(), waitThreshold))
-        onView(withId(R.id.menu_undo))
-            .check(matches(isEnabled()))
-
-        onView(withId(R.id.menu_undo)).perform(click())
-        onView(withId(R.id.menu_redo))
-            .perform(waitFor(isEnabled(), waitThreshold))
-
-        val projectAfterUndo = getProjectAsXmlString()
-        assertEquals(initialProject, projectAfterUndo)
+        assertUndoRedoRoundTrip()
     }
 
     @Test
@@ -255,6 +227,8 @@ class ScriptUndoIntegrationTest {
         onView(withId(R.id.menu_undo))
             .perform(waitFor(isEnabled(), waitThreshold))
 
+        val projectAfterCommentIn = getProjectAsXmlString()
+
         // Undo the comment-in
         onView(withId(R.id.menu_undo)).perform(click())
         onView(withId(R.id.menu_undo))
@@ -264,25 +238,23 @@ class ScriptUndoIntegrationTest {
         onView(withId(R.id.menu_undo)).perform(click())
         onView(withId(R.id.menu_redo))
             .perform(waitFor(isEnabled(), waitThreshold))
+        assertEquals(initialProject, getProjectAsXmlString())
 
-        val projectAfterUndo = getProjectAsXmlString()
-        assertEquals(initialProject, projectAfterUndo)
+        // Redo both
+        onView(withId(R.id.menu_redo)).perform(click())
+        onView(withId(R.id.menu_undo))
+            .perform(waitFor(isEnabled(), waitThreshold))
+        onView(withId(R.id.menu_redo)).perform(click())
+        onView(withId(R.id.menu_redo))
+            .perform(waitFor(not(isEnabled()), waitThreshold))
+        assertEquals(projectAfterCommentIn, getProjectAsXmlString())
     }
 
     @Test
     fun testDeleteBrickUndoRedo() {
         onBrickAtPosition(6).performDeleteBrick()
 
-        onView(withId(R.id.menu_undo))
-            .perform(waitFor(isDisplayed(), waitThreshold))
-
-        onView(withId(R.id.menu_undo)).perform(click())
-
-        onView(withId(R.id.menu_redo))
-            .perform(waitFor(isEnabled(), waitThreshold))
-
-        val projectAfterUndo = getProjectAsXmlString()
-        assertEquals(initialProject, projectAfterUndo)
+        assertUndoRedoRoundTrip()
     }
 
     @Test
@@ -291,40 +263,41 @@ class ScriptUndoIntegrationTest {
         onView(withText(R.string.brick_context_dialog_move_brick))
             .perform(click())
 
+        // Move the standalone SetXBrick above IfLogicEndBrick, into the else branch.
+        moveHoveringBrick(fromPosition = 6, up = true)
         dropHoveringBrick()
-
-        onView(withId(R.id.menu_undo))
-            .perform(waitFor(isEnabled(), waitThreshold))
-        onView(withId(R.id.menu_undo))
-            .check(matches(isEnabled()))
-
-        onView(withId(R.id.menu_undo)).perform(click())
-        onView(withId(R.id.menu_redo))
-            .perform(waitFor(isEnabled(), waitThreshold))
-
-        val projectAfterUndo = getProjectAsXmlString()
-        assertEquals(initialProject, projectAfterUndo)
+        assertUndoRedoRoundTrip()
     }
 
     @Test
     fun testMoveControlStructureUndoRedo() {
-        onBrickAtPosition(0).performClick()
-        onView(withText(R.string.brick_context_dialog_move_script))
+        onBrickAtPosition(1).performClick()
+        onView(withText(R.string.brick_context_dialog_move_brick))
             .perform(click())
 
+        // While the if brick hovers its parts are hidden: 0 script, 1 if, 2 standalone SetXBrick.
+        moveHoveringBrick(fromPosition = 1, up = false)
         dropHoveringBrick()
+        assertUndoRedoRoundTrip()
+    }
 
+    /** Undoes the edit just made, checks the initial project is back, then redoes it. */
+    private fun assertUndoRedoRoundTrip() {
         onView(withId(R.id.menu_undo))
             .perform(waitFor(isEnabled(), waitThreshold))
-        onView(withId(R.id.menu_undo))
-            .check(matches(isEnabled()))
+        val projectAfterEdit = getProjectAsXmlString()
+        assertNotEquals(initialProject, projectAfterEdit)
 
         onView(withId(R.id.menu_undo)).perform(click())
         onView(withId(R.id.menu_redo))
             .perform(waitFor(isEnabled(), waitThreshold))
+        assertEquals(initialProject, getProjectAsXmlString())
 
-        val projectAfterUndo = getProjectAsXmlString()
-        assertEquals(initialProject, projectAfterUndo)
+        onView(withId(R.id.menu_redo)).perform(click())
+        onView(withId(R.id.menu_undo))
+            .perform(waitFor(isEnabled(), waitThreshold))
+        onView(withId(R.id.menu_redo)).check(matches(not(isEnabled())))
+        assertEquals(projectAfterEdit, getProjectAsXmlString())
     }
 
     @Test
@@ -360,6 +333,42 @@ class ScriptUndoIntegrationTest {
                 override fun perform(uiController: UiController, view: View) {
                     (view as BrickListView).stopMoving()
                     uiController.loopMainThreadUntilIdle()
+                }
+            })
+    }
+
+    /**
+     * Drags the hovering brick at [fromPosition] past its neighbour above or below, through the
+     * same touch handling a finger uses.
+     */
+    private fun moveHoveringBrick(fromPosition: Int, up: Boolean) {
+        onView(allOf(isAssignableFrom(BrickListView::class.java), isDisplayed()))
+            .perform(object : ViewAction {
+                override fun getConstraints(): Matcher<View> =
+                    allOf(isAssignableFrom(BrickListView::class.java), isDisplayed())
+
+                override fun getDescription(): String = "move hovering brick ${if (up) "up" else "down"}"
+
+                override fun perform(uiController: UiController, view: View) {
+                    val listView = view as BrickListView
+                    val hovering = listView.getChildAt(fromPosition - listView.firstVisiblePosition)
+                    val neighbour = listView.getChildAt(
+                        fromPosition + (if (up) -1 else 1) - listView.firstVisiblePosition
+                    )
+                    val offsetToCenter = hovering.height / 2f
+                    val targetTop = if (up) neighbour.y - 1 else neighbour.y + 1
+                    val time = SystemClock.uptimeMillis()
+                    val down = MotionEvent.obtain(
+                        time, time, MotionEvent.ACTION_DOWN, 0f, hovering.y + offsetToCenter, 0
+                    )
+                    val move = MotionEvent.obtain(
+                        time, time + MOVE_DELAY, MotionEvent.ACTION_MOVE, 0f, targetTop + offsetToCenter, 0
+                    )
+                    listView.onTouchEvent(down)
+                    listView.onTouchEvent(move)
+                    down.recycle()
+                    move.recycle()
+                    uiController.loopMainThreadForAtLeast(SWAP_ANIMATION_WAIT)
                 }
             })
     }
@@ -403,5 +412,10 @@ class ScriptUndoIntegrationTest {
         XstreamSerializer.getInstance()
             .saveProject(ProjectManager.getInstance().currentProject)
         initialProject = getProjectAsXmlString()
+    }
+
+    companion object {
+        private const val MOVE_DELAY = 50L
+        private const val SWAP_ANIMATION_WAIT = 500L
     }
 }

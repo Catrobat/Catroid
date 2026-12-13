@@ -48,17 +48,6 @@ class LookFileGarbageCollector {
 
     private fun getAllFileNamesToKeep(scene: Scene): List<String> = getLookDataFileNames(scene) + getOtherFileNamesToKeep()
 
-    // Looks referenced only by an undo/redo snapshot keep their files until it is dropped.
-    // Returns null if a snapshot cannot be read, so no file is deleted on incomplete information.
-    private fun getFileNamesReferencedByUndoHistory(projectDirectory: File?): Set<String>? {
-        projectDirectory ?: return emptySet()
-        val fileNames = mutableSetOf<String>()
-        ProjectUndoManager.snapshotFilesFor(projectDirectory).forEach { snapshot ->
-            fileNames += readReferencedFileNames(snapshot) ?: return null
-        }
-        return fileNames
-    }
-
     private fun getLookDataFileNames(scene: Scene): List<String> {
         return scene.spriteList.flatMap { sprite ->
             sprite.lookList.flatMap { lookData ->
@@ -95,17 +84,33 @@ class LookFileGarbageCollector {
             mapOf("amp" to "&", "lt" to "<", "gt" to ">", "quot" to "\"", "apos" to "'")
         private const val HEX_RADIX = 16
 
+        // Looks referenced only by an undo/redo snapshot keep their files until it is dropped.
+        // Returns null if a snapshot cannot be read, so no file is deleted on incomplete information.
+        private fun getFileNamesReferencedByUndoHistory(projectDirectory: File?): Set<String>? {
+            projectDirectory ?: return emptySet()
+            val fileNames = mutableSetOf<String>()
+            ProjectUndoManager.snapshotFilesFor(projectDirectory).forEach { snapshot ->
+                fileNames += readReferencedFileNames(snapshot) ?: return null
+            }
+            return fileNames
+        }
+
         /**
-         * Reads code.xml once and lists the image files it does not reference, such as looks kept
-         * only for undo. Archives leave those out and store [ArchiveSelection.codeXml], so the
-         * archived code.xml always matches the selected images even if code.xml changes meanwhile.
+         * Lists the images kept only for undo: referenced by an undo or redo snapshot but not by
+         * code.xml. Archives leave those out and store [ArchiveSelection.codeXml], read once, so
+         * the archived code.xml matches the selected images even if code.xml changes meanwhile.
+         * Any other image is archived as before.
          */
         @JvmStatic
         fun selectForArchive(projectDirectory: File): ArchiveSelection {
+            val keptForUndo = getFileNamesReferencedByUndoHistory(projectDirectory)
+            if (keptForUndo.isNullOrEmpty()) {
+                return ArchiveSelection(null, emptySet())
+            }
             val imageFiles = projectDirectory.listFiles()
                 ?.filter { it.isDirectory }
                 ?.flatMap { File(it, Constants.IMAGE_DIRECTORY_NAME).listFiles()?.toList().orEmpty() }
-                ?.filter { it.isFile && it.name != ".nomedia" }
+                ?.filter { it.isFile && it.name in keptForUndo }
             if (imageFiles.isNullOrEmpty()) {
                 return ArchiveSelection(null, emptySet())
             }

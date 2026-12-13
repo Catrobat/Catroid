@@ -288,10 +288,11 @@ public class SpriteActivity extends BaseActivity {
 			menu.findItem(R.id.comment_in_out).setVisible(true);
 			menu.findItem(R.id.menu_undo).setVisible(true);
 			menu.findItem(R.id.menu_redo).setVisible(true);
-			boolean canUndo = getUndoManager() != null && getUndoManager().canUndo();
-			boolean canRedo = getUndoManager() != null && getUndoManager().canRedo();
-			showUndo(isUndoMenuItemVisible || canUndo);
-			showRedo(canRedo);
+			// Script undo comes only from the history; isUndoMenuItemVisible belongs to the looks list.
+			ProjectUndoManager undoManager = getUndoManager();
+			boolean busy = undoManager == null || ScriptFragment.isRestoreLoading() || undoManager.isRestoring();
+			showUndo(!busy && undoManager.canUndo());
+			showRedo(!busy && undoManager.canRedo());
 		} else if (getCurrentFragment() instanceof LookListFragment) {
 			menu.findItem(R.id.comment_in_out).setVisible(false);
 			menu.findItem(R.id.menu_undo).setVisible(isUndoMenuItemVisible);
@@ -501,13 +502,17 @@ public class SpriteActivity extends BaseActivity {
 				}
 
 				if (brick != null) {
+					// From the formula editor, the step was recorded when the editor opened.
+					if (fragment instanceof ScriptFragment scriptFragment
+							&& extras.getBoolean(CHANGED_COORDINATES)) {
+						scriptFragment.copyProjectForUndoOption();
+					}
 					((VisualPlacementBrick) brick).setCoordinates(xCoordinate, yCoordinate);
 					if (fragment instanceof FormulaEditorFragment) {
 						((FormulaEditorFragment) fragment).updateFragmentAfterVisualPlacement();
 					}
 				}
-
-				setUndoMenuItemVisibility(extras.getBoolean(CHANGED_COORDINATES));
+				invalidateOptionsMenu();
 
 				break;
 		}

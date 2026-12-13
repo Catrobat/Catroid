@@ -51,6 +51,7 @@ class LookFileGarbageCollectorUndoHistoryTest {
     private lateinit var project: Project
     private lateinit var sprite: Sprite
     private lateinit var lookFile: File
+    private lateinit var keptLookFile: File
 
     @Before
     fun setUp() {
@@ -63,6 +64,9 @@ class LookFileGarbageCollectorUndoHistoryTest {
         lookFile = File(imageDirectory, "imported look.png")
         lookFile.createNewFile()
         sprite.lookList.add(LookData("imported look", lookFile))
+        keptLookFile = File(imageDirectory, "kept look.png")
+        keptLookFile.createNewFile()
+        sprite.lookList.add(LookData("kept look", keptLookFile))
         XstreamSerializer.getInstance().saveProject(project)
     }
 
@@ -77,15 +81,14 @@ class LookFileGarbageCollectorUndoHistoryTest {
         val undoManager = ProjectUndoManager.forProject(project.directory)
         undoManager.pushState(project.defaultScene.name, sprite.name, emptySnapshot)
 
-        sprite.lookList.clear()
+        sprite.lookList.removeAt(0)
         XstreamSerializer.getInstance().saveProject(project)
         LookFileGarbageCollector().cleanUpUnusedLookFiles(project)
 
         assertTrue("Image referenced by the undo history must be kept", lookFile.exists())
-        assertTrue(
-            "Exports must leave out images only the undo history uses",
-            LookFileGarbageCollector.selectForArchive(project.directory).excludedFiles.contains(lookFile)
-        )
+        val excluded = LookFileGarbageCollector.selectForArchive(project.directory).excludedFiles
+        assertTrue("Exports must leave out images only the undo history uses", excluded.contains(lookFile))
+        assertFalse("Exports must keep images code.xml still uses", excluded.contains(keptLookFile))
 
         undoManager.clearHistory()
         LookFileGarbageCollector().cleanUpUnusedLookFiles(project)

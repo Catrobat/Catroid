@@ -33,10 +33,12 @@ import org.catrobat.catroid.io.DeviceVariableAccessor
 import org.catrobat.catroid.io.StorageOperations
 import java.io.File
 import java.io.IOException
+import java.io.InputStream
 
 /**
- * Undo/redo history of one project. Snapshots live in the app cache, outside the project
- * directory, so they never end up in copies, exports or uploads and cannot collide with scenes.
+ * Undo/redo history of one script editing session. Snapshots live in the app cache, outside the
+ * project directory, so they never end up in copies, exports or uploads and cannot collide with
+ * scenes. All stack access is synchronized, because look cleanup reads it on a loader thread.
  */
 class ProjectUndoManager @JvmOverloads constructor(
     private val projectDir: File,
@@ -75,12 +77,14 @@ class ProjectUndoManager @JvmOverloads constructor(
                 Log.w(TAG, "Failed to delete stale snapshot on init: ${file.absolutePath}")
             }
         }
+        deleteStagingFile()
         if (!undoDir.exists() && !undoDir.mkdirs()) {
             Log.e(TAG, "Failed to create undo history directory: ${undoDir.absolutePath}")
         }
     }
 
     /** Records the current code.xml as a new undo step. Returns false if nothing was recorded. */
+    @Synchronized
     fun pushState(
         sceneName: String,
         spriteName: String,
@@ -92,6 +96,7 @@ class ProjectUndoManager @JvmOverloads constructor(
     }
 
     /** Takes a snapshot without publishing it; see [pushCapturedIfChanged] and [discardCaptured]. */
+    @Synchronized
     fun captureState(
         sceneName: String,
         spriteName: String,
@@ -99,11 +104,12 @@ class ProjectUndoManager @JvmOverloads constructor(
     ): UndoEntry? = createEntry(SNAPSHOT_PREFIX, sceneName, spriteName, variableSnapshot)
 
     /** Publishes [entry] only if code.xml has changed since it was captured. */
+    @Synchronized
     fun pushCapturedIfChanged(entry: UndoEntry): Boolean {
         val snapshot = File(undoDir, entry.snapshotFileName)
         val currentCodeFile = File(projectDir, Constants.CODE_XML_FILE_NAME)
         val changed = try {
-            !snapshot.readBytes().contentEquals(currentCodeFile.readBytes())
+            !haveSameContent(snapshot, currentCodeFile)
         } catch (e: IOException) {
             Log.e(TAG, "Cannot compare snapshot with code.xml", e)
             true
@@ -116,9 +122,11 @@ class ProjectUndoManager @JvmOverloads constructor(
         return true
     }
 
+    @Synchronized
     fun discardCaptured(entry: UndoEntry) = deleteSnapshotFile(entry)
 
     /** Publishes [entry] without comparing, for an edit that is applied but could not be saved. */
+    @Synchronized
     fun pushCaptured(entry: UndoEntry) = addUndoStep(entry)
 
     private fun addUndoStep(entry: UndoEntry) {
@@ -129,16 +137,20 @@ class ProjectUndoManager @JvmOverloads constructor(
         trim(undoStack)
     }
 
+    @Synchronized
     fun peekUndo(): UndoEntry? = undoStack.lastOrNull()
 
+    @Synchronized
     fun peekRedo(): UndoEntry? = redoStack.lastOrNull()
 
+    @Synchronized
     fun popUndo(
         sceneName: String,
         spriteName: String,
         variableSnapshot: VariableSnapshot
     ): UndoEntry? = pop(true, sceneName, spriteName, variableSnapshot)
 
+    @Synchronized
     fun popRedo(
         sceneName: String,
         spriteName: String,
@@ -170,18 +182,21 @@ class ProjectUndoManager @JvmOverloads constructor(
         }
 
         from.removeAt(from.size - 1)
+        // Trimmed on confirmation, so a rollback does not lose the oldest step.
         to.add(counterpart)
-        trim(to)
         pendingRestore = PendingRestore(entry, counterpart, isUndo)
         return entry.copy(variableSnapshot = deepCopy(entry.variableSnapshot))
     }
 
+    @Synchronized
     fun isRestoring(): Boolean = pendingRestore != null
 
+    @Synchronized
     fun confirmRestore() {
         val pending = pendingRestore ?: return
         pendingRestore = null
         deleteSnapshotFile(pending.entry)
+        trim(if (pending.isUndo) redoStack else undoStack)
     }
 
     /**
@@ -189,16 +204,30 @@ class ProjectUndoManager @JvmOverloads constructor(
      * the state that was put back so its variable values can be applied. If this fails the
      * restore stays pending and can be retried.
      */
+    @Synchronized
     fun revertRestore(): UndoEntry? {
         val pending = pendingRestore ?: return null
         if (!restoreSnapshot(pending.counterpart)) {
             return null
         }
+        moveBack(pending)
+        return pending.counterpart.copy(variableSnapshot = deepCopy(pending.counterpart.variableSnapshot))
+    }
+
+    /**
+     * Puts both stacks back to the state before the last undo or redo without touching
+     * code.xml, for when the caller has already written the earlier project back itself.
+     */
+    @Synchronized
+    fun abandonRestore() {
+        moveBack(pendingRestore ?: return)
+    }
+
+    private fun moveBack(pending: PendingRestore) {
         pendingRestore = null
         (if (pending.isUndo) redoStack else undoStack).remove(pending.counterpart)
         deleteSnapshotFile(pending.counterpart)
         (if (pending.isUndo) undoStack else redoStack).add(pending.entry)
-        return pending.counterpart.copy(variableSnapshot = deepCopy(pending.counterpart.variableSnapshot))
     }
 
     private fun createEntry(
@@ -235,10 +264,15 @@ class ProjectUndoManager @JvmOverloads constructor(
         }
     }
 
+    /**
+     * Copies the snapshot next to code.xml and renames it over code.xml. The copy must be in the
+     * project directory: the cache and the project can be on different file systems, where a
+     * rename fails.
+     */
     private fun restoreSnapshot(entry: UndoEntry): Boolean {
         val snapshotFile = File(undoDir, entry.snapshotFileName)
         val currentCodeFile = File(projectDir, Constants.CODE_XML_FILE_NAME)
-        val stagingFile = File(undoDir, RESTORE_FILE_NAME)
+        val stagingFile = File(projectDir, RESTORE_FILE_NAME)
         return try {
             StorageOperations.copyFile(snapshotFile, stagingFile)
             if (stagingFile.length() != snapshotFile.length()) {
@@ -252,10 +286,15 @@ class ProjectUndoManager @JvmOverloads constructor(
             true
         } catch (e: IOException) {
             Log.e(TAG, "Failed to restore snapshot ${entry.snapshotFileName}", e)
-            if (stagingFile.exists() && !stagingFile.delete()) {
-                Log.w(TAG, "Failed to delete staging file: ${stagingFile.absolutePath}")
-            }
+            deleteStagingFile()
             false
+        }
+    }
+
+    private fun deleteStagingFile() {
+        val stagingFile = File(projectDir, RESTORE_FILE_NAME)
+        if (stagingFile.exists() && !stagingFile.delete()) {
+            Log.w(TAG, "Failed to delete staging file: ${stagingFile.absolutePath}")
         }
     }
 
@@ -294,15 +333,22 @@ class ProjectUndoManager @JvmOverloads constructor(
             .forEach { Log.w(TAG, "Failed to delete snapshot file: ${it.absolutePath}") }
     }
 
+    @Synchronized
     private fun hasAllSnapshotFiles(): Boolean =
         (undoStack + redoStack).all { File(undoDir, it.snapshotFileName).exists() }
 
+    @Synchronized
+    private fun snapshotFiles(): List<File> =
+        (undoStack + redoStack + listOfNotNull(pendingRestore?.entry))
+            .map { File(undoDir, it.snapshotFileName) }
+
+    @Synchronized
     fun canUndo(): Boolean = undoStack.isNotEmpty()
 
+    @Synchronized
     fun canRedo(): Boolean = redoStack.isNotEmpty()
 
-    fun hasHistory(): Boolean = canUndo() || canRedo()
-
+    @Synchronized
     fun clearHistory() {
         pendingRestore = null
         undoStack.clear()
@@ -319,7 +365,8 @@ class ProjectUndoManager @JvmOverloads constructor(
         private const val MAX_UNDO_STEPS = 20
         private const val SNAPSHOT_PREFIX = "snap_"
         private const val REDO_PREFIX = "redo_"
-        private const val RESTORE_FILE_NAME = "restore.tmp"
+        /** Staging copy of code.xml in the project directory while a step is restored. */
+        const val RESTORE_FILE_NAME = "undo_restore.tmp"
         private val DEVICE_DATA_FILE_NAMES =
             listOf(Constants.DEVICE_VARIABLE_JSON_FILE_NAME, Constants.DEVICE_LIST_JSON_FILE_NAME)
 
@@ -340,6 +387,42 @@ class ProjectUndoManager @JvmOverloads constructor(
         private fun copyLists(lists: List<UserList>): List<UserList> =
             lists.mapTo(ArrayList(lists.size)) { UserList(it) }
 
+        @Throws(IOException::class)
+        private fun haveSameContent(first: File, second: File): Boolean {
+            if (first.length() != second.length()) {
+                return false
+            }
+            return first.inputStream().use { firstStream ->
+                second.inputStream().use { secondStream -> streamsMatch(firstStream, secondStream) }
+            }
+        }
+
+        private fun streamsMatch(first: InputStream, second: InputStream): Boolean {
+            val firstBuffer = ByteArray(Constants.BUFFER_8K)
+            val secondBuffer = ByteArray(Constants.BUFFER_8K)
+            do {
+                val read = readFully(first, firstBuffer)
+                if (readFully(second, secondBuffer) != read || !firstBuffer.contentEquals(secondBuffer)) {
+                    return false
+                }
+            } while (read > 0)
+            return true
+        }
+
+        /** Fills [buffer] unless the stream ends first; the rest of the buffer is zeroed. */
+        private fun readFully(stream: InputStream, buffer: ByteArray): Int {
+            var total = 0
+            while (total < buffer.size) {
+                val read = stream.read(buffer, total, buffer.size - total)
+                if (read < 0) {
+                    break
+                }
+                total += read
+            }
+            buffer.fill(0, total)
+            return total
+        }
+
         @JvmStatic
         @Synchronized
         fun historyDirectoryFor(projectDir: File): File {
@@ -350,27 +433,29 @@ class ProjectUndoManager @JvmOverloads constructor(
         /** Snapshot code.xml files that back an undo or redo step of the project in [projectDir]. */
         @JvmStatic
         @Synchronized
-        fun snapshotFilesFor(projectDir: File): List<File> {
-            val manager = activeManagerFor(projectDir) ?: return emptyList()
-            return (manager.undoStack + manager.redoStack + listOfNotNull(manager.pendingRestore?.entry))
-                .map { File(manager.undoDir, it.snapshotFileName) }
-        }
-
-        @JvmStatic
-        @Synchronized
-        fun hasHistory(projectDir: File): Boolean = activeManagerFor(projectDir)?.hasHistory() == true
+        fun snapshotFilesFor(projectDir: File): List<File> =
+            activeManagerFor(projectDir)?.snapshotFiles() ?: emptyList()
 
         private fun activeManagerFor(projectDir: File): ProjectUndoManager? = current?.takeIf {
             it.projectDir.absoluteFile == projectDir.absoluteFile && it.hasAllSnapshotFiles()
         }
 
-        /** One history per open project, shared by all sprite screens of that project. */
+        /**
+         * The history of the script editing session in [projectDir]. Only one project is edited
+         * at a time, so histories other projects left in the cache are deleted.
+         */
         @JvmStatic
         @Synchronized
         fun forProject(projectDir: File): ProjectUndoManager {
             activeManagerFor(projectDir)?.let { return it }
             current?.clearHistory()
-            return ProjectUndoManager(projectDir).also { current = it }
+            val undoDir = historyDirectoryFor(projectDir)
+            undoDir.parentFile?.listFiles()?.filter { it != undoDir }?.forEach { stale ->
+                if (!stale.deleteRecursively()) {
+                    Log.w(TAG, "Failed to delete stale undo history: ${stale.absolutePath}")
+                }
+            }
+            return ProjectUndoManager(projectDir, undoDir).also { current = it }
         }
 
         @JvmStatic

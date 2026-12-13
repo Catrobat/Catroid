@@ -57,8 +57,6 @@ import org.catrobat.catroid.content.bricks.UserDefinedReceiverBrick;
 import org.catrobat.catroid.content.bricks.VisualPlacementBrick;
 import org.catrobat.catroid.formulaeditor.InternToExternGenerator;
 import org.catrobat.catroid.formulaeditor.Sensors;
-import org.catrobat.catroid.formulaeditor.UserList;
-import org.catrobat.catroid.formulaeditor.UserVariable;
 import org.catrobat.catroid.io.XstreamSerializer;
 import org.catrobat.catroid.io.asynctask.ProjectLoader;
 import org.catrobat.catroid.io.asynctask.ProjectSaver;
@@ -171,12 +169,6 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			this.scriptToFocus = (Script) bundle.get(SCRIPT_TAG);
 		}
 	}
-
-	private List<UserVariable> savedUserVariables;
-	private List<UserVariable> savedMultiplayerVariables;
-	private List<UserList> savedUserLists;
-	private transient List<UserVariable> savedLocalUserVariables;
-	private transient List<UserList> savedLocalLists;
 
 	@Override
 	public boolean onCreateActionMode(ActionMode mode, Menu menu) {
@@ -398,9 +390,9 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		BottomBar.showAddButton(getActivity());
 
 		SpriteActivity spriteActivity = (SpriteActivity) getActivity();
-		ProjectUndoManager undoManager = spriteActivity.getUndoManager();
+		ProjectUndoManager undoManager = spriteActivity != null ? spriteActivity.getUndoManager() : null;
 		if (undoManager != null && undoManager.isRestoring() && !RestoreLoadListener.isLoading()) {
-			retryRollback(spriteActivity, undoManager);
+			RestoreLoadListener.recoverWithProjectInMemory(undoManager);
 		}
 
 		if (BuildConfig.FEATURE_AI_ASSIST_ENABLED) {
@@ -424,9 +416,15 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		new ProjectSaver(currentProject, getContext()).saveProjectAsync();
 
 		savedListViewState = listView.onSaveInstanceState();
+	}
 
-		if (getActivity() != null && !getActivity().isChangingConfigurations()) {
-			((SpriteActivity) getActivity()).setUndoMenuItemVisibility(false);
+	@Override
+	public void onDestroy() {
+		super.onDestroy();
+		if (getActivity() == null || !getActivity().isChangingConfigurations()) {
+			// History belongs to this script editing session, so edits made elsewhere (looks,
+			// sounds, other sprites) can never be undone or overwritten from here.
+			RestoreLoadListener.endSession(ProjectManager.getInstance().getCurrentProject());
 		}
 	}
 
@@ -650,7 +648,6 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		if (listView.isCurrentlyMoving()) {
 			listView.highlightMovingItem();
 		} else if (!rejectEditWhileRestoring()) {
-			((SpriteActivity) getActivity()).setUndoMenuItemVisibility(false);
 			showCategoryFragment();
 		}
 	}
@@ -976,37 +973,40 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 
 	public boolean copyProjectForUndoOption() {
 		ProjectUndoManager undoManager = getUndoManagerForEdit();
-		if (undoManager == null || !saveProjectForUndo()) {
+		if (undoManager == null || !isEditedSpriteLoaded() || !saveProjectForUndo()) {
 			return false;
 		}
 		ProjectManager projectManager = ProjectManager.getInstance();
 		Sprite currentSprite = projectManager.getCurrentSprite();
 		currentSpriteName = currentSprite.getName();
 		currentSceneName = projectManager.getCurrentlyEditedScene().getName();
-		saveVariables();
 		boolean recorded = undoManager.pushState(currentSceneName, currentSpriteName,
 				createVariableSnapshot(projectManager.getCurrentProject(), currentSprite));
-		SpriteActivity spriteActivity = (SpriteActivity) getActivity();
-		if (recorded) {
-			spriteActivity.setUndoMenuItemVisibility(false);
+		if (getActivity() != null) {
+			getActivity().invalidateOptionsMenu();
 		}
-		spriteActivity.invalidateOptionsMenu();
 		return recorded;
 	}
 
 	@Nullable
 	private ProjectUndoManager.UndoEntry captureUndoState() {
 		ProjectUndoManager undoManager = getUndoManagerForEdit();
-		if (undoManager == null || !saveProjectForUndo()) {
+		if (undoManager == null || !isEditedSpriteLoaded() || !saveProjectForUndo()) {
 			return null;
 		}
 		ProjectManager projectManager = ProjectManager.getInstance();
 		Sprite currentSprite = projectManager.getCurrentSprite();
 		currentSpriteName = currentSprite.getName();
 		currentSceneName = projectManager.getCurrentlyEditedScene().getName();
-		saveVariables();
 		return undoManager.captureState(currentSceneName, currentSpriteName,
 				createVariableSnapshot(projectManager.getCurrentProject(), currentSprite));
+	}
+
+	private static boolean isEditedSpriteLoaded() {
+		ProjectManager projectManager = ProjectManager.getInstance();
+		Project project = projectManager.getCurrentProject();
+		return project != null && project.getDirectory() != null
+				&& projectManager.getCurrentlyEditedScene() != null && projectManager.getCurrentSprite() != null;
 	}
 
 	private boolean saveProjectForUndo() {
@@ -1042,22 +1042,12 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			return false;
 		}
 		if (!RestoreLoadListener.isLoading()) {
-			retryRollback(spriteActivity, undoManager);
+			RestoreLoadListener.recoverWithProjectInMemory(undoManager);
+			spriteActivity.invalidateOptionsMenu();
+			return false;
 		}
 		ToastUtil.showError(spriteActivity, R.string.undo_restore_in_progress);
 		return true;
-	}
-
-	/** A failed load whose rollback also failed stays pending; try the rollback again. */
-	private void retryRollback(SpriteActivity spriteActivity, ProjectUndoManager undoManager) {
-		ProjectUndoManager.UndoEntry reverted = undoManager.revertRestore();
-		if (reverted != null) {
-			ProjectManager projectManager = ProjectManager.getInstance();
-			Project project = projectManager.getCurrentProject();
-			new RestoreLoadListener(spriteActivity, this, undoManager, project, reverted, true,
-					projectManager.getCurrentlyEditedScene().getName(),
-					projectManager.getCurrentSprite().getName()).start();
-		}
 	}
 
 	public void loadProjectAfterUndoOption() {
@@ -1073,7 +1063,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			return;
 		}
 		ProjectUndoManager undoManager = getUndoManagerForEdit();
-		if (undoManager == null) {
+		if (undoManager == null || !isEditedSpriteLoaded()) {
 			return;
 		}
 		ProjectUndoManager.UndoEntry target = undo ? undoManager.peekUndo() : undoManager.peekRedo();
@@ -1116,8 +1106,8 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		discardCapturedMove();
 		listView.cancelMove();
 		listView.cancelHighlighting();
-		new RestoreLoadListener(spriteActivity, this, undoManager, project, entry, false,
-				viewedSceneName, viewedSpriteName).start();
+		new RestoreLoadListener(spriteActivity, this, undoManager, project, entry, viewedSceneName,
+				viewedSpriteName).start();
 	}
 
 	private void onRestoreFinished() {
@@ -1142,6 +1132,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 	private static final class RestoreLoadListener implements ProjectLoader.ProjectLoadListener {
 		// ProjectLoader keeps only a weak reference to its listener.
 		private static RestoreLoadListener active;
+		private static boolean clearHistoryWhenDone;
 
 		private final Context appContext;
 		private final WeakReference<SpriteActivity> activityReference;
@@ -1155,8 +1146,8 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		private final String spriteNameToShow;
 
 		RestoreLoadListener(SpriteActivity activity, ScriptFragment fragment, ProjectUndoManager undoManager,
-				Project replacedProject, ProjectUndoManager.UndoEntry entry, boolean isRollback,
-				String sceneNameToShow, String spriteNameToShow) {
+				Project replacedProject, ProjectUndoManager.UndoEntry entry, String sceneNameToShow,
+				String spriteNameToShow) {
 			this.appContext = activity.getApplicationContext();
 			this.activityReference = new WeakReference<>(activity);
 			this.fragmentReference = new WeakReference<>(fragment);
@@ -1164,7 +1155,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			this.replacedProject = replacedProject;
 			this.projectDir = replacedProject.getDirectory();
 			this.entry = entry;
-			this.isRollback = isRollback;
+			this.isRollback = false;
 			this.sceneNameToShow = sceneNameToShow;
 			this.spriteNameToShow = spriteNameToShow;
 		}
@@ -1190,6 +1181,41 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			active = listener;
 		}
 
+		/** Ends the script editing session: its history is dropped, after any restore in progress. */
+		static void endSession(@Nullable Project project) {
+			if (isLoading()) {
+				clearHistoryWhenDone = true;
+				return;
+			}
+			if (project == null || project.getDirectory() == null) {
+				return;
+			}
+			ProjectUndoManager undoManager = ProjectUndoManager.forProject(project.getDirectory());
+			if (undoManager.isRestoring()) {
+				recoverWithProjectInMemory(undoManager);
+			}
+			ProjectUndoManager.clearUndoHistoryForProject(project.getDirectory());
+		}
+
+		/**
+		 * After a failed load, the project from before the undo or redo is still in memory. Saving
+		 * it puts code.xml back and ends the pending restore. If even that fails, the history is
+		 * dropped, so the user can keep editing and the next save writes the project again.
+		 */
+		static void recoverWithProjectInMemory(ProjectUndoManager undoManager) {
+			Project project = ProjectManager.getInstance().getCurrentProject();
+			if (project == null) {
+				undoManager.clearHistory();
+				return;
+			}
+			XstreamSerializer.unmarkStale(project);
+			if (XstreamSerializer.getInstance().saveProjectWithResult(project) != XstreamSerializer.SaveResult.FAILED) {
+				undoManager.abandonRestore();
+			} else {
+				undoManager.clearHistory();
+			}
+		}
+
 		void start() {
 			XstreamSerializer.markStale(replacedProject);
 			setActive(this);
@@ -1199,6 +1225,17 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		@Override
 		public void onLoadFinished(boolean success) {
 			setActive(null);
+			try {
+				handleLoadResult(success);
+			} finally {
+				if (!isLoading() && clearHistoryWhenDone) {
+					clearHistoryWhenDone = false;
+					ProjectUndoManager.clearUndoHistoryForProject(projectDir);
+				}
+			}
+		}
+
+		private void handleLoadResult(boolean success) {
 			SpriteActivity activity = activityReference.get();
 			boolean activityAlive = activity != null && !activity.isFinishing() && !activity.isDestroyed();
 			if (success) {
@@ -1234,7 +1271,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			}
 			ProjectUndoManager.UndoEntry reverted = undoManager.revertRestore();
 			if (reverted == null) {
-				// The restore stays pending; the next edit attempt retries the rollback.
+				recoverWithProjectInMemory(undoManager);
 				return false;
 			}
 			new RestoreLoadListener(this, reverted).start();
@@ -1278,10 +1315,11 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			}
 		}
 
+		/** Shows the sprite the step changed, so the change is visible. */
 		private void showLocation() {
 			ProjectManager projectManager = ProjectManager.getInstance();
-			if (!projectManager.setCurrentSceneAndSprite(sceneNameToShow, spriteNameToShow)) {
-				projectManager.setCurrentSceneAndSprite(entry.sceneName, entry.spriteName);
+			if (!projectManager.setCurrentSceneAndSprite(entry.sceneName, entry.spriteName)) {
+				projectManager.setCurrentSceneAndSprite(sceneNameToShow, spriteNameToShow);
 			}
 		}
 	}
@@ -1300,46 +1338,6 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 				project.getUserListsCopy(),
 				sprite != null ? sprite.getUserVariablesCopy() : new ArrayList<>(),
 				sprite != null ? sprite.getUserListsCopy() : new ArrayList<>());
-	}
-
-	private void saveVariables() {
-		ProjectManager projectManager = ProjectManager.getInstance();
-		Sprite currentSprite = projectManager.getCurrentSprite();
-		Project project = projectManager.getCurrentProject();
-
-		savedUserVariables = project.getUserVariablesCopy();
-		savedMultiplayerVariables = project.getMultiplayerVariablesCopy();
-		savedUserLists = project.getUserListsCopy();
-		savedLocalUserVariables = currentSprite.getUserVariablesCopy();
-		savedLocalLists = currentSprite.getUserListsCopy();
-	}
-
-	public boolean checkVariables() {
-		ProjectManager projectManager = ProjectManager.getInstance();
-		Sprite currentSprite = projectManager.getCurrentSprite();
-		Project project = projectManager.getCurrentProject();
-
-		boolean changed = false;
-		if (project != null) {
-			if (savedUserVariables != null) {
-				changed |= project.hasUserDataChanged(project.getUserVariables(), savedUserVariables);
-			}
-			if (savedMultiplayerVariables != null) {
-				changed |= project.hasUserDataChanged(project.getMultiplayerVariables(), savedMultiplayerVariables);
-			}
-			if (savedUserLists != null) {
-				changed |= project.hasUserDataChanged(project.getUserLists(), savedUserLists);
-			}
-		}
-		if (currentSprite != null) {
-			if (savedLocalUserVariables != null) {
-				changed |= currentSprite.hasUserDataChanged(currentSprite.getUserVariables(), savedLocalUserVariables);
-			}
-			if (savedLocalLists != null) {
-				changed |= currentSprite.hasUserDataChanged(currentSprite.getUserLists(), savedLocalLists);
-			}
-		}
-		return changed;
 	}
 
 	private void refreshFragmentAfterUndo() {

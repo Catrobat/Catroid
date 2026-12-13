@@ -33,6 +33,7 @@ import org.catrobat.catroid.common.Constants.UPLOAD_IMAGE_SCALE_WIDTH
 import org.catrobat.catroid.io.ProjectAndSceneScreenshotLoader
 import org.catrobat.catroid.io.LookFileGarbageCollector
 import org.catrobat.catroid.io.ZipArchiver
+import org.catrobat.catroid.ui.recyclerview.fragment.ProjectUndoManager
 import org.catrobat.catroid.utils.ImageEditing
 import org.catrobat.catroid.web.ServerCalls
 import java.io.File
@@ -121,7 +122,8 @@ class ProjectUpload(
         return try {
             val fileList = projectDirectory.listFiles()
             val filteredFileList = fileList.filter { file ->
-                file.name != DEVICE_VARIABLE_JSON_FILE_NAME && file.name != DEVICE_LIST_JSON_FILE_NAME
+                file.name != DEVICE_VARIABLE_JSON_FILE_NAME && file.name != DEVICE_LIST_JSON_FILE_NAME &&
+                    file.name != ProjectUndoManager.RESTORE_FILE_NAME
             }
             val selection = LookFileGarbageCollector.selectForArchive(projectDirectory)
 

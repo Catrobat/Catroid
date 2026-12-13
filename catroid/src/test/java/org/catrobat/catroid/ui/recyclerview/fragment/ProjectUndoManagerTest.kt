@@ -114,7 +114,7 @@ class ProjectUndoManagerTest {
         assertEquals("code.xml must stay intact", "<xml>after</xml>", codeFile.readText())
         assertTrue("The undo entry must stay available", undoManager.canUndo())
         assertFalse("No redo entry may be left behind", undoManager.canRedo())
-        assertFalse(File(historyDir, "restore.tmp").exists())
+        assertFalse(File(projectDir, ProjectUndoManager.RESTORE_FILE_NAME).exists())
     }
 
     @Test
@@ -318,6 +318,90 @@ class ProjectUndoManagerTest {
 
         assertTrue(undoManager.canUndo())
         assertFalse(undoManager.canRedo())
+    }
+
+    @Test
+    fun testUndoRedoCycle() {
+        val codeFile = File(projectDir, "code.xml")
+        codeFile.writeText("<xml>original</xml>")
+        undoManager.pushState("scene", "sprite", emptySnapshot)
+        codeFile.writeText("<xml>modified</xml>")
+
+        val undone = undoManager.popUndo("scene", "sprite", emptySnapshot)
+        assertEquals("<xml>original</xml>", codeFile.readText())
+        assertEquals("scene", undone!!.sceneName)
+        assertEquals("sprite", undone.spriteName)
+        assertTrue(undoManager.canRedo())
+
+        undoManager.popRedo("scene", "sprite", emptySnapshot)
+        assertEquals("<xml>modified</xml>", codeFile.readText())
+        assertTrue(undoManager.canUndo())
+        assertFalse(undoManager.canRedo())
+    }
+
+    @Test
+    fun testNewEditAfterUndoClearsRedo() {
+        undoManager.pushState("scene", "sprite", emptySnapshot)
+        undoManager.popUndo("scene", "sprite", emptySnapshot)
+        assertTrue(undoManager.canRedo())
+
+        undoManager.pushState("scene", "sprite", emptySnapshot)
+
+        assertFalse(undoManager.canRedo())
+    }
+
+    @Test
+    fun testUndoesStepsInReverseOrder() {
+        val codeFile = File(projectDir, "code.xml")
+        for (i in 1..3) {
+            codeFile.writeText("<xml>state-$i</xml>")
+            undoManager.pushState("scene", "sprite", emptySnapshot)
+        }
+        codeFile.writeText("<xml>state-4</xml>")
+
+        for (i in 3 downTo 1) {
+            undoManager.popUndo("scene", "sprite", emptySnapshot)
+            assertEquals("<xml>state-$i</xml>", codeFile.readText())
+        }
+        assertFalse(undoManager.canUndo())
+    }
+
+    @Test
+    fun testAbandonRestoreMovesStepBackWithoutTouchingCodeXml() {
+        val codeFile = File(projectDir, "code.xml")
+        codeFile.writeText("<xml>before</xml>")
+        undoManager.pushState("scene", "sprite", emptySnapshot)
+        codeFile.writeText("<xml>after</xml>")
+        undoManager.popUndo("scene", "sprite", emptySnapshot)
+        codeFile.writeText("<xml>written back</xml>")
+
+        undoManager.abandonRestore()
+
+        assertFalse(undoManager.isRestoring())
+        assertTrue(undoManager.canUndo())
+        assertFalse(undoManager.canRedo())
+        assertEquals("<xml>written back</xml>", codeFile.readText())
+    }
+
+    @Test
+    fun testChangeOfSameLengthIsRecorded() {
+        val codeFile = File(projectDir, "code.xml")
+        codeFile.writeText("<xml>aaaa</xml>")
+        val captured = undoManager.captureState("scene", "sprite", emptySnapshot)!!
+        codeFile.writeText("<xml>bbbb</xml>")
+
+        assertTrue(undoManager.pushCapturedIfChanged(captured))
+        assertTrue(undoManager.canUndo())
+    }
+
+    @Test
+    fun testForProjectDeletesHistoryOfOtherProjects() {
+        val staleHistory = File(historyDir.parentFile, "otherProject").apply { mkdirs() }
+        File(staleHistory, "snap_1.xml").createNewFile()
+
+        ProjectUndoManager.forProject(projectDir)
+
+        assertFalse(staleHistory.exists())
     }
 
     @Test

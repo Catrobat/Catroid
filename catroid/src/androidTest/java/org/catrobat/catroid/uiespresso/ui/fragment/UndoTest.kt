@@ -111,9 +111,25 @@ class UndoTest {
 
         onView(withId(R.id.menu_redo))
             .perform(WaitForConditionAction.waitFor(isEnabled(), waitThreshold))
+        onView(withId(R.id.menu_undo)).check(matches(not(isEnabled())))
 
         val projectAfterUndo = getProjectAsXmlString()
         assertEquals(initialProject, projectAfterUndo)
+    }
+
+    @Test
+    fun testImmediateUndoRefresh() {
+        onBrickAtPosition(brickPosition).performDeleteBrick()
+
+        onView(withId(R.id.menu_undo))
+            .perform(WaitForConditionAction.waitFor(isEnabled(), waitThreshold))
+        onView(withId(R.id.menu_undo)).perform(click())
+        onView(withId(R.id.menu_redo))
+            .perform(WaitForConditionAction.waitFor(isEnabled(), waitThreshold))
+
+        // The restored brick shows without leaving and re-entering the sprite.
+        onBrickAtPosition(brickPosition).checkShowsText(brickText)
+        onView(withId(R.id.menu_undo)).check(matches(not(isEnabled())))
     }
 
     @Test

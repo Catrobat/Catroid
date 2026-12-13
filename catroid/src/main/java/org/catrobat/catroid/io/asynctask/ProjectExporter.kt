@@ -33,6 +33,7 @@ import org.catrobat.catroid.common.Constants
 import org.catrobat.catroid.io.StorageOperations
 import org.catrobat.catroid.io.LookFileGarbageCollector
 import org.catrobat.catroid.io.ZipArchiver
+import org.catrobat.catroid.ui.recyclerview.fragment.ProjectUndoManager
 import org.catrobat.catroid.utils.notifications.NotificationData
 import org.catrobat.catroid.utils.notifications.StatusBarNotificationManager
 import java.io.File
@@ -69,13 +70,14 @@ class ProjectExporter(
         }
         try {
             val selection = LookFileGarbageCollector.selectForArchive(projectDir)
+            val projectFiles = projectDir.listFiles { file -> file.name != ProjectUndoManager.RESTORE_FILE_NAME }
             if (selection.hasExclusions) {
                 ZipArchiver().zip(
-                    projectZip, projectDir.listFiles(), { it in selection.excludedFiles },
+                    projectZip, projectFiles, { it in selection.excludedFiles },
                     mapOf(selection.codeXml!!)
                 )
             } else {
-                ZipArchiver().zip(projectZip, projectDir.listFiles())
+                ZipArchiver().zip(projectZip, projectFiles)
             }
             StorageOperations.copyFileContentToUri(
                 context.contentResolver,

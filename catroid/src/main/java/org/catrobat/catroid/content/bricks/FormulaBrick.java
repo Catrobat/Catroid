@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025  The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -40,7 +40,6 @@ import org.catrobat.catroid.formulaeditor.FormulaSpannableStringBuilder;
 import org.catrobat.catroid.formulaeditor.InterpretationException;
 import org.catrobat.catroid.formulaeditor.UserData;
 import org.catrobat.catroid.formulaeditor.UserVariable;
-import org.catrobat.catroid.ui.SpriteActivity;
 import org.catrobat.catroid.ui.UiUtils;
 import org.catrobat.catroid.ui.fragment.FormulaEditorFragment;
 import org.catrobat.catroid.ui.recyclerview.fragment.ScriptFragment;
@@ -219,7 +218,6 @@ public abstract class FormulaBrick extends BrickBaseType implements View.OnClick
 	private void saveCodeFile(View view) {
 		ScriptFragment scriptFragment = getScriptFragment(view);
 		if (scriptFragment != null && scriptFragment.copyProjectForUndoOption()) {
-			((SpriteActivity) scriptFragment.getActivity()).setUndoMenuItemVisibility(true);
 			scriptFragment.setUndoBrickPosition(this);
 		}
 	}
