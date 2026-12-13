@@ -505,9 +505,7 @@ class ProjectListFragment(
                 val restored = withContext(ioDispatcher) {
                     restoreDeletedProjectFromUndo(restorePlans)
                 }
-                withContext(mainDispatcher) {
-                    updateListAfterDeletedProjectRestore(restored)
-                }
+                updateListAfterDeletedProjectRestore(restored)
             } finally {
                 undoOperationInProgress.set(false)
             }
@@ -613,19 +611,14 @@ class ProjectListFragment(
             stagingDirectory = staging
             StorageOperations.copyDir(backupProjectDir, staging)
             if (plan.destinationName != metadata.name) {
-                val renamed = XstreamSerializer.renameProject(
+                renameRestoredProjectMetadata(
                     File(staging, Constants.CODE_XML_FILE_NAME),
                     plan.destinationName
                 )
-                if (!renamed) throw IOException("Cannot rename restored project metadata: ${plan.destinationName}")
             }
-            if (!staging.renameTo(destinationDir)) {
-                throw IOException("Cannot publish restored project: ${destinationDir.name}")
-            }
+            publishRestoredProject(staging, destinationDir)
             publishedDirectory = destinationDir
-            if (!projectManager.restoreDownloadedProjectInformation(plan.destinationName, plan.originalChangedFlag)) {
-                throw IOException("Cannot save restored project information: ${plan.destinationName}")
-            }
+            restoreDownloadedProjectInformation(plan)
             if (plan.destinationName != metadata.name) {
                 ShortcutHelper.updateShortcutsForRestoredProject(
                     CatroidApplication.getAppContext(),
@@ -653,6 +646,24 @@ class ProjectListFragment(
     private fun ensureRestoreStagingDirectoryExists() {
         if (!restoreStagingDirectory.mkdirs() && !restoreStagingDirectory.isDirectory) {
             throw IOException("Cannot create restore staging directory.")
+        }
+    }
+
+    private fun renameRestoredProjectMetadata(metadataFile: File, destinationName: String) {
+        if (!XstreamSerializer.renameProject(metadataFile, destinationName)) {
+            throw IOException("Cannot rename restored project metadata: $destinationName")
+        }
+    }
+
+    private fun publishRestoredProject(stagingDirectory: File, destinationDirectory: File) {
+        if (!stagingDirectory.renameTo(destinationDirectory)) {
+            throw IOException("Cannot publish restored project: ${destinationDirectory.name}")
+        }
+    }
+
+    private fun restoreDownloadedProjectInformation(plan: DeletedProjectRestorePlan) {
+        if (!projectManager.restoreDownloadedProjectInformation(plan.destinationName, plan.originalChangedFlag)) {
+            throw IOException("Cannot save restored project information: ${plan.destinationName}")
         }
     }
 
@@ -689,10 +700,10 @@ class ProjectListFragment(
         return try {
             val originalChangedFlag = projectManager.getDownloadedProjectInformation(projectData.name)
             val shortcutIds = ShortcutHelper.findShortcutIdsForProject(requireContext(), projectData.name)
-            if (originalChangedFlag != null || shortcutIds.isNotEmpty()) {
-                if (!downloadedProjectFlagsDirectory.mkdirs() && !downloadedProjectFlagsDirectory.isDirectory) {
-                    return false
-                }
+            if ((originalChangedFlag != null || shortcutIds.isNotEmpty()) &&
+                !downloadedProjectFlagsDirectory.mkdirs() && !downloadedProjectFlagsDirectory.isDirectory
+            ) {
+                return false
             }
             if (originalChangedFlag != null) {
                 downloadedFlagFile.writeText(originalChangedFlag.toString())
@@ -750,7 +761,7 @@ class ProjectListFragment(
                 backupDirectory to ProjectMetaDataParser(
                     File(backupDirectory, Constants.CODE_XML_FILE_NAME)
                 ).projectMetaData.name
-            } catch (e: Exception) {
+            } catch (e: IOException) {
                 Log.e(TAG, "Cannot read project name from undo backup ${backupDirectory.name}.", e)
                 null
             }
