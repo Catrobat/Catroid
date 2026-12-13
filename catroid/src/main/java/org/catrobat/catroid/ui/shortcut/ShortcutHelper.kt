@@ -302,6 +302,30 @@ object ShortcutHelper {
         }
     }
 
+    /** Updates only the shortcuts saved with a deleted project when Undo restores it under a new name. */
+    fun updateShortcutsForRestoredProject(
+        context: Context,
+        shortcutIds: List<String>,
+        oldName: String,
+        newName: String
+    ) {
+        if (shortcutIds.isEmpty()) return
+
+        try {
+            val shortcutsById = getTrackedShortcuts(context).associateBy { it.id }
+            val icon = loadProjectIconBlocking(newName)
+            val updatedShortcuts = shortcutIds.mapNotNull { shortcutsById[it] }.map { existing ->
+                val currentLabel = existing.shortLabel?.toString()
+                val label = if (currentLabel.isNullOrBlank() || currentLabel == oldName) newName else currentLabel
+                buildShortcutInfo(context, newName, icon, existing.id, label)
+            }
+            if (updatedShortcuts.isEmpty()) return
+            ShortcutManagerCompat.updateShortcuts(context, updatedShortcuts)
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not retarget restored project shortcuts '$oldName' -> '$newName': ${e.message}")
+        }
+    }
+
     /**
      * Removes shortcuts for deleted projects.
      *

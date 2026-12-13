@@ -105,7 +105,8 @@ class ProjectListFragment(
     private data class DeletedProjectRestorePlan(
         val backupDirectory: File,
         val destinationName: String,
-        val originalChangedFlag: Boolean?
+        val originalChangedFlag: Boolean?,
+        val shortcutIds: List<String>
     )
 
     private data class DeletedProjectRestoreMetadata(
@@ -113,7 +114,8 @@ class ProjectListFragment(
         val name: String,
         val languageVersion: Double,
         val hasScenes: Boolean,
-        val originalChangedFlag: Boolean?
+        val originalChangedFlag: Boolean?,
+        val shortcutIds: List<String>
     )
 
     override fun onActivityCreated(savedInstance: Bundle?) {
@@ -448,37 +450,45 @@ class ProjectListFragment(
             setShowProgressBar(false)
             return
         }
+        if (!undoOperationInProgress.compareAndSet(false, true)) {
+            setShowProgressBar(false)
+            ToastUtil.showError(requireContext(), R.string.please_wait)
+            return
+        }
 
-        var deletedItemCount = 0
-        val deletedProjectNames = mutableListOf<String>()
-        clearDeletedProjectUndo()
-        for (item in projectsToDelete) {
-            if (!moveProjectToUndoOption(item)) {
-                ToastUtil.showError(requireContext(), R.string.error_copy_project)
-                continue
+        try {
+            var deletedItemCount = 0
+            if (!clearDeletedProjectUndoStorage()) {
+                setShowProgressBar(false)
+                ToastUtil.showError(requireContext(), R.string.error_clear_deleted_project_undo)
+                return
             }
-            projectManager.deleteDownloadedProjectInformation(item.name)
-            items.remove(item)
-            deletedProjectNames.add(item.name)
-            adapter.remove(item)
-            deletedItemCount++
-        }
-        if (deletedProjectNames.isNotEmpty()) {
-            ShortcutHelper.removeShortcutsForProjects(requireContext(), deletedProjectNames)
-        }
-        if (deletedItemCount > 0) {
-            ToastUtil.showSuccess(
-                requireContext(), resources.getQuantityString(
-                    R.plurals.deleted_projects,
-                    deletedItemCount,
-                    deletedItemCount
+            for (item in projectsToDelete) {
+                if (!moveProjectToUndoOption(item)) {
+                    ToastUtil.showError(requireContext(), R.string.error_copy_project)
+                    continue
+                }
+                projectManager.deleteDownloadedProjectInformation(item.name)
+                items.remove(item)
+                adapter.remove(item)
+                deletedItemCount++
+            }
+            if (deletedItemCount > 0) {
+                ToastUtil.showSuccess(
+                    requireContext(), resources.getQuantityString(
+                        R.plurals.deleted_projects,
+                        deletedItemCount,
+                        deletedItemCount
+                    )
                 )
-            )
+            }
+            finishActionMode()
+            showUndo(deletedItemCount > 0 && hasDeletedProjectUndo())
+            setAdapterItems(adapter.projectsSorted)
+            checkForEmptyList()
+        } finally {
+            undoOperationInProgress.set(false)
         }
-        finishActionMode()
-        showUndo(deletedItemCount > 0 && hasDeletedProjectUndo())
-        setAdapterItems(adapter.projectsSorted)
-        checkForEmptyList()
     }
 
     private fun restoreDeletedProject() {
@@ -520,12 +530,17 @@ class ProjectListFragment(
                         "false" -> false
                         else -> null
                     }
+                    val shortcutIds = shortcutIdsFile(backupDirectory)
+                        .takeIf { it.exists() }
+                        ?.readLines()
+                        .orEmpty()
                     DeletedProjectRestoreMetadata(
                         backupDirectory,
                         metadata.name,
                         metadata.languageVersion,
                         metadata.hasScenes(),
-                        originalChangedFlag
+                        originalChangedFlag,
+                        shortcutIds
                     )
                 } catch (e: IOException) {
                     Log.e(TAG, "Cannot prepare deleted project ${backupDirectory.name} for restore.", e)
@@ -541,7 +556,12 @@ class ProjectListFragment(
         usedProjects.add(
             ProjectData(destinationName, project.backupDirectory, project.languageVersion, project.hasScenes)
         )
-        DeletedProjectRestorePlan(project.backupDirectory, destinationName, project.originalChangedFlag)
+        DeletedProjectRestorePlan(
+            project.backupDirectory,
+            destinationName,
+            project.originalChangedFlag,
+            project.shortcutIds
+        )
     }
 
     private suspend fun updateListAfterDeletedProjectRestore(restored: Boolean) {
@@ -606,6 +626,14 @@ class ProjectListFragment(
             if (!projectManager.restoreDownloadedProjectInformation(plan.destinationName, plan.originalChangedFlag)) {
                 throw IOException("Cannot save restored project information: ${plan.destinationName}")
             }
+            if (plan.destinationName != metadata.name) {
+                ShortcutHelper.updateShortcutsForRestoredProject(
+                    CatroidApplication.getAppContext(),
+                    plan.shortcutIds,
+                    metadata.name,
+                    plan.destinationName
+                )
+            }
             removeRestoredProjectBackup(backupProjectDir)
             true
         } catch (e: IOException) {
@@ -632,7 +660,8 @@ class ProjectListFragment(
         try {
             StorageOperations.deleteDir(backupProjectDir)
             val flagFile = downloadedProjectFlagFile(backupProjectDir)
-            deleteDownloadedProjectFlagFile(flagFile)
+            deleteUndoMetadataFile(flagFile)
+            deleteUndoMetadataFile(shortcutIdsFile(backupProjectDir))
         } catch (e: IOException) {
             Log.e(TAG, "Cannot remove restored project backup ${backupProjectDir.name}.", e)
         }
@@ -656,24 +685,35 @@ class ProjectListFragment(
             FileMetaDataExtractor.encodeSpecialCharsForFileSystem(projectData.name)
         )
         val downloadedFlagFile = downloadedProjectFlagFile(backupProjectDir)
+        val shortcutIdFile = shortcutIdsFile(backupProjectDir)
         return try {
             val originalChangedFlag = projectManager.getDownloadedProjectInformation(projectData.name)
-            if (originalChangedFlag != null) {
+            val shortcutIds = ShortcutHelper.findShortcutIdsForProject(requireContext(), projectData.name)
+            if (originalChangedFlag != null || shortcutIds.isNotEmpty()) {
                 if (!downloadedProjectFlagsDirectory.mkdirs() && !downloadedProjectFlagsDirectory.isDirectory) {
                     return false
                 }
+            }
+            if (originalChangedFlag != null) {
                 downloadedFlagFile.writeText(originalChangedFlag.toString())
             } else {
-                deleteDownloadedProjectFlagFile(downloadedFlagFile)
+                deleteUndoMetadataFile(downloadedFlagFile)
+            }
+            if (shortcutIds.isNotEmpty()) {
+                shortcutIdFile.writeText(shortcutIds.joinToString("\n"))
+            } else {
+                deleteUndoMetadataFile(shortcutIdFile)
             }
             if (!projectData.directory.renameTo(backupProjectDir)) {
-                deleteDownloadedProjectFlagFile(downloadedFlagFile)
+                deleteUndoMetadataFile(downloadedFlagFile)
+                deleteUndoMetadataFile(shortcutIdFile)
                 Log.e(TAG, "Cannot move project ${projectData.name} to the undo directory.")
                 return false
             }
             true
         } catch (e: IOException) {
-            deleteDownloadedProjectFlagFile(downloadedFlagFile)
+            deleteUndoMetadataFile(downloadedFlagFile)
+            deleteUndoMetadataFile(shortcutIdFile)
             Log.e(TAG, "Cannot move project ${projectData.name} to the undo directory.", e)
             false
         }
@@ -682,23 +722,40 @@ class ProjectListFragment(
     private fun downloadedProjectFlagFile(backupProjectDir: File): File =
         File(downloadedProjectFlagsDirectory, "${backupProjectDir.name}.flag")
 
-    private fun deleteDownloadedProjectFlagFile(flagFile: File) {
-        if (flagFile.exists() && !flagFile.delete()) {
-            Log.e(TAG, "Cannot remove downloaded project flag ${flagFile.name}.")
+    private fun shortcutIdsFile(backupProjectDir: File): File =
+        File(downloadedProjectFlagsDirectory, "${backupProjectDir.name}.shortcuts")
+
+    private fun deleteUndoMetadataFile(file: File) {
+        if (file.exists() && !file.delete()) {
+            Log.e(TAG, "Cannot remove project undo metadata ${file.name}.")
         }
     }
 
     fun clearDeletedProjectUndo() {
         if (!undoOperationInProgress.compareAndSet(false, true)) return
         try {
-            deleteDeletedProjectUndoDirectory()
-            showUndo(false)
+            val cleared = clearDeletedProjectUndoStorage()
+            showUndo(!cleared && hasDeletedProjectUndo())
         } finally {
             undoOperationInProgress.set(false)
         }
     }
 
-    private fun deleteDeletedProjectUndoDirectory() {
+    private fun clearDeletedProjectUndoStorage(): Boolean {
+        val backupDirectories = deletedProjectBackupDirectory.listFiles()
+            ?.filter { it.isDirectory && File(it, Constants.CODE_XML_FILE_NAME).exists() }
+            .orEmpty()
+        val projectNamesByBackup = backupDirectories.mapNotNull { backupDirectory ->
+            try {
+                backupDirectory to ProjectMetaDataParser(
+                    File(backupDirectory, Constants.CODE_XML_FILE_NAME)
+                ).projectMetaData.name
+            } catch (e: Exception) {
+                Log.e(TAG, "Cannot read project name from undo backup ${backupDirectory.name}.", e)
+                null
+            }
+        }.toMap()
+
         try {
             if (deletedProjectUndoDirectory.exists()) {
                 StorageOperations.deleteDir(deletedProjectUndoDirectory)
@@ -706,6 +763,20 @@ class ProjectListFragment(
         } catch (e: IOException) {
             Log.e(TAG, "Cannot clear deleted project undo.", e)
         }
+
+        val permanentlyDeletedNames = projectNamesByBackup
+            .filterKeys { !it.exists() }
+            .values
+            .filterNot { projectName ->
+                File(
+                    FlavoredConstants.DEFAULT_ROOT_DIRECTORY,
+                    FileMetaDataExtractor.encodeSpecialCharsForFileSystem(projectName)
+                ).isDirectory
+            }
+            .toList()
+        ShortcutHelper.removeShortcutsForProjects(requireContext(), permanentlyDeletedNames)
+        if (!deletedProjectBackupDirectory.exists()) return true
+        return deletedProjectBackupDirectory.listFiles()?.none { it.isDirectory } == true
     }
 
     private fun hasDeletedProjectUndo(): Boolean =
@@ -935,6 +1006,18 @@ class ProjectListFragment(
         private const val PROJECT_BACKUPS_DIRECTORY = "projects"
         private const val PROJECT_FLAGS_DIRECTORY = "flags"
         private const val RESTORE_STAGING_DIRECTORY = "restore-staging"
+
+        @JvmStatic
+        fun hasDeletedProjectBackup(projectName: String): Boolean {
+            val backupDirectory = File(
+                File(
+                    CatroidApplication.getAppContext().noBackupFilesDir,
+                    "$PROJECT_DELETION_UNDO_DIRECTORY/$PROJECT_BACKUPS_DIRECTORY"
+                ),
+                FileMetaDataExtractor.encodeSpecialCharsForFileSystem(projectName)
+            )
+            return File(backupDirectory, Constants.CODE_XML_FILE_NAME).exists()
+        }
 
         @JvmStatic
         fun getLocalProjectList(items: MutableList<ProjectData>) {
