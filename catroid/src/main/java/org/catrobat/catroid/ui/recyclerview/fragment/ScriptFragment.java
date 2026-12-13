@@ -1228,10 +1228,15 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			try {
 				handleLoadResult(success);
 			} finally {
-				if (!isLoading() && clearHistoryWhenDone) {
-					clearHistoryWhenDone = false;
-					ProjectUndoManager.clearUndoHistoryForProject(projectDir);
-				}
+				clearHistoryIfSessionEnded(projectDir);
+			}
+		}
+
+		/** Drops the history once the last load finishes if the session ended during it. */
+		private static void clearHistoryIfSessionEnded(File projectDir) {
+			if (!isLoading() && clearHistoryWhenDone) {
+				clearHistoryWhenDone = false;
+				ProjectUndoManager.clearUndoHistoryForProject(projectDir);
 			}
 		}
 
