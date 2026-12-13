@@ -337,6 +337,19 @@ class GitHubTest(unittest.TestCase):
         with mock.patch.object(github, "_request", side_effect=responses), self.assertRaises(urllib.error.HTTPError):
             github.ensure_label()
 
+    def test_accepts_a_label_someone_removed_in_the_meantime(self):
+        github = translation_label.GitHub("Catrobat/Catroid", "token")
+        with mock.patch.object(github, "_request", side_effect=http_error(404)) as request:
+            github.remove_label(7)
+
+        request.assert_called_once_with("DELETE", "issues/7/labels/Needs%20Translation")
+
+    def test_reports_a_failed_label_removal(self):
+        github = translation_label.GitHub("Catrobat/Catroid", "token")
+        with mock.patch.object(github, "_request", side_effect=http_error(403)), \
+                self.assertRaises(urllib.error.HTTPError):
+            github.remove_label(7)
+
 
 class MainTest(unittest.TestCase):
     def test_reads_the_pull_request_from_the_environment_and_writes_the_summary(self):
