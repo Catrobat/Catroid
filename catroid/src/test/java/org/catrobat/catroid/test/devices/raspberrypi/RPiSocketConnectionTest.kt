@@ -73,12 +73,12 @@ class RPiSocketConnectionTest {
 
     private val connection = RPiSocketConnection()
     private lateinit var pi: FakeRaspberryPi
-    private lateinit var appThread: ExecutorService
+    private lateinit var appThreads: ExecutorService
 
     @Before
     fun setUp() {
         pi = FakeRaspberryPi()
-        appThread = Executors.newSingleThreadExecutor()
+        appThreads = Executors.newCachedThreadPool()
         pi.acceptAndGreet()
         connection.connect(LOOPBACK, pi.port)
         pi.awaitSteps()
@@ -86,7 +86,7 @@ class RPiSocketConnectionTest {
 
     @After
     fun tearDown() {
-        appThread.shutdownNow()
+        appThreads.shutdownNow()
         pi.close()
     }
 
@@ -179,6 +179,42 @@ class RPiSocketConnectionTest {
     }
 
     @Test
+    fun disconnectEndsACommandThatWaitsForASilentPi() {
+        pi.receiveAndStaySilent("read $PIN")
+        val waitingCommand = appThreads.submit(Callable { connection.getPin(PIN) })
+        pi.awaitSteps()
+        pi.receiveAndStaySilent("quit")
+
+        val failure = disconnectAndWait()
+
+        assertTrue(
+            "disconnect() reports that the Pi did not answer in time, got $failure",
+            failure is SocketTimeoutException
+        )
+        assertDisconnected()
+        val commandFailure = assertThrows(ExecutionException::class.java) {
+            waitingCommand.get(CALL_LIMIT_IN_SECONDS, TimeUnit.SECONDS)
+        }.cause
+        assertTrue(
+            "the waiting command reports the closed connection, got $commandFailure",
+            commandFailure is IOException
+        )
+    }
+
+    @Test
+    fun disconnectOnAnInterruptedThreadStillWaitsForTheAnswerToQuit() {
+        pi.answer("quit", "quit")
+
+        val failure = appThreads.failureOf("disconnect()") {
+            Thread.currentThread().interrupt()
+            connection.disconnect()
+        }
+
+        assertNull(failure)
+        assertDisconnected()
+    }
+
+    @Test
     fun commandsAfterDisconnectAreRejected() {
         pi.answer("quit", "quit")
         disconnectAndWait()
@@ -192,7 +228,7 @@ class RPiSocketConnectionTest {
     }
 
     private fun disconnectAndWait(): Throwable? =
-        appThread.failureOf("disconnect()") { connection.disconnect() }
+        appThreads.failureOf("disconnect()") { connection.disconnect() }
 
     private fun assertDisconnected() {
         assertFalse("the app still reports a connection", connection.isConnected)
