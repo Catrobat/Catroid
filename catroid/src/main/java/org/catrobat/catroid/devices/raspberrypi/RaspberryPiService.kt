@@ -29,7 +29,10 @@ import kotlin.concurrent.thread
 
 class RaspberryPiService private constructor() {
 
-    /** Guards [connection], [connectionAddress] and [pendingDisconnects]: stages also disconnect in the background. */
+    /**
+     * Guards [connection], [connectionAddress], [pendingDisconnects] and [interruptPins]: stages also disconnect in
+     * the background.
+     */
     private val connectionLock = Any()
 
     @Volatile
@@ -41,18 +44,20 @@ class RaspberryPiService private constructor() {
     private val interruptPins = HashSet<Int>()
 
     val pinInterrupts: Set<Int>
-        get() = interruptPins
+        get() = synchronized(connectionLock) { interruptPins.toSet() }
 
     private enum class GpioVersionType {
         SMALL_GPIO, BIG_GPIO, COMPUTE_MODULE
     }
 
     fun addPinInterrupt(pin: Int) {
-        interruptPins.add(pin)
+        synchronized(connectionLock) { interruptPins.add(pin) }
     }
 
     fun connect(host: String?, port: Int): Boolean {
         val address = host to port
+        // The stage that was left may still disconnect in the background, which clears the registered pins.
+        val pins = pinInterrupts
         val previousDisconnect = synchronized(connectionLock) {
             // The connection of an earlier stage is still open if Android destroyed that stage only after a newer
             // stage had started. The pin interrupts belong to the project that connects now, so they stay.
@@ -64,7 +69,7 @@ class RaspberryPiService private constructor() {
         // Connecting can take until its timeout, so it must not keep a disconnect on the main thread waiting.
         // The runner catches the exceptions of connecting, so a connection that failed is not connected.
         val runner = AsyncRPiTaskRunner()
-        if (!runner.connect(host, port, previousDisconnect) || !runner.connection.isConnected) return false
+        if (!runner.connect(host, port, pins, previousDisconnect) || !runner.connection.isConnected) return false
         synchronized(connectionLock) {
             connection = runner.connection
             connectionAddress = address
@@ -73,8 +78,10 @@ class RaspberryPiService private constructor() {
     }
 
     fun disconnect() {
-        synchronized(connectionLock) { closeCurrentConnection() }
-        interruptPins.clear()
+        synchronized(connectionLock) {
+            closeCurrentConnection()
+            interruptPins.clear()
+        }
     }
 
     fun getGpioList(revision: String?): ArrayList<Int> {
@@ -86,7 +93,7 @@ class RaspberryPiService private constructor() {
     fun enableRaspberryInterruptPinsForProject(project: Project) {
         // A replaced stage does not disconnect when the newer stage uses the Raspberry Pi too, so the pins of its
         // project are still registered.
-        interruptPins.clear()
+        synchronized(connectionLock) { interruptPins.clear() }
         project.sceneList
             .flatMap { scene -> scene.spriteList }
             .flatMap { sprite -> sprite.scriptList }

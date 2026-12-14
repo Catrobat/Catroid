@@ -39,8 +39,8 @@ class AsyncRPiTaskRunner {
      * [RPiSocketConnection.isConnected].
      */
     @Suppress("TooGenericExceptionCaught")
-    fun connect(host: String?, port: Int, previousDisconnect: Thread? = null): Boolean {
-        val task = AsyncConnectTask(connection, host, port, previousDisconnect)
+    fun connect(host: String?, port: Int, interruptPins: Set<Int>, previousDisconnect: Thread? = null): Boolean {
+        val task = AsyncConnectTask(connection, host, port, interruptPins, previousDisconnect)
         try {
             task.execute().get(CONNECT_TIMEOUT_MS, TimeUnit.MILLISECONDS)
             return true
@@ -60,6 +60,7 @@ class AsyncRPiTaskRunner {
         private val connection: RPiSocketConnection,
         private val host: String?,
         private val port: Int,
+        private val interruptPins: Set<Int>,
         private val previousDisconnect: Thread?
     ) : AsyncTask<Unit, Unit, Boolean>() {
 
@@ -78,9 +79,7 @@ class AsyncRPiTaskRunner {
                 previousDisconnect?.join()
                 if (isCancelled) return false
                 connection.connect(host, port)
-                RaspberryPiService.getInstance().pinInterrupts.forEach { pin ->
-                    connection.activatePinInterrupt(pin)
-                }
+                interruptPins.forEach { pin -> connection.activatePinInterrupt(pin) }
                 return true
             } catch (e: InterruptedException) {
                 // The caller timed out and cancelled this task, so it does not connect any more.
