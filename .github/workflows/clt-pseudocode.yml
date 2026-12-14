@@ -94,6 +94,15 @@ jobs:
           distribution: "temurin"
           java-version: 21
 
+      - name: Setup Gradle
+        if: steps.export.outputs.cache-hit != 'true'
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          # Uses the caches of the other jobs. One of its own would count towards the repository's cache limit.
+          cache-read-only: true
+          # This job's summary is for the CLTs.
+          add-job-summary: never
+
       - name: Setup Node 26
         uses: actions/setup-node@v4
         with:
