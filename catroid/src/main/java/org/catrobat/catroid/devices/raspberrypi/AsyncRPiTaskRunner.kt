@@ -63,8 +63,16 @@ class AsyncRPiTaskRunner {
         private val previousDisconnect: Thread?
     ) : AsyncTask<Unit, Unit, Boolean>() {
 
-        @Suppress("TooGenericExceptionCaught")
         override fun doInBackground(vararg params: Unit?): Boolean {
+            val connected = connect()
+            // A handshake already in socket I/O may finish after the caller timed out. Android runs these tasks one
+            // after another, so the next connect waits until this one has released the Pi again.
+            if (isCancelled) disconnectQuietly(connection)
+            return connected
+        }
+
+        @Suppress("TooGenericExceptionCaught")
+        private fun connect(): Boolean {
             try {
                 // The Pi serves one client. The caller's timeout also bounds this wait.
                 previousDisconnect?.join()
@@ -92,7 +100,7 @@ class AsyncRPiTaskRunner {
         }
 
         override fun onCancelled(result: Boolean?) {
-            // A handshake already in socket I/O may finish after the caller times out.
+            // The caller may also time out right after the check in doInBackground.
             AsyncTask.THREAD_POOL_EXECUTOR.execute { disconnectQuietly(connection) }
         }
     }
