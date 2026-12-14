@@ -33,6 +33,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.mockito.Mockito.doAnswer
+import org.mockito.Mockito.doThrow
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.timeout
 import org.mockito.Mockito.verify
@@ -119,11 +120,30 @@ class RaspberryPiServiceTest {
             }
             disconnects.forEach { it.join() }
         }
-        Thread.getAllStackTraces().keys
-            .filter { it.name == DISCONNECT_THREAD_NAME }
-            .forEach { it.join(CLOSE_TIMEOUT_MS) }
+        joinDisconnectThreads()
 
         assertEquals(OVERLAP_ROUNDS, closes.get())
+    }
+
+    @Test
+    fun testAConnectionWhoseHandshakeFailedHalfwayDoesNotCrashTheAppWhenItCloses() {
+        // Such a connection counts as connected but has no receiver thread yet, which disconnecting expects.
+        val openConnection = mock(RPiSocketConnection::class.java)
+        doThrow(NullPointerException()).`when`(openConnection).disconnect()
+        service.connection = openConnection
+        val uncaughtException = AtomicReference<Throwable>()
+        val originalHandler = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { _, exception -> uncaughtException.set(exception) }
+
+        try {
+            service.disconnect()
+            joinDisconnectThreads()
+        } finally {
+            Thread.setDefaultUncaughtExceptionHandler(originalHandler)
+        }
+
+        verify(openConnection).disconnect()
+        assertNull(uncaughtException.get())
     }
 
     @Test
@@ -134,6 +154,12 @@ class RaspberryPiServiceTest {
         service.enableRaspberryInterruptPinsForProject(createProjectWithInterruptPin(PIN))
 
         assertEquals(setOf(PIN), service.pinInterrupts)
+    }
+
+    private fun joinDisconnectThreads() {
+        Thread.getAllStackTraces().keys
+            .filter { it.name == DISCONNECT_THREAD_NAME }
+            .forEach { it.join(CLOSE_TIMEOUT_MS) }
     }
 
     private fun createProjectWithInterruptPin(pin: Int): Project {

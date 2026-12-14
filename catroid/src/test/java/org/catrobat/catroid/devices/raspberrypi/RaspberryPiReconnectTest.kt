@@ -28,6 +28,7 @@ import android.util.Log
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
@@ -115,6 +116,68 @@ class RaspberryPiReconnectTest {
         }
     }
 
+    @Test
+    fun connectWaitsForTheLateHandshakeOfAConnectThatTimedOut() {
+        val finishLateHandshake = CountDownLatch(1)
+        val lateConnectionClosed = CountDownLatch(1)
+        val connectedWhileBusy = AtomicBoolean()
+        mockConstruction(RPiSocketConnection::class.java) { socket, context ->
+            `when`(socket.isConnected).thenReturn(true)
+            val isLate = context.count == 1
+            doAnswer {
+                if (isLate) {
+                    awaitLikeSocketInput(finishLateHandshake)
+                } else {
+                    connectedWhileBusy.set(lateConnectionClosed.count > 0)
+                }
+                null
+            }.`when`(socket).connect(HOST, PORT)
+            doAnswer {
+                if (isLate) lateConnectionClosed.countDown()
+                null
+            }.`when`(socket).disconnect()
+        }.use {
+            assertFalse(service.connect(HOST, PORT))
+            finishLateHandshake.countDown()
+
+            assertTrue(service.connect(HOST, PORT))
+
+            assertFalse("The Raspberry Pi was still serving the connect that timed out", connectedWhileBusy.get())
+        }
+    }
+
+    @Test
+    fun aDisconnectOfTheLeftStageWhileConnectingKeepsTheNewStageConnectedWithItsPins() {
+        // Leaving a stage through its menu disconnects in the background, which can overlap with the next stage.
+        service.addPinInterrupt(PIN)
+        mockConstruction(RPiSocketConnection::class.java) { socket, _ ->
+            `when`(socket.isConnected).thenReturn(true)
+            doAnswer {
+                service.disconnect()
+                null
+            }.`when`(socket).connect(HOST, PORT)
+        }.use { sockets ->
+            assertTrue(service.connect(HOST, PORT))
+
+            val newConnection = sockets.constructed().single()
+            assertSame(newConnection, service.connection)
+            verify(newConnection).activatePinInterrupt(PIN)
+        }
+    }
+
+    /** Waits like a blocking socket read, which an interrupt does not end. */
+    private fun awaitLikeSocketInput(latch: CountDownLatch) {
+        var interrupted = false
+        while (latch.count > 0) {
+            try {
+                latch.await()
+            } catch (e: InterruptedException) {
+                interrupted = true
+            }
+        }
+        if (interrupted) Thread.currentThread().interrupt()
+    }
+
     /** The cancelled connect task closes its socket from the main thread once it has stopped waiting. */
     private fun awaitOnMainLooper(latch: CountDownLatch) {
         repeat(MAX_MAIN_LOOPER_POLLS) {
@@ -157,6 +220,7 @@ class RaspberryPiReconnectTest {
     companion object {
         private const val HOST = "localhost"
         private const val PORT = 12_345
+        private const val PIN = 3
         private const val MAX_MAIN_LOOPER_POLLS = 500
         private const val MAIN_LOOPER_POLL_MS = 10L
     }
