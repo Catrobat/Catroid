@@ -30,8 +30,12 @@ import java.io.BufferedReader
 import java.io.DataOutputStream
 import java.io.IOException
 import java.io.InputStreamReader
+import java.io.InterruptedIOException
 import java.net.InetSocketAddress
 import java.net.Socket
+import java.net.SocketTimeoutException
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.locks.ReentrantLock
 
 class RPiSocketConnection {
 
@@ -247,16 +251,42 @@ class RPiSocketConnection {
     private class Link(val socket: Socket) {
         private val output = DataOutputStream(socket.getOutputStream())
         private val reader = BufferedReader(InputStreamReader(socket.getInputStream()))
+        private val readLock = ReentrantLock()
 
         @Throws(IOException::class)
         fun write(command: String) = output.write(command.toByteArray())
 
-        /** Sets the timeout for this line only, so threads that share the link cannot change each other's. */
-        @Synchronized
+        /**
+         * Sets the timeout for this line only, so threads that share the link cannot change each other's.
+         * It also limits the wait for a read of another thread, which may itself wait without a timeout.
+         */
         @Throws(IOException::class)
         fun readLine(timeoutInMs: Int): String? {
-            socket.soTimeout = timeoutInMs
-            return reader.readLine()
+            acquireReadLock(timeoutInMs)
+            try {
+                socket.soTimeout = timeoutInMs
+                return reader.readLine()
+            } finally {
+                readLock.unlock()
+            }
+        }
+
+        @Throws(IOException::class)
+        private fun acquireReadLock(timeoutInMs: Int) {
+            if (timeoutInMs == NO_TIMEOUT) {
+                readLock.lock()
+                return
+            }
+            try {
+                // Like a socket read, the first tryLock() works on an interrupted thread; the one with a limit does not.
+                if (!readLock.tryLock() && !readLock.tryLock(timeoutInMs.toLong(), TimeUnit.MILLISECONDS)) {
+                    throw SocketTimeoutException("Another command still waits for its answer!")
+                }
+            } catch (exception: InterruptedException) {
+                Thread.currentThread().interrupt()
+                throw InterruptedIOException("Interrupted while another command waits for its answer!")
+                    .apply { initCause(exception) }
+            }
         }
     }
 
