@@ -64,6 +64,17 @@ class RaspberryPiReconnectTest {
     fun connectWaitsForAnAlreadyStartedDisconnect() = checkReconnect(disconnectFirst = true)
 
     @Test
+    fun withoutAHostInTheSettingsNothingIsConnected() {
+        mockConstruction(RPiSocketConnection::class.java) { socket, _ ->
+            `when`(socket.isConnected).thenReturn(true)
+        }.use { sockets ->
+            assertFalse(service.connect(null, PORT))
+
+            assertEquals(emptyList<RPiSocketConnection>(), sockets.constructed())
+        }
+    }
+
+    @Test
     fun aPiThatDoesNotFinishDisconnectingDoesNotBlockAnotherPi() {
         val release = CountDownLatch(1)
         mockConstruction(RPiSocketConnection::class.java) { socket, _ ->
