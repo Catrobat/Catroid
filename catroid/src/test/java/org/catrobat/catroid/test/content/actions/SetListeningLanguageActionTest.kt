@@ -24,12 +24,15 @@
 package org.catrobat.catroid.test.content.actions
 
 import android.os.Build
+import com.badlogic.gdx.scenes.scene2d.Actor
+import com.badlogic.gdx.scenes.scene2d.actions.SequenceAction
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import org.catrobat.catroid.content.ActionFactory
 import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.content.StartScript
+import org.catrobat.catroid.content.actions.RepeatAction
 import org.catrobat.catroid.content.actions.ScriptSequenceAction
 import org.catrobat.catroid.content.bricks.SetListeningLanguageBrick
 import org.catrobat.catroid.formulaeditor.SensorHandler
@@ -90,6 +93,27 @@ class SetListeningLanguageActionTest {
 
         assertEquals(ENGLISH, SensorHandler.getListeningLanguageSensor())
         verify(exactly = 0) { speechRecognition.forceSetLanguage() }
+    }
+
+    @Test
+    fun `changes the language in every round of a loop`() {
+        val languages = mutableListOf<String?>()
+        every { speechRecognition.forceSetLanguage() } answers {
+            languages.add(SensorHandler.getListeningLanguageSensor())
+        }
+        val loop = RepeatAction().apply {
+            isForeverRepeat = true
+            isLoopDelay = false
+            action = SequenceAction(
+                ActionFactory().createSetListeningLanguageAction(ENGLISH),
+                ActionFactory().createSetListeningLanguageAction(GERMAN)
+            )
+            actor = Actor()
+        }
+
+        repeat(4) { loop.act(DELTA) }
+
+        assertEquals(listOf(ENGLISH, GERMAN, ENGLISH, GERMAN), languages)
     }
 
     private companion object {
