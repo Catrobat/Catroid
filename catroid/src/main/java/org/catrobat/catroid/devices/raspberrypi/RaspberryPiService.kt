@@ -39,8 +39,8 @@ class RaspberryPiService private constructor() {
     @JvmField
     var connection: RPiSocketConnection? = null
 
-    private var connectionAddress: Pair<String?, Int>? = null
-    private val pendingDisconnects = mutableMapOf<Pair<String?, Int>?, Thread>()
+    private var connectionAddress: Pair<String, Int>? = null
+    private val pendingDisconnects = mutableMapOf<Pair<String, Int>?, Thread>()
     private val interruptPins = HashSet<Int>()
 
     val pinInterrupts: Set<Int>
@@ -55,6 +55,10 @@ class RaspberryPiService private constructor() {
     }
 
     fun connect(host: String?, port: Int): Boolean {
+        if (host == null) {
+            Log.e(TAG, "The settings have no Raspberry Pi host")
+            return false
+        }
         val address = host to port
         // The stage that was left may still disconnect in the background, which clears the registered pins.
         val pins = pinInterrupts

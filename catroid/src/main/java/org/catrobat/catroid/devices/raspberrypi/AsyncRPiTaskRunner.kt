@@ -39,7 +39,7 @@ class AsyncRPiTaskRunner {
      * [RPiSocketConnection.isConnected].
      */
     @Suppress("TooGenericExceptionCaught")
-    fun connect(host: String?, port: Int, interruptPins: Set<Int>, previousDisconnect: Thread? = null): Boolean {
+    fun connect(host: String, port: Int, interruptPins: Set<Int>, previousDisconnect: Thread? = null): Boolean {
         val task = AsyncConnectTask(connection, host, port, interruptPins, previousDisconnect)
         try {
             task.execute().get(CONNECT_TIMEOUT_MS, TimeUnit.MILLISECONDS)
@@ -58,7 +58,7 @@ class AsyncRPiTaskRunner {
 
     private class AsyncConnectTask(
         private val connection: RPiSocketConnection,
-        private val host: String?,
+        private val host: String,
         private val port: Int,
         private val interruptPins: Set<Int>,
         private val previousDisconnect: Thread?
