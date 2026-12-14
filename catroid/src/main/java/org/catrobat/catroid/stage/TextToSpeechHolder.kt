@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -46,7 +46,8 @@ class TextToSpeechHolder private constructor() {
         owner = stageActivity
         textToSpeech = TextToSpeech(stageActivity, OnInitListener { status ->
             stageActivity.runOnUiThread {
-                if (owner === stageActivity) {
+                // A stage that is finishing does not start any more, and Android may refuse to show its dialog.
+                if (owner === stageActivity && !stageActivity.isFinishing) {
                     onInitialized(status, stageActivity, stageResourceHolder)
                 }
             }
