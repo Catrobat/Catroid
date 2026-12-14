@@ -55,7 +55,8 @@ private const val REVISION = "a02082"
 private const val PIN = 3
 private const val PIN_THE_MODEL_DOES_NOT_HAVE = 4
 private const val TEST_TIMEOUT_IN_SECONDS = 30L
-private const val DISCONNECT_LIMIT_IN_SECONDS = 10L
+private const val CALL_LIMIT_IN_SECONDS = 10L
+private const val LATE_ANSWER_DELAY_IN_MS = 3000L
 private const val PI_TIMEOUT_IN_MS = 5000
 private const val CLOSE_WAIT_IN_MS = 1000
 private const val END_OF_STREAM = -1
@@ -107,6 +108,14 @@ class RPiSocketConnectionTest {
     @Test
     fun getPinReadsTheValueOfThePin() {
         pi.answer("read $PIN", "read $PIN 1")
+
+        assertTrue(connection.getPin(PIN))
+        pi.awaitSteps()
+    }
+
+    @Test
+    fun getPinWaitsForAPiThatTakesItsTimeToAnswer() {
+        pi.answerLate("read $PIN", "read $PIN 1")
 
         assertTrue(connection.getPin(PIN))
         pi.awaitSteps()
@@ -182,20 +191,8 @@ class RPiSocketConnectionTest {
         }
     }
 
-    /** Returns what disconnect() threw, or null; fails if disconnect() does not return in time. */
-    private fun disconnectAndWait(): Throwable? {
-        val disconnecting = appThread.submit(Callable { connection.disconnect() })
-        return try {
-            disconnecting.get(DISCONNECT_LIMIT_IN_SECONDS, TimeUnit.SECONDS)
-            null
-        } catch (exception: ExecutionException) {
-            exception.cause
-        } catch (exception: TimeoutException) {
-            throw AssertionError(
-                "disconnect() still waits after $DISCONNECT_LIMIT_IN_SECONDS s", exception
-            )
-        }
-    }
+    private fun disconnectAndWait(): Throwable? =
+        appThread.failureOf("disconnect()") { connection.disconnect() }
 
     private fun assertDisconnected() {
         assertFalse("the app still reports a connection", connection.isConnected)
@@ -207,6 +204,109 @@ class RPiSocketConnectionTest {
             "the app keeps the interrupt connection open",
             pi.appClosedInterruptConnection()
         )
+    }
+}
+
+/** Connects to a fake Raspberry Pi that does not complete the handshake: greeting, rev, serverport. */
+class RPiSocketConnectionHandshakeTest {
+
+    @get:Rule
+    val timeout: Timeout = Timeout.seconds(TEST_TIMEOUT_IN_SECONDS)
+
+    private val connection = RPiSocketConnection()
+    private lateinit var pi: FakeRaspberryPi
+    private lateinit var appThread: ExecutorService
+
+    @Before
+    fun setUp() {
+        pi = FakeRaspberryPi()
+        appThread = Executors.newSingleThreadExecutor()
+        pi.accept()
+    }
+
+    @After
+    fun tearDown() {
+        appThread.shutdownNow()
+        pi.close()
+    }
+
+    @Test
+    fun connectGivesUpOnAPiThatNeverGreets() {
+        assertTimedOut(connectAndWait())
+
+        assertNotConnected()
+    }
+
+    @Test
+    fun connectGivesUpOnAPiThatFallsSilentAfterTheGreeting() {
+        pi.send("hello")
+        pi.receiveAndStaySilent("rev")
+
+        assertTimedOut(connectAndWait())
+
+        assertNotConnected()
+    }
+
+    @Test
+    fun connectGivesUpOnAPiThatDoesNotTellItsInterruptPort() {
+        pi.send("hello")
+        pi.answer("rev", "rev $REVISION")
+        pi.receiveAndStaySilent("serverport")
+
+        assertTimedOut(connectAndWait())
+
+        assertNotConnected()
+    }
+
+    @Test
+    fun connectClosesTheConnectionThePiRefuses() {
+        pi.send("quit")
+
+        val failure = connectAndWait()
+
+        assertTrue(
+            "connect() reports that the Pi refused the connection, got $failure",
+            failure is RPiSocketConnection.NoConnectionException
+        )
+        assertNotConnected()
+    }
+
+    @Test
+    fun connectClosesTheConnectionAfterAnUnknownGreeting() {
+        pi.send("welcome")
+
+        assertNull(connectAndWait())
+
+        assertNotConnected()
+    }
+
+    private fun connectAndWait(): Throwable? =
+        appThread.failureOf("connect()") { connection.connect(LOOPBACK, pi.port) }
+
+    private fun assertTimedOut(failure: Throwable?) {
+        assertTrue(
+            "connect() reports that the Pi did not answer in time, got $failure",
+            failure is SocketTimeoutException
+        )
+    }
+
+    private fun assertNotConnected() {
+        pi.awaitSteps()
+        assertFalse("the app reports a connection", connection.isConnected)
+        assertTrue("the app keeps the connection open", pi.appClosedCommandConnection())
+    }
+}
+
+/** Runs a call of the app and returns what it threw, or null; fails if it does not return in time. */
+private fun ExecutorService.failureOf(name: String, call: () -> Unit): Throwable? {
+    val runningCall = submit(Callable(call))
+    return try {
+        runningCall.get(CALL_LIMIT_IN_SECONDS, TimeUnit.SECONDS)
+        null
+    } catch (exception: ExecutionException) {
+        exception.cause
+    } catch (exception: TimeoutException) {
+        throw AssertionError("$name still waits after $CALL_LIMIT_IN_SECONDS s", exception)
     }
 }
 
@@ -233,17 +333,27 @@ private class FakeRaspberryPi : Closeable {
         interruptServer.soTimeout = PI_TIMEOUT_IN_MS
     }
 
-    fun acceptAndGreet() = step {
-        val commands = commandServer.accept()
-        commands.soTimeout = PI_TIMEOUT_IN_MS
-        commandConnection = commands
-        commands.send("hello")
-        commands.answer("rev", "rev $REVISION")
-        commands.answer("serverport", "serverport ${interruptServer.localPort}")
-        interruptConnection = interruptServer.accept()
+    fun acceptAndGreet() {
+        accept()
+        send("hello")
+        answer("rev", "rev $REVISION")
+        answer("serverport", "serverport ${interruptServer.localPort}")
+        step { interruptConnection = interruptServer.accept() }
     }
 
+    fun accept() = step {
+        commandConnection = commandServer.accept().apply { soTimeout = PI_TIMEOUT_IN_MS }
+    }
+
+    fun send(line: String) = step { commands().send(line) }
+
     fun answer(command: String, answer: String) = step { commands().answer(command, answer) }
+
+    fun answerLate(command: String, answer: String) = step {
+        commands().receive(command)
+        Thread.sleep(LATE_ANSWER_DELAY_IN_MS)
+        commands().send(answer)
+    }
 
     fun receiveAndEndTheStream(command: String) = step {
         commands().receive(command)
