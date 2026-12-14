@@ -92,7 +92,10 @@ def node_export(folder: str) -> Export:
             except subprocess.TimeoutExpired as error:
                 raise ExportError(f"The export did not finish within {TIMEOUT_SECONDS} seconds.") from error
         if result.returncode:
-            raise ExportError(f"The export stopped:\n{result.stderr[-1000:]}")
+            # The last lines of Node's output are the stack trace and its version, so look for the line with the error.
+            errors = re.findall(r"^(?:\w*Error|FATAL ERROR)\b.*", result.stderr, re.MULTILINE)
+            reason = errors[-1] if errors else f"exit code {result.returncode}"
+            raise ExportError(f"The export stopped: {reason}\n{result.stderr[-1000:]}")
         return result.stdout
 
     return run
@@ -157,7 +160,7 @@ def block(clt: Clt, new: Code, old: Code | None) -> str:
     folder, _, name = clt.title.rpartition("/")
     where = ", ".join(filter(None, [html.escape(folder), "new" if clt.is_new else "changed"]))
     content = [fenced_code(new)]
-    if old == new:
+    if old == new and new.text:
         content.append("The code shown is the same as before. The change is elsewhere in the archive, "
                        "for example in an image or the language version.")
     elif old is not None:
@@ -178,11 +181,10 @@ def section(blocks: list[str], max_bytes: int) -> str:
 
 
 def job_summary(blocks: list[str], problems: list[str]) -> str:
-    """The section as it looks in a description, after its Markdown to copy or, if there are any, the problems."""
+    """The problems, if there are any, and then the section: as Markdown to copy and as it looks in a description."""
+    top = details("Markdown to copy into the description", fenced(section(blocks, MAX_SECTION_BYTES), "markdown"))
     if problems:
-        top = "## CLTs that cannot be shown\n\n" + fenced("\n".join(problems))
-    else:
-        top = details("Markdown to copy into the description", fenced(section(blocks, MAX_SECTION_BYTES), "markdown"))
+        top = "## CLTs that cannot be shown in full\n\n" + fenced("\n".join(problems)) + "\n\n" + top
     return f"{top}\n\n{section(blocks, MAX_SUMMARY_BYTES - len(top.encode()))}\n"
 
 

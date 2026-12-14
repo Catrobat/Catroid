@@ -213,6 +213,18 @@ class NodeExportTest(unittest.TestCase):
                 with self.assertRaisesRegex(ExportError, message):
                     node_export("export")(b"<program/>", False)
 
+    def test_names_the_error_in_the_first_line_when_the_export_stops(self):
+        crash = "export.mjs:71\n  throw e\n  ^\n\nTypeError: no drawable\n    at export.mjs:71:3\n\nNode.js v26.0.0\n"
+        for output, first_line in (
+            (crash, "The export stopped: TypeError: no drawable"),
+            ("", "The export stopped: exit code 1"),
+        ):
+            stopped = subprocess.CompletedProcess([], 1, "", output)
+            with self.subTest(first_line), mock.patch.object(subprocess, "run", return_value=stopped):
+                with self.assertRaises(ExportError) as raised:
+                    node_export("export")(b"<program/>", False)
+                self.assertEqual(first_line, str(raised.exception).splitlines()[0])
+
 
 class BlockTest(unittest.TestCase):
     new = Clt(f"{CLT_DIR}/bricks/data/testJoke.catrobat", True)
@@ -243,6 +255,12 @@ class BlockTest(unittest.TestCase):
 
         self.assertEqual(1, text.count("Wait 1 second"))
         self.assertIn("The code shown is the same as before.", text)
+
+    def test_shows_both_versions_if_neither_can_be_loaded(self):
+        text = block(self.changed, Code("", "Invalid reference"), Code("", "Invalid reference"))
+
+        self.assertNotIn("The code shown is the same as before.", text)
+        self.assertIn("<summary>Before</summary>\n\n```text\nInvalid reference\n```", text)
 
     def test_shows_why_a_clt_or_its_old_version_cannot_be_shown(self):
         for code, shown in (
@@ -287,12 +305,13 @@ class JobSummaryTest(unittest.TestCase):
         self.assertIn("````markdown\n## CLT pseudocode\n\n<details>\n\n```text\nHide\n```\n\n</details>\n````", text)
         self.assertEqual(2, text.count("## CLT pseudocode"))
 
-    def test_lists_the_problems_instead_while_there_are_any(self):
+    def test_lists_the_problems_before_the_markdown_to_copy(self):
         text = job_summary(["block"], ["data/testIndex: Invalid reference"])
 
-        self.assertNotIn("````markdown", text)
-        self.assertIn("```text\ndata/testIndex: Invalid reference\n```", text)
-        self.assertIn("block", text)
+        problems, copy, shown = text.partition("<details>\n<summary>Markdown to copy into the description</summary>")
+        self.assertIn("```text\ndata/testIndex: Invalid reference\n```", problems)
+        self.assertTrue(copy)
+        self.assertEqual(2, shown.count("## CLT pseudocode\n\nblock"))
 
 
 class PseudocodeTest(Repository):
