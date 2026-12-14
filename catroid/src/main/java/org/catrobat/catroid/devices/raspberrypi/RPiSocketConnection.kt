@@ -58,11 +58,24 @@ class RPiSocketConnection {
         }
 
         val socket = Socket()
-        socket.connect(InetSocketAddress(host, port), CONNECT_TIMEOUT_IN_MS)
-        val newLink = Link(socket)
+        var handshakeCompleted = false
+        try {
+            socket.connect(InetSocketAddress(host, port), CONNECT_TIMEOUT_IN_MS)
+            handshakeCompleted = shakeHands(Link(socket), host)
+        } finally {
+            if (!handshakeCompleted) {
+                isConnected = false
+                socket.close()
+            }
+        }
+    }
+
+    /** Returns false if the Pi's greeting is unknown. */
+    @Throws(IOException::class, NoConnectionException::class)
+    private fun shakeHands(newLink: Link, host: String): Boolean {
         link = newLink
 
-        val hello = newLink.readLine()
+        val hello = newLink.readLine(HANDSHAKE_ANSWER_TIMEOUT_IN_MS)
             ?: throw IOException("Server closed the connection before greeting us!")
 
         if (hello.startsWith("quit")) {
@@ -77,7 +90,9 @@ class RPiSocketConnection {
             // Stored before it starts, so a disconnect() from another thread cannot miss a running receiver.
             receiverThread = receiver
             receiver.start()
+            return true
         }
+        return false
     }
 
     @Throws(IOException::class)
@@ -88,8 +103,7 @@ class RPiSocketConnection {
         }
 
         try {
-            currentLink.socket.soTimeout = QUIT_ANSWER_TIMEOUT_IN_MS
-            processCommand("quit")
+            processCommand("quit", QUIT_ANSWER_TIMEOUT_IN_MS)
         } catch (exception: NoConnectionException) {
             Log.d(TAG, "Error during quit, this should not happen!", exception)
         } finally {
@@ -102,7 +116,7 @@ class RPiSocketConnection {
 
     @Throws(IOException::class, NoConnectionException::class)
     private fun respondVersion() {
-        val revision = tokensOf(processCommand("rev")).getOrNull(1)
+        val revision = tokensOf(processCommand("rev", HANDSHAKE_ANSWER_TIMEOUT_IN_MS)).getOrNull(1)
             ?: throw IOException("revRequest: Error with response")
         rpiVersion = revision
         availableGPIOs = RaspberryPiService.getInstance().getGpioList(revision)
@@ -110,11 +124,11 @@ class RPiSocketConnection {
 
     @Throws(IOException::class, NoConnectionException::class)
     private fun readServerPort(): Int =
-        tokensOf(processCommand("serverport")).getOrNull(1)?.toIntOrNull()
+        tokensOf(processCommand("serverport", HANDSHAKE_ANSWER_TIMEOUT_IN_MS)).getOrNull(1)?.toIntOrNull()
             ?: throw IOException("serverportRequest: Error with response")
 
     @Throws(IOException::class, NoConnectionException::class)
-    private fun processCommand(command: String): String {
+    private fun processCommand(command: String, answerTimeoutInMs: Int = NO_TIMEOUT): String {
         val currentLink = link
         if (!isConnected || currentLink == null) {
             throw NoConnectionException(NO_CONNECTION_MESSAGE)
@@ -123,7 +137,7 @@ class RPiSocketConnection {
         Log.d(TAG, "Sending:  $command")
 
         currentLink.write(command)
-        val receivedLine = currentLink.readLine()
+        val receivedLine = currentLink.readLine(answerTimeoutInMs)
 
         Log.d(TAG, "Received: $receivedLine")
 
@@ -237,8 +251,13 @@ class RPiSocketConnection {
         @Throws(IOException::class)
         fun write(command: String) = output.write(command.toByteArray())
 
+        /** Sets the timeout for this line only, so threads that share the link cannot change each other's. */
+        @Synchronized
         @Throws(IOException::class)
-        fun readLine(): String? = reader.readLine()
+        fun readLine(timeoutInMs: Int): String? {
+            socket.soTimeout = timeoutInMs
+            return reader.readLine()
+        }
     }
 
     class NoGpioException(message: String) : Exception(message) {
@@ -257,7 +276,9 @@ class RPiSocketConnection {
         private val TAG = AsyncRPiTaskRunner::class.java.simpleName
         private const val NO_CONNECTION_MESSAGE = "No active connection!"
         private const val CONNECT_TIMEOUT_IN_MS = 2000
+        private const val HANDSHAKE_ANSWER_TIMEOUT_IN_MS = 2000
         private const val QUIT_ANSWER_TIMEOUT_IN_MS = 2000
+        private const val NO_TIMEOUT = 0
         private const val PIN_ANSWER_TOKEN_COUNT = 3
         private const val INTERRUPT_MESSAGE_TOKEN_COUNT = 3
 
