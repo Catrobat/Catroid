@@ -1,6 +1,7 @@
 # Writes the code of every Catrobat Language Test (CLT) that a pull request adds or changes as readable text into the
 # summary of its run: the "CLT pseudocode" section for the description (README.md, "Catrobat Language Tests"). It fails
-# for a CLT that Catroid cannot load, for example because of a broken XML reference.
+# for a CLT that Catroid cannot load, for example because of a broken XML reference, and for one that is not shown in
+# full, for example because a drop-down has no selection.
 #
 # The text comes from Catroweb's code view export (Catrobat/Catroweb, player/README.md), which consists of Catroid's
 # own loader and bricks. It is built from the merge commit of the pull request, so it knows the bricks the pull request

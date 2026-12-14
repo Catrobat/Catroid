@@ -47,7 +47,8 @@ the behavior of the Catrobat language on every platform at once. Hence:
    block per CLT. Copy it again if you change a CLT later. Each block starts with the variables and
    lists for all actors and objects, and each object with its own. A changed CLT also has its old
    version in its block. The workflow fails for a CLT that Catroid cannot load, for example because
-   of a broken XML reference, and for one with a brick that cannot be shown.
+   of a broken XML reference, and for one that is not shown in full, for example because a drop-down
+   has no selection.
 
 ## AI code reviews ##
 

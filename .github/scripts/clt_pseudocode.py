@@ -6,7 +6,8 @@ that differs between two commits written as text by Catroweb's code view export,
 loader and bricks (Catrobat/Catroweb, player/README.md, "Code view export"). The result is the "CLT pseudocode"
 section for the description of the pull request, with one collapsed block per CLT.
 
-It fails if the export cannot load a CLT, for example because of a broken XML reference, or cannot show a brick.
+It fails if the export cannot load a CLT, for example because of a broken XML reference, or does not show it in full,
+for example because a drop-down has no selection.
 
 The CLT Pseudocode workflow runs it and writes the section to the job summary. On your computer it prints the section.
 It needs Node 22 or later and the code-export folder that Catroweb's player/scripts/build.sh makes in
@@ -62,7 +63,7 @@ class Code:
     text: str
     """The code as text, empty if the export cannot load the CLT."""
     problem: str = ""
-    """Why the export cannot load the CLT or which bricks it cannot show."""
+    """Why the export cannot load the CLT or what it cannot show of it."""
 
 
 def git(*args: str) -> bytes:
@@ -107,25 +108,32 @@ def show(archive: bytes, export: Export) -> Code:
         code = json.loads(export(code_xml, False))
         if "error" in code:
             return Code("", code["error"].strip() or "The export gives no reason.")
-        problem = "\n".join(f"Unknown brick {brick}" for brick in sorted(set(unknown_bricks(code))))
-        return Code(export(code_xml, True), problem)
+        problems = sorted(set(incomplete_bricks(code)))
+        if code.get("missing_layouts"):
+            problems.append(f'Layouts missing in the export: {code["missing_layouts"]}')
+        return Code(export(code_xml, True), "\n".join(problems))
     except json.JSONDecodeError as error:
         return Code("", f"The export wrote no JSON: {error}")
     except ExportError as error:
         return Code("", str(error))
 
 
-def unknown_bricks(code, brick: str = "") -> Iterator[str]:
-    """The type and error of every brick, anywhere in the export's JSON, that the export cannot show. The "else" and the
-    end of a brick have no type of their own."""
+def incomplete_bricks(code, brick: str = "") -> Iterator[str]:
+    """What the export cannot show of the bricks anywhere in its JSON, by the rules of Catroweb's own check
+    (player/scripts/check_code_export.py). The "else" and the end of a brick have no type of their own."""
     if isinstance(code, dict):
         brick = code.get("type", brick)
         if code.get("category") == "unknown":
-            yield f'{brick}: {code.get("error", "no brick layout")}'
+            yield f'Unknown brick {brick}: {code.get("error", "no brick layout")}'
+        for part in code.get("parts", []):
+            if part.get("missing"):
+                yield f"{brick}: drop-down without a selection"
+            if part["kind"] == "formula" and not part["text"].strip():
+                yield f"{brick}: empty formula field"
         code = list(code.values())
     if isinstance(code, list):
         for child in code:
-            yield from unknown_bricks(child, brick)
+            yield from incomplete_bricks(child, brick)
 
 
 def fenced(text: str, language: str = "text") -> str:
@@ -202,7 +210,7 @@ def main(argv: list[str] | None = None) -> int:
     blocks, problems = pseudocode(args.base, args.head, node_export(args.export))
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
-        print(f"Added or changed CLTs: {len(blocks)}, cannot be shown: {len(problems)}")
+        print(f"Added or changed CLTs: {len(blocks)}, not shown in full: {len(problems)}")
         print("".join(f"- {problem}\n" for problem in problems), end="")
         with open(summary, "a", encoding="utf-8") as file:
             file.write(job_summary(blocks, problems))

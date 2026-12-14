@@ -15,8 +15,8 @@ from pathlib import Path
 from unittest import mock
 
 import clt_pseudocode
-from clt_pseudocode import (CLT_DIR, Clt, Code, ExportError, block, changed_clts, fenced, job_summary, node_export,
-                            pseudocode, section, show, unknown_bricks)
+from clt_pseudocode import (CLT_DIR, Clt, Code, ExportError, block, changed_clts, fenced, incomplete_bricks,
+                            job_summary, node_export, pseudocode, section, show)
 
 
 def archive(code: str) -> bytes:
@@ -137,9 +137,41 @@ class ShowTest(unittest.TestCase):
         ]}
 
         self.assertEqual(
-            ["IfLogicBeginBrick: no drawable", "IfLogicBeginBrick: no brick layout"],
-            list(unknown_bricks([code])),
+            ["Unknown brick IfLogicBeginBrick: no drawable", "Unknown brick IfLogicBeginBrick: no brick layout"],
+            list(incomplete_bricks([code])),
         )
+
+    def test_reports_a_drop_down_without_a_selection(self):
+        code = {"type": "SetVariableBrick", "category": "data", "parts": [
+            {"kind": "label", "text": "Set variable"},
+            {"kind": "choice", "text": "", "missing": True, "choices": 1},
+        ]}
+
+        self.assertEqual(["SetVariableBrick: drop-down without a selection"], list(incomplete_bricks([code])))
+
+    def test_reports_an_empty_formula_field(self):
+        code = {"type": "RepeatBrick", "category": "control", "parts": [], "sections": [
+            {"bricks": [{"type": "WaitBrick", "category": "control", "parts": [{"kind": "formula", "text": " "}]}]},
+        ]}
+
+        self.assertEqual(["WaitBrick: empty formula field"], list(incomplete_bricks([code])))
+
+    def test_accepts_a_space_between_two_variables_of_a_formula(self):
+        code = {"type": "NoteBrick", "category": "control", "parts": [
+            {"kind": "formula", "text": '"x" "y"', "segments": [
+                {"kind": "variable", "text": '"x"'},
+                {"kind": "formula", "text": " "},
+                {"kind": "variable", "text": '"y"'},
+            ]},
+        ]}
+
+        self.assertEqual([], list(incomplete_bricks([code])))
+
+    def test_reports_missing_layouts(self):
+        for missing, problem in ((0, ""), (2, "Layouts missing in the export: 2")):
+            code = json.dumps({"scenes": [], "missing_layouts": missing})
+            with self.subTest(missing=missing):
+                self.assertEqual(Code(code, problem), show(archive("Wait"), lambda xml, as_text: code))
 
     def test_says_why_it_cannot_read_an_archive(self):
         empty = io.BytesIO()
