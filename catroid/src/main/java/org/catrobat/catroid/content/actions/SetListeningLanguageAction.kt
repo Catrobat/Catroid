@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -31,7 +31,7 @@ import org.koin.java.KoinJavaComponent.get
 class SetListeningLanguageAction : Action() {
 
     private var languageChanged = false
-    lateinit var listeningLanguageTag: String
+    var listeningLanguageTag: String? = null
 
     override fun act(delta: Float): Boolean {
         if (!languageChanged) {
@@ -41,8 +41,10 @@ class SetListeningLanguageAction : Action() {
     }
 
     private fun changeLanguage() {
-        SensorHandler.setListeningLanguageSensor(listeningLanguageTag)
-        get(SpeechRecognitionHolderFactory::class.java).instance.forceSetLanguage()
+        listeningLanguageTag?.let { languageTag ->
+            SensorHandler.setListeningLanguageSensor(languageTag)
+            get(SpeechRecognitionHolderFactory::class.java).instance.forceSetLanguage()
+        }
         languageChanged = true
     }
 }

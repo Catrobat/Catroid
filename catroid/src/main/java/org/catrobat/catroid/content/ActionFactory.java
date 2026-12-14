@@ -1742,7 +1742,7 @@ public class ActionFactory extends Actions {
 
 	public Action createSetListeningLanguageAction(String listeningLanguageTag) {
 		SetListeningLanguageAction action = action(SetListeningLanguageAction.class);
-		action.listeningLanguageTag = listeningLanguageTag;
+		action.setListeningLanguageTag(listeningLanguageTag);
 		return action;
 	}
 
