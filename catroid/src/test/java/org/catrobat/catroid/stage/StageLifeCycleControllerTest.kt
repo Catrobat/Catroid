@@ -224,6 +224,7 @@ class StageLifeCycleControllerTest {
             verify(engines.constructed().first()).shutdown()
             verify(engines.constructed().last(), never()).shutdown()
             assertSame(newer, StageActivity.activeStageActivity?.get())
+            TextToSpeechHolder.instance.shutDownTextToSpeech(newer)
         }
     }
 
