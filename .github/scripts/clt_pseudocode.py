@@ -10,7 +10,7 @@ It fails if the export cannot load a CLT, for example because of a broken XML re
 for example because a drop-down has no selection.
 
 The CLT Pseudocode workflow runs it and writes the section to the job summary. On your computer it prints the section.
-It needs Node 22 or later and the code-export folder that Catroweb's player/scripts/build.sh makes in
+It needs Node 22.13 or later and the code-export folder that Catroweb's player/scripts/build.sh makes in
 player/build/dist/js/webapp:
 
     python3 .github/scripts/clt_pseudocode.py --base "$(git merge-base develop HEAD)" --export <code-export>
