@@ -69,6 +69,7 @@ class ListeningLanguageSensorTest {
     @After
     fun tearDown() {
         SensorHandler.setListeningLanguageSensor(previousListeningLanguage)
+        SensorHandler.destroy()
     }
 
     @Test
