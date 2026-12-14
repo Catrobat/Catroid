@@ -93,21 +93,21 @@ class AsyncRPiTaskRunner {
 
         override fun onCancelled(result: Boolean?) {
             // A handshake already in socket I/O may finish after the caller times out.
-            AsyncTask.THREAD_POOL_EXECUTOR.execute { disconnect(connection) }
+            AsyncTask.THREAD_POOL_EXECUTOR.execute { disconnectQuietly(connection) }
         }
     }
 
-    private companion object {
-        val TAG: String = AsyncRPiTaskRunner::class.java.simpleName
-        const val CONNECT_TIMEOUT_MS = 2000L
+    companion object {
+        private val TAG: String = AsyncRPiTaskRunner::class.java.simpleName
+        private const val CONNECT_TIMEOUT_MS = 2000L
 
         @Suppress("TooGenericExceptionCaught")
-        fun disconnect(connection: RPiSocketConnection) {
+        internal fun disconnectQuietly(connection: RPiSocketConnection) {
             try {
                 connection.disconnect()
             } catch (e: Exception) {
                 // Besides IOException, disconnecting throws a NullPointerException after a handshake that failed
-                // halfway, which would crash the app from the executor thread.
+                // halfway, which would crash the app from a background thread.
                 Log.e(TAG, "RPi: Exception during disconnect", e)
             }
         }

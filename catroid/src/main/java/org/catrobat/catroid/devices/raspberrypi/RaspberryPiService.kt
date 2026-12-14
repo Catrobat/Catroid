@@ -25,7 +25,6 @@ package org.catrobat.catroid.devices.raspberrypi
 import android.util.Log
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.RaspiInterruptScript
-import java.io.IOException
 import kotlin.concurrent.thread
 
 class RaspberryPiService private constructor() {
@@ -113,11 +112,7 @@ class RaspberryPiService private constructor() {
         val openConnection = connection ?: return
         connection = null
         pendingDisconnects[connectionAddress] = thread(name = DISCONNECT_THREAD_NAME) {
-            try {
-                openConnection.disconnect()
-            } catch (e: IOException) {
-                Log.e(TAG, "Exception while closing a connection", e)
-            }
+            AsyncRPiTaskRunner.disconnectQuietly(openConnection)
         }
         connectionAddress = null
     }
