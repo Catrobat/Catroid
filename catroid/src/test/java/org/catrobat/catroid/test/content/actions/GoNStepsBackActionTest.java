@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,6 +23,7 @@
 package org.catrobat.catroid.test.content.actions;
 
 import com.badlogic.gdx.scenes.scene2d.Action;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.actions.SequenceAction;
 
@@ -53,37 +54,53 @@ public class GoNStepsBackActionTest {
 
 	private static final int STEPS = 13;
 	private static final String NOT_NUMERICAL_STRING = "NOT_NUMERICAL_STRING";
-	private final int realSpriteMinLayer = 3;
 	private final int backgroundLayer = 0;
-	private final int penActorLayer = 1;
+	private final int plotActorLayer = 1;
 	private final int embroideryActorLayer = 2;
+	private final int penActorLayer = 3;
+	private final int realSpriteMinLayer = 4;
 	private final Formula steps = new Formula(STEPS);
 	private Project project;
 	private Sprite background;
-	private Sprite penActorSprite;
-	private Sprite embroideryActorSprite;
+	private final Actor plotActor = new Actor();
+	private final Actor embroideryActor = new Actor();
+	private final Actor penActor = new Actor();
 	private Sprite realSprite;
 
 	@Before
 	public void setUp() throws Exception {
 		project = new Project(MockUtil.mockContextForProject(), "testProject");
 
-		background = new Sprite("background");
-		penActorSprite = new Sprite("penActor");
-		embroideryActorSprite = new Sprite("embroideryActor");
+		background = project.getDefaultScene().getBackgroundSprite();
 		realSprite = new Sprite("testSprite");
-
-		project.getDefaultScene().addSprite(penActorSprite);
-		project.getDefaultScene().addSprite(embroideryActorSprite);
 		project.getDefaultScene().addSprite(realSprite);
 
-		Group parentGroup = new Group();
-		parentGroup.addActor(background.look);
-		parentGroup.addActor(penActorSprite.look);
-		parentGroup.addActor(embroideryActorSprite.look);
-		parentGroup.addActor(realSprite.look);
+		addToStage(realSprite);
 
 		ProjectManager.getInstance().setCurrentProject(project);
+	}
+
+	/**
+	 * Puts the actors in the order in which StageListener.initActors() leaves them: the
+	 * background, the plot, embroidery and pen actors, then the objects.
+	 */
+	private Group addToStage(Sprite... sprites) {
+		Group stage = new Group();
+		stage.addActor(background.look);
+		stage.addActor(plotActor);
+		stage.addActor(embroideryActor);
+		stage.addActor(penActor);
+		for (Sprite sprite : sprites) {
+			stage.addActor(sprite.look);
+		}
+		return stage;
+	}
+
+	private void assertBackgroundAndHelperActorsUnchanged() {
+		assertEquals(backgroundLayer, background.look.getZIndex());
+		assertEquals(plotActorLayer, plotActor.getZIndex());
+		assertEquals(embroideryActorLayer, embroideryActor.getZIndex());
+		assertEquals(penActorLayer, penActor.getZIndex());
 	}
 
 	@Test
@@ -147,56 +164,42 @@ public class GoNStepsBackActionTest {
 		Sprite sprite1 = new Sprite("TestSprite1");
 		Sprite sprite2 = new Sprite("TestSprite2");
 
-		Group parentGroup = new Group();
-		parentGroup.addActor(background.look);
-		parentGroup.addActor(penActorSprite.look);
-		parentGroup.addActor(embroideryActorSprite.look);
-		parentGroup.addActor(sprite1.look);
-		parentGroup.addActor(sprite2.look);
+		addToStage(sprite1, sprite2);
 
 		project.getDefaultScene().addSprite(sprite1);
 		project.getDefaultScene().addSprite(sprite2);
 		ProjectManager.getInstance().setCurrentProject(project);
 
 		assertEquals(realSpriteMinLayer, sprite1.look.getZIndex());
-		assertEquals(backgroundLayer, background.look.getZIndex());
-		assertEquals(penActorLayer, penActorSprite.look.getZIndex());
-		assertEquals(embroideryActorLayer, embroideryActorSprite.look.getZIndex());
+		assertBackgroundAndHelperActorsUnchanged();
 
 		sprite2.getActionFactory().createGoNStepsBackAction(sprite2, new SequenceAction(), new Formula(Integer.MAX_VALUE)).act(1.0f);
 		assertEquals(realSpriteMinLayer, sprite2.look.getZIndex());
+		assertBackgroundAndHelperActorsUnchanged();
 	}
 
 	@Test
 	public void testBrickWithStringFormula() {
 		realSprite.getActionFactory().createGoNStepsBackAction(realSprite, new SequenceAction(), new Formula(String.valueOf(STEPS))).act(1.0f);
-		assertEquals(backgroundLayer, background.look.getZIndex());
-		assertEquals(penActorLayer, penActorSprite.look.getZIndex());
-		assertEquals(embroideryActorLayer, embroideryActorSprite.look.getZIndex());
+		assertBackgroundAndHelperActorsUnchanged();
 		assertEquals(realSpriteMinLayer, realSprite.look.getZIndex());
 
-		penActorSprite.getActionFactory().createGoNStepsBackAction(penActorSprite, new SequenceAction(), new Formula(String.valueOf(NOT_NUMERICAL_STRING))).act(1.0f);
-		assertEquals(backgroundLayer, background.look.getZIndex());
-		assertEquals(penActorLayer, penActorSprite.look.getZIndex());
-		assertEquals(embroideryActorLayer, embroideryActorSprite.look.getZIndex());
+		realSprite.getActionFactory().createGoNStepsBackAction(realSprite, new SequenceAction(), new Formula(NOT_NUMERICAL_STRING)).act(1.0f);
+		assertBackgroundAndHelperActorsUnchanged();
 		assertEquals(realSpriteMinLayer, realSprite.look.getZIndex());
 	}
 
 	@Test
 	public void testNullFormula() {
-		penActorSprite.getActionFactory().createGoNStepsBackAction(realSprite, new SequenceAction(), null).act(1.0f);
-		assertEquals(backgroundLayer, background.look.getZIndex());
-		assertEquals(penActorLayer, penActorSprite.look.getZIndex());
-		assertEquals(embroideryActorLayer, embroideryActorSprite.look.getZIndex());
+		realSprite.getActionFactory().createGoNStepsBackAction(realSprite, new SequenceAction(), null).act(1.0f);
+		assertBackgroundAndHelperActorsUnchanged();
 		assertEquals(realSpriteMinLayer, realSprite.look.getZIndex());
 	}
 
 	@Test
 	public void testNotANumberFormula() {
-		penActorSprite.getActionFactory().createGoNStepsBackAction(realSprite, new SequenceAction(), new Formula(Double.NaN)).act(1.0f);
-		assertEquals(backgroundLayer, background.look.getZIndex());
-		assertEquals(penActorLayer, penActorSprite.look.getZIndex());
-		assertEquals(embroideryActorLayer, embroideryActorSprite.look.getZIndex());
+		realSprite.getActionFactory().createGoNStepsBackAction(realSprite, new SequenceAction(), new Formula(Double.NaN)).act(1.0f);
+		assertBackgroundAndHelperActorsUnchanged();
 		assertEquals(realSpriteMinLayer, realSprite.look.getZIndex());
 	}
 
