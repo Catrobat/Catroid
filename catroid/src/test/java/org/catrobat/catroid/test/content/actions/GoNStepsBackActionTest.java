@@ -96,6 +96,14 @@ public class GoNStepsBackActionTest {
 		return stage;
 	}
 
+	private Group addTwoSpritesInFrontOfRealSprite() {
+		Sprite sprite1 = new Sprite("TestSprite1");
+		Sprite sprite2 = new Sprite("TestSprite2");
+		project.getDefaultScene().addSprite(sprite1);
+		project.getDefaultScene().addSprite(sprite2);
+		return addToStage(realSprite, sprite1, sprite2);
+	}
+
 	private void assertBackgroundAndHelperActorsUnchanged() {
 		assertEquals(backgroundLayer, background.look.getZIndex());
 		assertEquals(plotActorLayer, plotActor.getZIndex());
@@ -116,6 +124,7 @@ public class GoNStepsBackActionTest {
 		Sprite sprite = new Sprite("testSprite");
 		parentGroup.addActor(sprite.look);
 		project.getDefaultScene().addSprite(sprite);
+		ProjectManager.getInstance().setCurrentProject(project);
 		assertEquals(20, sprite.look.getZIndex());
 
 		checkIfEveryZIndexUsedOnlyOnceFromZeroToNMinus1(project.getDefaultScene().getSpriteList());
@@ -175,6 +184,29 @@ public class GoNStepsBackActionTest {
 
 		sprite2.getActionFactory().createGoNStepsBackAction(sprite2, new SequenceAction(), new Formula(Integer.MAX_VALUE)).act(1.0f);
 		assertEquals(realSpriteMinLayer, sprite2.look.getZIndex());
+		assertBackgroundAndHelperActorsUnchanged();
+	}
+
+	@Test
+	public void testNegativeStepsStopAtFrontBelowStageBorder() {
+		Group stage = addTwoSpritesInFrontOfRealSprite();
+		Actor stageBorder = new Actor();
+		stage.addActor(stageBorder);
+
+		realSprite.getActionFactory().createGoNStepsBackAction(realSprite, new SequenceAction(), new Formula(-10)).act(1.0f);
+
+		assertEquals(realSpriteMinLayer + 2, realSprite.look.getZIndex());
+		assertEquals(stage.getChildren().size - 1, stageBorder.getZIndex());
+		assertBackgroundAndHelperActorsUnchanged();
+	}
+
+	@Test
+	public void testMostNegativeStepsStopAtFront() {
+		addTwoSpritesInFrontOfRealSprite();
+
+		realSprite.getActionFactory().createGoNStepsBackAction(realSprite, new SequenceAction(), new Formula(Integer.MIN_VALUE)).act(1.0f);
+
+		assertEquals(realSpriteMinLayer + 2, realSprite.look.getZIndex());
 		assertBackgroundAndHelperActorsUnchanged();
 	}
 
