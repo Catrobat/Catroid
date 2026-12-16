@@ -544,27 +544,7 @@ public final class Utils {
 			context.sendOrderedBroadcast(srIntent, null, new BroadcastReceiver() {
 				@Override
 				public void onReceive(Context context, Intent intent) {
-					final Bundle bundle = getResultExtras(true);
-
-					if (bundle != null) {
-						String defaultLanguage = bundle.getString(EXTRA_LANGUAGE_PREFERENCE);
-						SensorHandler.setListeningLanguageSensor(defaultLanguage);
-						speechRecognitionPreferredLanguage = defaultLanguage;
-						List<String> supportedLanguages = bundle
-								.getStringArrayList(EXTRA_SUPPORTED_LANGUAGES);
-						if (supportedLanguages != null) {
-							SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.clear();
-							SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.addAll(supportedLanguages);
-							if (defaultLanguage != null) {
-								SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.remove(defaultLanguage);
-								SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.add(0, defaultLanguage);
-							}
-						} else {
-							Log.w(TAG, "onReceive: EXTRA_SUPPORTED_LANGUAGES is null");
-						}
-					} else {
-						Log.w(TAG, "onReceive: Bundle is null");
-					}
+					storeSpeechRecognitionLanguages(getResultExtras(true));
 				}
 			}, null, Activity.RESULT_OK, null, null);
 		} else if (mobileServiceAvailability.isHmsAvailable(context)) {
@@ -577,6 +557,30 @@ public final class Utils {
 			SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.add(MLAsrConstants.LAN_ES_ES);
 			SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.add(MLAsrConstants.LAN_FR_FR);
 			SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.add(MLAsrConstants.LAN_ZH_CN);
+		}
+	}
+
+	private static void storeSpeechRecognitionLanguages(Bundle bundle) {
+		if (bundle == null) {
+			Log.w(TAG, "onReceive: Bundle is null");
+			return;
+		}
+
+		String preferredLanguage = bundle.getString(EXTRA_LANGUAGE_PREFERENCE);
+		SensorHandler.setListeningLanguageSensor(preferredLanguage);
+		speechRecognitionPreferredLanguage = preferredLanguage;
+
+		List<String> supportedLanguages = bundle.getStringArrayList(EXTRA_SUPPORTED_LANGUAGES);
+		if (supportedLanguages == null) {
+			Log.w(TAG, "onReceive: EXTRA_SUPPORTED_LANGUAGES is null");
+			return;
+		}
+
+		SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.clear();
+		SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.addAll(supportedLanguages);
+		if (preferredLanguage != null) {
+			SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.remove(preferredLanguage);
+			SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.add(0, preferredLanguage);
 		}
 	}
 
