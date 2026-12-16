@@ -456,38 +456,40 @@ class ProjectListFragment(
             return
         }
 
-        try {
-            var deletedItemCount = 0
-            if (!clearDeletedProjectUndoStorage()) {
-                setShowProgressBar(false)
-                ToastUtil.showError(requireContext(), R.string.error_clear_deleted_project_undo)
-                return
-            }
-            for (item in projectsToDelete) {
-                if (!moveProjectToUndoOption(item)) {
-                    ToastUtil.showError(requireContext(), R.string.error_copy_project)
-                    continue
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                var deletedItemCount = 0
+                if (!clearDeletedProjectUndoStorage()) {
+                    setShowProgressBar(false)
+                    ToastUtil.showError(requireContext(), R.string.error_clear_deleted_project_undo)
+                    return@launch
                 }
-                projectManager.deleteDownloadedProjectInformation(item.name)
-                items.remove(item)
-                adapter.remove(item)
-                deletedItemCount++
-            }
-            if (deletedItemCount > 0) {
-                ToastUtil.showSuccess(
-                    requireContext(), resources.getQuantityString(
-                        R.plurals.deleted_projects,
-                        deletedItemCount,
-                        deletedItemCount
+                for (item in projectsToDelete) {
+                    if (!moveProjectToUndoOption(item)) {
+                        ToastUtil.showError(requireContext(), R.string.error_copy_project)
+                        continue
+                    }
+                    projectManager.deleteDownloadedProjectInformation(item.name)
+                    items.remove(item)
+                    adapter.remove(item)
+                    deletedItemCount++
+                }
+                if (deletedItemCount > 0) {
+                    ToastUtil.showSuccess(
+                        requireContext(), resources.getQuantityString(
+                            R.plurals.deleted_projects,
+                            deletedItemCount,
+                            deletedItemCount
+                        )
                     )
-                )
+                }
+                finishActionMode()
+                showUndo(deletedItemCount > 0 && hasDeletedProjectUndo())
+                setAdapterItems(adapter.projectsSorted)
+                checkForEmptyList()
+            } finally {
+                undoOperationInProgress.set(false)
             }
-            finishActionMode()
-            showUndo(deletedItemCount > 0 && hasDeletedProjectUndo())
-            setAdapterItems(adapter.projectsSorted)
-            checkForEmptyList()
-        } finally {
-            undoOperationInProgress.set(false)
         }
     }
 
@@ -619,14 +621,12 @@ class ProjectListFragment(
             publishRestoredProject(staging, destinationDir)
             publishedDirectory = destinationDir
             restoreDownloadedProjectInformation(plan)
-            if (plan.destinationName != metadata.name) {
-                ShortcutHelper.updateShortcutsForRestoredProject(
-                    CatroidApplication.getAppContext(),
-                    plan.shortcutIds,
-                    metadata.name,
-                    plan.destinationName
-                )
-            }
+            ShortcutHelper.updateShortcutsForRestoredProject(
+                CatroidApplication.getAppContext(),
+                plan.shortcutIds,
+                metadata.name,
+                plan.destinationName
+            )
             removeRestoredProjectBackup(backupProjectDir)
             true
         } catch (e: IOException) {
@@ -744,50 +744,65 @@ class ProjectListFragment(
 
     fun clearDeletedProjectUndo() {
         if (!undoOperationInProgress.compareAndSet(false, true)) return
-        try {
-            val cleared = clearDeletedProjectUndoStorage()
-            showUndo(!cleared && hasDeletedProjectUndo())
-        } finally {
-            undoOperationInProgress.set(false)
+        coroutineScope.launch {
+            try {
+                val cleared = clearDeletedProjectUndoStorage()
+                withContext(mainDispatcher) {
+                    if (isAdded && view != null) {
+                        showUndo(!cleared && hasDeletedProjectUndo())
+                    }
+                }
+            } finally {
+                undoOperationInProgress.set(false)
+            }
         }
     }
 
-    private fun clearDeletedProjectUndoStorage(): Boolean {
-        val backupDirectories = deletedProjectBackupDirectory.listFiles()
-            ?.filter { it.isDirectory && File(it, Constants.CODE_XML_FILE_NAME).exists() }
-            .orEmpty()
-        val projectNamesByBackup = backupDirectories.mapNotNull { backupDirectory ->
-            try {
-                backupDirectory to ProjectMetaDataParser(
-                    File(backupDirectory, Constants.CODE_XML_FILE_NAME)
-                ).projectMetaData.name
-            } catch (e: IOException) {
-                Log.e(TAG, "Cannot read project name from undo backup ${backupDirectory.name}.", e)
-                null
-            }
-        }.toMap()
+    private suspend fun clearDeletedProjectUndoStorage(): Boolean {
+        val (cleared, permanentlyDeletedNames) = withContext(ioDispatcher) {
+            val backupDirectories = deletedProjectBackupDirectory.listFiles()
+                ?.filter { it.isDirectory && File(it, Constants.CODE_XML_FILE_NAME).exists() }
+                .orEmpty()
+            val projectNamesByBackup = backupDirectories.mapNotNull { backupDirectory ->
+                try {
+                    backupDirectory to ProjectMetaDataParser(
+                        File(backupDirectory, Constants.CODE_XML_FILE_NAME)
+                    ).projectMetaData.name
+                } catch (e: IOException) {
+                    Log.e(TAG, "Cannot read project name from undo backup ${backupDirectory.name}.", e)
+                    null
+                }
+            }.toMap()
 
-        try {
-            if (deletedProjectUndoDirectory.exists()) {
-                StorageOperations.deleteDir(deletedProjectUndoDirectory)
+            try {
+                if (deletedProjectUndoDirectory.exists()) {
+                    StorageOperations.deleteDir(deletedProjectUndoDirectory)
+                }
+            } catch (e: IOException) {
+                Log.e(TAG, "Cannot clear deleted project undo.", e)
             }
-        } catch (e: IOException) {
-            Log.e(TAG, "Cannot clear deleted project undo.", e)
+
+            val permanentlyDeletedNames = projectNamesByBackup
+                .filterKeys { !it.exists() }
+                .values
+                .filterNot { projectName ->
+                    File(
+                        FlavoredConstants.DEFAULT_ROOT_DIRECTORY,
+                        FileMetaDataExtractor.encodeSpecialCharsForFileSystem(projectName)
+                    ).isDirectory
+                }
+                .toList()
+            val cleared = !deletedProjectBackupDirectory.exists() ||
+                deletedProjectBackupDirectory.listFiles()?.none { it.isDirectory } == true
+            cleared to permanentlyDeletedNames
         }
 
-        val permanentlyDeletedNames = projectNamesByBackup
-            .filterKeys { !it.exists() }
-            .values
-            .filterNot { projectName ->
-                File(
-                    FlavoredConstants.DEFAULT_ROOT_DIRECTORY,
-                    FileMetaDataExtractor.encodeSpecialCharsForFileSystem(projectName)
-                ).isDirectory
-            }
-            .toList()
-        ShortcutHelper.removeShortcutsForProjects(requireContext(), permanentlyDeletedNames)
-        if (!deletedProjectBackupDirectory.exists()) return true
-        return deletedProjectBackupDirectory.listFiles()?.none { it.isDirectory } == true
+        withContext(mainDispatcher) {
+            ShortcutHelper.removeShortcutsForProjects(
+                CatroidApplication.getAppContext(), permanentlyDeletedNames
+            )
+        }
+        return cleared
     }
 
     private fun hasDeletedProjectUndo(): Boolean =
