@@ -32,6 +32,7 @@ import android.os.Build
 import android.os.Bundle
 import android.speech.RecognizerIntent
 import androidx.core.os.bundleOf
+import com.huawei.hms.mlsdk.asr.MLAsrConstants
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.slot
@@ -140,6 +141,22 @@ class SpeechRecognitionLanguagesTest {
         project.setListeningLanguageTag()
 
         assertEquals(GERMAN, project.xmlHeader.listeningLanguageTag)
+    }
+
+    @Test
+    fun `uploaded project gets English as the listening language with Huawei's services`() {
+        val huaweiServices = mockk<MobileServiceAvailability> {
+            every { isGmsAvailable(any()) } returns false
+            every { isHmsAvailable(any()) } returns true
+        }
+        stopKoin()
+        startKoin { modules(module { single { huaweiServices } }) }
+        Utils.fetchSpeechRecognitionSupportedLanguages(mockk(relaxed = true))
+        val project = Project()
+
+        project.setListeningLanguageTag()
+
+        assertEquals(MLAsrConstants.LAN_EN_US, project.xmlHeader.listeningLanguageTag)
     }
 
     /** Asks for the languages and lets the Google app answer with [answer]. */
