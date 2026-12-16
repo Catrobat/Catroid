@@ -103,6 +103,7 @@ public final class Utils {
 	// IETF representation like "en-US".
 	// if you need it in ISO representation, just replace '-' with '_'
 	public static final ArrayList<String> SPEECH_RECOGNITION_SUPPORTED_LANGUAGES = new ArrayList<>();
+	private static String speechRecognitionPreferredLanguage;
 
 	private Utils() {
 		throw new AssertionError();
@@ -521,6 +522,14 @@ public final class Utils {
 		return 0;
 	}
 
+	/**
+	 * The language that the speech service prefers, or null if it reported none. If it reported one, it is also the
+	 * first of {@link #SPEECH_RECOGNITION_SUPPORTED_LANGUAGES}.
+	 */
+	public static String getSpeechRecognitionPreferredLanguage() {
+		return speechRecognitionPreferredLanguage;
+	}
+
 	public static void fetchSpeechRecognitionSupportedLanguages(Context context) {
 		if (!SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.isEmpty()) {
 			return;
@@ -545,6 +554,7 @@ public final class Utils {
 						if (supportedLanguages != null) {
 							SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.clear();
 							SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.addAll(supportedLanguages);
+							speechRecognitionPreferredLanguage = defaultLanguage;
 							if (defaultLanguage != null) {
 								SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.remove(defaultLanguage);
 								SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.add(0, defaultLanguage);

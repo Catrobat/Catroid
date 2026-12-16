@@ -58,11 +58,13 @@ import org.robolectric.util.ReflectionHelpers.ClassParameter
 class SpeechRecognitionLanguagesTest {
 
     private var previousLanguage: String? = null
+    private var previousPreferredLanguage: String? = null
     private lateinit var previousLanguages: List<String>
 
     @Before
     fun setUp() {
         previousLanguage = SensorHandler.getListeningLanguageSensor()
+        previousPreferredLanguage = Utils.getSpeechRecognitionPreferredLanguage()
         previousLanguages = SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.toList()
         SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.clear()
 
@@ -74,6 +76,11 @@ class SpeechRecognitionLanguagesTest {
     @After
     fun tearDown() {
         SensorHandler.setListeningLanguageSensor(previousLanguage)
+        ReflectionHelpers.setStaticField(
+            Utils::class.java,
+            "speechRecognitionPreferredLanguage",
+            previousPreferredLanguage
+        )
         SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.clear()
         SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.addAll(previousLanguages)
         stopKoin()
