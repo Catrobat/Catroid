@@ -271,6 +271,7 @@ run_optional_ui_smoke() {
     log "Broken project node was not found in the UI dump"
     [ "$STRICT_UI" = "true" ] && exit 1
   fi
+  return 0
 }
 
 log "Preparing direct private-storage project fixtures"
