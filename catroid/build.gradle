@@ -178,7 +178,6 @@ android {
         }
     }
 
-
     testOptions {
         unitTests.returnDefaultValues = true
         unitTests.includeAndroidResources = true
@@ -202,7 +201,6 @@ android {
             excludes += ['LICENSE.txt', 'META-INF/LICENSE.md', 'META-INF/INDEX.LIST', 'lib/mips/*', 'lib/armeabi/*']
         }
     }
-
 
     signingConfigs {
         signedRelease {
