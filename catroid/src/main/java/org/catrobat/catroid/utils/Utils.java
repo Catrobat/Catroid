@@ -523,8 +523,8 @@ public final class Utils {
 	}
 
 	/**
-	 * The language that the speech service prefers, or null if it reported none. If it reported one, it is also the
-	 * first of {@link #SPEECH_RECOGNITION_SUPPORTED_LANGUAGES}.
+	 * The language that the speech service prefers, or null if it reported none. If the service also reported its
+	 * languages, this one comes first in {@link #SPEECH_RECOGNITION_SUPPORTED_LANGUAGES}.
 	 */
 	public static String getSpeechRecognitionPreferredLanguage() {
 		return speechRecognitionPreferredLanguage;
@@ -549,12 +549,12 @@ public final class Utils {
 					if (bundle != null) {
 						String defaultLanguage = bundle.getString(EXTRA_LANGUAGE_PREFERENCE);
 						SensorHandler.setListeningLanguageSensor(defaultLanguage);
+						speechRecognitionPreferredLanguage = defaultLanguage;
 						List<String> supportedLanguages = bundle
 								.getStringArrayList(EXTRA_SUPPORTED_LANGUAGES);
 						if (supportedLanguages != null) {
 							SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.clear();
 							SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.addAll(supportedLanguages);
-							speechRecognitionPreferredLanguage = defaultLanguage;
 							if (defaultLanguage != null) {
 								SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.remove(defaultLanguage);
 								SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.add(0, defaultLanguage);
