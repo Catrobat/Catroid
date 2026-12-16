@@ -132,6 +132,16 @@ class SpeechRecognitionLanguagesTest {
         assertEquals("", project.xmlHeader.listeningLanguageTag)
     }
 
+    @Test
+    fun `uploaded project gets the preferred listening language without a list of languages`() {
+        fetchLanguages(bundleOf(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE to GERMAN))
+        val project = Project()
+
+        project.setListeningLanguageTag()
+
+        assertEquals(GERMAN, project.xmlHeader.listeningLanguageTag)
+    }
+
     /** Asks for the languages and lets the Google app answer with [answer]. */
     private fun fetchLanguages(answer: Bundle) {
         val receiver = slot<BroadcastReceiver>()
