@@ -35,6 +35,7 @@ import androidx.core.os.bundleOf
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.slot
+import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.formulaeditor.SensorHandler
 import org.catrobat.catroid.utils.Utils.SPEECH_RECOGNITION_SUPPORTED_LANGUAGES
 import org.junit.After
@@ -97,6 +98,31 @@ class SpeechRecognitionLanguagesTest {
 
         assertEquals(listOf(ENGLISH, GERMAN), SPEECH_RECOGNITION_SUPPORTED_LANGUAGES)
         assertNull(SensorHandler.getListeningLanguageSensor())
+    }
+
+    @Test
+    fun `uploaded project gets the preferred listening language`() {
+        fetchLanguages(
+            bundleOf(
+                RecognizerIntent.EXTRA_SUPPORTED_LANGUAGES to arrayListOf(ENGLISH, GERMAN),
+                RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE to GERMAN
+            )
+        )
+        val project = Project()
+
+        project.setListeningLanguageTag()
+
+        assertEquals(GERMAN, project.xmlHeader.listeningLanguageTag)
+    }
+
+    @Test
+    fun `uploaded project gets no listening language without a preferred one`() {
+        fetchLanguages(bundleOf(RecognizerIntent.EXTRA_SUPPORTED_LANGUAGES to arrayListOf(ENGLISH, GERMAN)))
+        val project = Project()
+
+        project.setListeningLanguageTag()
+
+        assertEquals("", project.xmlHeader.listeningLanguageTag)
     }
 
     /** Asks for the languages and lets the Google app answer with [answer]. */
