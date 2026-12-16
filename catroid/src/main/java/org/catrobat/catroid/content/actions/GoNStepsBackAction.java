@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,6 +28,7 @@ import com.badlogic.gdx.scenes.scene2d.Action;
 import com.badlogic.gdx.scenes.scene2d.actions.TemporalAction;
 
 import org.catrobat.catroid.common.Constants;
+import org.catrobat.catroid.content.Project;
 import org.catrobat.catroid.content.Scope;
 import org.catrobat.catroid.formulaeditor.Formula;
 import org.catrobat.catroid.formulaeditor.InterpretationException;
@@ -50,11 +51,20 @@ public class GoNStepsBackAction extends TemporalAction {
 		int zPosition = scope.getSprite().look.getZIndex();
 		if (stepsValue.intValue() > 0 && (zPosition - stepsValue.intValue()) < Constants.Z_INDEX_FIRST_SPRITE) {
 			scope.getSprite().look.setZIndex(Constants.Z_INDEX_FIRST_SPRITE);
-		} else if (stepsValue.intValue() < 0 && (zPosition - stepsValue.intValue()) < zPosition) {
+		} else if (stepsValue.intValue() < 0 && isInFrontOfFrontObject(zPosition - (long) stepsValue.intValue())) {
 			toFront(delta);
 		} else {
 			goNStepsBack(stepsValue.intValue());
 		}
+	}
+
+	private boolean isInFrontOfFrontObject(long zIndex) {
+		Project project = scope.getProject();
+		if (project == null) {
+			return false;
+		}
+		int frontZIndex = project.getSpriteListWithClones().size() + Constants.Z_INDEX_NUMBER_VIRTUAL_LAYERS - 1;
+		return zIndex > frontZIndex;
 	}
 
 	private void toFront(float delta) {
