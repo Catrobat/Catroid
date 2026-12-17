@@ -146,10 +146,6 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>(), ProjectLoader.Projec
         this.itemCountThreshold = 2
         when (item.itemId) {
             R.id.new_group -> showNewGroupDialog()
-//            R.id.menu_undo -> { // TODO not sure if needed
-//                prepareActionMode(NONE)
-//                undo()
-//            }
             else -> handleSelectedOptionItem(item)
         }
         return true
@@ -356,7 +352,7 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>(), ProjectLoader.Projec
     override fun onSettingsClick(item: Sprite?, view: View) {
         val itemList = mutableListOf<Sprite?>()
         itemList.add(item)
-        val hiddenMenuOptionIds = mutableListOf<Int>(
+        val hiddenMenuOptionIds = mutableListOf(
             R.id.new_group, R.id.project_options, R.id.new_scene, R.id.show_details, R.id.edit,
             R.id.pin_to_home_screen
         )
@@ -429,11 +425,7 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>(), ProjectLoader.Projec
         val currentCodeFile = File(project.directory, CODE_XML_FILE_NAME)
         val undoCodeFile = File(project.directory, UNDO_CODE_XML_FILE_NAME)
 
-        if (!currentCodeFile.exists()) {
-            return false
-        }
-
-        return try {
+        return currentCodeFile.exists() && try {
             StorageOperations.transferData(currentCodeFile, undoCodeFile)
             backupUndoAssets(project)
             true

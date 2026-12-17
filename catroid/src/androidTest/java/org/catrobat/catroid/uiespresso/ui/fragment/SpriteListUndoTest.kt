@@ -50,6 +50,7 @@ import org.catrobat.catroid.R
 import org.catrobat.catroid.common.Constants
 import org.catrobat.catroid.common.LookData
 import org.catrobat.catroid.common.SoundInfo
+import org.catrobat.catroid.content.GroupItemSprite
 import org.catrobat.catroid.content.GroupSprite
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.Sprite
@@ -61,6 +62,7 @@ import org.catrobat.catroid.uiespresso.util.UiTestUtils
 import org.catrobat.catroid.uiespresso.util.rules.FragmentActivityTestRule
 import org.hamcrest.Matchers.allOf
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.After
 import org.junit.Before
@@ -90,7 +92,6 @@ class SpriteListUndoTest {
 
     @After
     fun tearDown() {
-        activityRule.finishActivity()
         TestUtils.deleteProjects(SpriteListUndoTest::class.java.simpleName)
     }
 
@@ -141,13 +142,23 @@ class SpriteListUndoTest {
 
     @Test
     fun undoDeleteRestoresGroupSprite() {
+        val sceneBeforeDelete = projectManager.currentProject.defaultScene
+        sceneBeforeDelete.addSprite(GroupItemSprite(GROUP_MEMBER_NAME))
+        assertTrue(sceneBeforeDelete.getSprite(GROUP_MEMBER_NAME) is GroupItemSprite)
+
         UiTestUtils.openSpriteActionMenu(GROUP_NAME, isGroupSprite = true)
         onView(withText(R.string.delete)).perform(click())
         onView(withText(GROUP_NAME)).check(doesNotExist())
+        val ungroupedMember = sceneBeforeDelete.getSprite(GROUP_MEMBER_NAME)
+        assertNotNull(ungroupedMember)
+        assertFalse(ungroupedMember is GroupItemSprite)
 
         onView(withId(R.id.menu_undo)).check(matches(isDisplayed())).perform(click())
 
         waitForSpriteListText(GROUP_NAME)
+        val restoredScene = projectManager.currentProject.defaultScene
+        assertTrue(restoredScene.getSprite(GROUP_NAME) is GroupSprite)
+        assertTrue(restoredScene.getSprite(GROUP_MEMBER_NAME) is GroupItemSprite)
         onView(withId(R.id.menu_undo)).check(doesNotExist())
     }
 
@@ -290,5 +301,6 @@ class SpriteListUndoTest {
         private const val RENAMED_GROUP_NAME = "renamedGroupForUndo"
         private const val COPIED_SPRITE_NAME = "spriteForUndo (1)"
         private const val GROUP_NAME = "groupForUndo"
+        private const val GROUP_MEMBER_NAME = "groupMemberForUndo"
     }
 }
