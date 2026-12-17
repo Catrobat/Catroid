@@ -435,7 +435,6 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>(), ProjectLoader.Projec
         }
     }
 
-
     override fun onLoadFinished(success: Boolean) {
         if (!isAdded) {
             return
