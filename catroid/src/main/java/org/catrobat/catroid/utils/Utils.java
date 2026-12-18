@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025  The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -545,8 +545,10 @@ public final class Utils {
 						if (supportedLanguages != null) {
 							SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.clear();
 							SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.addAll(supportedLanguages);
-							SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.remove(defaultLanguage);
-							SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.add(0, defaultLanguage);
+							if (defaultLanguage != null) {
+								SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.remove(defaultLanguage);
+								SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.add(0, defaultLanguage);
+							}
 						} else {
 							Log.w(TAG, "onReceive: EXTRA_SUPPORTED_LANGUAGES is null");
 						}
