@@ -109,7 +109,7 @@ class WaitForSoundActionTest {
             Formula(SOUND_DURATION),
             PATH_TO_SOUND_FILE
         ) as WaitForSoundAction
-        action.setSoundManager(soundManager)
+        action.soundManager = soundManager
     }
 }
 
