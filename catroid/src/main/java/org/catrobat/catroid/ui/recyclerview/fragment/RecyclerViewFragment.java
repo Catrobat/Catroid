@@ -296,6 +296,9 @@ public abstract class RecyclerViewFragment<T extends Nameable> extends Fragment 
 	public void onPause() {
 		super.onPause();
 
+		if (adapter == null) {
+			return;
+		}
 		try {
 			adapter.unregisterAdapterDataObserver(observer);
 		} catch (IllegalStateException exception) {
@@ -434,6 +437,9 @@ public abstract class RecyclerViewFragment<T extends Nameable> extends Fragment 
 	}
 
 	protected void finishActionMode() {
+		if (adapter == null) {
+			return;
+		}
 		adapter.clearSelection();
 		setShowProgressBar(false);
 		if (actionModeType != NONE && actionModeType != IMPORT_LOCAL) {
