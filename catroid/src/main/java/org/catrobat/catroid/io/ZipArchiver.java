@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,13 +26,16 @@ package org.catrobat.catroid.io;
 import org.catrobat.catroid.common.Constants;
 
 import java.io.File;
+import java.io.FileFilter;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
@@ -43,41 +46,63 @@ public class ZipArchiver {
 	private static final int COMPRESSION_LEVEL = 0;
 
 	public void zip(File archive, File[] files) throws IOException {
+		zip(archive, files, file -> false, Collections.emptyMap());
+	}
+
+	/**
+	 * Skips files [excluded] accepts and writes the given bytes in place of the files that are
+	 * keys of [replacements].
+	 */
+	public void zip(File archive, File[] files, FileFilter excluded, Map<File, byte[]> replacements)
+			throws IOException {
 		archive.createNewFile();
 		FileOutputStream fileOutputStream = new FileOutputStream(archive);
 		ZipOutputStream zipOutputStream = new ZipOutputStream(fileOutputStream);
 		try {
 			zipOutputStream.setLevel(COMPRESSION_LEVEL);
-			writeZipEntriesToStream(zipOutputStream, Arrays.asList(files), "");
+			writeZipEntriesToStream(zipOutputStream, Arrays.asList(files), "", excluded, replacements);
 		} finally {
 			zipOutputStream.close();
 			fileOutputStream.close();
 		}
 	}
 
-	private void writeZipEntriesToStream(ZipOutputStream zipOutputStream, List<File> files, String parentDir) throws IOException {
+	private void writeZipEntriesToStream(ZipOutputStream zipOutputStream, List<File> files, String parentDir,
+			FileFilter excluded, Map<File, byte[]> replacements) throws IOException {
 		for (File file : files) {
+			if (excluded.accept(file)) {
+				continue;
+			}
 			if (!file.exists()) {
 				throw new FileNotFoundException("File: " + file.getAbsolutePath() + " does NOT exist.");
 			}
 
 			if (file.isDirectory()) {
 				writeZipEntriesToStream(zipOutputStream, Arrays.asList(file.listFiles()), parentDir
-						+ file.getName() + "/");
-				continue;
+						+ file.getName() + "/", excluded, replacements);
+			} else {
+				writeFileEntry(zipOutputStream, file, parentDir, replacements.get(file));
 			}
+		}
+	}
 
-			zipOutputStream.putNextEntry(new ZipEntry(parentDir + file.getName()));
-
+	private void writeFileEntry(ZipOutputStream zipOutputStream, File file, String parentDir,
+			byte[] replacement) throws IOException {
+		zipOutputStream.putNextEntry(new ZipEntry(parentDir + file.getName()));
+		try {
+			if (replacement != null) {
+				zipOutputStream.write(replacement);
+				return;
+			}
 			try (FileInputStream fileInputStream = new FileInputStream(file)) {
 				byte[] b = new byte[Constants.BUFFER_8K];
 				int len;
 				while ((len = fileInputStream.read(b)) != -1) {
 					zipOutputStream.write(b, 0, len);
 				}
-			} finally {
-				zipOutputStream.closeEntry();
 			}
+		} finally {
+			zipOutputStream.closeEntry();
 		}
 	}
 
