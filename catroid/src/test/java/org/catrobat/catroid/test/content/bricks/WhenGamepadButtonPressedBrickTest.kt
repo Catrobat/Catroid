@@ -159,7 +159,7 @@ class WhenGamepadButtonPressedBrickTest {
     @Test
     fun `help page is named after the brick`() {
         assertEquals(
-            "https://wiki.catrobat.org/bin/view/Documentation/BrickDocumentation/" +
+            "https://share.catrobat.org/app/docs/reference/bricks/by-class/" +
                 "WhenGamepadButtonPressedBrick",
             WhenGamepadButtonPressedBrick().getHelpUrl("Device")
         )
