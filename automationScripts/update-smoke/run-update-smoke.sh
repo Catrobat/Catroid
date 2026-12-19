@@ -206,7 +206,7 @@ tap_first_matching_node() {
     | grep -F "package=\"$PACKAGE_NAME\"" | head -n 1 || true)"
   [ -n "$node" ] || return 1
 
-  bounds="$(printf '%s\n' "$node" | sed -n 's/.*bounds="\[\([0-9]\+\),\([0-9]\+\)\]\[\([0-9]\+\),\([0-9]\+\)\]".*/\1 \2 \3 \4/p')"
+  bounds="$(printf '%s\n' "$node" | sed -nE 's/.*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\1 \2 \3 \4/p')"
   [ -n "$bounds" ] || return 1
 
   read -r x1 y1 x2 y2 <<< "$bounds"
