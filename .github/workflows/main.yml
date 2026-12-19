@@ -154,7 +154,7 @@ jobs:
           esac
 
       - name: Upload ${{ matrix.tool.name }} SARIF Report
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         if: ${{ matrix.tool.sarif && (success() || failure()) }}
         with:
           sarif_file: catroid/build/reports/${{ matrix.tool.name }}.sarif
