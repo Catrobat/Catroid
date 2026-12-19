@@ -84,9 +84,6 @@ class ProjectListFragment(
 ) : RecyclerViewFragment<ProjectData?>(), ProjectLoadListener {
     private var items: MutableList<ProjectData> = ArrayList()
 
-    private var filesForUnzipAndImportTask: ArrayList<File>? = null
-    private var hasUnzipAndImportTaskFinished = false
-
     private val coroutineScope = CoroutineScope(Dispatchers.IO)
 
     private val projectManager: ProjectManager by inject()
@@ -99,8 +96,6 @@ class ProjectListFragment(
 
     override fun onActivityCreated(savedInstance: Bundle?) {
         super.onActivityCreated(savedInstance)
-        filesForUnzipAndImportTask = ArrayList()
-        hasUnzipAndImportTaskFinished = true
         if (arguments != null) {
             importProject(requireArguments().getParcelable("intent"))
         }
@@ -112,7 +107,7 @@ class ProjectListFragment(
         }
     }
 
-    private fun onImportProjectFinished(success: Boolean) {
+    private fun onImportProjectFinished(success: Boolean, importedProjectCount: Int) {
         if (!success) {
             ToastUtil.showError(requireContext(), R.string.error_import_project)
         } else {
@@ -120,8 +115,8 @@ class ProjectListFragment(
                 requireContext(),
                 resources.getQuantityString(
                     R.plurals.imported_projects,
-                    filesForUnzipAndImportTask?.size ?: 0,
-                    filesForUnzipAndImportTask?.size ?: 0
+                    importedProjectCount,
+                    importedProjectCount
                 )
             )
         }
@@ -129,7 +124,6 @@ class ProjectListFragment(
         getLocalProjectListAsync(object : LoadProjectsListener {
             override fun onProjectsLoaded() {
                 setAdapterItems(adapter.projectsSorted)
-                filesForUnzipAndImportTask?.clear()
                 setShowProgressBar(false)
             }
         })
@@ -137,13 +131,7 @@ class ProjectListFragment(
 
     private fun onRenameFinished(success: Boolean) {
         if (success) {
-            if (hasUnzipAndImportTaskFinished) {
-                ToastUtil.showSuccess(
-                    requireContext(),
-                    getString(R.string.renamed_project)
-                )
-                filesForUnzipAndImportTask?.clear()
-            }
+            ToastUtil.showSuccess(requireContext(), getString(R.string.renamed_project))
 
             getLocalProjectListAsync(object : LoadProjectsListener {
                 override fun onProjectsLoaded() {
@@ -330,18 +318,18 @@ class ProjectListFragment(
     }
 
     private fun importProjectUris(uris: ArrayList<Uri>) {
-        prepareFilesForImport(uris)
-        filesForUnzipAndImportTask?.apply {
-            if (isNotEmpty()) {
-                setShowProgressBar(true)
-                val filesToUnzipAndImport = filesForUnzipAndImportTask?.toTypedArray() ?: arrayOf()
-                ProjectUnZipperAndImporter({ success: Boolean -> onImportProjectFinished(success) })
-                    .unZipAndImportAsync(filesToUnzipAndImport)
-            }
+        val filesToUnzipAndImport = prepareFilesForImport(uris)
+        if (filesToUnzipAndImport.isEmpty()) {
+            return
         }
+        setShowProgressBar(true)
+        ProjectUnZipperAndImporter({ success: Boolean ->
+            onImportProjectFinished(success, filesToUnzipAndImport.size)
+        }).unZipAndImportAsync(filesToUnzipAndImport.toTypedArray())
     }
 
-    private fun prepareFilesForImport(urisToImport: ArrayList<Uri>) {
+    private fun prepareFilesForImport(urisToImport: ArrayList<Uri>): List<File> {
+        val filesToUnzipAndImport = ArrayList<File>()
         for (uri in urisToImport) {
             val contentResolver = requireActivity().contentResolver
             var fileName = StorageOperations.resolveFileName(contentResolver, uri)
@@ -350,18 +338,16 @@ class ProjectListFragment(
                 continue
             }
             fileName = fileName.replace(Constants.CATROBAT_EXTENSION, Constants.ZIP_EXTENSION)
-            copyFileContentToCacheFile(uri, fileName)
+            filesToUnzipAndImport.add(copyFileContentToCacheFile(uri, fileName))
         }
+        return filesToUnzipAndImport
     }
 
-    private fun copyFileContentToCacheFile(uri: Uri, fileName: String) {
-        val projectFile = StorageOperations.copyUriToDir(
+    private fun copyFileContentToCacheFile(uri: Uri, fileName: String): File =
+        StorageOperations.copyUriToDir(
             requireActivity().contentResolver, uri,
             Constants.CACHE_DIRECTORY, fileName
         )
-        filesForUnzipAndImportTask?.add(projectFile)
-        hasUnzipAndImportTaskFinished = false
-    }
 
     override fun prepareActionMode(@ActionModeType type: Int) {
         if (type == COPY) {
