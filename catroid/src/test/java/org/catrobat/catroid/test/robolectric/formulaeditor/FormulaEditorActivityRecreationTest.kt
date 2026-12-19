@@ -82,7 +82,10 @@ class FormulaEditorActivityRecreationTest(
 
     @After
     fun tearDown() {
-        projectManagers().forEach { it.resetProjectManager() }
+        projectManagers().forEach { projectManager ->
+            projectManager.resetProjectManager()
+            projectManager.currentProject = null
+        }
     }
 
     @Test
