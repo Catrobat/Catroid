@@ -296,6 +296,9 @@ log "Starting rootable emulator adb session"
 enable_adb_root
 "$ADB" logcat -c
 
+log "Removing any earlier install of $PACKAGE_NAME"
+"$ADB" uninstall "$PACKAGE_NAME" > "$ARTIFACT_DIR/uninstall.txt" 2>&1 || true
+
 log "Installing baseline APK without launching it"
 "$ADB" install "$BASELINE_APK" > "$ARTIFACT_DIR/install-baseline.txt"
 if "$ADB" shell pidof "$PACKAGE_NAME" >/dev/null 2>&1; then
