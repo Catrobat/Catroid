@@ -978,6 +978,8 @@
     <string formatted="false" name="brick_open">Ашу:</string>
     <string formatted="false" name="brick_in_browser">(браузерде)</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">басылған сәтте</string>
+    <string formatted="false" name="brick_show_toast">Хабарды көрсету</string>
+    <string formatted="false" name="brick_show_toast_default_value">Сәлем, әлем!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Көрініс басталғанда</string>
     <string formatted="false" name="brick_when">Түртілгенде</string>

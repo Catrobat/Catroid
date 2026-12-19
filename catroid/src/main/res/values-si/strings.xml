@@ -978,6 +978,8 @@
     <string formatted="false" name="brick_open">විවෘත කරන්න:</string>
     <string formatted="false" name="brick_in_browser">බ්‍රවුසරයේ</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">එබූ විට</string>
+    <string formatted="false" name="brick_show_toast">පණිවිඩය පෙන්වන්න</string>
+    <string formatted="false" name="brick_show_toast_default_value">ආයුබෝවන් ලෝකය!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">දර්ශනය ආරම්භ වූ විට</string>
     <string formatted="false" name="brick_when">තට්ටු කළ විට</string>

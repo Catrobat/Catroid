@@ -938,6 +938,8 @@
     <string formatted="false" name="brick_open">Ṣí</string>
     <string formatted="false" name="brick_in_browser">nínú aṣàwákiri</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">bá wà ní títẹ̀ mọ́lẹ̀</string>
+    <string formatted="false" name="brick_show_toast">Fi ìránṣẹ́ hàn</string>
+    <string formatted="false" name="brick_show_toast_default_value">Báwo, ayé!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Nígbà tí ìran bá bẹ̀rẹ̀</string>
     <string formatted="false" name="brick_when">Nígbà tí a bá tẹ ọ́</string>

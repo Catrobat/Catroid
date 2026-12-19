@@ -938,6 +938,8 @@
     <string formatted="false" name="brick_open">Meghee</string>
     <string formatted="false" name="brick_in_browser">na brawụza</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">ahụ</string>
+    <string formatted="false" name="brick_show_toast">Gosi ozi</string>
+    <string formatted="false" name="brick_show_toast_default_value">Ndewo, ụwa!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Mgbe nkebi malitere</string>
     <string formatted="false" name="brick_when">Mgbe a pịrị ya</string>

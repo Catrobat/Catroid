@@ -978,6 +978,8 @@
     <string formatted="false" name="brick_open">திற:</string>
     <string formatted="false" name="brick_in_browser">உலாவியில்</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">அழுத்தப்படும்போது</string>
+    <string formatted="false" name="brick_show_toast">செய்தியைக் காட்டு</string>
+    <string formatted="false" name="brick_show_toast_default_value">வணக்கம் உலகம்!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">காட்சி தொடங்கும்போது</string>
     <string formatted="false" name="brick_when">தட்டப்படும்போது</string>

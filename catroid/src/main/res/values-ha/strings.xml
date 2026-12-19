@@ -978,6 +978,8 @@
     <string formatted="false" name="brick_open">Buɗe</string>
     <string formatted="false" name="brick_in_browser">a burauza</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">an danna shi</string>
+    <string formatted="false" name="brick_show_toast">Nuna saƙo</string>
+    <string formatted="false" name="brick_show_toast_default_value">Sannu Duniya!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Idan sashe ya fara</string>
     <string formatted="false" name="brick_when">Idan an taɓa</string>

@@ -978,6 +978,8 @@
     <string formatted="false" name="brick_open">Apri</string>
     <string formatted="false" name="brick_in_browser">nel browser</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">viene schiacciato</string>
+    <string formatted="false" name="brick_show_toast">Mostra il messaggio</string>
+    <string formatted="false" name="brick_show_toast_default_value">Ciao mondo!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Quando la scena si avvia</string>
     <string formatted="false" name="brick_when">Quando vieni toccato</string>

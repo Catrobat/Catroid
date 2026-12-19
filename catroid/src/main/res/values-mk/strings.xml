@@ -978,6 +978,8 @@
     <string formatted="false" name="brick_open">Отвори</string>
     <string formatted="false" name="brick_in_browser">во прелистувач</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">ќе се притисне</string>
+    <string formatted="false" name="brick_show_toast">Прикажи порака</string>
+    <string formatted="false" name="brick_show_toast_default_value">Здраво, свету!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Кога ќе започне сцената</string>
     <string formatted="false" name="brick_when">Кога ќе те допрат</string>

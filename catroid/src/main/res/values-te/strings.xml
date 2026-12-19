@@ -978,6 +978,8 @@
     <string formatted="false" name="brick_open">తెరువు:</string>
     <string formatted="false" name="brick_in_browser">బ్రౌజర్‌లో</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">ఒత్తినప్పుడు</string>
+    <string formatted="false" name="brick_show_toast">సందేశాన్ని చూపించు</string>
+    <string formatted="false" name="brick_show_toast_default_value">హలో ప్రపంచం!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">దృశ్యం ప్రారంభమైనప్పుడు</string>
     <string formatted="false" name="brick_when">నొక్కినప్పుడు</string>

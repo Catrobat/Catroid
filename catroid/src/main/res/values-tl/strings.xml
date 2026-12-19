@@ -978,6 +978,8 @@
     <string formatted="false" name="brick_open">Buksan ang</string>
     <string formatted="false" name="brick_in_browser">sa browser</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">ay pinindot</string>
+    <string formatted="false" name="brick_show_toast">Ipakita ang mensahe</string>
+    <string formatted="false" name="brick_show_toast_default_value">Kumusta, Mundo!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Kapag nagsimula ang eksena</string>
     <string formatted="false" name="brick_when">Kapag na-tap</string>

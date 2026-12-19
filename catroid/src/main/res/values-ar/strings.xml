@@ -1138,6 +1138,8 @@
     <string formatted="false" name="brick_open">افتح</string>
     <string formatted="false" name="brick_in_browser">في المتصفح</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">مضغوطًا</string>
+    <string formatted="false" name="brick_show_toast">أظهر رسالة</string>
+    <string formatted="false" name="brick_show_toast_default_value">مرحبًا بالعالم!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">عند بدء المشهد</string>
     <string formatted="false" name="brick_when">عند النقر عليك</string>

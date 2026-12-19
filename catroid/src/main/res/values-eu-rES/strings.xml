@@ -978,6 +978,8 @@
     <string formatted="false" name="brick_open">Ireki</string>
     <string formatted="false" name="brick_in_browser">nabigatzailean</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">sakatzen denean</string>
+    <string formatted="false" name="brick_show_toast">Erakutsi mezua</string>
+    <string formatted="false" name="brick_show_toast_default_value">Kaixo, mundua!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Eszena hastean</string>
     <string formatted="false" name="brick_when">Sakatzean</string>

@@ -978,6 +978,8 @@
     <string formatted="false" name="brick_open">ਖੋਲ੍ਹੋ:</string>
     <string formatted="false" name="brick_in_browser">ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">ਪ੍ਰੈੱਸ ਕੀਤਾ ਜਾਵੇ</string>
+    <string formatted="false" name="brick_show_toast">ਸੁਨੇਹਾ ਦਿਖਾਓ</string>
+    <string formatted="false" name="brick_show_toast_default_value">ਸਤ ਸ੍ਰੀ ਅਕਾਲ ਦੁਨੀਆ!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">ਜਦੋਂ ਦ੍ਰਿਸ਼ ਸ਼ੁਰੂ ਹੋਵੇ</string>
     <string formatted="false" name="brick_when">ਜਦੋਂ ਦਬਾਇਆ ਜਾਵੇ</string>

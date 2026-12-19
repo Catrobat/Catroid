@@ -978,6 +978,8 @@
     <string formatted="false" name="brick_open">کوليو:</string>
     <string formatted="false" name="brick_in_browser">براؤزر ۾</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">دٻايو وڃي</string>
+    <string formatted="false" name="brick_show_toast">پيغام ڏيکاريو</string>
+    <string formatted="false" name="brick_show_toast_default_value">هيلو دنيا!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">جڏهن منظر شروع ٿئي</string>
     <string formatted="false" name="brick_when">جڏهن ٽيپ ڪيو وڃي</string>

@@ -1018,6 +1018,8 @@
     <string formatted="false" name="brick_open">Otvori</string>
     <string formatted="false" name="brick_in_browser">u pregledniku</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">pritisne</string>
+    <string formatted="false" name="brick_show_toast">Prikaži poruku</string>
+    <string formatted="false" name="brick_show_toast_default_value">Zdravo, svijete!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Kada scena počne</string>
     <string formatted="false" name="brick_when">Kada se dodirne</string>

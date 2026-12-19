@@ -978,6 +978,8 @@
     <string formatted="false" name="brick_open">باز کن</string>
     <string formatted="false" name="brick_in_browser">در مرورگر</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">فشرده شد</string>
+    <string formatted="false" name="brick_show_toast">نمایش پیام</string>
+    <string formatted="false" name="brick_show_toast_default_value">سلام دنیا!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">وقتی سکانس شروع شد</string>
     <string formatted="false" name="brick_when">وقتی روی من ضربه زده شد</string>

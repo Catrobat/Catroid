@@ -978,6 +978,8 @@
     <string formatted="false" name="brick_open">Bue</string>
     <string formatted="false" name="brick_in_browser">wɔ browser mu</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">so a</string>
+    <string formatted="false" name="brick_show_toast">Kyerɛ nkra</string>
+    <string formatted="false" name="brick_show_toast_default_value">Ɛte sɛn, wiase!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Sɛ ɔfa no fi ase a</string>
     <string formatted="false" name="brick_when">Sɛ wɔmia wo so a</string>

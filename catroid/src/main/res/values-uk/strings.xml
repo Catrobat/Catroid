@@ -1058,6 +1058,8 @@
     <string formatted="false" name="brick_open">Відкрити</string>
     <string formatted="false" name="brick_in_browser">у браузері</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">натиснуто</string>
+    <string formatted="false" name="brick_show_toast">Показати повідомлення</string>
+    <string formatted="false" name="brick_show_toast_default_value">Привіт, світе!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Коли епізод починається</string>
     <string formatted="false" name="brick_when">Коли натиснуто</string>

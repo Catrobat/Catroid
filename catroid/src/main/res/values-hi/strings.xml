@@ -978,6 +978,8 @@
     <string formatted="false" name="brick_open">खोलें</string>
     <string formatted="false" name="brick_in_browser">ब्राउज़र में</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">दबाया जाए</string>
+    <string formatted="false" name="brick_show_toast">संदेश दिखाएँ</string>
+    <string formatted="false" name="brick_show_toast_default_value">नमस्ते दुनिया!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">जब दृश्य शुरू हो</string>
     <string formatted="false" name="brick_when">जब टैप किया जाए</string>

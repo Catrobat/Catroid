@@ -978,6 +978,8 @@
     <string formatted="false" name="brick_open">Abrir</string>
     <string formatted="false" name="brick_in_browser">no navegador</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">for premido</string>
+    <string formatted="false" name="brick_show_toast">Mostrar mensagem</string>
+    <string formatted="false" name="brick_show_toast_default_value">Olá, mundo!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Quando a cena começar</string>
     <string formatted="false" name="brick_when">Quando for tocado</string>

@@ -1058,6 +1058,8 @@
     <string formatted="false" name="brick_open">Otwórz</string>
     <string formatted="false" name="brick_in_browser">w przeglądarce</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">zostanie naciśnięty</string>
+    <string formatted="false" name="brick_show_toast">Pokaż wiadomość</string>
+    <string formatted="false" name="brick_show_toast_default_value">Witaj, świecie!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Kiedy plansza się rozpoczyna</string>
     <string formatted="false" name="brick_when">Kiedy dotknięto</string>

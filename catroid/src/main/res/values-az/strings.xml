@@ -978,6 +978,8 @@
     <string formatted="false" name="brick_open">Aç:</string>
     <string formatted="false" name="brick_in_browser">brauzerdə</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">basılan anda</string>
+    <string formatted="false" name="brick_show_toast">Mesajı göstər</string>
+    <string formatted="false" name="brick_show_toast_default_value">Salam, Dünya!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Epizod başlayanda</string>
     <string formatted="false" name="brick_when">Toxunulanda</string>
