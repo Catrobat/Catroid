@@ -37,6 +37,9 @@ import org.catrobat.catroid.formulaeditor.Formula
 import org.catrobat.catroid.formulaeditor.FormulaElement
 import org.catrobat.catroid.formulaeditor.FormulaElement.ElementType
 import org.catrobat.catroid.formulaeditor.Functions
+import org.catrobat.catroid.stage.StageActivity
+import org.catrobat.catroid.stage.StageLifeCycleController
+import org.catrobat.catroid.ui.runtimepermissions.RequiresPermissionTask
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -44,6 +47,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.ArgumentMatchers.any
+import org.mockito.Mockito.`when`
+import org.mockito.Mockito.mock
+import org.mockito.Mockito.mockStatic
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.shadows.ShadowToast
@@ -118,6 +125,38 @@ class ShowToastActionTest {
         assertTrue("No backlog of toasts builds up", shadowOf(firstToast).isCancelled)
         assertEquals("second", ShadowToast.getTextOfLatestToast())
         assertFalse(shadowOf(ShadowToast.getLatestToast()).isCancelled)
+    }
+
+    @Test
+    fun `leaving the stage cancels the toast that is still shown`() {
+        actionFor(Formula("Hello")).act(0f)
+        idleMainLooper()
+        val toast = ShadowToast.getLatestToast()
+
+        leaveStage()
+
+        assertTrue(shadowOf(toast).isCancelled)
+    }
+
+    @Test
+    fun `a message that waits to be shown is dropped when the stage is left`() {
+        actionFor(Formula("Hello")).act(0f)
+
+        leaveStage()
+        idleMainLooper()
+
+        assertEquals(0, ShadowToast.shownToastCount())
+    }
+
+    /** Destroys a stage that the user left, without the devices and sensors of a running stage. */
+    private fun leaveStage() {
+        val stage = mock(StageActivity::class.java)
+        `when`(stage.isFinishing).thenReturn(true)
+        StageActivity.activeStageActivity = null
+        mockStatic(RequiresPermissionTask::class.java).use { permissions ->
+            permissions.`when`<Any> { RequiresPermissionTask.checkPermission(any(), any()) }.thenReturn(false)
+            StageLifeCycleController.stageDestroy(stage)
+        }
     }
 
     private fun actionFor(message: Formula): ShowToastAction {
