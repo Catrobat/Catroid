@@ -568,6 +568,8 @@ class FaceNameTrainActionStateTest {
         every { recognizer.deletePerson("Ada") } answers {
             saving.await(TRAINING_TIMEOUT_MS, TimeUnit.MILLISECONDS)
             saved.countDown()
+            // A busy saver thread, as on a CI runner: its result reaches the main thread later.
+            Thread.sleep(SLOW_SAVE_MS)
             true
         }
         val brick = runningBrick(recognizer)
@@ -1205,6 +1207,7 @@ class FaceNameTrainActionStateTest {
         const val TRAINING_TIMEOUT_MS = 5000L
         const val POLL_MS = 10L
         const val LOADING_POLLS = 20
+        const val SLOW_SAVE_MS = 100L
         const val HIGH_SCORE = 0.95f
         const val MANY_PEOPLE = 900
 
