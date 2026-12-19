@@ -69,6 +69,7 @@
 
     <string formatted="false" name="loading">Loading…</string>
     <string formatted="false" name="please_wait">Please wait</string>
+    <string formatted="false" name="error_clear_deleted_project_undo">Could not clear the previous Undo data. Please try again.</string>
     <string formatted="false" name="search_hint">Search</string>
 
     <string formatted="false" name="backpack_add">Add to backpack</string>
@@ -605,6 +606,7 @@
     </plurals>
     <!-- Renamed -->
     <string formatted="false" name="renamed_project">Renamed project</string>
+    <string formatted="false" name="restored_project">Restored project</string>
     <!--  -->
 
     <!-- ProjectListActivity and ProjectListFragment -->

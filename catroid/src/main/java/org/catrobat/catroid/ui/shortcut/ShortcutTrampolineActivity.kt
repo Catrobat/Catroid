@@ -39,6 +39,7 @@ import org.catrobat.catroid.R
 import org.catrobat.catroid.common.Constants
 import org.catrobat.catroid.common.FlavoredConstants
 import org.catrobat.catroid.stage.StageActivity
+import org.catrobat.catroid.ui.recyclerview.fragment.ProjectListFragment
 import org.catrobat.catroid.utils.FileMetaDataExtractor
 import java.io.File
 
@@ -165,8 +166,10 @@ class ShortcutTrampolineActivity : Activity() {
      * still existing project.
      */
     private fun disableShortcutAndFinish(projectName: String) {
-        val targetIds = ShortcutHelper.findShortcutIdsForProject(this, projectName)
-        ShortcutHelper.disableShortcutIds(this, targetIds)
+        if (!ProjectListFragment.hasDeletedProjectBackup(projectName)) {
+            val targetIds = ShortcutHelper.findShortcutIdsForProject(this, projectName)
+            ShortcutHelper.disableShortcutIds(this, targetIds)
+        }
         Toast.makeText(this, R.string.shortcut_project_not_found, Toast.LENGTH_SHORT).show()
         finish()
     }
