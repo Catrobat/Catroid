@@ -57,5 +57,16 @@ class ShowToastAction : Action() {
     companion object {
         private val uiHandler = Handler(Looper.getMainLooper())
         private var currentToast: Toast? = null
+
+        /**
+         * Hides the message that is shown and drops the messages that still wait to be shown.
+         * Runs on the main thread when the stage is left.
+         */
+        @JvmStatic
+        fun cancelToasts() {
+            uiHandler.removeCallbacksAndMessages(null)
+            currentToast?.cancel()
+            currentToast = null
+        }
     }
 }

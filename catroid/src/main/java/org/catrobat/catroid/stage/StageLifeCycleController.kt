@@ -42,6 +42,7 @@ import org.catrobat.catroid.common.ServiceProvider
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.content.actions.FaceNameTrainAction
+import org.catrobat.catroid.content.actions.ShowToastAction
 import org.catrobat.catroid.content.bricks.Brick
 import org.catrobat.catroid.devices.mindstorms.MindstormsException
 import org.catrobat.catroid.devices.raspberrypi.RaspberryPiService
@@ -203,6 +204,8 @@ object StageLifeCycleController {
             releaseSharedDevicesUnlessNewerStageUsesThem(stageActivity)
             return
         }
+        // Toasts are shown above every screen, so the messages of this stage must not outlive it.
+        ShowToastAction.cancelToasts()
         val projectManager = ProjectManager.getInstance()
         val project = projectManager.currentProject
         if (hasRuntimePermissions(stageActivity)) {
