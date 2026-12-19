@@ -1,5 +1,6 @@
-# Catrobat test projects and the runner that discovers them.
+# Catrobat test projects, the runner that discovers them and the runner's own test projects.
 /catroid/src/androidTest/assets/catrobatTests/ @wslany
+/catroid/src/androidTest/assets/catrobatTestRunnerTests/ @wslany
 /catroid/src/androidTest/java/org/catrobat/catroid/catrobattestrunner/ @wslany
 
 # Web and Retrofit packages and their tests.
@@ -7,6 +8,7 @@
 /catroid/src/main/java/org/catrobat/catroid/retrofit/ @dmetzner
 /catroid/src/test/java/org/catrobat/catroid/test/web/ @dmetzner
 /catroid/src/androidTest/java/org/catrobat/catroid/test/web/ @dmetzner
+/catroid/src/androidTest/java/org/catrobat/catroid/retrofittesting/ @dmetzner
 
 # MQTT package and tests.
 /catroid/src/main/java/org/catrobat/catroid/devices/mqtt/ @harshsomankar123-tech
