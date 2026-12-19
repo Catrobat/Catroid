@@ -73,7 +73,7 @@ jobs:
         if: ${{ !matrix.build.enabled }}
         run: echo "Skipping build for ${{ matrix.build.name }}" && exit 0
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup JDK ${{ env.JAVA_VERSION }}
         uses: actions/setup-java@v4
