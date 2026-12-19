@@ -19,6 +19,9 @@ on:
         type: string
         default: "main"
 
+permissions:
+  contents: read
+
 env:
   BASELINE_JAVA_VERSION: 21
   PR_JAVA_VERSION: 21
