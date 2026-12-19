@@ -48,6 +48,7 @@ class ProjectUndoManager @JvmOverloads constructor(
     private val undoStack = mutableListOf<UndoEntry>()
     private val redoStack = mutableListOf<UndoEntry>()
     private var pendingRestore: PendingRestore? = null
+    private var openEdit: UndoEntry? = null
 
     private data class PendingRestore(
         val entry: UndoEntry,
@@ -128,6 +129,33 @@ class ProjectUndoManager @JvmOverloads constructor(
     /** Publishes [entry] without comparing, for an edit that is applied but could not be saved. */
     @Synchronized
     fun pushCaptured(entry: UndoEntry) = addUndoStep(entry)
+
+    /** Takes a snapshot for an edit that may turn out to change nothing; see [finishEdit]. */
+    @Synchronized
+    fun beginEdit(sceneName: String, spriteName: String, variableSnapshot: VariableSnapshot): Boolean {
+        openEdit?.let { discardCaptured(it) }
+        openEdit = captureState(sceneName, spriteName, variableSnapshot)
+        return openEdit != null
+    }
+
+    @Synchronized
+    fun hasOpenEdit(): Boolean = openEdit != null
+
+    /**
+     * Publishes the open edit if code.xml or a variable or list value has changed since
+     * [beginEdit], and discards it otherwise. Values are compared separately because code.xml
+     * does not contain them.
+     */
+    @Synchronized
+    fun finishEdit(currentValues: VariableSnapshot): Boolean {
+        val entry = openEdit ?: return false
+        openEdit = null
+        if (haveSameValues(entry.variableSnapshot, currentValues)) {
+            return pushCapturedIfChanged(entry)
+        }
+        addUndoStep(entry)
+        return true
+    }
 
     private fun addUndoStep(entry: UndoEntry) {
         confirmRestore()
@@ -339,7 +367,7 @@ class ProjectUndoManager @JvmOverloads constructor(
 
     @Synchronized
     private fun snapshotFiles(): List<File> =
-        (undoStack + redoStack + listOfNotNull(pendingRestore?.entry))
+        (undoStack + redoStack + listOfNotNull(pendingRestore?.entry, openEdit))
             .map { File(undoDir, it.snapshotFileName) }
 
     @Synchronized
@@ -351,6 +379,7 @@ class ProjectUndoManager @JvmOverloads constructor(
     @Synchronized
     fun clearHistory() {
         pendingRestore = null
+        openEdit = null
         undoStack.clear()
         redoStack.clear()
         undoDir.listFiles()?.forEach { file ->
@@ -372,6 +401,7 @@ class ProjectUndoManager @JvmOverloads constructor(
 
         private var historyRoot: File? = null
         private var current: ProjectUndoManager? = null
+        private var session = 0
 
         private fun deepCopy(snapshot: VariableSnapshot): VariableSnapshot = VariableSnapshot(
             copyVariables(snapshot.savedUserVariables),
@@ -386,6 +416,17 @@ class ProjectUndoManager @JvmOverloads constructor(
 
         private fun copyLists(lists: List<UserList>): List<UserList> =
             lists.mapTo(ArrayList(lists.size)) { UserList(it) }
+
+        private fun haveSameValues(first: VariableSnapshot, second: VariableSnapshot): Boolean =
+            variableValues(first.savedUserVariables) == variableValues(second.savedUserVariables) &&
+                variableValues(first.savedMultiplayerVariables) == variableValues(second.savedMultiplayerVariables) &&
+                variableValues(first.savedLocalUserVariables) == variableValues(second.savedLocalUserVariables) &&
+                listValues(first.savedUserLists) == listValues(second.savedUserLists) &&
+                listValues(first.savedLocalLists) == listValues(second.savedLocalLists)
+
+        private fun variableValues(variables: List<UserVariable>) = variables.associate { it.name to it.value }
+
+        private fun listValues(lists: List<UserList>) = lists.associate { it.name to it.value }
 
         @Throws(IOException::class)
         private fun haveSameContent(first: File, second: File): Boolean {
@@ -456,6 +497,30 @@ class ProjectUndoManager @JvmOverloads constructor(
                 }
             }
             return ProjectUndoManager(projectDir, undoDir).also { current = it }
+        }
+
+        /** Starts a script editing session with an empty history and returns its id. */
+        @JvmStatic
+        @Synchronized
+        fun startSession(projectDir: File): Int {
+            clearUndoHistoryForProject(projectDir)
+            return ++session
+        }
+
+        @JvmStatic
+        @Synchronized
+        fun currentSession(): Int = session
+
+        /**
+         * Drops the history of [endedSession]. Does nothing if a newer session has started, since
+         * Android may destroy a closed screen only after the next one is in use.
+         */
+        @JvmStatic
+        @Synchronized
+        fun endSession(projectDir: File, endedSession: Int) {
+            if (endedSession == session) {
+                clearUndoHistoryForProject(projectDir)
+            }
         }
 
         @JvmStatic

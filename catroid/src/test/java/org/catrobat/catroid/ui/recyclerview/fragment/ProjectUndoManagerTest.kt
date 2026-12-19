@@ -395,6 +395,65 @@ class ProjectUndoManagerTest {
     }
 
     @Test
+    fun testFinishingUnchangedEditKeepsRedo() {
+        undoManager.pushState("scene", "sprite", emptySnapshot)
+        undoManager.popUndo("scene", "sprite", emptySnapshot)
+        undoManager.confirmRestore()
+        val filesBefore = historyDir.list()!!.toSet()
+        val values = snapshotWithList(UserList("list", mutableListOf<Any>("a")))
+
+        assertTrue(undoManager.beginEdit("scene", "sprite", values))
+        assertTrue("Opening an editor must not touch Redo", undoManager.canRedo())
+        assertFalse(undoManager.finishEdit(values))
+
+        assertFalse(undoManager.canUndo())
+        assertTrue(undoManager.canRedo())
+        assertEquals(filesBefore, historyDir.list()!!.toSet())
+    }
+
+    @Test
+    fun testFinishingChangedEditRecordsStep() {
+        val codeFile = File(projectDir, "code.xml")
+        codeFile.writeText("<xml>before</xml>")
+        undoManager.beginEdit("scene", "sprite", emptySnapshot)
+        codeFile.writeText("<xml>after</xml>")
+
+        assertTrue(undoManager.finishEdit(emptySnapshot))
+        assertFalse(undoManager.hasOpenEdit())
+
+        undoManager.popUndo("scene", "sprite", emptySnapshot)
+        assertEquals("<xml>before</xml>", codeFile.readText())
+    }
+
+    @Test
+    fun testFinishingEditRecordsChangedValuesOnly() {
+        val list = UserList("list", mutableListOf<Any>("a"))
+        undoManager.beginEdit("scene", "sprite", snapshotWithList(list))
+        list.value[0] = "b"
+
+        assertTrue(undoManager.finishEdit(snapshotWithList(list)))
+
+        val entry = undoManager.popUndo("scene", "sprite", snapshotWithList(list))
+        assertEquals(listOf<Any>("a"), entry!!.variableSnapshot.savedUserLists[0].value)
+    }
+
+    @Test
+    fun testLateEndOfOldSessionKeepsNewHistory() {
+        val oldSession = ProjectUndoManager.startSession(projectDir)
+        ProjectUndoManager.forProject(projectDir).pushState("scene", "sprite", emptySnapshot)
+
+        val newSession = ProjectUndoManager.startSession(projectDir)
+        assertFalse(ProjectUndoManager.forProject(projectDir).canUndo())
+        ProjectUndoManager.forProject(projectDir).pushState("scene", "sprite", emptySnapshot)
+
+        ProjectUndoManager.endSession(projectDir, oldSession)
+        assertTrue(ProjectUndoManager.forProject(projectDir).canUndo())
+
+        ProjectUndoManager.endSession(projectDir, newSession)
+        assertFalse(ProjectUndoManager.forProject(projectDir).canUndo())
+    }
+
+    @Test
     fun testForProjectDeletesHistoryOfOtherProjects() {
         val staleHistory = File(historyDir.parentFile, "otherProject").apply { mkdirs() }
         File(staleHistory, "snap_1.xml").createNewFile()

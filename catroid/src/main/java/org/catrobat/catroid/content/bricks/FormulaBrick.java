@@ -217,7 +217,7 @@ public abstract class FormulaBrick extends BrickBaseType implements View.OnClick
 
 	private void saveCodeFile(View view) {
 		ScriptFragment scriptFragment = getScriptFragment(view);
-		if (scriptFragment != null && scriptFragment.copyProjectForUndoOption()) {
+		if (scriptFragment != null && scriptFragment.beginFormulaEdit()) {
 			scriptFragment.setUndoBrickPosition(this);
 		}
 	}

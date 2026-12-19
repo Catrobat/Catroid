@@ -899,7 +899,7 @@ public class FormulaEditorFragment extends Fragment implements ViewTreeObserver.
 		}
 		onUserDismiss();
 
-		// The undo step was recorded when the formula editor opened; the script menu reads it.
+		// ScriptFragment records the undo step when it resumes, if anything changed.
 		XstreamSerializer.getInstance().saveProject(ProjectManager.getInstance().getCurrentProject());
 		if (getActivity() != null) {
 			getActivity().invalidateOptionsMenu();

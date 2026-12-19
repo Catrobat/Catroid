@@ -139,6 +139,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 	private SpriteActivity activity;
 	private boolean pendingMoveUndoSnapshot = false;
 	private ProjectUndoManager.UndoEntry capturedMoveEntry;
+	private int undoSession;
 
 	public static ScriptFragment newInstance(Brick brickToFocus) {
 		ScriptFragment scriptFragment = new ScriptFragment();
@@ -168,6 +169,9 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			this.brickToFocus = (Brick) bundle.get(BRICK_TAG);
 			this.scriptToFocus = (Script) bundle.get(SCRIPT_TAG);
 		}
+		undoSession = savedInstanceState == null
+				? RestoreLoadListener.startSession(ProjectManager.getInstance().getCurrentProject())
+				: ProjectUndoManager.currentSession();
 	}
 
 	@Override
@@ -394,6 +398,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		if (undoManager != null && undoManager.isRestoring() && !RestoreLoadListener.isLoading()) {
 			RestoreLoadListener.recoverWithProjectInMemory(undoManager);
 		}
+		finishFormulaEdit();
 
 		if (BuildConfig.FEATURE_AI_ASSIST_ENABLED) {
 			BottomBar.showAiAssistButton(getActivity());
@@ -412,6 +417,10 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 	@Override
 	public void onPause() {
 		super.onPause();
+		if (!isRemoving()) {
+			// Not left for the formula editor, so values the stage changes next are not part of the edit.
+			finishFormulaEdit();
+		}
 		Project currentProject = ProjectManager.getInstance().getCurrentProject();
 		new ProjectSaver(currentProject, getContext()).saveProjectAsync();
 
@@ -424,7 +433,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		if (getActivity() == null || !getActivity().isChangingConfigurations()) {
 			// History belongs to this script editing session, so edits made elsewhere (looks,
 			// sounds, other sprites) can never be undone or overwritten from here.
-			RestoreLoadListener.endSession(ProjectManager.getInstance().getCurrentProject());
+			RestoreLoadListener.endSession(ProjectManager.getInstance().getCurrentProject(), undoSession);
 		}
 	}
 
@@ -449,9 +458,6 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			return true;
 		}
 		switch (item.getItemId()) {
-			case R.id.menu_undo:
-				loadProjectAfterUndoOption();
-				break;
 			case R.id.backpack:
 				prepareBackpackActionMode();
 				break;
@@ -971,7 +977,35 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		undoBrickPosition = adapter.getPosition(brick);
 	}
 
+	/** Remembers the state before a formula is edited; {@link #finishFormulaEdit()} records it. */
+	public boolean beginFormulaEdit() {
+		finishFormulaEdit();
+		ProjectUndoManager undoManager = getUndoManagerForEdit();
+		if (undoManager == null || !isEditedSpriteLoaded() || !saveProjectForUndo()) {
+			return false;
+		}
+		ProjectManager projectManager = ProjectManager.getInstance();
+		Sprite sprite = projectManager.getCurrentSprite();
+		return undoManager.beginEdit(projectManager.getCurrentlyEditedScene().getName(), sprite.getName(),
+				createVariableSnapshot(projectManager.getCurrentProject(), sprite));
+	}
+
+	/** Records an undo step if the formula edit changed the project; otherwise Redo is kept. */
+	public void finishFormulaEdit() {
+		ProjectUndoManager undoManager = getUndoManagerForEdit();
+		if (undoManager == null || !undoManager.hasOpenEdit() || !isEditedSpriteLoaded()
+				|| !saveProjectForUndo()) {
+			return;
+		}
+		ProjectManager projectManager = ProjectManager.getInstance();
+		if (undoManager.finishEdit(createVariableSnapshot(projectManager.getCurrentProject(),
+				projectManager.getCurrentSprite()))) {
+			getActivity().invalidateOptionsMenu();
+		}
+	}
+
 	public boolean copyProjectForUndoOption() {
+		finishFormulaEdit();
 		ProjectUndoManager undoManager = getUndoManagerForEdit();
 		if (undoManager == null || !isEditedSpriteLoaded() || !saveProjectForUndo()) {
 			return false;
@@ -990,6 +1024,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 
 	@Nullable
 	private ProjectUndoManager.UndoEntry captureUndoState() {
+		finishFormulaEdit();
 		ProjectUndoManager undoManager = getUndoManagerForEdit();
 		if (undoManager == null || !isEditedSpriteLoaded() || !saveProjectForUndo()) {
 			return null;
@@ -1062,6 +1097,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		if (rejectEditWhileRestoring()) {
 			return;
 		}
+		finishFormulaEdit();
 		ProjectUndoManager undoManager = getUndoManagerForEdit();
 		if (undoManager == null || !isEditedSpriteLoaded()) {
 			return;
@@ -1132,7 +1168,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 	private static final class RestoreLoadListener implements ProjectLoader.ProjectLoadListener {
 		// ProjectLoader keeps only a weak reference to its listener.
 		private static RestoreLoadListener active;
-		private static boolean clearHistoryWhenDone;
+		private static Integer sessionToEnd;
 
 		private final Context appContext;
 		private final WeakReference<SpriteActivity> activityReference;
@@ -1181,20 +1217,35 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			active = listener;
 		}
 
-		/** Ends the script editing session: its history is dropped, after any restore in progress. */
-		static void endSession(@Nullable Project project) {
+		static int startSession(@Nullable Project project) {
+			if (project == null || project.getDirectory() == null) {
+				return ProjectUndoManager.currentSession();
+			}
+			recoverUnfinishedRestore(project);
+			return ProjectUndoManager.startSession(project.getDirectory());
+		}
+
+		/** Ends a script editing session: its history is dropped, after any restore in progress. */
+		static void endSession(@Nullable Project project, int session) {
+			if (session != ProjectUndoManager.currentSession()) {
+				return;
+			}
 			if (isLoading()) {
-				clearHistoryWhenDone = true;
+				sessionToEnd = session;
 				return;
 			}
 			if (project == null || project.getDirectory() == null) {
 				return;
 			}
+			recoverUnfinishedRestore(project);
+			ProjectUndoManager.endSession(project.getDirectory(), session);
+		}
+
+		private static void recoverUnfinishedRestore(Project project) {
 			ProjectUndoManager undoManager = ProjectUndoManager.forProject(project.getDirectory());
-			if (undoManager.isRestoring()) {
+			if (!isLoading() && undoManager.isRestoring()) {
 				recoverWithProjectInMemory(undoManager);
 			}
-			ProjectUndoManager.clearUndoHistoryForProject(project.getDirectory());
 		}
 
 		/**
@@ -1234,9 +1285,9 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 
 		/** Drops the history once the last load finishes if the session ended during it. */
 		private static void clearHistoryIfSessionEnded(File projectDir) {
-			if (!isLoading() && clearHistoryWhenDone) {
-				clearHistoryWhenDone = false;
-				ProjectUndoManager.clearUndoHistoryForProject(projectDir);
+			if (!isLoading() && sessionToEnd != null) {
+				ProjectUndoManager.endSession(projectDir, sessionToEnd);
+				sessionToEnd = null;
 			}
 		}
 

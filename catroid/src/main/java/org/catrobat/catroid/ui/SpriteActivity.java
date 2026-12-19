@@ -254,6 +254,9 @@ public class SpriteActivity extends BaseActivity {
 			MenuItem undoItem = optionsMenu.findItem(R.id.menu_undo);
 			undoItem.setEnabled(enabled);
 			undoItem.setIcon(enabled ? R.drawable.icon_undo : R.drawable.icon_undo_disabled);
+			if (!(getCurrentFragment() instanceof ScriptFragment)) {
+				undoItem.setVisible(enabled);
+			}
 			if (enabled) {
 				ProjectManager.getInstance().changedProject(currentProject.getName());
 			}
@@ -280,6 +283,7 @@ public class SpriteActivity extends BaseActivity {
 
 	public void setUndoMenuItemVisibility(boolean isVisible) {
 		isUndoMenuItemVisible = isVisible;
+		invalidateOptionsMenu();
 	}
 
 	@Override
@@ -295,7 +299,6 @@ public class SpriteActivity extends BaseActivity {
 			showRedo(!busy && undoManager.canRedo());
 		} else if (getCurrentFragment() instanceof LookListFragment) {
 			menu.findItem(R.id.comment_in_out).setVisible(false);
-			menu.findItem(R.id.menu_undo).setVisible(isUndoMenuItemVisible);
 			menu.findItem(R.id.menu_redo).setVisible(false);
 			showUndo(isUndoMenuItemVisible);
 		} else {
@@ -502,7 +505,7 @@ public class SpriteActivity extends BaseActivity {
 				}
 
 				if (brick != null) {
-					// From the formula editor, the step was recorded when the editor opened.
+					// The formula editor records its own step when it is left.
 					if (fragment instanceof ScriptFragment scriptFragment
 							&& extras.getBoolean(CHANGED_COORDINATES)) {
 						scriptFragment.copyProjectForUndoOption();
