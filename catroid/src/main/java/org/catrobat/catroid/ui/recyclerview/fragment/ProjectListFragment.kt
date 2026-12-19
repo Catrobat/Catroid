@@ -38,6 +38,7 @@ import android.view.MenuItem
 import android.view.View
 import androidx.annotation.PluralsRes
 import androidx.annotation.RequiresApi
+import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -192,7 +193,20 @@ class ProjectListFragment(
         }
 
         BottomBar.showBottomBar(requireActivity())
+        restoreTitle()
         super.onResume()
+    }
+
+    private fun restoreTitle() {
+        val activity = requireActivity() as AppCompatActivity
+        val isImportFromProject =
+            activity.intent?.hasExtra(ProjectListActivity.IMPORT_LOCAL_INTENT) == true
+        val titleId = if (isImportFromProject) {
+            R.string.import_from_project
+        } else {
+            R.string.project_list_title
+        }
+        activity.supportActionBar?.setTitle(titleId)
     }
 
     override fun initializeAdapter() {
