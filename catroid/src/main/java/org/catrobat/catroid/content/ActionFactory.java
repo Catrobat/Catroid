@@ -227,6 +227,7 @@ import java.io.File;
 import java.util.List;
 import java.util.UUID;
 
+import androidx.annotation.Nullable;
 import kotlin.Pair;
 
 import static org.koin.java.KoinJavaComponent.get;
@@ -1740,9 +1741,9 @@ public class ActionFactory extends Actions {
 		}
 	}
 
-	public Action createSetListeningLanguageAction(String listeningLanguageTag) {
+	public Action createSetListeningLanguageAction(@Nullable String listeningLanguageTag) {
 		SetListeningLanguageAction action = action(SetListeningLanguageAction.class);
-		action.listeningLanguageTag = listeningLanguageTag;
+		action.setListeningLanguageTag(listeningLanguageTag);
 		return action;
 	}
 

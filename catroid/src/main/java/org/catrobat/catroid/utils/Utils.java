@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025  The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -74,6 +74,7 @@ import java.util.Scanner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.exifinterface.media.ExifInterface;
 import okhttp3.Response;
@@ -103,6 +104,7 @@ public final class Utils {
 	// IETF representation like "en-US".
 	// if you need it in ISO representation, just replace '-' with '_'
 	public static final ArrayList<String> SPEECH_RECOGNITION_SUPPORTED_LANGUAGES = new ArrayList<>();
+	private static volatile String speechRecognitionPreferredLanguage;
 
 	private Utils() {
 		throw new AssertionError();
@@ -521,6 +523,15 @@ public final class Utils {
 		return 0;
 	}
 
+	/**
+	 * The language that the speech service prefers, or null if it reported none. If the service also reported its
+	 * languages, this one comes first in {@link #SPEECH_RECOGNITION_SUPPORTED_LANGUAGES}.
+	 */
+	@Nullable
+	public static String getSpeechRecognitionPreferredLanguage() {
+		return speechRecognitionPreferredLanguage;
+	}
+
 	public static void fetchSpeechRecognitionSupportedLanguages(Context context) {
 		if (!SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.isEmpty()) {
 			return;
@@ -535,28 +546,12 @@ public final class Utils {
 			context.sendOrderedBroadcast(srIntent, null, new BroadcastReceiver() {
 				@Override
 				public void onReceive(Context context, Intent intent) {
-					final Bundle bundle = getResultExtras(true);
-
-					if (bundle != null) {
-						String defaultLanguage = bundle.getString(EXTRA_LANGUAGE_PREFERENCE);
-						SensorHandler.setListeningLanguageSensor(defaultLanguage);
-						List<String> supportedLanguages = bundle
-								.getStringArrayList(EXTRA_SUPPORTED_LANGUAGES);
-						if (supportedLanguages != null) {
-							SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.clear();
-							SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.addAll(supportedLanguages);
-							SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.remove(defaultLanguage);
-							SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.add(0, defaultLanguage);
-						} else {
-							Log.w(TAG, "onReceive: EXTRA_SUPPORTED_LANGUAGES is null");
-						}
-					} else {
-						Log.w(TAG, "onReceive: Bundle is null");
-					}
+					storeSpeechRecognitionLanguages(getResultExtras(true));
 				}
 			}, null, Activity.RESULT_OK, null, null);
 		} else if (mobileServiceAvailability.isHmsAvailable(context)) {
 			SensorHandler.setListeningLanguageSensor(MLAsrConstants.LAN_EN_US);
+			speechRecognitionPreferredLanguage = MLAsrConstants.LAN_EN_US;
 			SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.clear();
 			SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.add(MLAsrConstants.LAN_EN_US);
 			SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.add(MLAsrConstants.LAN_DE_DE);
@@ -564,6 +559,33 @@ public final class Utils {
 			SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.add(MLAsrConstants.LAN_ES_ES);
 			SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.add(MLAsrConstants.LAN_FR_FR);
 			SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.add(MLAsrConstants.LAN_ZH_CN);
+		}
+	}
+
+	private static void storeSpeechRecognitionLanguages(Bundle bundle) {
+		if (bundle == null) {
+			Log.w(TAG, "onReceive: Bundle is null");
+			return;
+		}
+
+		String preferredLanguage = bundle.getString(EXTRA_LANGUAGE_PREFERENCE);
+		if (preferredLanguage != null && preferredLanguage.trim().isEmpty()) {
+			preferredLanguage = null;
+		}
+		SensorHandler.setListeningLanguageSensor(preferredLanguage);
+		speechRecognitionPreferredLanguage = preferredLanguage;
+
+		List<String> supportedLanguages = bundle.getStringArrayList(EXTRA_SUPPORTED_LANGUAGES);
+		if (supportedLanguages == null) {
+			Log.w(TAG, "onReceive: EXTRA_SUPPORTED_LANGUAGES is null");
+			return;
+		}
+
+		SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.clear();
+		SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.addAll(supportedLanguages);
+		if (preferredLanguage != null) {
+			SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.remove(preferredLanguage);
+			SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.add(0, preferredLanguage);
 		}
 	}
 
