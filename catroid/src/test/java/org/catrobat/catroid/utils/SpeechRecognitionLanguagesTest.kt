@@ -67,6 +67,7 @@ class SpeechRecognitionLanguagesTest {
         previousLanguage = SensorHandler.getListeningLanguageSensor()
         previousPreferredLanguage = Utils.getSpeechRecognitionPreferredLanguage()
         previousLanguages = SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.toList()
+        setPreferredLanguage(null)
         SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.clear()
 
         val googleServices = mockk<MobileServiceAvailability> { every { isGmsAvailable(any()) } returns true }
@@ -77,11 +78,7 @@ class SpeechRecognitionLanguagesTest {
     @After
     fun tearDown() {
         SensorHandler.setListeningLanguageSensor(previousLanguage)
-        ReflectionHelpers.setStaticField(
-            Utils::class.java,
-            "speechRecognitionPreferredLanguage",
-            previousPreferredLanguage
-        )
+        setPreferredLanguage(previousPreferredLanguage)
         SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.clear()
         SPEECH_RECOGNITION_SUPPORTED_LANGUAGES.addAll(previousLanguages)
         stopKoin()
@@ -158,6 +155,9 @@ class SpeechRecognitionLanguagesTest {
 
         assertEquals(MLAsrConstants.LAN_EN_US, project.xmlHeader.listeningLanguageTag)
     }
+
+    private fun setPreferredLanguage(language: String?) =
+        ReflectionHelpers.setStaticField(Utils::class.java, "speechRecognitionPreferredLanguage", language)
 
     /** Asks for the languages and lets the Google app answer with [answer]. */
     private fun fetchLanguages(answer: Bundle) {
