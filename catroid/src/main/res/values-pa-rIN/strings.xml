@@ -1257,6 +1257,8 @@
     <string formatted="false" name="error_new_project">ਨਵਾਂ ਪ੍ਰੋਜੈਕਟ ਬਣਾਉਂਦੇ ਸਮੇਂ ਕੁਝ ਗ਼ਲਤ ਹੋ ਗਿਆ।</string>
     <string formatted="false" name="error_rename_scene">ਦ੍ਰਿਸ਼ ਦਾ ਨਾਮ ਬਦਲਦੇ ਸਮੇਂ ਕੁਝ ਗ਼ਲਤ ਹੋ ਗਿਆ।</string>
     <string formatted="false" name="error_load_project">ਪ੍ਰੋਜੈਕਟ ਲੋਡ ਕਰਦੇ ਸਮੇਂ ਕੁਝ ਗ਼ਲਤ ਹੋ ਗਿਆ।</string>
+    <string name="error_undo_save_project">ਪ੍ਰੋਜੈਕਟ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ। ਵਾਪਸ ਕਰਨਾ ਅਤੇ ਦੁਬਾਰਾ ਕਰਨਾ ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।</string>
+    <string name="undo_restore_in_progress">ਵਾਪਸ ਕਰਨ ਜਾਂ ਦੁਬਾਰਾ ਕਰਨ ਦਾ ਕੰਮ ਪੂਰਾ ਹੋਣ ਤੱਕ ਕਿਰਪਾ ਕਰਕੇ ਉਡੀਕ ਕਰੋ।</string>
     <string formatted="false" name="error_screenshot_failed">ਝਲਕ ਚਿੱਤਰ ਸੇਵ ਕਰਦੇ ਸਮੇਂ ਕੁਝ ਗ਼ਲਤ ਹੋ ਗਿਆ।</string>
     <string formatted="false" name="error_internet_connection">ਇੱਕ ਅਣਜਾਣ ਗ਼ਲਤੀ ਹੋਈ। ਆਪਣੇ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਦੀ ਜਾਂਚ ਕਰੋ।</string>
     <string formatted="false" name="error_project_compatibility">ਇਹ ਪ੍ਰੋਜੈਕਟ ਐਪ ਦੇ ਇਸ ਸੰਸਕਰਨ ਦੇ ਅਨੁਕੂਲ ਨਹੀਂ ਹੈ।</string>

@@ -1212,6 +1212,8 @@
     <string formatted="false" name="error_new_project">Ihe adịghị mma mere mgbe a na-emepụta ọrụ ọhụrụ.</string>
     <string formatted="false" name="error_rename_scene">Ihe adịghị mma mere mgbe a na-agbanwe aha nkebi ahụ.</string>
     <string formatted="false" name="error_load_project">Ihe adịghị mma mere mgbe a na-ebu ọrụ ahụ.</string>
+    <string name="error_undo_save_project">Enweghị ike ichekwa ọrụ ahụ. Imeghachi na ime ọzọ adịghị ugbu a.</string>
+    <string name="undo_restore_in_progress">Biko chere ruo mgbe imeghachi ma ọ bụ ime ọzọ gwụchara.</string>
     <string formatted="false" name="error_screenshot_failed">Ihe adịghị mma mere mgbe a na-echekwa onyonyo nlele.</string>
     <string formatted="false" name="error_internet_connection">Njehie a na-amaghị mere. Lelee njikọ ịntanetị gị.</string>
     <string formatted="false" name="error_project_compatibility">Ọrụ a adabaghị na ụdị ngwa a.</string>

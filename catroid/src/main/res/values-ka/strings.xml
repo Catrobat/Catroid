@@ -1257,6 +1257,8 @@
     <string formatted="false" name="error_new_project">ახალი პროექტის შექმნისას რაღაც შეცდომა მოხდა.</string>
     <string formatted="false" name="error_rename_scene">ეპიზოდისთვის სახელის გადარქმევისას რაღაც შეცდომა მოხდა.</string>
     <string formatted="false" name="error_load_project">პროექტის ჩატვირთვისას რაღაც შეცდომა მოხდა.</string>
+    <string name="error_undo_save_project">პროექტის შენახვა ვერ მოხერხდა. დაბრუნება და გამეორება ახლა მიუწვდომელია.</string>
+    <string name="undo_restore_in_progress">გთხოვ, მოიცადე, სანამ დაბრუნება ან გამეორება დასრულდება.</string>
     <string formatted="false" name="error_screenshot_failed">გადახედვის სურათის შენახვისას რაღაც შეცდომა მოხდა.</string>
     <string formatted="false" name="error_internet_connection">მოხდა უცნობი შეცდომა. შეამოწმე ინტერნეტთან კავშირი.</string>
     <string formatted="false" name="error_project_compatibility">პროექტი აპის ამ ვერსიასთან თავსებადი არ არის.</string>

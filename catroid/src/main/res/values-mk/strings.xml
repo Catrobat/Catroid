@@ -1257,6 +1257,8 @@
     <string formatted="false" name="error_new_project">Нешто тргна наопаку при создавањето нов проект.</string>
     <string formatted="false" name="error_rename_scene">Нешто тргна наопаку при преименувањето на сцената.</string>
     <string formatted="false" name="error_load_project">Нешто тргна наопаку при вчитувањето на проектот.</string>
+    <string name="error_undo_save_project">Проектот не можеше да се зачува. Враќањето и повторувањето не се достапни во моментов.</string>
+    <string name="undo_restore_in_progress">Почекај да заврши враќањето или повторувањето.</string>
     <string formatted="false" name="error_screenshot_failed">Нешто тргна наопаку при зачувувањето на сликата за преглед.</string>
     <string formatted="false" name="error_internet_connection">Се случи непозната грешка. Провери ја врската со интернет.</string>
     <string formatted="false" name="error_project_compatibility">Проектот не е компатибилен со оваа верзија на апликацијата.</string>

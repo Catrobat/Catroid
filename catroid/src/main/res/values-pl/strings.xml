@@ -1347,6 +1347,8 @@
     <string formatted="false" name="error_new_project">Coś poszło nie tak podczas tworzenia nowego projektu.</string>
     <string formatted="false" name="error_rename_scene">Coś poszło nie tak podczas zmiany nazwy planszy.</string>
     <string formatted="false" name="error_load_project">Coś poszło nie tak podczas ładowania projektu.</string>
+    <string name="error_undo_save_project">Nie udało się zapisać projektu. Cofanie i przywracanie są teraz niedostępne.</string>
+    <string name="undo_restore_in_progress">Proszę czekać na zakończenie cofania lub przywracania.</string>
     <string formatted="false" name="error_screenshot_failed">Coś poszło nie tak podczas zapisywania obrazu podglądu.</string>
     <string formatted="false" name="error_internet_connection">Wystąpił nieznany błąd. Sprawdź połączenie z internetem.</string>
     <string formatted="false" name="error_project_compatibility">Projekt nie jest zgodny z tą wersją aplikacji.</string>

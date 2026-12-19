@@ -1257,6 +1257,8 @@
     <string formatted="false" name="error_new_project">Uuden projektin luomisessa tapahtui virhe.</string>
     <string formatted="false" name="error_rename_scene">Kohtauksen nimeämisessä uudelleen tapahtui virhe.</string>
     <string formatted="false" name="error_load_project">Projektin lataamisessa tapahtui virhe.</string>
+    <string name="error_undo_save_project">Projektia ei voitu tallentaa. Kumoaminen ja uudelleen tekeminen eivät ole juuri nyt käytettävissä.</string>
+    <string name="undo_restore_in_progress">Odota, kunnes kumoaminen tai uudelleen tekeminen on valmis.</string>
     <string formatted="false" name="error_screenshot_failed">Esikatselukuvan tallentamisessa tapahtui virhe.</string>
     <string formatted="false" name="error_internet_connection">Tapahtui tuntematon virhe. Tarkista internetyhteytesi.</string>
     <string formatted="false" name="error_project_compatibility">Projekti ei ole yhteensopiva tämän sovellusversion kanssa.</string>

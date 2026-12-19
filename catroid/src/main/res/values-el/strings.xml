@@ -1257,6 +1257,8 @@
     <string formatted="false" name="error_new_project">Κάτι πήγε στραβά κατά τη δημιουργία νέου έργου.</string>
     <string formatted="false" name="error_rename_scene">Κάτι πήγε στραβά κατά τη μετονομασία του σκηνικού.</string>
     <string formatted="false" name="error_load_project">Κάτι πήγε στραβά κατά τη φόρτωση του έργου.</string>
+    <string name="error_undo_save_project">Δεν ήταν δυνατή η αποθήκευση του έργου. Η αναίρεση και η επανάληψη δεν είναι διαθέσιμες αυτή τη στιγμή.</string>
+    <string name="undo_restore_in_progress">Περίμενε μέχρι να ολοκληρωθεί η αναίρεση ή η επανάληψη.</string>
     <string formatted="false" name="error_screenshot_failed">Κάτι πήγε στραβά κατά την αποθήκευση της εικόνας προεπισκόπησης.</string>
     <string formatted="false" name="error_internet_connection">Παρουσιάστηκε άγνωστο σφάλμα. Έλεγξε τη σύνδεσή σου στο διαδίκτυο.</string>
     <string formatted="false" name="error_project_compatibility">Το έργο δεν είναι συμβατό με αυτή την έκδοση της εφαρμογής.</string>

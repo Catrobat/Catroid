@@ -1302,6 +1302,8 @@
     <string formatted="false" name="error_new_project">אירעה שגיאה בעת יצירת מיזם חדש.</string>
     <string formatted="false" name="error_rename_scene">אירעה שגיאה בעת שינוי שם הסצנה.</string>
     <string formatted="false" name="error_load_project">אירעה שגיאה בעת טעינת המיזם.</string>
+    <string name="error_undo_save_project">לא ניתן היה לשמור את המיזם. ביטול וביצוע חוזר אינם זמינים כרגע.</string>
+    <string name="undo_restore_in_progress">נא להמתין עד לסיום הביטול או הביצוע החוזר.</string>
     <string formatted="false" name="error_screenshot_failed">אירעה שגיאה בעת שמירת תמונת התצוגה המקדימה.</string>
     <string formatted="false" name="error_internet_connection">אירעה שגיאה לא ידועה. יש לבדוק את החיבור לאינטרנט.</string>
     <string formatted="false" name="error_project_compatibility">המיזם אינו תואם לגרסה זו של היישום.</string>

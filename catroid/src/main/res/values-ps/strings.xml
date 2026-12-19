@@ -1257,6 +1257,8 @@
     <string formatted="false" name="error_new_project">د نوې پروژې د جوړولو پر مهال یوه ستونزه پېښه شوه.</string>
     <string formatted="false" name="error_rename_scene">د صحنې د نوم بدلولو پر مهال یوه ستونزه پېښه شوه.</string>
     <string formatted="false" name="error_load_project">د پروژې د لوډ کولو پر مهال یوه ستونزه پېښه شوه.</string>
+    <string name="error_undo_save_project">پروژه خوندي نه شوه. بېرته کول او بیا کول اوس مهال شتون نه لري.</string>
+    <string name="undo_restore_in_progress">مهرباني وکړئ تر هغه انتظار وکړئ چې بېرته کول یا بیا کول پای ته ورسېږي.</string>
     <string formatted="false" name="error_screenshot_failed">د مخکتنې انځور د خوندي کولو پر مهال یوه ستونزه پېښه شوه.</string>
     <string formatted="false" name="error_internet_connection">یوه نامعلومه تېروتنه وشوه. خپل انټرنېټ اړیکه وګورئ.</string>
     <string formatted="false" name="error_project_compatibility">دا پروژه د اپلیکیشن له دې نسخې سره سمون نه لري.</string>

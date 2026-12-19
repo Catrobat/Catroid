@@ -1212,6 +1212,8 @@
     <string formatted="false" name="error_new_project">Nǹkan kan ṣẹlẹ̀ nígbà tí a ń ṣẹ̀dá iṣẹ́ àkànṣe tuntun.</string>
     <string formatted="false" name="error_rename_scene">Nǹkan kan ṣẹlẹ̀ nígbà tí a ń yí orúkọ ìran padà.</string>
     <string formatted="false" name="error_load_project">Nǹkan kan ṣẹlẹ̀ nígbà tí a ń ṣí iṣẹ́ àkànṣe náà.</string>
+    <string name="error_undo_save_project">A kò lè fi iṣẹ́ àkànṣe náà pamọ́. Dídá padà àti títún ṣe kò sí ní báyìí.</string>
+    <string name="undo_restore_in_progress">Jọ̀wọ́ dúró títí dídá padà tàbí títún ṣe yóò fi parí.</string>
     <string formatted="false" name="error_screenshot_failed">Nǹkan kan ṣẹlẹ̀ nígbà tí a ń fi àwòrán àwòtẹ́lẹ̀ pamọ́.</string>
     <string formatted="false" name="error_internet_connection">Àṣìṣe àìmọ̀ kan ṣẹlẹ̀. Ṣàyẹ̀wò ìsopọ̀ íńtánẹ́ẹ̀tì rẹ.</string>
     <string formatted="false" name="error_project_compatibility">Iṣẹ́ àkànṣe náà kò bá ẹ̀dà áàpù yìí mu.</string>

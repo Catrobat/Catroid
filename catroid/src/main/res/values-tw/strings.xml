@@ -1257,6 +1257,8 @@
     <string formatted="false" name="error_new_project">Biribi anyɛ yie berɛ a na yɛreyɛ dwumadie foforɔ.</string>
     <string formatted="false" name="error_rename_scene">Biribi anyɛ yie berɛ a na yɛresesa ɔfa no din.</string>
     <string formatted="false" name="error_load_project">Biribi anyɛ yie berɛ a na yɛrebue dwumadie no.</string>
+    <string name="error_undo_save_project">Yɛantumi ankora dwumadie no. Worentumi nsan nkɔ akyi anaa nsan nyɛ bio seesei.</string>
+    <string name="undo_restore_in_progress">Mesrɛ wo, twɛn kɔsi sɛ san kɔ akyi anaa san yɛ bio no bɛwie.</string>
     <string formatted="false" name="error_screenshot_failed">Biribi anyɛ yie berɛ a na yɛrekora mfonini a wode hwɛ kan no so.</string>
     <string formatted="false" name="error_internet_connection">Mfomsoɔ bi a yɛnnim asi. Hwɛ wo intanɛt nkitahodie.</string>
     <string formatted="false" name="error_project_compatibility">Dwumadie no ne app yi version yi nhyia.</string>

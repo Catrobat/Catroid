@@ -1257,6 +1257,8 @@
     <string formatted="false" name="error_new_project">Yangi loyiha yaratishda xatolik yuz berdi.</string>
     <string formatted="false" name="error_rename_scene">Koʻrinish nomini oʻzgartirishda xatolik yuz berdi.</string>
     <string formatted="false" name="error_load_project">Loyihani yuklashda xatolik yuz berdi.</string>
+    <string name="error_undo_save_project">Loyihani saqlab boʻlmadi. Ortga qaytarish va qayta bajarish hozir mavjud emas.</string>
+    <string name="undo_restore_in_progress">Iltimos, ortga qaytarish yoki qayta bajarish tugaguncha kuting.</string>
     <string formatted="false" name="error_screenshot_failed">Prevyu rasmini saqlashda xatolik yuz berdi.</string>
     <string formatted="false" name="error_internet_connection">Nomaʼlum xato yuz berdi. Internet aloqasini tekshiring.</string>
     <string formatted="false" name="error_project_compatibility">Loyiha ilovaning bu versiyasiga mos emas.</string>

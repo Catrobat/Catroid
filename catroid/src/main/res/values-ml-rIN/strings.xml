@@ -1257,6 +1257,8 @@
     <string formatted="false" name="error_new_project">പുതിയ പ്രോജക്റ്റ് സൃഷ്ടിക്കുമ്പോൾ എന്തോ പിശക് സംഭവിച്ചു.</string>
     <string formatted="false" name="error_rename_scene">രംഗത്തിന്റെ പേരുമാറ്റുമ്പോൾ എന്തോ പിശക് സംഭവിച്ചു.</string>
     <string formatted="false" name="error_load_project">പ്രോജക്റ്റ് ലോഡ് ചെയ്യുമ്പോൾ എന്തോ പിശക് സംഭവിച്ചു.</string>
+    <string name="error_undo_save_project">പ്രോജക്റ്റ് സംരക്ഷിക്കാനായില്ല. പഴയപടിയാക്കലും വീണ്ടും ചെയ്യലും ഇപ്പോൾ ലഭ്യമല്ല.</string>
+    <string name="undo_restore_in_progress">പഴയപടിയാക്കൽ അല്ലെങ്കിൽ വീണ്ടും ചെയ്യൽ പൂർത്തിയാകുന്നതുവരെ ദയവായി കാത്തിരിക്കുക.</string>
     <string formatted="false" name="error_screenshot_failed">പ്രിവ്യൂ ചിത്രം സംരക്ഷിക്കുമ്പോൾ എന്തോ പിശക് സംഭവിച്ചു.</string>
     <string formatted="false" name="error_internet_connection">അജ്ഞാതമായ ഒരു പിശക് സംഭവിച്ചു. നിങ്ങളുടെ ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിക്കുക.</string>
     <string formatted="false" name="error_project_compatibility">ഈ പ്രോജക്റ്റ് ആപ്പിന്റെ ഈ പതിപ്പുമായി പൊരുത്തപ്പെടുന്നില്ല.</string>

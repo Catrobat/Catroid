@@ -1212,6 +1212,8 @@
     <string formatted="false" name="error_new_project">新しいプロジェクトの作成中に問題が発生しました。</string>
     <string formatted="false" name="error_rename_scene">シーンの名前の変更中に問題が発生しました。</string>
     <string formatted="false" name="error_load_project">プロジェクトの読み込み中に問題が発生しました。</string>
+    <string name="error_undo_save_project">プロジェクトを保存できませんでした。現在、「元に戻す」と「やり直す」は使用できません。</string>
+    <string name="undo_restore_in_progress">「元に戻す」または「やり直す」の処理が終わるまでお待ちください。</string>
     <string formatted="false" name="error_screenshot_failed">プレビュー画像の保存中に問題が発生しました。</string>
     <string formatted="false" name="error_internet_connection">不明なエラーが発生しました。インターネット接続を確認してください。</string>
     <string formatted="false" name="error_project_compatibility">このプロジェクトは、このバージョンのアプリには対応していません。</string>

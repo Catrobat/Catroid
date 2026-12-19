@@ -1257,6 +1257,8 @@
     <string formatted="false" name="error_new_project">Yeni layihə yaradılarkən xəta baş verdi.</string>
     <string formatted="false" name="error_rename_scene">Epizodun adı dəyişdirilərkən xəta baş verdi.</string>
     <string formatted="false" name="error_load_project">Layihə açılarkən xəta baş verdi.</string>
+    <string name="error_undo_save_project">Layihəni yadda saxlamaq mümkün olmadı. Geri qaytarmaq və təkrar etmək hazırda mümkün deyil.</string>
+    <string name="undo_restore_in_progress">Zəhmət olmasa, geri qaytarma və ya təkrar etmə bitənə qədər gözləyin.</string>
     <string formatted="false" name="error_screenshot_failed">Önizləmə şəkli saxlanılarkən xəta baş verdi.</string>
     <string formatted="false" name="error_internet_connection">Naməlum xəta baş verdi. İnternet bağlantınızı yoxlayın.</string>
     <string formatted="false" name="error_project_compatibility">Layihə tətbiqin bu versiyası ilə uyğun deyil.</string>

@@ -1212,6 +1212,8 @@
     <string formatted="false" name="error_new_project">Đã xảy ra lỗi khi tạo dự án mới.</string>
     <string formatted="false" name="error_rename_scene">Đã xảy ra lỗi khi đổi tên cảnh.</string>
     <string formatted="false" name="error_load_project">Đã xảy ra lỗi khi tải dự án.</string>
+    <string name="error_undo_save_project">Không thể lưu dự án. Hiện không thể hoàn tác và làm lại.</string>
+    <string name="undo_restore_in_progress">Vui lòng đợi đến khi hoàn tác hoặc làm lại xong.</string>
     <string formatted="false" name="error_screenshot_failed">Đã xảy ra lỗi khi lưu ảnh xem trước.</string>
     <string formatted="false" name="error_internet_connection">Đã xảy ra lỗi không xác định. Hãy kiểm tra kết nối Internet của bạn.</string>
     <string formatted="false" name="error_project_compatibility">Dự án không tương thích với phiên bản ứng dụng này.</string>

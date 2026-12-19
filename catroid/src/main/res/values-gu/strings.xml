@@ -1257,6 +1257,8 @@
     <string formatted="false" name="error_new_project">નવો પ્રોજેક્ટ બનાવતી વખતે કંઈક ખોટું થયું.</string>
     <string formatted="false" name="error_rename_scene">દૃશ્યનું નામ બદલતી વખતે કંઈક ખોટું થયું.</string>
     <string formatted="false" name="error_load_project">પ્રોજેક્ટ લોડ કરતી વખતે કંઈક ખોટું થયું.</string>
+    <string name="error_undo_save_project">પ્રોજેક્ટ સાચવી શકાયો નહીં. પૂર્વવત્ કરવું અને ફરી કરવું અત્યારે ઉપલબ્ધ નથી.</string>
+    <string name="undo_restore_in_progress">પૂર્વવત્ કરવાનું અથવા ફરી કરવાનું પૂરું થાય ત્યાં સુધી કૃપા કરીને રાહ જુઓ.</string>
     <string formatted="false" name="error_screenshot_failed">પૂર્વાવલોકન છબી સાચવતી વખતે કંઈક ખોટું થયું.</string>
     <string formatted="false" name="error_internet_connection">એક અજ્ઞાત ભૂલ આવી. તમારું ઇન્ટરનેટ કનેક્શન તપાસો.</string>
     <string formatted="false" name="error_project_compatibility">આ પ્રોજેક્ટ ઍપના આ વર્ઝન સાથે સુસંગત નથી.</string>

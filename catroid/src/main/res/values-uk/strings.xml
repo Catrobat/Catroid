@@ -1347,6 +1347,8 @@
     <string formatted="false" name="error_new_project">Під час створення нового проєкту сталася помилка.</string>
     <string formatted="false" name="error_rename_scene">Під час перейменування епізоду сталася помилка.</string>
     <string formatted="false" name="error_load_project">Під час завантаження проєкту сталася помилка.</string>
+    <string name="error_undo_save_project">Не вдалося зберегти проєкт. Скасування та повторення зараз недоступні.</string>
+    <string name="undo_restore_in_progress">Будь ласка, зачекайте, доки завершиться скасування або повторення.</string>
     <string formatted="false" name="error_screenshot_failed">Під час збереження зображення попереднього перегляду сталася помилка.</string>
     <string formatted="false" name="error_internet_connection">Сталася невідома помилка. Перевірте підключення до інтернету.</string>
     <string formatted="false" name="error_project_compatibility">Проєкт несумісний з цією версією застосунку.</string>

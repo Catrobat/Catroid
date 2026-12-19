@@ -1212,6 +1212,8 @@
     <string formatted="false" name="error_new_project">建立新專案時發生錯誤。</string>
     <string formatted="false" name="error_rename_scene">重新命名場景時發生錯誤。</string>
     <string formatted="false" name="error_load_project">載入專案時發生錯誤。</string>
+    <string name="error_undo_save_project">無法儲存專案。目前無法使用復原和重做。</string>
+    <string name="undo_restore_in_progress">請等待復原或重做完成。</string>
     <string formatted="false" name="error_screenshot_failed">儲存預覽圖片時發生錯誤。</string>
     <string formatted="false" name="error_internet_connection">發生未知的錯誤。請檢查你的網際網路連線。</string>
     <string formatted="false" name="error_project_compatibility">這個專案與此版本的應用程式不相容。</string>

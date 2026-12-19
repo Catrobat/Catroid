@@ -1302,6 +1302,8 @@
     <string formatted="false" name="error_new_project">Ceva nu a mers bine la crearea proiectului nou.</string>
     <string formatted="false" name="error_rename_scene">Ceva nu a mers bine la redenumirea scenei.</string>
     <string formatted="false" name="error_load_project">Ceva nu a mers bine la deschiderea proiectului.</string>
+    <string name="error_undo_save_project">Proiectul nu a putut fi salvat. Anularea și refacerea nu sunt disponibile momentan.</string>
+    <string name="undo_restore_in_progress">Te rog să aștepți până când anularea sau refacerea se încheie.</string>
     <string formatted="false" name="error_screenshot_failed">Ceva nu a mers bine la salvarea imaginii de previzualizare.</string>
     <string formatted="false" name="error_internet_connection">A apărut o eroare necunoscută. Verifică-ți conexiunea la internet.</string>
     <string formatted="false" name="error_project_compatibility">Proiectul nu este compatibil cu această versiune a aplicației.</string>

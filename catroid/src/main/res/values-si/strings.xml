@@ -1257,6 +1257,8 @@
     <string formatted="false" name="error_new_project">නව ව්‍යාපෘතියක් සෑදීමේදී යමක් වැරදී ගියේය.</string>
     <string formatted="false" name="error_rename_scene">දර්ශනය නැවත නම් කිරීමේදී යමක් වැරදී ගියේය.</string>
     <string formatted="false" name="error_load_project">ව්‍යාපෘතිය පූරණය කිරීමේදී යමක් වැරදී ගියේය.</string>
+    <string name="error_undo_save_project">ව්‍යාපෘතිය සුරැකීමට නොහැකි විය. අහෝසි කිරීම සහ යළි කිරීම දැන් ලබා ගත නොහැක.</string>
+    <string name="undo_restore_in_progress">අහෝසි කිරීම හෝ යළි කිරීම අවසන් වන තෙක් කරුණාකර රැඳී සිටින්න.</string>
     <string formatted="false" name="error_screenshot_failed">පෙරදසුන් රූපය සුරැකීමේදී යමක් වැරදී ගියේය.</string>
     <string formatted="false" name="error_internet_connection">නොදන්නා දෝෂයක් සිදු විය. ඔබේ අන්තර්ජාල සම්බන්ධතාවය පරීක්ෂා කරන්න.</string>
     <string formatted="false" name="error_project_compatibility">ව්‍යාපෘතිය මෙම යෙදුම් අනුවාදය සමඟ නොගැළපේ.</string>

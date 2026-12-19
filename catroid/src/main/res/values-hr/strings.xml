@@ -1302,6 +1302,8 @@
     <string formatted="false" name="error_new_project">Došlo je do pogreške tijekom izrade novog projekta.</string>
     <string formatted="false" name="error_rename_scene">Došlo je do pogreške tijekom preimenovanja scene.</string>
     <string formatted="false" name="error_load_project">Došlo je do pogreške tijekom učitavanja projekta.</string>
+    <string name="error_undo_save_project">Projekt nije moguće spremiti. Poništavanje i vraćanje poništenog trenutačno nisu dostupni.</string>
+    <string name="undo_restore_in_progress">Pričekaj da poništavanje ili vraćanje poništenog završi.</string>
     <string formatted="false" name="error_screenshot_failed">Došlo je do pogreške tijekom spremanja slike za pregled.</string>
     <string formatted="false" name="error_internet_connection">Došlo je do nepoznate pogreške. Provjeri internetsku vezu.</string>
     <string formatted="false" name="error_project_compatibility">Projekt nije kompatibilan s ovom verzijom aplikacije.</string>
