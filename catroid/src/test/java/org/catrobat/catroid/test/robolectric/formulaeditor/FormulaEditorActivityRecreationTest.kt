@@ -97,6 +97,7 @@ class FormulaEditorActivityRecreationTest(
 
         val recreatedActivity = activityController.get()
         assertFalse(recreatedActivity.isFinishing)
+        assertNull(recreatedActivity.supportFragmentManager.findFragmentByTag(listFragmentTag))
         assertNull(formulaEditorFragment())
         assertTrue(
             recreatedActivity.supportFragmentManager
