@@ -26,6 +26,11 @@ automationScripts/update-smoke/run-update-smoke.sh \
 The emulator must allow `adb root`, because the test seeds private app storage
 under `/data/data/org.catrobat.catroid` before launching the updated APK.
 
+Use a disposable emulator. The script replaces the app's files and database on
+the device, and its artifacts contain the whole device logcat and window dumps,
+because the ANR and process-death lines it checks for come from the system, not
+from the app's process.
+
 ## Seeded Fixtures
 
 The script seeds:
