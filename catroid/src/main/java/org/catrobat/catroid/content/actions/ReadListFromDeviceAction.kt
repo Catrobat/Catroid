@@ -61,13 +61,19 @@ class ReadListFromDeviceAction : AsynchronousAction() {
             try {
                 DeviceListAccessor(projectManager.currentProject.directory).readUserData(list)
             } catch (exception: JsonParseException) {
-                Log.e(TAG, "Could not read list ${list.name} from the device", exception)
+                logCorruptedFile(list, exception)
+            } catch (exception: ClassCastException) {
+                logCorruptedFile(list, exception)
             }
 
             withContext(Dispatchers.Main) {
                 readActionFinished = true
             }
         }
+    }
+
+    private fun logCorruptedFile(list: UserList, exception: RuntimeException) {
+        Log.e(TAG, "Could not read list ${list.name} from the device", exception)
     }
 
     companion object {

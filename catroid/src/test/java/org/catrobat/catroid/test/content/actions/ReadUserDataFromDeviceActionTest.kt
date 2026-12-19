@@ -29,6 +29,8 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import org.catrobat.catroid.ProjectManager
+import org.catrobat.catroid.common.Constants.DEVICE_LIST_JSON_FILE_NAME
+import org.catrobat.catroid.common.Constants.DEVICE_VARIABLE_JSON_FILE_NAME
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.actions.AsynchronousAction
 import org.catrobat.catroid.content.actions.ReadListFromDeviceAction
@@ -36,6 +38,7 @@ import org.catrobat.catroid.content.actions.ReadVariableFromDeviceAction
 import org.catrobat.catroid.formulaeditor.UserList
 import org.catrobat.catroid.formulaeditor.UserVariable
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -47,6 +50,7 @@ import org.koin.core.context.stopKoin
 import org.koin.dsl.module
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.`when`
+import java.io.File
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
@@ -58,6 +62,7 @@ class ReadUserDataFromDeviceActionTest {
     private val firstReadStarted = CountDownLatch(1)
     private val secondReadStarted = CountDownLatch(1)
     private val finishFirstRead = CountDownLatch(1)
+    private val startedActions = mutableListOf<AsynchronousAction>()
 
     @Before
     fun setUp() {
@@ -72,6 +77,7 @@ class ReadUserDataFromDeviceActionTest {
     @After
     fun tearDown() {
         finishFirstRead.countDown()
+        startedActions.forEach { waitUntilFinished(it) }
         stopKoin()
         Dispatchers.resetMain()
     }
@@ -93,6 +99,46 @@ class ReadUserDataFromDeviceActionTest {
         assertReadsDoNotOverlap { ReadListFromDeviceAction().apply { userList = list } }
     }
 
+    @Test
+    fun testVariableReadFinishesWhenFileIsCorrupted() {
+        val variable = UserVariable("variable", "old")
+        listOf("{", "{\"not a UUID\": 1}").forEach { content ->
+            writeDeviceFile(DEVICE_VARIABLE_JSON_FILE_NAME, content)
+            val action = ReadVariableFromDeviceAction().apply { userVariable = variable }
+            start(action)
+            assertTrue(content, waitUntilFinished(action))
+            assertEquals("old", variable.value)
+        }
+    }
+
+    @Test
+    fun testListReadFinishesWhenFileIsCorrupted() {
+        val list = UserList("list", listOf("old"))
+        listOf("{", "{\"not a UUID\": []}", "{\"${list.deviceKey}\": 1}").forEach { content ->
+            writeDeviceFile(DEVICE_LIST_JSON_FILE_NAME, content)
+            val action = ReadListFromDeviceAction().apply { userList = list }
+            start(action)
+            assertTrue(content, waitUntilFinished(action))
+            assertEquals(listOf<Any>("old"), list.value)
+        }
+    }
+
+    private fun writeDeviceFile(name: String, content: String) =
+        File(projectDirectory.root, name).writeText(content)
+
+    private fun start(action: AsynchronousAction) {
+        startedActions.add(action)
+        action.act(1f)
+    }
+
+    private fun waitUntilFinished(action: AsynchronousAction): Boolean {
+        val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(TIMEOUT_SECONDS)
+        while (!action.isFinished() && System.nanoTime() < deadline) {
+            Thread.sleep(POLL_MILLISECONDS)
+        }
+        return action.isFinished()
+    }
+
     private fun onRead() {
         if (firstReadStarted.count > 0) {
             firstReadStarted.countDown()
@@ -103,10 +149,10 @@ class ReadUserDataFromDeviceActionTest {
     }
 
     private fun assertReadsDoNotOverlap(createAction: () -> AsynchronousAction) {
-        createAction().act(1f)
+        start(createAction())
         assertTrue(firstReadStarted.await(TIMEOUT_SECONDS, TimeUnit.SECONDS))
 
-        createAction().act(1f)
+        start(createAction())
         assertFalse(secondReadStarted.await(OVERLAP_MILLISECONDS, TimeUnit.MILLISECONDS))
 
         finishFirstRead.countDown()
@@ -115,6 +161,7 @@ class ReadUserDataFromDeviceActionTest {
 
     companion object {
         private const val TIMEOUT_SECONDS = 10L
+        private const val POLL_MILLISECONDS = 10L
         private const val OVERLAP_MILLISECONDS = 500L
     }
 }
