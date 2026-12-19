@@ -567,6 +567,9 @@ public final class Utils {
 		}
 
 		String preferredLanguage = bundle.getString(EXTRA_LANGUAGE_PREFERENCE);
+		if (preferredLanguage != null && preferredLanguage.trim().isEmpty()) {
+			preferredLanguage = null;
+		}
 		SensorHandler.setListeningLanguageSensor(preferredLanguage);
 		speechRecognitionPreferredLanguage = preferredLanguage;
 

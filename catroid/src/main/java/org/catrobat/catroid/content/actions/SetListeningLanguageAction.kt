@@ -33,7 +33,7 @@ class SetListeningLanguageAction : Action() {
     var listeningLanguageTag: String? = null
 
     override fun act(delta: Float): Boolean {
-        listeningLanguageTag?.let { languageTag ->
+        listeningLanguageTag?.takeIf { it.isNotBlank() }?.let { languageTag ->
             SensorHandler.setListeningLanguageSensor(languageTag)
             get(SpeechRecognitionHolderFactory::class.java).instance.forceSetLanguage()
         }
