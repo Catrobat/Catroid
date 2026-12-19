@@ -202,7 +202,8 @@ tap_first_matching_node() {
   "$ADB" shell uiautomator dump /sdcard/update-smoke-window.xml >/dev/null 2>&1 || return 1
   "$ADB" pull /sdcard/update-smoke-window.xml "$xml_file" >/dev/null 2>&1 || return 1
 
-  node="$(tr '<' '\n' < "$xml_file" | grep -E "$pattern" | head -n 1 || true)"
+  node="$(tr '<' '\n' < "$xml_file" | grep -E "$pattern" \
+    | grep -F "package=\"$PACKAGE_NAME\"" | head -n 1 || true)"
   [ -n "$node" ] || return 1
 
   bounds="$(printf '%s\n' "$node" | sed -n 's/.*bounds="\[\([0-9]\+\),\([0-9]\+\)\]\[\([0-9]\+\),\([0-9]\+\)\]".*/\1 \2 \3 \4/p')"
