@@ -3,7 +3,8 @@
 
 A pull request needs translation when it adds or changes translatable strings in values/strings.xml and the
 strings.xml of a language lacks them or keeps their old translation. Translations are welcome but not required, so
-the label only marks pull requests whose strings someone can translate later.
+the label only marks pull requests whose strings someone can translate later. A changed English text keeps the
+label until every language updates its translation, even where the old one still fits, as after a fixed typo.
 
 It only checks catroid/src/main/res. The strings.xml files of the single apps, such as
 catroid/src/phiro/res/values/strings.xml, only contain the name of the app.
