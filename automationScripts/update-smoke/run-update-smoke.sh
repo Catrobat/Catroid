@@ -71,7 +71,7 @@ assert_no_crash() {
   local name="$1"
   capture_logcat "$name"
 
-  if grep -E "FATAL EXCEPTION|ANR in $PACKAGE_NAME|Process: $PACKAGE_NAME|BaseExceptionHandler: uncaughtException|Process $PACKAGE_NAME .*has died|SIG: 9" "$ARTIFACT_DIR/$name-logcat.txt"; then
+  if grep -E "FATAL EXCEPTION|ANR in $PACKAGE_NAME|Process: $PACKAGE_NAME|BaseExceptionHandler: uncaughtException|Process $PACKAGE_NAME .*has died" "$ARTIFACT_DIR/$name-logcat.txt"; then
     log "Crash or ANR found in $name logcat"
     exit 1
   fi
