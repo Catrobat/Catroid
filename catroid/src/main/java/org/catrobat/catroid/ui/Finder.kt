@@ -80,6 +80,7 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
         orientation = VERTICAL
         val inflater = context.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
         binding = ViewScriptFinderBinding.inflate(inflater, this)
+        EdgeToEdge.applyTopPadding(binding.root)
 
         binding.find.setOnClickListener { find() }
         binding.findNext.setOnClickListener { findNext() }
