@@ -168,6 +168,20 @@ seed_legacy_room_database() {
   "$ADB" shell "restorecon -R '$APP_DATABASES'" > "$ARTIFACT_DIR/restorecon-db.txt" 2>&1 || true
 }
 
+assert_legacy_room_database_migrated() {
+  local user_version
+
+  [ "$SEED_LEGACY_DB" = "true" ] || return 0
+
+  "$ADB" shell am force-stop "$PACKAGE_NAME"
+  user_version="$("$ADB" shell "sqlite3 '$APP_DATABASE' 'PRAGMA user_version;'" | tr -d '\r' || true)"
+  log "app_database user_version after the update: ${user_version:-unknown}"
+  if ! [ "$user_version" -gt 2 ] 2>/dev/null; then
+    log "Room did not migrate the seeded version 2 app_database"
+    exit 1
+  fi
+}
+
 launch_app() {
   "$ADB" shell monkey -p "$PACKAGE_NAME" -c android.intent.category.LAUNCHER 1 \
     > "$ARTIFACT_DIR/monkey-launch.txt"
@@ -323,5 +337,8 @@ assert_no_crash "after-launch"
 
 log "Running optional UI smoke interactions"
 run_optional_ui_smoke
+
+log "Checking that Room migrated the seeded app_database"
+assert_legacy_room_database_migrated
 
 log "Update smoke test completed"

@@ -39,7 +39,8 @@ The script seeds:
 - `UpdateSmokeBrokenProject` with malformed `code.xml` and a corrupt thumbnail.
 - `fixtures/legacy-room-v2-app-database.sql`, a Room schema version 2 database
   fixture whose `project_response` table intentionally lacks the version 3
-  `private` column.
+  `private` column. At the end of the run the script checks that Room migrated
+  it, that is, that `PRAGMA user_version` is above 2.
 
 ## Environment Variables
 
