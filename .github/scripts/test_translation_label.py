@@ -100,7 +100,7 @@ class ParseStringsTest(unittest.TestCase):
             '<string-array name="sizes"><item>small</item><item>large</item></string-array>',
         ))
 
-        self.assertEqual(["bricks", "greeting", "sizes"], sorted(strings))
+        self.assertEqual(["array/sizes", "greeting", "plurals/bricks"], sorted(strings))
         self.assertEqual("Hello", strings["greeting"])
 
     def test_skips_untranslatable_strings_and_comments(self):
@@ -172,7 +172,7 @@ class ChangedStringsTest(unittest.TestCase):
             '<string-array name="sizes"><item>small</item><item>big</item></string-array>',
         )
 
-        self.assertEqual((set(), {"bricks", "sizes"}), changed_strings(base, head))
+        self.assertEqual((set(), {"plurals/bricks", "array/sizes"}), changed_strings(base, head))
 
     def test_treats_reordered_plural_items_as_unchanged(self):
         # Android picks a plural item by its quantity, so the order of the items does not count.
@@ -187,7 +187,18 @@ class ChangedStringsTest(unittest.TestCase):
         base = resources('<string-array name="sizes"><item>small</item><item>large</item></string-array>')
         head = resources('<string-array name="sizes"><item>large</item><item>small</item></string-array>')
 
-        self.assertEqual((set(), {"sizes"}), changed_strings(base, head))
+        self.assertEqual((set(), {"array/sizes"}), changed_strings(base, head))
+
+    def test_tells_a_new_string_from_a_plural_of_the_same_name(self):
+        # Android keeps them apart as R.string.minutes and R.plurals.minutes, in either order in the file.
+        base = resources(plurals("minutes", "%d minute", "%d minutes"))
+        heads = (
+            resources(string("minutes", "Minutes"), plurals("minutes", "%d minute", "%d minutes")),
+            resources(plurals("minutes", "%d minute", "%d minutes"), string("minutes", "Minutes")),
+        )
+        for head in heads:
+            with self.subTest(head=head):
+                self.assertEqual(({"minutes"}, set()), changed_strings(base, head))
 
 
 class MissingTranslationsTest(unittest.TestCase):
@@ -212,7 +223,12 @@ class MissingTranslationsTest(unittest.TestCase):
         base = resources(plurals("bricks", "%d Baustein", "%d Bausteine"))
         head = resources(plurals("bricks", "%d Baustein", "%d Bausteine", layout="\n        "))
 
-        self.assertEqual(["bricks"], missing_translations(set(), {"bricks"}, base, head))
+        self.assertEqual(["plurals/bricks"], missing_translations(set(), {"plurals/bricks"}, base, head))
+
+    def test_lists_a_new_string_when_only_a_plural_of_the_same_name_is_translated(self):
+        translation = resources(plurals("minutes", "%d Minute", "%d Minuten"))
+
+        self.assertEqual(["minutes"], missing_translations({"minutes"}, set(), translation, translation))
 
 
 class UpdateLabelTest(unittest.TestCase):
@@ -357,7 +373,7 @@ class LocaleStringsTest(unittest.TestCase):
     def test_ignores_folders_of_other_resource_qualifiers(self):
         # Their strings.xml is no language, so it would never get the translations and keep the label forever.
         for path in ("values-night/strings.xml", "values-v31/strings.xml", "values-land/strings.xml",
-                     "values-sw600dp/strings.xml", "values-ldrtl/strings.xml"):
+                     "values-sw600dp/strings.xml", "values-ldrtl/strings.xml", "values-car/strings.xml"):
             with self.subTest(path=path):
                 self.assertIsNone(LOCALE_STRINGS.fullmatch(path))
 
