@@ -408,6 +408,8 @@ public class BricksHelpUrlTest {
 				"https://wiki.catrobat.org/bin/view/Documentation/BrickDocumentation/MoveNStepsBrick");
 		brickToHelpUrlMapping.put("org.catrobat.catroid.content.bricks.ShowTextColorSizeAlignmentBrick",
 				"https://wiki.catrobat.org/bin/view/Documentation/BrickDocumentation/ShowTextColorSizeAlignmentBrick");
+		brickToHelpUrlMapping.put("org.catrobat.catroid.content.bricks.ShowToastBrick",
+				"https://wiki.catrobat.org/bin/view/Documentation/BrickDocumentation/ShowToastBrick");
 		brickToHelpUrlMapping.put("org.catrobat.catroid.content.bricks.RunningStitchBrick",
 				"https://wiki.catrobat.org/bin/view/Documentation/BrickDocumentation/RunningStitchBrick");
 		brickToHelpUrlMapping.put("org.catrobat.catroid.content.bricks.StopRunningStitchBrick",
