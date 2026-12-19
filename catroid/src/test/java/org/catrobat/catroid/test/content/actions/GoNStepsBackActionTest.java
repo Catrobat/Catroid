@@ -214,6 +214,22 @@ public class GoNStepsBackActionTest {
 	}
 
 	@Test
+	public void testMostNegativeStepsWithoutProjectDoNotMoveBack() {
+		Sprite spriteBehind = new Sprite("spriteBehind");
+		Sprite spriteInFront = new Sprite("spriteInFront");
+		addToStage(spriteBehind, realSprite, spriteInFront);
+		ProjectManager.getInstance().setCurrentProject(null);
+		try {
+			realSprite.getActionFactory().createGoNStepsBackAction(realSprite, new SequenceAction(), new Formula(Integer.MIN_VALUE)).act(1.0f);
+		} finally {
+			ProjectManager.getInstance().setCurrentProject(project);
+		}
+
+		assertTrue(realSprite.look.getZIndex() > realSpriteMinLayer + 1);
+		assertBackgroundAndHelperActorsUnchanged();
+	}
+
+	@Test
 	public void testOneNegativeStepMovesOneLayerForward() {
 		addTwoSpritesInFrontOfRealSprite();
 
