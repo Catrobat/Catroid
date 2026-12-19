@@ -106,6 +106,20 @@ class SpeechRecognitionLanguagesTest {
     }
 
     @Test
+    fun `blank preferred language counts as none`() {
+        fetchLanguages(
+            bundleOf(
+                RecognizerIntent.EXTRA_SUPPORTED_LANGUAGES to arrayListOf(ENGLISH, GERMAN),
+                RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE to ""
+            )
+        )
+
+        assertEquals(listOf(ENGLISH, GERMAN), SPEECH_RECOGNITION_SUPPORTED_LANGUAGES)
+        assertNull(Utils.getSpeechRecognitionPreferredLanguage())
+        assertNull(SensorHandler.getListeningLanguageSensor())
+    }
+
+    @Test
     fun `uploaded project gets the preferred listening language`() {
         fetchLanguages(
             bundleOf(

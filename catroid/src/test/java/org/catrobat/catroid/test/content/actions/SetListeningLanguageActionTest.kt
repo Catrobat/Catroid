@@ -96,6 +96,16 @@ class SetListeningLanguageActionTest {
     }
 
     @Test
+    fun `blank language keeps the current language`() {
+        SensorHandler.setListeningLanguageSensor(ENGLISH)
+
+        assertTrue(ActionFactory().createSetListeningLanguageAction(" ").act(DELTA))
+
+        assertEquals(ENGLISH, SensorHandler.getListeningLanguageSensor())
+        verify(exactly = 0) { speechRecognition.forceSetLanguage() }
+    }
+
+    @Test
     fun `changes the language in every round of a loop`() {
         val languages = mutableListOf<String?>()
         every { speechRecognition.forceSetLanguage() } answers {
