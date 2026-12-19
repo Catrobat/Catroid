@@ -202,11 +202,38 @@ public class GoNStepsBackActionTest {
 
 	@Test
 	public void testMostNegativeStepsStopAtFront() {
-		addTwoSpritesInFrontOfRealSprite();
+		Group stage = addTwoSpritesInFrontOfRealSprite();
+		Actor stageBorder = new Actor();
+		stage.addActor(stageBorder);
 
 		realSprite.getActionFactory().createGoNStepsBackAction(realSprite, new SequenceAction(), new Formula(Integer.MIN_VALUE)).act(1.0f);
 
 		assertEquals(realSpriteMinLayer + 2, realSprite.look.getZIndex());
+		assertEquals(stage.getChildren().size - 1, stageBorder.getZIndex());
+		assertBackgroundAndHelperActorsUnchanged();
+	}
+
+	@Test
+	public void testOneNegativeStepMovesOneLayerForward() {
+		addTwoSpritesInFrontOfRealSprite();
+
+		realSprite.getActionFactory().createGoNStepsBackAction(realSprite, new SequenceAction(), new Formula(-1)).act(1.0f);
+
+		assertEquals(realSpriteMinLayer + 1, realSprite.look.getZIndex());
+		assertBackgroundAndHelperActorsUnchanged();
+	}
+
+	@Test
+	public void testOneNegativeStepAtFrontStaysAtFront() {
+		Group stage = addTwoSpritesInFrontOfRealSprite();
+		Actor stageBorder = new Actor();
+		stage.addActor(stageBorder);
+		realSprite.look.setZIndex(realSpriteMinLayer + 2);
+
+		realSprite.getActionFactory().createGoNStepsBackAction(realSprite, new SequenceAction(), new Formula(-1)).act(1.0f);
+
+		assertEquals(realSpriteMinLayer + 2, realSprite.look.getZIndex());
+		assertEquals(stage.getChildren().size - 1, stageBorder.getZIndex());
 		assertBackgroundAndHelperActorsUnchanged();
 	}
 
