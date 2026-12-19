@@ -575,6 +575,7 @@ class FaceNameTrainActionStateTest {
 
         brick.onDeleteConfirmed("Ada")
         StageActivity.activeStageActivity = WeakReference(stage())
+        assertTrue("The delete does not keep the stage paused", FaceNameTrainAction.keepsStagePaused())
         saving.countDown()
 
         // The result has been handled on the main thread once the stage no longer counts as paused.
