@@ -74,6 +74,7 @@ import java.util.Scanner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.exifinterface.media.ExifInterface;
 import okhttp3.Response;
@@ -103,7 +104,7 @@ public final class Utils {
 	// IETF representation like "en-US".
 	// if you need it in ISO representation, just replace '-' with '_'
 	public static final ArrayList<String> SPEECH_RECOGNITION_SUPPORTED_LANGUAGES = new ArrayList<>();
-	private static String speechRecognitionPreferredLanguage;
+	private static volatile String speechRecognitionPreferredLanguage;
 
 	private Utils() {
 		throw new AssertionError();
@@ -526,6 +527,7 @@ public final class Utils {
 	 * The language that the speech service prefers, or null if it reported none. If the service also reported its
 	 * languages, this one comes first in {@link #SPEECH_RECOGNITION_SUPPORTED_LANGUAGES}.
 	 */
+	@Nullable
 	public static String getSpeechRecognitionPreferredLanguage() {
 		return speechRecognitionPreferredLanguage;
 	}
