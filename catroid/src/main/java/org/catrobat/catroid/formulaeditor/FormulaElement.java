@@ -964,8 +964,12 @@ public class FormulaElement implements Serializable {
 	}
 
 	private boolean isUserListBoolean(Scope scope) {
-		List<Object> listValues = UserDataWrapper.getUserList(value, scope).getValue();
-		if (listValues.size() != 1) {
+		UserList userList = UserDataWrapper.getUserList(value, scope);
+		if (userList == null) {
+			return false;
+		}
+		List<Object> listValues = userList.getValue();
+		if (listValues == null || listValues.size() != 1) {
 			return false;
 		}
 		return listValues.get(0) instanceof Boolean;

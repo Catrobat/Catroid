@@ -140,8 +140,11 @@ class FormulaElementTest {
 
     @Test
     fun testIsBoolean() {
-        val formulaElement = FormulaElement(ElementType.USER_VARIABLE, "notExistingUserVariable", null)
-        assertFalse(formulaElement.isBoolean(scope))
+        val variableElement = FormulaElement(ElementType.USER_VARIABLE, "notExistingUserVariable", null)
+        assertFalse(variableElement.isBoolean(scope))
+
+        val listElement = FormulaElement(ElementType.USER_LIST, "notExistingUserList", null)
+        assertFalse(listElement.isBoolean(scope))
     }
 
     @Test
