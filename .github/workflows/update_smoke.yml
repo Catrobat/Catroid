@@ -72,8 +72,6 @@ jobs:
         with:
           path: baseline-apk
           key: update-smoke-baseline-${{ steps.baseline-ref.outputs.sha }}-${{ hashFiles('baseline/**/*.gradle*', 'baseline/gradle/**') }}
-          restore-keys: |
-            update-smoke-baseline-${{ steps.baseline-ref.outputs.sha }}-
 
       - name: Build baseline APK
         if: steps.baseline-cache.outputs.cache-hit != 'true'
