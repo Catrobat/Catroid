@@ -28,7 +28,6 @@ import org.catrobat.catroid.common.Constants
 import org.catrobat.catroid.content.Scope
 import org.catrobat.catroid.formulaeditor.Formula
 import org.catrobat.catroid.formulaeditor.InterpretationException
-import kotlin.math.max
 
 class GoNStepsBackAction : TemporalAction() {
     private lateinit var scope: Scope
@@ -43,11 +42,13 @@ class GoNStepsBackAction : TemporalAction() {
         }
 
         val look = scope.sprite.look
-        val zIndex = look.zIndex
-        if (stepsValue < 0 && isInFrontOfFrontObject(zIndex.toLong() - stepsValue)) {
+        val targetZIndex = look.zIndex.toLong() - stepsValue
+        if (stepsValue < 0 && isInFrontOfFrontObject(targetZIndex)) {
             comeToFront(delta)
         } else {
-            look.zIndex = max(zIndex - stepsValue, Constants.Z_INDEX_FIRST_SPRITE)
+            look.zIndex = targetZIndex
+                .coerceIn(Constants.Z_INDEX_FIRST_SPRITE.toLong(), Int.MAX_VALUE.toLong())
+                .toInt()
         }
     }
 
