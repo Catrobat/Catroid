@@ -32,9 +32,10 @@ LABEL_COLOR = "fbca04"
 LABEL_DESCRIPTION = "New or changed strings are not translated into every language yet"
 RES_DIR = "catroid/src/main/res"
 DEFAULT_STRINGS = f"{RES_DIR}/values/strings.xml"
-# Language folders and string names end up in the job log and its summary, so they may only contain characters that
-# cannot inject text there, which every valid Android resource folder and name does.
-LOCALE_STRINGS = re.compile(r"values-[A-Za-z0-9+-]+/strings\.xml")
+# Only language folders count, such as values-de, values-zh-rCN or values-b+sr+Latn, not other resource qualifiers such
+# as values-night. Language folders and string names end up in the job log and its summary, so they may only contain
+# characters that cannot inject text there, which every valid Android resource folder and name does.
+LOCALE_STRINGS = re.compile(r"values-(?:[a-z]{2,3}(?:-r[A-Z]{2})?|b\+[A-Za-z0-9+]+)/strings\.xml")
 RESOURCE_NAME = re.compile(r"[A-Za-z0-9_.]+")
 TRANSLATABLE_TAGS = ("string", "plurals", "string-array")
 
@@ -46,7 +47,7 @@ class Result:
     missing: dict[str, list[str]]
     """Maps each language file that still needs translations to the strings it lacks or did not update."""
     action: str
-    """What happened to the label: "added", "removed" or "unchanged"."""
+    """What happened to the label: "added", "removed", "unchanged" or "skipped"."""
 
 
 def parse_strings(xml: bytes | None) -> dict[str, str]:
@@ -68,8 +69,12 @@ def parse_strings(xml: bytes | None) -> dict[str, str]:
 def _content(element: ElementTree.Element) -> str:
     if element.tag == "string":
         return _markup(element)
-    # Plurals and string arrays consist of their items; the layout between the items does not count.
-    return "\n".join(f'{item.get("quantity", "")}: {_markup(item)}' for item in element)
+    # Plurals and string arrays consist of their items; the layout between the items does not count. Android picks a
+    # plural item by its quantity and a string array item by its position, so only the order of array items counts.
+    items = [f'{item.get("quantity", "")}: {_markup(item)}' for item in element]
+    if element.tag == "plurals":
+        items.sort()
+    return "\n".join(items)
 
 
 def _markup(element: ElementTree.Element) -> str:
@@ -116,6 +121,12 @@ def update_label(github, number: int, dry_run: bool = False) -> Result:
                 if lacking:
                     missing[path] = lacking
 
+    # The changed files are those of the newest commits, which may have arrived after head was read. Then the files and
+    # the strings read for head may not belong together, so the run for the new commits sets the label.
+    pull = github.pull_request(number)
+    if pull["head"]["sha"] != head:
+        return Result(sorted(added | changed), missing, "skipped")
+
     needs_label = bool(missing)
     has_label = any(label["name"] == LABEL for label in pull["labels"])
     action = "unchanged"
@@ -142,7 +153,10 @@ def report(result: Result, dry_run: bool) -> str:
             lines += [f"- {language}: {', '.join(names)}" for language, names in sorted(languages.items())]
         else:
             lines.append("Every language has translations for them.")
-    lines.append(f'Label "{LABEL}": {result.action}' + (" (dry run)" if dry_run else ""))
+    action = result.action
+    if action == "skipped":
+        action += ", because the pull request got new commits during the run. The run for them sets the label."
+    lines.append(f'Label "{LABEL}": {action}' + (" (dry run)" if dry_run else ""))
     return "\n".join(lines)
 
 
