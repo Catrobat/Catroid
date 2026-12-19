@@ -34,11 +34,14 @@ LABEL_DESCRIPTION = "New or changed strings are not translated into every langua
 RES_DIR = "catroid/src/main/res"
 DEFAULT_STRINGS = f"{RES_DIR}/values/strings.xml"
 # Only language folders count, such as values-de, values-zh-rCN or values-b+sr+Latn, not other resource qualifiers such
-# as values-night. Language folders and string names end up in the job log and its summary, so they may only contain
-# characters that cannot inject text there, which every valid Android resource folder and name does.
-LOCALE_STRINGS = re.compile(r"values-(?:[a-z]{2,3}(?:-r[A-Z]{2})?|b\+[A-Za-z0-9+]+)/strings\.xml")
+# as values-night or values-car, the car UI mode. Language folders and string names end up in the job log and its
+# summary, so they may only contain characters that cannot inject text there, which every valid Android resource
+# folder and name does.
+LOCALE_STRINGS = re.compile(r"values-(?:(?!car\b)[a-z]{2,3}(?:-r[A-Z]{2})?|b\+[A-Za-z0-9+]+)/strings\.xml")
 RESOURCE_NAME = re.compile(r"[A-Za-z0-9_.]+")
-TRANSLATABLE_TAGS = ("string", "plurals", "string-array")
+# A string, a plural and a string array may share a name, so the key of a plural or string array starts with its type,
+# as in a resource reference: "minutes", "plurals/minutes", "array/minutes".
+KEY_PREFIXES = {"string": "", "plurals": "plurals/", "string-array": "array/"}
 
 
 @dataclass
@@ -52,7 +55,7 @@ class Result:
 
 
 def parse_strings(xml: bytes | None) -> dict[str, str]:
-    """Maps the name of each translatable string, plural and string array to its content, whitespace normalized."""
+    """Maps the key of each translatable string, plural and string array to its content, whitespace normalized."""
     if not xml:
         return {}
     if b"<!DOCTYPE" in xml or b"<!ENTITY" in xml:
@@ -60,10 +63,10 @@ def parse_strings(xml: bytes | None) -> dict[str, str]:
     strings = {}
     for element in ElementTree.fromstring(xml):
         name = element.get("name")
-        if element.tag in TRANSLATABLE_TAGS and name and element.get("translatable") != "false":
+        if element.tag in KEY_PREFIXES and name and element.get("translatable") != "false":
             if not RESOURCE_NAME.fullmatch(name):
                 raise ValueError("A strings.xml file contains a string name that is not a valid resource name.")
-            strings[name] = _content(element)
+            strings[KEY_PREFIXES[element.tag] + name] = _content(element)
     return strings
 
 
