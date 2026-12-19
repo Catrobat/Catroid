@@ -53,15 +53,18 @@ def http_error(code: int) -> urllib.error.HTTPError:
 class FakeGitHub:
     """Serves files from a dictionary and records the calls that read files or change labels."""
 
-    def __init__(self, files, changed, locales=(GERMAN, FRENCH), labels=()):
+    def __init__(self, files, changed, locales=(GERMAN, FRENCH), labels=(), heads=("head",)):
         self.files = files
         self.changed = set(changed)
         self.locales = list(locales)
         self.labels = list(labels)
+        self.heads = list(heads)
         self.calls = []
 
     def pull_request(self, number):
-        return {"head": {"sha": "head"}, "base": {"ref": "develop"}, "labels": [{"name": name} for name in self.labels]}
+        # Each read returns the next of the heads and then stays at the last one, like a push during the run.
+        head = self.heads.pop(0) if len(self.heads) > 1 else self.heads[0]
+        return {"head": {"sha": head}, "base": {"ref": "develop"}, "labels": [{"name": name} for name in self.labels]}
 
     def changed_files(self, number):
         return self.changed
@@ -170,6 +173,21 @@ class ChangedStringsTest(unittest.TestCase):
         )
 
         self.assertEqual((set(), {"bricks", "sizes"}), changed_strings(base, head))
+
+    def test_treats_reordered_plural_items_as_unchanged(self):
+        # Android picks a plural item by its quantity, so the order of the items does not count.
+        base = resources(plurals("bricks", "%d brick", "%d bricks"))
+        head = resources('<plurals name="bricks"><item quantity="other">%d bricks</item>'
+                         '<item quantity="one">%d brick</item></plurals>')
+
+        self.assertEqual((set(), set()), changed_strings(base, head))
+
+    def test_finds_reordered_array_items(self):
+        # Android picks a string array item by its position, so the order of the items counts.
+        base = resources('<string-array name="sizes"><item>small</item><item>large</item></string-array>')
+        head = resources('<string-array name="sizes"><item>large</item><item>small</item></string-array>')
+
+        self.assertEqual((set(), {"sizes"}), changed_strings(base, head))
 
 
 class MissingTranslationsTest(unittest.TestCase):
@@ -285,6 +303,17 @@ class UpdateLabelTest(unittest.TestCase):
         self.assertEqual("added", result.action)
         self.assertEqual([], github.label_calls())
 
+    def test_leaves_the_label_alone_when_new_commits_arrive_during_the_run(self):
+        # The changed files may already belong to the new commits. The run for them sets the label.
+        github = FakeGitHub({
+            (DEFAULT_STRINGS, "head"): resources(string("added", "Added")),
+        }, changed={DEFAULT_STRINGS}, heads=("head", "newer"))
+
+        result = update_label(github, 7)
+
+        self.assertEqual("skipped", result.action)
+        self.assertEqual([], github.label_calls())
+
 
 class ReportTest(unittest.TestCase):
     def test_lists_the_languages_that_need_translations(self):
@@ -309,12 +338,28 @@ class ReportTest(unittest.TestCase):
     def test_says_when_every_language_is_translated(self):
         self.assertIn("Every language has translations for them.", report(Result(["added"], {}, "unchanged"), False))
 
+    def test_says_why_the_label_was_skipped(self):
+        text = report(Result(["added"], {GERMAN: ["added"]}, "skipped"), False)
+
+        self.assertTrue(text.endswith(
+            'Label "Needs Translation": skipped, because the pull request got new commits during the run. '
+            "The run for them sets the label."
+        ), text)
+
 
 class LocaleStringsTest(unittest.TestCase):
     def test_matches_the_strings_xml_of_each_language(self):
-        for path in ("values-de/strings.xml", "values-zh-rCN/strings.xml", "values-b+sr+Latn/strings.xml"):
+        for path in ("values-de/strings.xml", "values-chr/strings.xml", "values-zh-rCN/strings.xml",
+                     "values-b+sr+Latn/strings.xml"):
             with self.subTest(path=path):
                 self.assertTrue(LOCALE_STRINGS.fullmatch(path))
+
+    def test_ignores_folders_of_other_resource_qualifiers(self):
+        # Their strings.xml is no language, so it would never get the translations and keep the label forever.
+        for path in ("values-night/strings.xml", "values-v31/strings.xml", "values-land/strings.xml",
+                     "values-sw600dp/strings.xml", "values-ldrtl/strings.xml"):
+            with self.subTest(path=path):
+                self.assertIsNone(LOCALE_STRINGS.fullmatch(path))
 
     def test_ignores_folders_whose_names_could_inject_text_into_the_report(self):
         for path in ("values-de\n::warning::injected/strings.xml", "values-de```/strings.xml", "values/strings.xml"):
