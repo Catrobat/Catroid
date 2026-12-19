@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: dorny/test-reporter@v2
         with:
-          artifact: /(.*)-test-results-xml/     # artifact name
-          name: JUnit $1 Tests               # Name of the check run which will be created
+          artifact: /^(.*)-test-report-xml$/    # artifact name: <job>-test-report-xml, from main.yml and emulated_tests.yml
+          name: JUnit $1                    # Name of the check run which will be created, e.g. "JUnit rtl-tests"
           path: '**/TEST-*.xml'             # Path to test results (inside artifact .zip)
           reporter: java-junit              # Format of test results
