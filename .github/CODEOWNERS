@@ -10,8 +10,11 @@
 /catroid/src/androidTest/java/org/catrobat/catroid/test/web/ @dmetzner
 /catroid/src/androidTest/java/org/catrobat/catroid/retrofittesting/ @dmetzner
 
-# MQTT package and tests.
+# MQTT package, its settings screen and tests.
 /catroid/src/main/java/org/catrobat/catroid/devices/mqtt/ @harshsomankar123-tech
+/catroid/src/main/java/org/catrobat/catroid/ui/settingsfragments/MqttSettingsFragment.kt @harshsomankar123-tech
+/catroid/src/main/java/org/catrobat/catroid/ui/recyclerview/repository/MqttPasswordRepository.kt @harshsomankar123-tech
+/catroid/src/main/res/xml/mqtt_preferences.xml @harshsomankar123-tech
 /catroid/src/test/java/org/catrobat/catroid/test/mqtt/ @harshsomankar123-tech
 
 # Ownership changes are reviewed by a repository maintainer.
