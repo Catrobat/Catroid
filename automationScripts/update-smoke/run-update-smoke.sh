@@ -262,6 +262,7 @@ run_optional_ui_smoke() {
   "$ADB" shell am force-stop "$PACKAGE_NAME"
   "$ADB" logcat -c
   launch_app
+  wait_for_process 30
   sleep 5
   open_project_list_if_needed || true
 
