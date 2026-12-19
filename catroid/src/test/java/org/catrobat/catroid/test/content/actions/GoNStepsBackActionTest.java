@@ -255,13 +255,16 @@ public class GoNStepsBackActionTest {
 
 	@Test
 	public void testBrickWithStringFormula() {
-		realSprite.getActionFactory().createGoNStepsBackAction(realSprite, new SequenceAction(), new Formula(String.valueOf(STEPS))).act(1.0f);
+		addTwoSpritesInFrontOfRealSprite();
+		realSprite.look.setZIndex(realSpriteMinLayer + 2);
+
+		realSprite.getActionFactory().createGoNStepsBackAction(realSprite, new SequenceAction(), new Formula("1")).act(1.0f);
 		assertBackgroundAndHelperActorsUnchanged();
-		assertEquals(realSpriteMinLayer, realSprite.look.getZIndex());
+		assertEquals(realSpriteMinLayer + 1, realSprite.look.getZIndex());
 
 		realSprite.getActionFactory().createGoNStepsBackAction(realSprite, new SequenceAction(), new Formula(NOT_NUMERICAL_STRING)).act(1.0f);
 		assertBackgroundAndHelperActorsUnchanged();
-		assertEquals(realSpriteMinLayer, realSprite.look.getZIndex());
+		assertEquals(realSpriteMinLayer + 1, realSprite.look.getZIndex());
 	}
 
 	@Test
