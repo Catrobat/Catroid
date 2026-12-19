@@ -40,7 +40,7 @@ class ReadVariableFromDeviceAction : AsynchronousAction() {
     @Volatile
     private var readActionFinished = false
     private val projectManager: ProjectManager by inject(ProjectManager::class.java)
-    private val scopeIO = CoroutineScope(Dispatchers.IO)
+    private val readScope = CoroutineScope(readDispatcher)
 
     override fun act(delta: Float): Boolean {
         if (userVariable == null) {
@@ -57,7 +57,7 @@ class ReadVariableFromDeviceAction : AsynchronousAction() {
     override fun isFinished(): Boolean = readActionFinished
 
     private fun executeReadTask(variable: UserVariable) {
-        scopeIO.launch {
+        readScope.launch {
             try {
                 DeviceVariableAccessor(projectManager.currentProject.directory).readUserData(variable)
             } catch (exception: JsonParseException) {
@@ -72,5 +72,8 @@ class ReadVariableFromDeviceAction : AsynchronousAction() {
 
     companion object {
         private val TAG = ReadVariableFromDeviceAction::class.java.simpleName
+
+        // One read at a time and in order, so that an older read never overwrites a newer value.
+        private val readDispatcher = Dispatchers.IO.limitedParallelism(1)
     }
 }

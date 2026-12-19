@@ -40,7 +40,7 @@ class ReadListFromDeviceAction : AsynchronousAction() {
     @Volatile
     private var readActionFinished = false
     private val projectManager: ProjectManager by inject(ProjectManager::class.java)
-    private val scopeIO = CoroutineScope(Dispatchers.IO)
+    private val readScope = CoroutineScope(readDispatcher)
 
     override fun act(delta: Float): Boolean {
         if (userList == null) {
@@ -57,7 +57,7 @@ class ReadListFromDeviceAction : AsynchronousAction() {
     override fun isFinished(): Boolean = readActionFinished
 
     private fun executeReadTask(list: UserList) {
-        scopeIO.launch {
+        readScope.launch {
             try {
                 DeviceListAccessor(projectManager.currentProject.directory).readUserData(list)
             } catch (exception: JsonParseException) {
@@ -72,5 +72,8 @@ class ReadListFromDeviceAction : AsynchronousAction() {
 
     companion object {
         private val TAG = ReadListFromDeviceAction::class.java.simpleName
+
+        // One read at a time and in order, so that an older read never overwrites a newer value.
+        private val readDispatcher = Dispatchers.IO.limitedParallelism(1)
     }
 }

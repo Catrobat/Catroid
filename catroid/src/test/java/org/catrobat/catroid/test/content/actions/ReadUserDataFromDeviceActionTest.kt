@@ -1,0 +1,120 @@
+/*
+ * Catroid: An on-device visual programming system for Android devices
+ * Copyright (C) 2010-2026 The Catrobat Team
+ * (<http://developer.catrobat.org/credits>)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as
+ * published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * An additional term exception under section 7 of the GNU Affero
+ * General Public License, version 3, is available at
+ * http://developer.catrobat.org/license_additional_term
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+package org.catrobat.catroid.test.content.actions
+
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import org.catrobat.catroid.ProjectManager
+import org.catrobat.catroid.content.Project
+import org.catrobat.catroid.content.actions.AsynchronousAction
+import org.catrobat.catroid.content.actions.ReadListFromDeviceAction
+import org.catrobat.catroid.content.actions.ReadVariableFromDeviceAction
+import org.catrobat.catroid.formulaeditor.UserList
+import org.catrobat.catroid.formulaeditor.UserVariable
+import org.junit.After
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import org.koin.core.context.startKoin
+import org.koin.core.context.stopKoin
+import org.koin.dsl.module
+import org.mockito.Mockito.mock
+import org.mockito.Mockito.`when`
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class ReadUserDataFromDeviceActionTest {
+    @get:Rule
+    val projectDirectory = TemporaryFolder()
+
+    private val firstReadStarted = CountDownLatch(1)
+    private val secondReadStarted = CountDownLatch(1)
+    private val finishFirstRead = CountDownLatch(1)
+
+    @Before
+    fun setUp() {
+        Dispatchers.setMain(UnconfinedTestDispatcher())
+        val project = mock(Project::class.java)
+        `when`(project.directory).thenReturn(projectDirectory.root)
+        val projectManager = mock(ProjectManager::class.java)
+        `when`(projectManager.currentProject).thenReturn(project)
+        startKoin { modules(module { single { projectManager } }) }
+    }
+
+    @After
+    fun tearDown() {
+        finishFirstRead.countDown()
+        stopKoin()
+        Dispatchers.resetMain()
+    }
+
+    @Test
+    fun testVariableReadsDoNotOverlap() {
+        // Without a device file, reading resets the variable.
+        val variable = object : UserVariable("variable") {
+            override fun reset() = onRead()
+        }
+        assertReadsDoNotOverlap { ReadVariableFromDeviceAction().apply { userVariable = variable } }
+    }
+
+    @Test
+    fun testListReadsDoNotOverlap() {
+        val list = object : UserList("list") {
+            override fun reset() = onRead()
+        }
+        assertReadsDoNotOverlap { ReadListFromDeviceAction().apply { userList = list } }
+    }
+
+    private fun onRead() {
+        if (firstReadStarted.count > 0) {
+            firstReadStarted.countDown()
+            finishFirstRead.await(TIMEOUT_SECONDS, TimeUnit.SECONDS)
+        } else {
+            secondReadStarted.countDown()
+        }
+    }
+
+    private fun assertReadsDoNotOverlap(createAction: () -> AsynchronousAction) {
+        createAction().act(1f)
+        assertTrue(firstReadStarted.await(TIMEOUT_SECONDS, TimeUnit.SECONDS))
+
+        createAction().act(1f)
+        assertFalse(secondReadStarted.await(OVERLAP_MILLISECONDS, TimeUnit.MILLISECONDS))
+
+        finishFirstRead.countDown()
+        assertTrue(secondReadStarted.await(TIMEOUT_SECONDS, TimeUnit.SECONDS))
+    }
+
+    companion object {
+        private const val TIMEOUT_SECONDS = 10L
+        private const val OVERLAP_MILLISECONDS = 500L
+    }
+}
