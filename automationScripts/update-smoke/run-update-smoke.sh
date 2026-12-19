@@ -249,7 +249,7 @@ run_optional_ui_smoke() {
   hide_hints_dialog_if_present
   assert_no_crash "after-good-project-tap"
 
-  if tap_first_matching_node 'resource-id="org\.catrobat\.catroid:id/button_play"' "play button"; then
+  if tap_first_matching_node 'resource-id="[^"]*:id/button_play"' "play button"; then
     sleep 10
     assert_no_crash "after-good-project-play"
     "$ADB" shell input keyevent KEYCODE_BACK || true
