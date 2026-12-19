@@ -359,4 +359,17 @@ public class UtilsTest {
 		assertNotNull(resultList);
 		assertEquals(expectedResultList, resultList);
 	}
+
+	@Test
+	public void testGetFileNameFromURL() {
+		assertEquals("image.png", Utils.getFileNameFromURL("https://example.com/path/to/image.png"));
+		assertEquals("image.png", Utils.getFileNameFromURL("https://example.com/path/to/image.png?size=large#top"));
+		assertEquals("Example.png", Utils.getFileNameFromURL("https://example.com/wiki/File:Example.png"));
+		assertEquals("image", Utils.getFileNameFromURL("https://example.com/image"));
+		assertEquals("image", Utils.getFileNameFromURL("http://localhost:8080/image"));
+		assertEquals("image.png", Utils.getFileNameFromURL("image.png"));
+		assertEquals("", Utils.getFileNameFromURL("https://example.com/foo:"));
+		assertEquals("", Utils.getFileNameFromURL(""));
+		assertEquals("", Utils.getFileNameFromURL(null));
+	}
 }

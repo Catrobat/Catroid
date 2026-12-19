@@ -219,11 +219,14 @@ public final class Utils {
 	}
 
 	public static String getFileNameFromURL(String url) {
-		int fileExtensionIndex = url.lastIndexOf('.');
-		int fileNameIndex = Math.max(url.substring(0, fileExtensionIndex).lastIndexOf('/'), 0) + 1;
-		String fileName = url.substring(fileNameIndex);
-		fileName = fileName.split("[?&#]")[0];
-		return fileName.contains(":") ? fileName.split(":")[1] : fileName;
+		if (url == null || url.isEmpty()) {
+			return "";
+		}
+		String path = url.split("[?&#]", 2)[0];
+		int fileNameIndex = path.lastIndexOf('/') + 1;
+		String fileName = path.substring(fileNameIndex);
+		int colonIndex = fileName.indexOf(':');
+		return colonIndex >= 0 ? fileName.substring(colonIndex + 1) : fileName;
 	}
 
 	public static String getFileNameFromHttpResponse(Response httpResponse) {
