@@ -103,9 +103,22 @@ EOF
 }
 
 enable_adb_root() {
+  local elapsed=0
+
   "$ADB" wait-for-device
   "$ADB" root > "$ARTIFACT_DIR/adb-root.txt" 2>&1 || true
   "$ADB" wait-for-device
+
+  # adbd restarts after "adb root", so the first commands can still reach the old adbd.
+  while [ "$("$ADB" shell id -u 2>/dev/null | tr -d '\r')" != "0" ]; do
+    if [ "$elapsed" -ge 10 ]; then
+      log "adb does not run as root; the update smoke test needs a rootable emulator"
+      exit 1
+    fi
+    sleep 1
+    elapsed=$((elapsed + 1))
+    "$ADB" wait-for-device
+  done
 }
 
 seed_private_storage() {
