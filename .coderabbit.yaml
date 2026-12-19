@@ -79,6 +79,14 @@ reviews:
           Whenever the Catrobat language changes, require an increase to CURRENT_CATROBAT_LANGUAGE_VERSION in Constants.java
           in the same PR. This includes changes to existing constructs, such as adding a serialized input to an existing brick.
           Pass when all applicable requirements are met or the PR does not affect the language.
+      - name: "CLT pseudocode"
+        mode: warning
+        instructions: |
+          If the PR adds or changes Catrobat Language Test archives (*.catrobat files under
+          catroid/src/androidTest/assets/catrobatTests/), require one <details> block per archive in the PR description, with
+          the name of the test in its <summary>. Name the tests without a block, and say that the summary of the "CLT
+          Pseudocode" workflow run has the blocks ready to copy. Pass when every test has its block, when the description says
+          how many CLTs do not fit into it, or when the PR adds and changes no archive.
       - name: "No silent test removal"
         mode: warning
         instructions: |
