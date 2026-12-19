@@ -86,9 +86,18 @@ jobs:
 
       - name: Resolve PR version code
         id: pr-version
+        shell: python
         run: |
-          baseline_version_code="$(python3 -c 'import json; print(json.load(open("baseline-apk/output-metadata.json", encoding="utf-8"))["elements"][0]["versionCode"])')"
-          echo "version-code=$((baseline_version_code + 1))" >> "$GITHUB_OUTPUT"
+          import json
+          import os
+
+          with open("baseline-apk/output-metadata.json", encoding="utf-8") as metadata:
+              version_code = json.load(metadata)["elements"][0]["versionCode"]
+          # Android allows version codes up to 2100000000, and the PR build needs one more.
+          if type(version_code) is not int or not 0 < version_code < 2100000000:
+              raise SystemExit(f"Invalid baseline versionCode: {version_code!r}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"version-code={version_code + 1}\n")
 
       - name: Setup PR JDK ${{ env.PR_JAVA_VERSION }}
         uses: actions/setup-java@v4
