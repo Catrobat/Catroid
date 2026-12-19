@@ -65,7 +65,7 @@ jobs:
 
       - name: Restore baseline APK cache
         id: baseline-cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: baseline-apk
           key: update-smoke-baseline-${{ steps.baseline-ref.outputs.sha }}-${{ hashFiles('baseline/**/*.gradle*', 'baseline/gradle/**') }}
@@ -83,6 +83,14 @@ jobs:
           test -n "$baseline_apk"
           cp "$baseline_apk" ../baseline-apk/catroid-update-baseline.apk
           cp catroid/build/outputs/apk/catroid/release/output-metadata.json ../baseline-apk/output-metadata.json
+
+      # Saved before any PR code runs, so the PR build cannot change what later runs restore.
+      - name: Save baseline APK cache
+        if: steps.baseline-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: baseline-apk
+          key: ${{ steps.baseline-cache.outputs.cache-primary-key }}
 
       - name: Resolve PR version code
         id: pr-version
