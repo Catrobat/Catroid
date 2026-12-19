@@ -39,12 +39,19 @@ import androidx.recyclerview.widget.RecyclerView
 import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.R
 import org.catrobat.catroid.common.Constants
+import org.catrobat.catroid.common.Constants.CODE_XML_FILE_NAME
+import org.catrobat.catroid.common.Constants.IMAGE_DIRECTORY_NAME
+import org.catrobat.catroid.common.Constants.SOUND_DIRECTORY_NAME
 import org.catrobat.catroid.common.Constants.TMP_IMAGE_FILE_NAME
+import org.catrobat.catroid.common.Constants.UNDO_CODE_XML_FILE_NAME
 import org.catrobat.catroid.common.SharedPreferenceKeys
 import org.catrobat.catroid.content.GroupSprite
 import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.io.StorageOperations
+import org.catrobat.catroid.io.XstreamSerializer
+import org.catrobat.catroid.io.asynctask.ProjectLoader
 import org.catrobat.catroid.merge.ImportProjectHelper
+import org.catrobat.catroid.ui.ProjectActivity
 import org.catrobat.catroid.ui.ProjectListActivity
 import org.catrobat.catroid.ui.ProjectListActivity.Companion.IMPORT_LOCAL_INTENT
 import org.catrobat.catroid.ui.SpriteActivity
@@ -68,11 +75,14 @@ import java.io.File
 import java.io.IOException
 
 @SuppressLint("NotifyDataSetChanged")
-class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
+class SpriteListFragment : RecyclerViewFragment<Sprite?>(), ProjectLoader.ProjectLoadListener {
     private val spriteController = SpriteController()
     private val projectManager: ProjectManager by inject()
 
     private var currentSprite: Sprite? = null
+
+    private var currentSceneName: String? = null
+    private var currentSpriteName: String? = null
 
     internal inner class MultiViewTouchHelperCallback(adapterInterface: TouchHelperAdapterInterface?) :
         TouchHelperCallback(adapterInterface) {
@@ -204,6 +214,7 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
     }
 
     override fun copyItems(selectedItems: List<Sprite?>) {
+        prepareUndo(selectedItems.isNotEmpty())
         setShowProgressBar(true)
         val currentProject = projectManager.currentProject
         val currentScene = projectManager.currentlyEditedScene
@@ -230,6 +241,7 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
     override fun getDeleteAlertTitleId() = R.plurals.delete_sprites
 
     override fun deleteItems(selectedItems: List<Sprite?>) {
+        prepareUndo(selectedItems.isNotEmpty())
         setShowProgressBar(true)
         var deletedItemsCount = 0
         for (item in selectedItems) {
@@ -303,6 +315,7 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
     override fun getRenameDialogHint() = R.string.sprite_name_label
 
     override fun renameItem(item: Sprite?, name: String) {
+        prepareUndo(item != null)
         item?.rename(name)
         finishActionMode()
     }
@@ -339,7 +352,7 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
     override fun onSettingsClick(item: Sprite?, view: View) {
         val itemList = mutableListOf<Sprite?>()
         itemList.add(item)
-        val hiddenMenuOptionIds = mutableListOf<Int>(
+        val hiddenMenuOptionIds = mutableListOf(
             R.id.new_group, R.id.project_options, R.id.new_scene, R.id.show_details, R.id.edit,
             R.id.pin_to_home_screen
         )
@@ -367,6 +380,162 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
         }
         popupMenu.show()
     }
+
+    fun undo() {
+        val project = projectManager.currentProject
+        val currentCodeFile = File(project.directory, CODE_XML_FILE_NAME)
+        val undoCodeFile = File(project.directory, UNDO_CODE_XML_FILE_NAME)
+
+        if (!isAdded) {
+            Log.w(TAG, "Cannot undo because fragment is not attached.")
+            return
+        }
+
+        if (!undoCodeFile.exists() || !currentCodeFile.exists()) {
+            Log.e(TAG, "Undo file does not exist.")
+            ToastUtil.showError(requireContext(), R.string.error_load_project)
+            return
+        }
+
+        try {
+            StorageOperations.transferData(undoCodeFile, currentCodeFile)
+            restoreUndoAssets(project)
+
+            (activity as? ProjectActivity)?.showUndo(false)
+
+            ProjectLoader(project.directory, requireContext())
+                .setListener(this)
+                .loadProjectAsync()
+        } catch (exception: IOException) {
+            Log.e(TAG, "Restoring project ${project.name} failed.", exception)
+            ToastUtil.showError(requireContext(), R.string.error_load_project)
+        }
+    }
+
+    private fun copyProjectForUndo(): Boolean {
+        val project = projectManager.currentProject
+        val currentScene = projectManager.currentlyEditedScene
+        val currentSprite = projectManager.currentSprite
+
+        currentSceneName = currentScene.name
+        currentSpriteName = currentSprite?.name
+
+        XstreamSerializer.getInstance().saveProject(project)
+
+        val currentCodeFile = File(project.directory, CODE_XML_FILE_NAME)
+        val undoCodeFile = File(project.directory, UNDO_CODE_XML_FILE_NAME)
+
+        return currentCodeFile.exists() && try {
+            StorageOperations.transferData(currentCodeFile, undoCodeFile)
+            backupUndoAssets(project)
+            true
+        } catch (exception: IOException) {
+            Log.e(TAG, "Copying project ${project.name} for undo failed.", exception)
+            false
+        }
+    }
+
+    override fun onLoadFinished(success: Boolean) {
+        if (!isAdded) {
+            return
+        }
+
+        if (!success) {
+            Log.e(TAG, "Loading project after undo failed.")
+            ToastUtil.showError(requireContext(), R.string.error_load_project)
+            (activity as? ProjectActivity)?.showUndo(true)
+            return
+        }
+
+        val sceneName = currentSceneName
+        val spriteName = currentSpriteName
+
+        if (sceneName != null) {
+            val restored = if (spriteName != null) {
+                projectManager.setCurrentSceneAndSprite(sceneName, spriteName)
+            } else {
+                projectManager.currentProject.sceneList
+                    .firstOrNull { it.name == sceneName }
+                    ?.let {
+                        projectManager.currentlyEditedScene = it
+                        true
+                    } ?: false
+            }
+            if (!restored) {
+                Log.e(TAG, "Could not restore scene/sprite: $sceneName/$spriteName")
+            }
+        }
+
+        (activity as? ProjectActivity)?.showUndo(false)
+
+        val undoCodeFile = File(
+            projectManager.currentProject.directory,
+            UNDO_CODE_XML_FILE_NAME
+        )
+
+        if (undoCodeFile.exists() && !undoCodeFile.delete()) {
+            Log.w(TAG, "Could not delete undo file: ${undoCodeFile.absolutePath}")
+        }
+        getUndoAssetsDirectory(projectManager.currentProject.directory).deleteRecursively()
+
+        if (view != null) {
+            initializeAdapter()
+        }
+    }
+
+    private fun prepareUndo(hasChanges: Boolean) {
+        if (hasChanges && copyProjectForUndo()) {
+            (activity as? ProjectActivity)?.showUndo(true)
+        }
+    }
+
+    @Throws(IOException::class)
+    private fun backupUndoAssets(project: org.catrobat.catroid.content.Project) {
+        val undoAssetsDirectory = getUndoAssetsDirectory(project.directory)
+        undoAssetsDirectory.deleteRecursively()
+        for (scene in project.sceneList) {
+            val sceneAssets = listOf(IMAGE_DIRECTORY_NAME, SOUND_DIRECTORY_NAME)
+            for (assetDirectoryName in sceneAssets) {
+                val source = File(scene.directory, assetDirectoryName)
+                if (source.isDirectory) {
+                    val destination = File(
+                        File(undoAssetsDirectory, scene.directory.name), assetDirectoryName
+                    )
+                    destination.parentFile?.mkdirs()
+                    StorageOperations.copyDir(source, destination)
+                }
+            }
+        }
+    }
+
+    @Throws(IOException::class)
+    private fun restoreUndoAssets(project: org.catrobat.catroid.content.Project) {
+        val undoAssetsDirectory = getUndoAssetsDirectory(project.directory)
+        for (scene in project.sceneList) {
+            val sceneBackup = File(undoAssetsDirectory, scene.directory.name)
+            for (assetDirectoryName in listOf(IMAGE_DIRECTORY_NAME, SOUND_DIRECTORY_NAME)) {
+                val source = File(sceneBackup, assetDirectoryName)
+                if (source.isDirectory) {
+                    restoreAssetDirectory(source, File(scene.directory, assetDirectoryName))
+                }
+            }
+        }
+    }
+
+    @Throws(IOException::class)
+    private fun restoreAssetDirectory(source: File, destination: File) {
+        destination.mkdirs()
+        source.listFiles()?.forEach { sourceFile ->
+            val destinationFile = File(destination, sourceFile.name)
+            if (sourceFile.isDirectory) {
+                restoreAssetDirectory(sourceFile, destinationFile)
+            } else {
+                StorageOperations.copyFile(sourceFile, destinationFile)
+            }
+        }
+    }
+
+    private fun getUndoAssetsDirectory(projectDirectory: File) = File(projectDirectory, "undo_assets")
 
     val isSingleVisibleSprite: Boolean
         get() = adapter.items.size == 2 && adapter.items[1] !is GroupSprite

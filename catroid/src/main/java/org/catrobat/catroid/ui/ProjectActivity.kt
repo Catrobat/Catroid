@@ -101,6 +101,8 @@ class ProjectActivity : BaseCastActivity() {
     private val projectManager: ProjectManager by inject()
     private var pendingShortcutProjectName: String? = null
     private var pendingShortcutIcon: Bitmap? = null
+    private var isUndoVisible = false
+    private var projectOptionsMenu: Menu? = null
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -157,8 +159,10 @@ class ProjectActivity : BaseCastActivity() {
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.menu_project_activity, menu)
+        projectOptionsMenu = menu
         menu.findItem(R.id.from_local).isVisible = false
         menu.findItem(R.id.edit).isVisible = false
+        menu.findItem(R.id.menu_undo).isVisible = isUndoVisible
         if (!ShortcutHelper.isShortcutSupported(this)) {
             menu.findItem(R.id.pin_to_home_screen)?.isVisible = false
         }
@@ -177,6 +181,7 @@ class ProjectActivity : BaseCastActivity() {
                 return true
             }
 
+            R.id.menu_undo -> (currentFragment as? SpriteListFragment)?.undo() ?: return false
             else -> return super.onOptionsItemSelected(item)
         }
         return true
@@ -356,6 +361,11 @@ class ProjectActivity : BaseCastActivity() {
 
     fun addObjectFromUri(uri: Uri?) {
         addSpriteObjectFromUri(uri, Constants.CATROBAT_EXTENSION, true)
+    }
+
+    fun showUndo(visible: Boolean) {
+        isUndoVisible = visible
+        projectOptionsMenu?.findItem(R.id.menu_undo)?.isVisible = visible
     }
 
     private fun addSpriteObjectFromUri(uri: Uri?, extension: String, isObject: Boolean) {
