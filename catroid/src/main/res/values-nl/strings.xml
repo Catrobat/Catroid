@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Alles deselecteren</string>
     <string formatted="false" name="skip">overslaan</string>
     <string formatted="false" name="warning">Waarschuwing</string>
-    <string formatted="false" name="error">Fout</string>
     <string formatted="false" name="loading">Laden…</string>
-    <string formatted="false" name="please_wait">Even geduld</string>
     <string formatted="false" name="search_hint">Zoeken</string>
     <string formatted="false" name="backpack_add">Toevoegen aan rugzak</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">vul hier de API-sleutel in</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Inloggegevens controleren…</string>
-    <string formatted="false" name="loading_google_exchange_code">Google-inloggegevens uitwisselen…</string>
-    <string formatted="false" name="loading_google_login">Inloggen met Google op onze server is voltooid…</string>
     <string formatted="false" name="logout_successful">Uitloggen gelukt</string>
     <string formatted="false" name="degrees">graden</string>
     <string formatted="false" name="background">Achtergrond</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Nieuw project</string>
     <string formatted="false" name="main_menu_programs">Projecten</string>
     <string formatted="false" name="main_menu_help">Help</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Ontdek onze community</string>
     <string formatted="false" name="main_menu_upload">Project uploaden</string>
     <string formatted="false" name="main_menu_play">Project afspelen</string>
     <string formatted="false" name="main_menu_rate_app">Beoordeel ons!</string>
@@ -681,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Huidige scène (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Inloggen</string>
     <string formatted="false" name="username">Gebruikersnaam</string>
     <string formatted="false" name="password">Wachtwoord</string>
     <string formatted="false" name="reset_password">Wachtwoord opnieuw instellen</string>
-    <string formatted="false" name="new_user_registered">Nieuw account aangemaakt</string>
-    <string formatted="false" name="user_logged_in">Inloggen gelukt</string>
-    <string formatted="false" name="register_error">Ongeldige inloggegevens</string>
     <string formatted="false" name="register_terms">Door je te registreren, ga je akkoord met onze</string>
     <string formatted="false" name="register_code_terms_of_use_text">gebruiksvoorwaarden</string>
     <string formatted="false" name="login">Inloggen</string>
     <string formatted="false" name="register">Registreren</string>
-    <string formatted="false" name="password_confirm">Wachtwoord bevestigen</string>
-    <string formatted="false" name="accountName">E-mail</string>
-    <string formatted="false" name="signin_thanks">Bedankt voor je registratie!</string>
-    <string formatted="false" name="signin_choose_username">Kies je gebruikersnaam:</string>
-    <string formatted="false" name="signin_choose_username_empty">Voer een gebruikersnaam in.</string>
-    <string formatted="false" name="signin_choose_username_hint">Gebruik niet je echte naam of een e-mailadres als gebruikersnaam.</string>
-    <string formatted="false" name="oauth_username_taken">Iemand anders gebruikt deze naam al. Kies een andere!</string>
+    <string formatted="false" name="sign_in_or">of</string>
     <string formatted="false" name="show_password">Wachtwoord tonen</string>
     <string formatted="false" name="sign_in_error">Er ging iets mis bij het inloggen.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Onjuiste gebruikersnaam of wachtwoord.</string>
+    <string formatted="false" name="sign_in_account_suspended">Je account is geblokkeerd, dus je kunt op dit moment niet inloggen.</string>
     <string formatted="false" name="error_google_plus_sign_in">Fout bij inloggen met Google. Status: %s</string>
-    <string formatted="false" name="error_session_expired">Sessie verlopen. Log opnieuw in.</string>
     <string formatted="false" name="error_register_empty_username">Gebruikersnaam is leeg</string>
-    <string formatted="false" name="error_register_username_as_email">Een e-mailadres kan niet als gebruikersnaam worden gebruikt</string>
     <string formatted="false" name="error_register_invalid_username">Een gebruikersnaam mag alleen letters (a–z), cijfers (0–9), streepjes (-), underscores (_) en punten (.) bevatten.</string>
-    <string formatted="false" name="error_register_username_start_with">Een gebruikersnaam mag niet beginnen met een streepje (-), underscore (_) of punt (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Ongeldig e-mailadres</string>
     <string formatted="false" name="error_register_empty_password">Het wachtwoordveld is leeg</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Het wachtwoord moet minstens 6 tekens lang zijn</string>
-    <string formatted="false" name="error_register_passwords_mismatch">De wachtwoorden komen niet overeen</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Het veld voor het bevestigen van het wachtwoord is leeg</string>
-    <string formatted="false" name="error_register_username_already_exists">Deze gebruikersnaam bestaat al</string>
-    <string formatted="false" name="error_register_email_exists">Dit e-mailadres is al in gebruik</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Project bestaat al.</string>
@@ -1251,6 +1230,13 @@
     <string formatted="false" name="runtime_permission_general">Deze app heeft de gevraagde toestemmingen nodig om goed te werken. Het blok Camera heeft bijvoorbeeld toegang nodig tot de camera van het apparaat, het formule-element \"locatie\" heeft toegang nodig tot de locatiesensor, en om projecten te importeren uit en te exporteren naar het lokale geheugen heeft de app lees- en schrijftoegang nodig. Je kunt toestemmingen altijd wijzigen in de instellingen van je apparaat.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Er ging iets mis bij het uploaden van het project.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Te veel uploads. Wacht een paar minuten en probeer het opnieuw.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Bevestig je e-mailadres voordat je een project deelt. We hebben je een bevestigingslink gestuurd.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Je account is geblokkeerd, dus je kunt op dit moment geen projecten delen.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Je ouders moeten je account nog bevestigen voordat je projecten kunt delen.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Rond je registratie af voordat je een project deelt.</string>
+    <string formatted="false" name="error_project_upload_login_required">Je sessie is verlopen. Log opnieuw in en probeer het uploaden nog een keer.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">De projectgrootte van %1$s overschrijdt de uploadlimiet van %2$s MB. Maak het project kleiner voordat je het deelt.</string>
     <string formatted="false" name="error_project_download">Er ging iets mis bij het downloaden van het project.</string>
     <string formatted="false" name="error_project_already_in_queue">"Project %s staat al in de wachtrij."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Je download kon niet worden gestart. Er lijkt een probleem te zijn met onze server."</string>
@@ -1992,8 +1978,10 @@
     <string formatted="false" name="deletion_alert_text">Als je een variabele of lijst verwijdert die nog wordt gebruikt, kan dat fouten veroorzaken. Je kunt dit niet ongedaan maken!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Je project wordt geüpload naar de deelwebsite van de app, waar anderen het kunnen gebruiken en downloaden. Je kunt je project ook downloaden als losse app.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Wordt verwerkt op de server…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Uploaden mislukt. Uploaden is op dit moment niet beschikbaar. Probeer het later opnieuw.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Project tonen</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Het project dat je wilt uploaden, bestaat al in precies dezelfde vorm op het communityplatform. Verander je project eerst, het liefst door het te verbeteren, en upload dan je remix.</string>
