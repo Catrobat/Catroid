@@ -71,6 +71,11 @@ class CatrobatTestRunner {
         private const val TIMEOUT = 10_000
         private const val POLL_INTERVAL_MILLIS = 10L
 
+        private val filePicker by lazy {
+            CltFilePicker(ApplicationProvider.getApplicationContext())
+        }
+        private var filePickerAdded = false
+
         @JvmStatic
         @Parameterized.Parameters(name = "{0} - {1}")
         @Throws(IOException::class)
@@ -102,6 +107,7 @@ class CatrobatTestRunner {
         TestUtils.deleteProjects(projectName)
         FlavoredConstants.DEFAULT_ROOT_DIRECTORY.mkdir()
         Constants.CACHE_DIRECTORY.mkdir()
+        answerFilePickers()
         val inputStream = InstrumentationRegistry.getInstrumentation().context.assets
             .open("$assetPath/$assetName")
         val projectArchive = StorageOperations
@@ -122,6 +128,26 @@ class CatrobatTestRunner {
         )
         StorageOperations.deleteDir(Constants.CACHE_DIRECTORY)
         TestUtils.deleteProjects(assetName.replace(Constants.CATROBAT_EXTENSION, ""))
+        stopAnsweringFilePickers()
+    }
+
+    /**
+     * Nobody is at the device to pick a file for the file bricks, so [CltFilePicker] answers the
+     * system file picker. It is added only once, because [CatrobatTestRunnerTest] skips [tearDown]
+     * after a CLT that is meant to fail, which leaves it registered.
+     */
+    private fun answerFilePickers() {
+        if (!filePickerAdded) {
+            InstrumentationRegistry.getInstrumentation().addMonitor(filePicker)
+            filePickerAdded = true
+        }
+    }
+
+    private fun stopAnsweringFilePickers() {
+        if (filePickerAdded) {
+            InstrumentationRegistry.getInstrumentation().removeMonitor(filePicker)
+            filePickerAdded = false
+        }
     }
 
     /**
