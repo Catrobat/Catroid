@@ -103,21 +103,21 @@ jobs:
           # | grep "There were failing tests."
 
       - name: Upload Test Reports XML
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always() # IMPORTANT: Upload reports regardless of status
         with:
           name: ${{ inputs.calling-job }}-test-report-xml
           path: catroid/**/androidTest-results/**/TEST-*.xml
 
       - name: Upload Test Reports Folder
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always() # IMPORTANT: Upload reports regardless of status
         with:
           name: ${{ inputs.calling-job }}-test-report
           path: catroid/build/reports/androidTests/connected/debug/flavors/catroid
 
       - name: Upload Coverage Report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always() # IMPORTANT: Upload reports regardless of status
         with:
           name: ${{ inputs.calling-job }}-coverage-report
