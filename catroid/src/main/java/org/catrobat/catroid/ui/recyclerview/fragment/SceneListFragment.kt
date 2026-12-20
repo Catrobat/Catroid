@@ -66,7 +66,9 @@ class SceneListFragment : RecyclerViewFragment<Scene?>(), ProjectLoadListener {
     private lateinit var currentScene: Scene
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
     ): View? {
         val parentView = super.onCreateView(inflater, container, savedInstanceState)
         currentProject = ProjectManager.getInstance().currentProject
@@ -118,9 +120,7 @@ class SceneListFragment : RecyclerViewFragment<Scene?>(), ProjectLoadListener {
         return parentView
     }
 
-    fun createActionBarTitle(): String {
-        return currentProject.name
-    }
+    fun createActionBarTitle(): String = currentProject.name
 
     private fun hideKeyboard() {
         val imm =

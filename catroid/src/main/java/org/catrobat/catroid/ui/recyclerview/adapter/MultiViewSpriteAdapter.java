@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -103,52 +103,25 @@ public class MultiViewSpriteAdapter extends SpriteAdapter {
 					context.getTheme());
 			holder.image.setImageDrawable(drawable);
 			holder.checkBox.setVisibility(GONE);
-			if(isThisFoundObject(position)){
-				highlightTheFoundObject(holder);
-			}
-			else{
-				cancelHighlightTheFoundObject(holder);
-			}
+			updateFoundObjectHighlight(holder.itemView, position);
 			return;
 		}
 
-		else if (holder.getItemViewType() == BACKGROUND) {
+		if (holder.getItemViewType() == BACKGROUND) {
 			holder.itemView.setOnLongClickListener(null);
 			holder.checkBox.setVisibility(GONE);
-			if (isThisFoundObject(position)) {
-				View viewBackgroundButton =
-						holder.itemView.findViewById(R.id.view_holder_background);
-				viewBackgroundButton.setBackgroundResource(R.drawable.button_background_pressed);
-			}
-			else{
-				View viewBackgroundButton = holder.itemView.findViewById(R.id.view_holder_background);
-				viewBackgroundButton.setBackgroundResource(R.drawable.button_background_selector);
-			}
-		}
-
-		else if (holder.getItemViewType() == SPRITE_GROUP_ITEM) {
-			LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams
-					.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-			holder.itemView.setLayoutParams(params);
-			if (((GroupItemSprite) item).isCollapsed()) {
-				params.height = 0;
+			updateFoundObjectHighlight(holder.itemView.findViewById(R.id.view_holder_background), position);
+		} else {
+			if (holder.getItemViewType() == SPRITE_GROUP_ITEM) {
+				LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams
+						.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
 				holder.itemView.setLayoutParams(params);
+				if (((GroupItemSprite) item).isCollapsed()) {
+					params.height = 0;
+					holder.itemView.setLayoutParams(params);
+				}
 			}
-			if(isThisFoundObject(position)){
-				highlightTheFoundObject(holder);
-			}
-			else{
-				cancelHighlightTheFoundObject(holder);
-			}
-		}
-
-		else{
-			if(isThisFoundObject(position)){
-				highlightTheFoundObject(holder);
-			}
-			else{
-				cancelHighlightTheFoundObject(holder);
-			}
+			updateFoundObjectHighlight(holder.itemView, position);
 		}
 
 		Bitmap lookData = null;
@@ -156,7 +129,6 @@ public class MultiViewSpriteAdapter extends SpriteAdapter {
 			lookData = item.getLookList().get(0).getThumbnailBitmap();
 		}
 		holder.image.setImageBitmap(lookData);
-
 
 		if (showDetails) {
 			holder.details.setText(String.format(Locale.getDefault(),
@@ -169,15 +141,14 @@ public class MultiViewSpriteAdapter extends SpriteAdapter {
 			holder.details.setVisibility(GONE);
 		}
 	}
-	private boolean isThisFoundObject(int position){
-		return position == FinderDataManager.Companion.getInstance().getCurrentMatchIndex();
+
+	private void updateFoundObjectHighlight(View view, int position) {
+		boolean isFoundObject = position == FinderDataManager.Companion.getInstance().getCurrentMatchIndex();
+		view.setBackgroundResource(isFoundObject
+				? R.drawable.button_background_pressed
+				: R.drawable.button_background_selector);
 	}
-	private void cancelHighlightTheFoundObject(ExtendedViewHolder holder){
-		holder.itemView.setBackgroundResource(R.drawable.button_background_selector);
-	}
-	private void highlightTheFoundObject(ExtendedViewHolder holder){
-		holder.itemView.setBackgroundResource(R.drawable.button_background_pressed);
-	}
+
 	@Override
 	public @ViewType int getItemViewType(int position) {
 		if (position == 0) {

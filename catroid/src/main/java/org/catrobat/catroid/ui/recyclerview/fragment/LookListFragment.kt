@@ -58,9 +58,8 @@ class LookListFragment : BaseFinderFragment<LookData?>() {
         val TAG = LookListFragment::class.java.simpleName
     }
 
-    override fun getFragmentType(): FinderDataManager.FragmentType {
-        return FinderDataManager.FragmentType.LOOK
-    }
+    override fun getFragmentType(): FinderDataManager.FragmentType =
+        FinderDataManager.FragmentType.LOOK
 
     override fun initializeAdapter() {
         sharedPreferenceDetailsKey = SHOW_DETAILS_LOOKS_PREFERENCE_KEY

@@ -156,7 +156,9 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
     }
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
     ): View? {
         val parentView = super.onCreateView(inflater, container, savedInstanceState)
         currentProject = ProjectManager.getInstance().currentProject
@@ -186,9 +188,8 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
                         finder.disableFocusSearchBar()
                     }
 
-                    FinderDataManager.FragmentType.SCENE -> {
+                    FinderDataManager.FragmentType.SCENE ->
                         (activity as? ProjectActivity)?.navigateBack()
-                    }
 
                     else -> {
                         projectManager.currentSprite =
@@ -263,9 +264,7 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
         return intent
     }
 
-    fun createActionBarTitle(): String {
-        return currentScene.name
-    }
+    fun createActionBarTitle(): String = currentScene.name
 
     private fun hideKeyboard() {
         val imm =

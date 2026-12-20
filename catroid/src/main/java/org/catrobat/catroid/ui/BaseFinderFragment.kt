@@ -50,7 +50,9 @@ abstract class BaseFinderFragment<T : Nameable?> : RecyclerViewFragment<T>() {
         get() = activity as? SpriteActivity
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
     ): View? {
         val parentView = super.onCreateView(inflater, container, savedInstanceState)
         currentProject = projectManager.currentProject
@@ -60,7 +62,7 @@ abstract class BaseFinderFragment<T : Nameable?> : RecyclerViewFragment<T>() {
         setupFinderListeners()
 
         if (FinderDataManager.instance.getInitiatingFragment() != FinderDataManager.FragmentType.NONE) {
-            val sceneAndSpriteName = createActionBarTitle(1)
+            val sceneAndSpriteName = createSpriteTitle()
             finder?.onFragmentChanged(sceneAndSpriteName)
             scrollToSearchResult()
         }
@@ -84,10 +86,10 @@ abstract class BaseFinderFragment<T : Nameable?> : RecyclerViewFragment<T>() {
                 if (type == FinderDataManager.FragmentType.SPRITE ||
                     type == FinderDataManager.FragmentType.SCENE
                 ) {
-                    textView?.text = createActionBarTitle(2)
+                    textView?.text = currentScene.name
                 } else {
                     currentSprite = currentScene.spriteList[spriteIndex]
-                    textView?.text = createActionBarTitle(1)
+                    textView?.text = createSpriteTitle()
                 }
 
                 FinderDataManager.instance.currentMatchIndex = elementIndex
@@ -137,7 +139,7 @@ abstract class BaseFinderFragment<T : Nameable?> : RecyclerViewFragment<T>() {
                     hostActivity.setCurrentSceneAndSprite(
                         projectManager.currentlyEditedScene, projectManager.currentSprite
                     )
-                    hostActivity.supportActionBar?.title = createActionBarTitle(1)
+                    hostActivity.supportActionBar?.title = createSpriteTitle()
                     hostActivity.addTabs()
                 }
                 hostActivity.findViewById<View>(R.id.toolbar)?.visibility = View.VISIBLE
@@ -156,17 +158,12 @@ abstract class BaseFinderFragment<T : Nameable?> : RecyclerViewFragment<T>() {
         })
     }
 
-    fun createActionBarTitle(flag: Int): String {
-        return if (flag == 1) {
-            if (currentProject.sceneList != null && currentProject.sceneList.size == 1) {
-                currentSprite.name
-            } else {
-                currentScene.name + ": " + currentSprite.name
-            }
+    private fun createSpriteTitle(): String =
+        if (currentProject.sceneList.size == 1) {
+            currentSprite.name
         } else {
-            currentScene.name
+            currentScene.name + ": " + currentSprite.name
         }
-    }
 
     private fun hideKeyboard() {
         val imm =

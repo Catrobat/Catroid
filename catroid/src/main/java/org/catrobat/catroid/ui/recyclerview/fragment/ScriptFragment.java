@@ -65,8 +65,8 @@ import org.catrobat.catroid.io.XstreamSerializer;
 import org.catrobat.catroid.io.asynctask.ProjectLoader;
 import org.catrobat.catroid.io.asynctask.ProjectSaver;
 import org.catrobat.catroid.ui.BottomBar;
-import org.catrobat.catroid.ui.FinderDataManager;
 import org.catrobat.catroid.ui.Finder;
+import org.catrobat.catroid.ui.FinderDataManager;
 import org.catrobat.catroid.ui.SpriteActivity;
 import org.catrobat.catroid.ui.SpriteActivityOnTabSelectedListenerKt;
 import org.catrobat.catroid.ui.UiUtils;
@@ -295,9 +295,9 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			FinderDataManager.Companion.getInstance().setType(type);
 
 			if (type != FinderDataManager.FragmentType.SPRITE && type != FinderDataManager.FragmentType.SCENE) {
-				textView.setText(createActionBarTitle(currentProject, currentScene, currentSprite, 1));
+				textView.setText(createSpriteTitle(currentProject, currentScene, currentSprite));
 			} else {
-				textView.setText(createActionBarTitle(currentProject, currentScene, currentSprite, 2));
+				textView.setText(currentScene.getName());
 			}
 
 			FinderDataManager.Companion.getInstance().setCurrentMatchIndex(brickIndex);
@@ -351,8 +351,8 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 
 		if (FinderDataManager.Companion.getInstance().getInitiatingFragment() != FinderDataManager.FragmentType.NONE) {
 			ProjectManager projectManager = ProjectManager.getInstance();
-			String sceneAndSpriteName = createActionBarTitle(projectManager.getCurrentProject(),
-					projectManager.getCurrentlyEditedScene(), projectManager.getCurrentSprite(), 1);
+			String sceneAndSpriteName = createSpriteTitle(projectManager.getCurrentProject(),
+					projectManager.getCurrentlyEditedScene(), projectManager.getCurrentSprite());
 			finder.onFragmentChanged(sceneAndSpriteName);
 			FinderDataManager.FinderObject result = FinderDataManager.Companion.getInstance().getCurrentResult();
 			if (result != null) {
@@ -375,16 +375,11 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		finder.setInitiatingPosition(sceneIndex, spriteIndex, FinderDataManager.FragmentType.SCRIPT);
 	}
 
-	public String createActionBarTitle(Project currentProject, Scene currentScene, Sprite currentSprite, int flag) {
-		if (flag == 1) {
-			if (currentProject.getSceneList().size() == 1) {
-				return currentSprite.getName();
-			} else {
-				return currentScene.getName() + ": " + currentSprite.getName();
-			}
-		} else {
-			return currentScene.getName();
+	private String createSpriteTitle(Project currentProject, Scene currentScene, Sprite currentSprite) {
+		if (currentProject.getSceneList().size() == 1) {
+			return currentSprite.getName();
 		}
+		return currentScene.getName() + ": " + currentSprite.getName();
 	}
 
 	private void highlightBrickAtIndex(int index) {
@@ -395,11 +390,6 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 	private void hideKeyboard() {
 		InputMethodManager imm = (InputMethodManager) getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
 		imm.hideSoftInputFromWindow(getView().getWindowToken(), 0);
-	}
-
-	@Override
-	public void onDestroyView() {
-		super.onDestroyView();
 	}
 
 	@Override

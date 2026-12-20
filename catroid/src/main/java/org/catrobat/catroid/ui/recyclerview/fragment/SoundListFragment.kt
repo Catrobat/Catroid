@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,7 +28,6 @@ import android.view.Menu
 import android.view.View
 import androidx.annotation.PluralsRes
 import org.catrobat.catroid.BuildConfig
-import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.R
 import org.catrobat.catroid.common.SharedPreferenceKeys
 import org.catrobat.catroid.common.SoundInfo
@@ -49,15 +48,13 @@ class SoundListFragment : BaseFinderFragment<SoundInfo?>() {
 
     private val soundController = SoundController()
 
-
     companion object {
         @JvmField
         val TAG = SoundListFragment::class.java.simpleName
     }
 
-    override fun getFragmentType(): FinderDataManager.FragmentType {
-        return FinderDataManager.FragmentType.SOUND
-    }
+    override fun getFragmentType(): FinderDataManager.FragmentType =
+        FinderDataManager.FragmentType.SOUND
 
     override fun initializeAdapter() {
         sharedPreferenceDetailsKey = SharedPreferenceKeys.SHOW_DETAILS_SOUNDS_PREFERENCE_KEY

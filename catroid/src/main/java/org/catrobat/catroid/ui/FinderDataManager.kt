@@ -32,8 +32,8 @@ class FinderDataManager {
         }
     }
 
-    enum class FragmentType(val id: Int) {
-        NONE(0), SCENE(1), SPRITE(2), SCRIPT(3), LOOK(4), SOUND(5)
+    enum class FragmentType {
+        NONE, SCENE, SPRITE, SCRIPT, LOOK, SOUND
     }
 
     data class FinderObject(
@@ -43,8 +43,8 @@ class FinderDataManager {
         var fragmentType: FragmentType,
     )
 
-    private var initiatingFragmentInfo = FinderObject(-1, -1, -1, FragmentType.NONE)
-    private var searchResults = mutableListOf<FinderObject>()
+    private val initiatingFragmentInfo = FinderObject(-1, -1, -1, FragmentType.NONE)
+    private val searchResults = mutableListOf<FinderObject>()
     private val searchResultsNames = mutableListOf<String>()
     private var searchResultIndex = -1
     private var searchQuery: String? = null
@@ -53,12 +53,10 @@ class FinderDataManager {
     var startingIndexSet = false
     var idlingResource = CountingIdlingResource("SearchFinder")
 
-    fun getInitiatingPosition(): Array<Any> {
-        return arrayOf(
-            initiatingFragmentInfo.sceneIndex, initiatingFragmentInfo.spriteIndex,
-            initiatingFragmentInfo.fragmentType
-        )
-    }
+    fun isInitiatingPosition(sceneIndex: Int, spriteIndex: Int, fragmentType: FragmentType) =
+        initiatingFragmentInfo.sceneIndex == sceneIndex &&
+            initiatingFragmentInfo.spriteIndex == spriteIndex &&
+            initiatingFragmentInfo.fragmentType == fragmentType
 
     fun setInitiatingPosition(sceneIndex: Int, spriteIndex: Int, fragmentType: FragmentType) {
         initiatingFragmentInfo.sceneIndex = sceneIndex
@@ -66,38 +64,27 @@ class FinderDataManager {
         initiatingFragmentInfo.fragmentType = fragmentType
     }
 
-    fun setSearchQuery(searchquery: String?) {
-        searchQuery = searchquery
+    fun setSearchQuery(query: String?) {
+        searchQuery = query
     }
 
-    fun getSearchQuery(): String? {
-        return searchQuery
+    fun getSearchQuery(): String? = searchQuery
+
+    fun setSearchResultIndex(index: Int) {
+        searchResultIndex = index
     }
 
-    fun setSearchResultIndex(searchresultIndex: Int) {
-        searchResultIndex = searchresultIndex
-    }
+    fun getSearchResultIndex(): Int = searchResultIndex
 
-    fun getSearchResultIndex(): Int {
-        return searchResultIndex
-    }
-
-    fun addtoSearchResults(
-        sceneIndex: Int,
-        spriteIndex: Int,
-        elementIndex: Int,
-        fragmentType: FragmentType
-    ) {
-        searchResults.add(FinderObject(sceneIndex, spriteIndex, elementIndex, fragmentType))
+    fun addtoSearchResults(result: FinderObject) {
+        searchResults.add(result)
     }
 
     fun addtoSearchResultsNames(item: String) {
         searchResultsNames.add(item)
     }
 
-    fun getInitiatingFragment(): FragmentType {
-        return initiatingFragmentInfo.fragmentType
-    }
+    fun getInitiatingFragment(): FragmentType = initiatingFragmentInfo.fragmentType
 
     fun setInitiatingFragment(initiatingFragment: FragmentType) {
         initiatingFragmentInfo.fragmentType = initiatingFragment
@@ -109,15 +96,11 @@ class FinderDataManager {
 
     fun getCurrentResult(): FinderObject? = searchResults.getOrNull(searchResultIndex)
 
-    fun getSearchResults(): MutableList<FinderObject> {
-        return searchResults
-    }
+    fun getSearchResults(): MutableList<FinderObject> = searchResults
 
     fun clearSearchResultsNames() {
         searchResultsNames.clear()
     }
 
-    fun getSearchResultsNames(): MutableList<String> {
-        return searchResultsNames
-    }
+    fun getSearchResultsNames(): MutableList<String> = searchResultsNames
 }
