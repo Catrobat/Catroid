@@ -119,12 +119,16 @@ class WriteEmbroideryToFileAction : Action(), IntentListener {
         val fileName = StorageOperations.resolveFileName(contentResolver, uri) ?: return
         var message = context.getString(R.string.brick_write_variable_to_file_success, fileName)
         try {
-            val cacheFile = File(Constants.CACHE_DIRECTORY, fileName)
-            if (!cacheFile.exists()) {
-                cacheFile.createNewFile()
+            // The document provider names the document, so the name must not decide the path.
+            val stagingFile = File.createTempFile(
+                STAGING_FILE_PREFIX, Constants.EMBROIDERY_FILE_EXTENSION, Constants.CACHE_DIRECTORY
+            )
+            try {
+                writeEmbroideryDataToFile(stagingFile)
+                StorageOperations.copyFileContentToUri(contentResolver, uri, stagingFile)
+            } finally {
+                stagingFile.delete()
             }
-            writeEmbroideryDataToFile(cacheFile)
-            StorageOperations.copyFileContentToUri(contentResolver, uri, cacheFile)
         } catch (e: IOException) {
             message = context.getString(R.string.error_embroidery_file_write)
             Log.e(StageActivity.TAG, "Writing embroidery data to file failed")
@@ -169,5 +173,9 @@ class WriteEmbroideryToFileAction : Action(), IntentListener {
                 writeEmbroideryDataToUri(it)
             }
         }
+    }
+
+    private companion object {
+        const val STAGING_FILE_PREFIX = "embroidery"
     }
 }
