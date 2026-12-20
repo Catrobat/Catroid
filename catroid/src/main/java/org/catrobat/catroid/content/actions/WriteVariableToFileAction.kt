@@ -83,11 +83,17 @@ class WriteVariableToFileAction : Action(), IntentListener {
 
     @VisibleForTesting
     fun createFile(fileName: String): File? {
-        Constants.DOWNLOAD_DIRECTORY.mkdirs()
+        if (!Constants.DOWNLOAD_DIRECTORY.isDirectory && !Constants.DOWNLOAD_DIRECTORY.mkdirs()) {
+            Log.e(javaClass.simpleName, "Could not create Download directory.")
+            return null
+        }
         val file = File(Constants.DOWNLOAD_DIRECTORY, fileName)
-        return if (file.exists() || file.createNewFile()) {
-            file
-        } else null
+        return try {
+            if (file.exists() || file.createNewFile()) file else null
+        } catch (e: IOException) {
+            Log.e(javaClass.simpleName, "Could not create variable file.", e)
+            null
+        }
     }
 
     @VisibleForTesting

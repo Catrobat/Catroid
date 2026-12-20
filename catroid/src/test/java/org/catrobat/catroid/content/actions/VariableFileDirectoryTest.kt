@@ -26,7 +26,6 @@ import org.catrobat.catroid.common.Constants
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -57,12 +56,14 @@ class VariableFileDirectoryTest {
     }
 
     @Test
-    fun getFileReadsFromDownloadDirectory() {
+    fun getFilePrefersDownloadDirectoryAndFallsBackToLegacyDirectory() {
         Constants.EXTERNAL_STORAGE_ROOT_EXPORT_DIRECTORY.mkdirs()
         legacyExportFile.createNewFile()
 
         val action = ReadVariableFromFileAction()
-        assertNull(action.getFile(testFileName))
+        val fallbackFile = action.getFile(testFileName)
+        assertNotNull(fallbackFile)
+        assertEquals(Constants.EXTERNAL_STORAGE_ROOT_EXPORT_DIRECTORY, fallbackFile?.parentFile)
 
         Constants.DOWNLOAD_DIRECTORY.mkdirs()
         downloadFile.createNewFile()

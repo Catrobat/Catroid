@@ -86,8 +86,10 @@ class ReadVariableFromFileAction : Action(), IntentListener {
 
     @VisibleForTesting
     fun getFile(fileName: String): File? {
-        val file = File(Constants.DOWNLOAD_DIRECTORY, fileName)
-        return if (file.exists()) file else null
+        val downloadFile = File(Constants.DOWNLOAD_DIRECTORY, fileName)
+        if (downloadFile.exists()) return downloadFile
+        val legacyFile = File(Constants.EXTERNAL_STORAGE_ROOT_EXPORT_DIRECTORY, fileName)
+        return if (legacyFile.exists()) legacyFile else null
     }
 
     @VisibleForTesting
