@@ -36,7 +36,7 @@ import java.io.IOException
  * Plays the user in the system file picker that the file bricks open on Android 10 and later,
  * so that CLTs with these bricks run without anyone at the device. The bricks name their file
  * in [Intent.EXTRA_TITLE]; the picker answers with that file in a folder of the app's cache
- * directory, which the runner deletes after every CLT:
+ * directory, which the runner empties before and deletes after every CLT:
  * - "Write variable to file" and "Write embroidery to file" create the file and get it,
  * - "Read variable from file" gets the file if the CLT has written it, or a cancel if not.
  */
@@ -44,6 +44,13 @@ class CltFilePicker(private val context: Context) : Instrumentation.ActivityMoni
 
     private val directory: File
         get() = File(context.cacheDir, DIRECTORY_NAME)
+
+    /** Forgets the files of earlier CLTs, also of one whose clean-up failed. */
+    fun clear() {
+        if (directory.exists() && !directory.deleteRecursively()) {
+            Log.e(TAG, "Could not delete the files of earlier CLTs in $directory")
+        }
+    }
 
     override fun onStartActivity(intent: Intent): Instrumentation.ActivityResult? {
         val picker = filePickerIn(intent) ?: return null

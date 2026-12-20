@@ -147,9 +147,11 @@ class CatrobatTestRunner {
 
     /**
      * Nobody is at the device to pick a file for the file bricks, so [CltFilePicker] answers the
-     * system file picker until [stopAnsweringFilePickers].
+     * system file picker until [stopAnsweringFilePickers]. It starts without the files of earlier
+     * CLTs, so a CLT cannot read a file that it has not written itself.
      */
     private fun answerFilePickers() {
+        filePicker.clear()
         if (!filePickerAdded) {
             InstrumentationRegistry.getInstrumentation().addMonitor(filePicker)
             filePickerAdded = true
