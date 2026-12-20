@@ -530,7 +530,7 @@ class ProjectListFragment(
 
         val hiddenMenuOptionIds = mutableListOf(
             R.id.new_group, R.id.new_scene, R.id.show_details,
-            R.id.from_local, R.id.edit
+            R.id.from_local, R.id.edit, R.id.find
         )
         if (!ShortcutHelper.isShortcutSupported(requireContext())) {
             hiddenMenuOptionIds.add(R.id.pin_to_home_screen)

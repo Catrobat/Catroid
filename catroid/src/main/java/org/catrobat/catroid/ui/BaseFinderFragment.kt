@@ -81,6 +81,7 @@ abstract class BaseFinderFragment<T : Nameable?> : RecyclerViewFragment<T>() {
                 textView?.text = currentScene.name
             } else {
                 currentSprite = currentScene.spriteList[spriteIndex]
+                spriteActivity?.setCurrentSceneAndSprite(currentScene, currentSprite)
                 textView?.text = createSpriteTitle()
             }
 

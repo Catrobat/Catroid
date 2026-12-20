@@ -64,7 +64,7 @@ class LookListFragment : BaseFinderFragment<LookData?>() {
     override fun initializeAdapter() {
         sharedPreferenceDetailsKey = SHOW_DETAILS_LOOKS_PREFERENCE_KEY
         val items = projectManager.currentSprite.lookList
-        adapter = LookAdapter(items)
+        adapter = LookAdapter(items).apply { highlightsSearchResult = true }
         emptyView.setText(R.string.fragment_look_text_description)
         onAdapterReady()
     }
@@ -161,6 +161,7 @@ class LookListFragment : BaseFinderFragment<LookData?>() {
     override fun getDeleteAlertTitleId(): Int = R.plurals.delete_looks
 
     override fun deleteItems(selectedItems: List<LookData?>) {
+        finder?.closeIfOpen()
         setShowProgressBar(true)
         var deletedItemCount = 0
         for (item in selectedItems) {

@@ -341,6 +341,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		if (type != FinderDataManager.FragmentType.SCENE) {
 			currentSprite = currentScene.getSpriteList().get(spriteIndex);
 			ProjectManager.getInstance().setCurrentSceneAndSprite(currentScene.getName(), currentSprite.getName());
+			activity.setCurrentSceneAndSprite(currentScene, currentSprite);
 		}
 		FinderDataManager.Companion.getInstance().setType(type);
 

@@ -38,7 +38,6 @@ import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 
 import org.catrobat.catroid.common.SharedPreferenceKeys
-import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.Scene
 import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.io.XstreamSerializer
@@ -60,25 +59,20 @@ class SceneListFragment : RecyclerViewFragment<Scene?>(), ProjectLoadListener {
     private val sceneController = SceneController()
     private val projectManager: ProjectManager by inject()
 
-    private lateinit var currentProject: Project
-    private lateinit var currentScene: Scene
-
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
         val parentView = super.onCreateView(inflater, container, savedInstanceState)
-        currentProject = ProjectManager.getInstance().currentProject
-        currentScene = ProjectManager.getInstance().currentlyEditedScene
 
         finder?.setOnResultFoundListener { sceneIndex, _, elementIndex, type, textView ->
-            currentScene = currentProject.sceneList[sceneIndex]
+            val scene = projectManager.currentProject.sceneList[sceneIndex]
             FinderDataManager.instance.type = type
             FinderDataManager.instance.currentMatchIndex = elementIndex
 
             if (type != FinderDataManager.FragmentType.SCENE) {
-                onItemClick(currentScene, MultiSelectionManager())
+                openScene(scene)
             } else {
                 textView?.text = createActionBarTitle()
                 initializeAdapter()
@@ -104,7 +98,7 @@ class SceneListFragment : RecyclerViewFragment<Scene?>(), ProjectLoadListener {
         return parentView
     }
 
-    fun createActionBarTitle(): String = currentProject.name
+    fun createActionBarTitle(): String = projectManager.currentProject.name
 
     private fun hideKeyboard() {
         val imm =
@@ -147,7 +141,7 @@ class SceneListFragment : RecyclerViewFragment<Scene?>(), ProjectLoadListener {
     override fun initializeAdapter() {
         sharedPreferenceDetailsKey = SharedPreferenceKeys.SHOW_DETAILS_SCENES_PREFERENCE_KEY
         val items = projectManager.currentProject.sceneList
-        adapter = SceneAdapter(items)
+        adapter = SceneAdapter(items).apply { highlightsSearchResult = true }
         onAdapterReady()
     }
 
@@ -207,6 +201,7 @@ class SceneListFragment : RecyclerViewFragment<Scene?>(), ProjectLoadListener {
     override fun getDeleteAlertTitleId() = R.plurals.delete_scenes
 
     override fun deleteItems(selectedItems: List<Scene?>) {
+        finder?.closeIfOpen()
         setShowProgressBar(true)
         var deletedItemsCount = 0
         for (item in selectedItems) {
@@ -266,6 +261,13 @@ class SceneListFragment : RecyclerViewFragment<Scene?>(), ProjectLoadListener {
         finishActionMode()
     }
 
+    private fun openScene(scene: Scene?) {
+        projectManager.currentlyEditedScene = scene
+        parentFragmentManager.beginTransaction()
+            .replace(R.id.fragment_container, SpriteListFragment(), SpriteListFragment.TAG)
+            .addToBackStack(SpriteListFragment.TAG).commit()
+    }
+
     override fun onItemClick(item: Scene?, selectionManager: MultiSelectionManager?) {
         when (actionModeType) {
             RENAME -> {
@@ -274,10 +276,9 @@ class SceneListFragment : RecyclerViewFragment<Scene?>(), ProjectLoadListener {
             }
 
             NONE -> {
-                projectManager.currentlyEditedScene = item
-                parentFragmentManager.beginTransaction()
-                    .replace(R.id.fragment_container, SpriteListFragment(), SpriteListFragment.TAG)
-                    .addToBackStack(SpriteListFragment.TAG).commit()
+                FinderDataManager.instance.type = FinderDataManager.FragmentType.NONE
+                FinderDataManager.instance.currentMatchIndex = -1
+                openScene(item)
             }
 
             else -> super.onItemClick(item, selectionManager)

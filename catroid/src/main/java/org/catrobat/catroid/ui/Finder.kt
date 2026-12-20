@@ -57,6 +57,13 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
     private var onCloseListener: OnCloseListener? = null
     private var onOpenListener: OnOpenListener? = null
     private val projectManager: ProjectManager by inject(ProjectManager::class.java)
+    private var isSearching = false
+    private var searchStartScene: Scene? = null
+    private var searchStartSprite: Sprite? = null
+
+    @Volatile
+    private var isSearchCancelled = false
+
     private var binding: ViewScriptFinderBinding
 
     fun showNavigationButtons() {
@@ -92,6 +99,9 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
                 Unit
 
             override fun onTextChanged(newText: CharSequence, start: Int, before: Int, count: Int) {
+                if (isSearching) {
+                    return
+                }
                 if (FinderDataManager.instance.searchQuery == formatSearchQuery(newText)) {
                     showNavigationButtons()
                 } else {
@@ -102,6 +112,7 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
             override fun afterTextChanged(s: Editable) = Unit
         }
         binding.searchBar.addTextChangedListener(textWatcher)
+        binding.searchBar.setOnClickListener { enableFocusSearchBar() }
         binding.searchBar.setOnEditorActionListener { _, actionId, keyEvent ->
             when (actionId) {
                 EditorInfo.IME_ACTION_SEARCH, EditorInfo.IME_ACTION_DONE -> find()
@@ -169,15 +180,15 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
     }
 
     private fun find() {
+        if (isSearching) {
+            return
+        }
         val query = formatSearchQuery(binding.searchBar.text)
         if (query.isNotEmpty()) {
             if (FinderDataManager.instance.searchQuery != query) {
                 FinderDataManager.instance.searchQuery = query
                 binding.searchBar.setText(query)
                 fillIndices(query)
-                binding.find.visibility = GONE
-                binding.findNext.visibility = VISIBLE
-                binding.findPrevious.visibility = VISIBLE
             } else {
                 findNext()
             }
@@ -245,6 +256,7 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
 
     fun fillIndices(query: String) {
         FinderDataManager.instance.searchResultIndex = -1
+        FinderDataManager.instance.startingIndexSet = false
         val activeScene = projectManager.currentlyEditedScene
         val activeSprite: Sprite? = projectManager.currentSprite
 
@@ -255,6 +267,10 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
 
     private fun startThreadToFillIndices(query: String, activeScene: Scene, activeSprite: Sprite?) {
         val activity = context as? Activity ?: return
+        isSearching = true
+        isSearchCancelled = false
+        searchStartScene = activeScene
+        searchStartSprite = activeSprite
         FinderDataManager.instance.idlingResource.increment()
         activity.runOnUiThread {
             binding.find.visibility = GONE
@@ -267,13 +283,11 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
                 searchProject(query)
             } finally {
                 activity.runOnUiThread {
-                    projectManager.setCurrentlyEditedScene(activeScene)
-                    projectManager.currentSprite = activeSprite
-                    if (!activity.isFinishing) {
-                        binding.findNext.visibility = VISIBLE
-                        binding.findPrevious.visibility = VISIBLE
-                        binding.searchPositionIndicator.visibility = VISIBLE
-                        binding.searchProgressBar.visibility = GONE
+                    restoreEditedSceneAndSprite()
+                    isSearching = false
+                    binding.searchProgressBar.visibility = GONE
+                    if (!isSearchCancelled && !activity.isFinishing) {
+                        showNavigationButtons()
                         findNext()
                     }
                     FinderDataManager.instance.idlingResource.decrement()
@@ -282,16 +296,24 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
         }.start()
     }
 
+    private fun restoreEditedSceneAndSprite() {
+        searchStartScene?.let { projectManager.setCurrentlyEditedScene(it) }
+        projectManager.currentSprite = searchStartSprite
+    }
+
     private fun searchProject(query: String) {
         val scenes = projectManager.currentProject.sceneList
-        scenes.forEachIndexed { sceneIndex, scene ->
+        for ((sceneIndex, scene) in scenes.withIndex()) {
             if (scenes.size > 1) {
                 matchName(scene.name, query)?.let { name ->
                     val result = FinderObject(sceneIndex, sceneIndex, sceneIndex, FragmentType.SCENE)
                     addSearchResult(result, NO_INDEX, NO_INDEX, name)
                 }
             }
-            scene.spriteList.forEachIndexed { spriteIndex, sprite ->
+            for ((spriteIndex, sprite) in scene.spriteList.withIndex()) {
+                if (isSearchCancelled) {
+                    return
+                }
                 searchSprite(query, scene, sceneIndex, sprite, spriteIndex)
             }
         }
@@ -315,7 +337,10 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
             val result = FinderObject(sceneIndex, spriteIndex, spriteIndex, FragmentType.SPRITE)
             addSearchResult(result, sceneIndex, NO_INDEX, name)
         }
-        bricks.forEachIndexed { brickIndex, brick ->
+        for ((brickIndex, brick) in bricks.withIndex()) {
+            if (isSearchCancelled) {
+                return
+            }
             if (searchBrickViews(brick.getView(context), query)) {
                 val result = FinderObject(sceneIndex, spriteIndex, brickIndex, FragmentType.SCRIPT)
                 addSearchResult(result, sceneIndex, spriteIndex, null)
@@ -387,6 +412,17 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
         binding.searchBar.isFocusable = false
     }
 
+    private fun enableFocusSearchBar() {
+        if (binding.searchBar.isFocusable) {
+            return
+        }
+        binding.searchBar.isFocusableInTouchMode = true
+        binding.searchBar.requestFocus()
+        val inputMethodManager =
+            context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        inputMethodManager.showSoftInput(binding.searchBar, InputMethodManager.SHOW_IMPLICIT)
+    }
+
     private fun openForChangeFragment() {
         this.visibility = VISIBLE
         showNavigationButtons()
@@ -395,7 +431,17 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
         binding.searchBar.isFocusable = false
     }
 
+    fun closeIfOpen() {
+        if (isOpen) {
+            close()
+        }
+    }
+
     fun close() {
+        if (isSearching) {
+            isSearchCancelled = true
+            restoreEditedSceneAndSprite()
+        }
         this.visibility = GONE
         FinderDataManager.instance.clearSearchResults()
         FinderDataManager.instance.clearSearchResultsNames()

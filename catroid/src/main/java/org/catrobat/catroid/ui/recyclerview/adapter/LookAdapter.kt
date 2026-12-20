@@ -31,11 +31,13 @@ import org.catrobat.catroid.utils.FileMetaDataExtractor
 import java.util.Locale
 
 class LookAdapter(items: List<LookData?>?) : ExtendedRVAdapter<LookData?>(items) {
+    var highlightsSearchResult = false
+
     override fun onBindViewHolder(holder: ExtendedViewHolder, position: Int) {
         val item = items[position]
         holder.title.text = item?.name
         holder.image.setImageBitmap(item?.thumbnailBitmap)
-        if (position == FinderDataManager.instance.currentMatchIndex) {
+        if (highlightsSearchResult && position == FinderDataManager.instance.currentMatchIndex) {
             holder.itemView.setBackgroundResource(R.drawable.button_background_pressed)
         } else {
             holder.itemView.setBackgroundResource(R.drawable.button_background_selector)

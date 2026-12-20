@@ -59,7 +59,7 @@ class SoundListFragment : BaseFinderFragment<SoundInfo?>() {
     override fun initializeAdapter() {
         sharedPreferenceDetailsKey = SharedPreferenceKeys.SHOW_DETAILS_SOUNDS_PREFERENCE_KEY
         val items = projectManager.currentSprite.soundList
-        adapter = SoundAdapter(items)
+        adapter = SoundAdapter(items).apply { highlightsSearchResult = true }
         emptyView.setText(R.string.fragment_sound_text_description)
         onAdapterReady()
     }
@@ -145,6 +145,7 @@ class SoundListFragment : BaseFinderFragment<SoundInfo?>() {
     override fun getDeleteAlertTitleId(): Int = R.plurals.delete_sounds
 
     override fun deleteItems(selectedItems: List<SoundInfo?>) {
+        finder?.closeIfOpen()
         setShowProgressBar(true)
         var deletedItemsCount = 0
         for (item in selectedItems) {

@@ -39,6 +39,8 @@ import java.util.Locale;
 
 public class SceneAdapter extends ExtendedRVAdapter<Scene> {
 
+	public boolean highlightsSearchResult = false;
+
 	public SceneAdapter(List<Scene> items) {
 		super(items);
 	}
@@ -55,7 +57,8 @@ public class SceneAdapter extends ExtendedRVAdapter<Scene> {
 
 		loader.loadAndShowScreenshot(projectDir.getName(), item.getDirectory().getName(), false, holder.image);
 
-		if (position == FinderDataManager.Companion.getInstance().getCurrentMatchIndex()) {
+		if (highlightsSearchResult
+				&& position == FinderDataManager.Companion.getInstance().getCurrentMatchIndex()) {
 			holder.itemView.setBackgroundResource(R.drawable.button_background_pressed);
 		} else {
 			holder.itemView.setBackgroundResource(R.drawable.button_background_selector);

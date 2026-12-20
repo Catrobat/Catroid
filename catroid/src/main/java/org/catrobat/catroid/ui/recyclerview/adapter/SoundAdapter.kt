@@ -37,6 +37,7 @@ import java.util.Locale
 private const val SOUND_DURATION_DIVISOR = 1000
 
 class SoundAdapter(items: List<SoundInfo?>?) : ExtendedRVAdapter<SoundInfo?>(items) {
+    var highlightsSearchResult = false
 
     private var mediaPlayer = MediaPlayer()
     private var currentPlaying: SoundInfo? = null
@@ -48,7 +49,7 @@ class SoundAdapter(items: List<SoundInfo?>?) : ExtendedRVAdapter<SoundInfo?>(ite
         holder?.title?.text = item?.name
         holder?.image?.setImageResource(R.drawable.ic_media_play_dark)
 
-        if (position == FinderDataManager.instance.currentMatchIndex) {
+        if (highlightsSearchResult && position == FinderDataManager.instance.currentMatchIndex) {
             holder?.itemView?.setBackgroundResource(R.drawable.button_background_pressed)
         } else {
             holder?.itemView?.setBackgroundResource(R.drawable.button_background_selector)

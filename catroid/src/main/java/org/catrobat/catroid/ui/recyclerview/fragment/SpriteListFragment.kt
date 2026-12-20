@@ -136,15 +136,17 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
         val finderData = FinderDataManager.instance
         val result = finderData.getCurrentResult()
 
-        if (finderData.type == FinderDataManager.FragmentType.SCENE) {
-            (activity as? ProjectActivity)?.navigateBack()
-        } else if (result != null) {
-            currentScene.spriteList.getOrNull(result.spriteIndex)?.let {
-                projectManager.currentSprite = it
-            }
-            unCollapseFoundObject(result.spriteIndex)
-            if (finderData.type != FinderDataManager.FragmentType.SPRITE) {
-                startActivity(createSpriteActivityIntent(finderData.type))
+        when (finderData.type) {
+            FinderDataManager.FragmentType.SCENE -> (activity as? ProjectActivity)?.navigateBack()
+            FinderDataManager.FragmentType.NONE -> Unit
+            else -> if (result != null) {
+                currentScene.spriteList.getOrNull(result.spriteIndex)?.let {
+                    projectManager.currentSprite = it
+                }
+                unCollapseFoundObject(result.spriteIndex)
+                if (finderData.type != FinderDataManager.FragmentType.SPRITE) {
+                    startActivity(createSpriteActivityIntent(finderData.type))
+                }
             }
         }
         val sceneAndSpriteName = createActionBarTitle()
@@ -167,6 +169,7 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
             currentScene = currentProject.sceneList[sceneIndex]
             ProjectManager.getInstance().setCurrentlyEditedScene(currentScene)
             makeTitle()
+            FinderDataManager.instance.type = type
             FinderDataManager.instance.currentMatchIndex = elementIndex
 
             when (type) {
@@ -369,6 +372,7 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
     override fun getDeleteAlertTitleId() = R.plurals.delete_sprites
 
     override fun deleteItems(selectedItems: List<Sprite?>) {
+        finder?.closeIfOpen()
         setShowProgressBar(true)
         var deletedItemsCount = 0
         for (item in selectedItems) {
