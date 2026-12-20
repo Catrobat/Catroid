@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Поништи го изборот</string>
     <string formatted="false" name="skip">прескокни</string>
     <string formatted="false" name="warning">Предупредување</string>
-    <string formatted="false" name="error">Грешка</string>
     <string formatted="false" name="loading">Се вчитува…</string>
-    <string formatted="false" name="please_wait">Почекај</string>
     <string formatted="false" name="search_hint">Пребарај</string>
     <string formatted="false" name="backpack_add">Додај во ранецот</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">внеси го API-клучот тука</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Се проверуваат податоците за најава…</string>
-    <string formatted="false" name="loading_google_exchange_code">Се разменуваат податоците за најава со Google…</string>
-    <string formatted="false" name="loading_google_login">Најавата со Google на нашиот сервер е завршена…</string>
     <string formatted="false" name="logout_successful">Успешно се одјави</string>
     <string formatted="false" name="degrees">степени</string>
     <string formatted="false" name="background">Позадина</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Нов проект</string>
     <string formatted="false" name="main_menu_programs">Проекти</string>
     <string formatted="false" name="main_menu_help">Помош</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Истражи ја нашата заедница</string>
     <string formatted="false" name="main_menu_upload">Прикачи проект</string>
     <string formatted="false" name="main_menu_play">Стартувај проект</string>
     <string formatted="false" name="main_menu_rate_app">Оцени нè!</string>
@@ -681,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Тековна сцена (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Најави се</string>
     <string formatted="false" name="username">Корисничко име</string>
     <string formatted="false" name="password">Лозинка</string>
     <string formatted="false" name="reset_password">Ресетирај ја лозинката</string>
-    <string formatted="false" name="new_user_registered">Создадена е нова сметка</string>
-    <string formatted="false" name="user_logged_in">Успешна најава</string>
-    <string formatted="false" name="register_error">Неважечка најава</string>
     <string formatted="false" name="register_terms">Со регистрирањето се согласуваш со нашите</string>
     <string formatted="false" name="register_code_terms_of_use_text">Услови за користење</string>
     <string formatted="false" name="login">Најава</string>
     <string formatted="false" name="register">Регистрирај се</string>
-    <string formatted="false" name="password_confirm">Потврди ја лозинката</string>
-    <string formatted="false" name="accountName">Е-пошта</string>
-    <string formatted="false" name="signin_thanks">Ти благодариме што се регистрира!</string>
-    <string formatted="false" name="signin_choose_username">Избери корисничко име:</string>
-    <string formatted="false" name="signin_choose_username_empty">Внеси корисничко име.</string>
-    <string formatted="false" name="signin_choose_username_hint">Корисничкото име не треба да биде твоето вистинско име ниту адреса на е-пошта.</string>
-    <string formatted="false" name="oauth_username_taken">Некој друг веќе го користи ова име. Избери друго!</string>
+    <string formatted="false" name="sign_in_or">или</string>
     <string formatted="false" name="show_password">Прикажи ја лозинката</string>
     <string formatted="false" name="sign_in_error">Нешто тргна наопаку при најавувањето.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Погрешно корисничко име или лозинка.</string>
+    <string formatted="false" name="sign_in_account_suspended">Твојата сметка е суспендирана, па моментално не можеш да се најавиш.</string>
     <string formatted="false" name="error_google_plus_sign_in">Грешка при најава со Google. Статус: %s</string>
-    <string formatted="false" name="error_session_expired">Сесијата истече, најави се.</string>
     <string formatted="false" name="error_register_empty_username">Празно корисничко име</string>
-    <string formatted="false" name="error_register_username_as_email">Адреса на е-пошта не може да се користи како корисничко име</string>
     <string formatted="false" name="error_register_invalid_username">Корисничкото име смее да содржи само букви (a–z), бројки (0–9), цртички (-), долни црти (_) и точки (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Корисничкото име не смее да почнува со цртичка (-), долна црта (_) или точка (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Неважечки формат на е-пошта</string>
     <string formatted="false" name="error_register_empty_password">Полето за лозинка е празно</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Лозинката мора да има најмалку 6 знаци</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Лозинките не се совпаѓаат</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Полето за потврда на лозинката е празно</string>
-    <string formatted="false" name="error_register_username_already_exists">Корисничкото име веќе постои</string>
-    <string formatted="false" name="error_register_email_exists">Адресата на е-пошта веќе постои</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Проектот постои.</string>
@@ -1251,6 +1230,13 @@
     <string formatted="false" name="runtime_permission_general">На апликацијата ѝ се потребни побараните дозволи за да работи правилно. На пример, блокот „Камера“ има потреба од пристап до камерата на уредот, елементот на формулата „локација“ има потреба од пристап до сензорот за геолокација, а за увезување и извезување проекти од и во локалната меморија, апликацијата има потреба од пристап за читање и запишување во неа. Дозволите секогаш можеш да ги промениш во поставките на уредот.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Нешто тргна наопаку при прикачувањето на проектот.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Премногу прикачувања. Почекај неколку минути и обиди се повторно.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Потврди ја твојата адреса за е-пошта пред да споделиш проект. Ти испративме врска за потврда.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Твојата сметка е суспендирана, па моментално не можеш да споделуваш проекти.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Твоите родители сè уште треба да ја потврдат твојата сметка пред да можеш да споделуваш проекти.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Заврши ја регистрацијата пред да споделиш проект.</string>
+    <string formatted="false" name="error_project_upload_login_required">Твојата сесија истече. Најави се повторно и обиди се повторно со прикачувањето.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Големината на проектот (%1$s) го надминува ограничувањето за прикачување од %2$s MB. Намали ја големината на проектот пред да го споделиш.</string>
     <string formatted="false" name="error_project_download">Нешто тргна наопаку при преземањето на проектот.</string>
     <string formatted="false" name="error_project_already_in_queue">"Проектот %s веќе е во редицата."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Преземањето не можеше да започне, изгледа дека има проблем со нашиот сервер."</string>
@@ -1994,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">Бришењето променлива или листа што сè уште се користи може да предизвика грешки. Ова не може да се врати!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Твојот проект се прикачува на веб-страницата за споделување, каде што другите можат да го користат и преземат. Можеш да го преземеш проектот и како самостојна апликација.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Се обработува на серверот…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Прикачувањето не успеа. Функцијата за прикачување моментално не е достапна. Обиди се повторно подоцна.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Прикажи го проектот</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Проектот што се обидуваш да го прикачиш веќе постои на платформата на заедницата во истиот облик. Промени го проектот, најдобро подобри го, пред да го прикачиш твојот ремикс.</string>

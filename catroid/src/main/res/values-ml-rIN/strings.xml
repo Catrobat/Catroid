@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">എല്ലാം തിരഞ്ഞെടുത്തത് മാറ്റുക</string>
     <string formatted="false" name="skip">ഒഴിവാക്കുക</string>
     <string formatted="false" name="warning">മുന്നറിയിപ്പ്</string>
-    <string formatted="false" name="error">പിശക്</string>
     <string formatted="false" name="loading">ലോഡ് ചെയ്യുന്നു…</string>
-    <string formatted="false" name="please_wait">ദയവായി കാത്തിരിക്കുക</string>
     <string formatted="false" name="search_hint">തിരയുക</string>
     <string formatted="false" name="backpack_add">ബാക്ക്പാക്കിൽ ഇടുക</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">API കീ ഇവിടെ ചേർക്കുക</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">ലോഗിൻ വിവരങ്ങൾ പരിശോധിക്കുന്നു…</string>
-    <string formatted="false" name="loading_google_exchange_code">Google ലോഗിൻ വിവരങ്ങൾ കൈമാറുന്നു…</string>
-    <string formatted="false" name="loading_google_login">ഞങ്ങളുടെ സെർവറിലെ Google ലോഗിൻ പൂർത്തിയായി…</string>
     <string formatted="false" name="logout_successful">ലോഗൗട്ട് ചെയ്തു</string>
     <string formatted="false" name="degrees">ഡിഗ്രി</string>
     <string formatted="false" name="background">പശ്ചാത്തലം</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">പുതിയ പ്രോജക്റ്റ്</string>
     <string formatted="false" name="main_menu_programs">പ്രോജക്റ്റുകൾ</string>
     <string formatted="false" name="main_menu_help">സഹായം</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">ഞങ്ങളുടെ കമ്മ്യൂണിറ്റി പര്യവേക്ഷണം ചെയ്യുക</string>
     <string formatted="false" name="main_menu_upload">പ്രോജക്റ്റ് അപ്‌ലോഡ് ചെയ്യുക</string>
     <string formatted="false" name="main_menu_play">പ്രോജക്റ്റ് പ്ലേ ചെയ്യുക</string>
     <string formatted="false" name="main_menu_rate_app">ഞങ്ങളെ റേറ്റ് ചെയ്യൂ!</string>
@@ -681,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">നിലവിലെ രംഗം (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">സൈൻ ഇൻ ചെയ്യുക</string>
     <string formatted="false" name="username">ഉപയോക്തൃനാമം</string>
     <string formatted="false" name="password">പാസ്‌വേഡ്</string>
     <string formatted="false" name="reset_password">പാസ്‌വേഡ് റീസെറ്റ് ചെയ്യുക</string>
-    <string formatted="false" name="new_user_registered">പുതിയ അക്കൗണ്ട് സൃഷ്ടിച്ചു</string>
-    <string formatted="false" name="user_logged_in">ലോഗിൻ ചെയ്തു</string>
-    <string formatted="false" name="register_error">ലോഗിൻ അസാധുവാണ്</string>
     <string formatted="false" name="register_terms">രജിസ്റ്റർ ചെയ്യുന്നതിലൂടെ നിങ്ങൾ ഇത് അംഗീകരിക്കുന്നു:</string>
     <string formatted="false" name="register_code_terms_of_use_text">ഉപയോഗ, സേവന നിബന്ധനകൾ</string>
     <string formatted="false" name="login">ലോഗിൻ</string>
     <string formatted="false" name="register">രജിസ്റ്റർ ചെയ്യുക</string>
-    <string formatted="false" name="password_confirm">പാസ്‌വേഡ് സ്ഥിരീകരിക്കുക</string>
-    <string formatted="false" name="accountName">ഇ-മെയിൽ</string>
-    <string formatted="false" name="signin_thanks">സൈൻ അപ്പ് ചെയ്തതിന് നന്ദി!</string>
-    <string formatted="false" name="signin_choose_username">നിങ്ങളുടെ ഉപയോക്തൃനാമം തിരഞ്ഞെടുക്കുക:</string>
-    <string formatted="false" name="signin_choose_username_empty">ഒരു ഉപയോക്തൃനാമം നൽകുക.</string>
-    <string formatted="false" name="signin_choose_username_hint">ഉപയോക്തൃനാമം നിങ്ങളുടെ യഥാർത്ഥ പേരോ ഇ-മെയിൽ വിലാസമോ ആകരുത്.</string>
-    <string formatted="false" name="oauth_username_taken">ഈ പേര് മറ്റൊരാൾ ഇതിനകം ഉപയോഗിക്കുന്നു. മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക!</string>
+    <string formatted="false" name="sign_in_or">അല്ലെങ്കിൽ</string>
     <string formatted="false" name="show_password">പാസ്‌വേഡ് കാണിക്കുക</string>
     <string formatted="false" name="sign_in_error">സൈൻ ഇൻ ചെയ്യുമ്പോൾ എന്തോ പിശക് സംഭവിച്ചു.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">ഉപയോക്തൃനാമമോ പാസ്‌വേഡോ തെറ്റാണ്.</string>
+    <string formatted="false" name="sign_in_account_suspended">നിങ്ങളുടെ അക്കൗണ്ട് താൽക്കാലികമായി നിർത്തിവച്ചിരിക്കുന്നു, അതിനാൽ ഇപ്പോൾ നിങ്ങൾക്ക് സൈൻ ഇൻ ചെയ്യാൻ കഴിയില്ല.</string>
     <string formatted="false" name="error_google_plus_sign_in">Google സൈൻ ഇൻ പിശക്. നില: %s</string>
-    <string formatted="false" name="error_session_expired">സെഷൻ കാലഹരണപ്പെട്ടു, ലോഗിൻ ചെയ്യുക.</string>
     <string formatted="false" name="error_register_empty_username">ഉപയോക്തൃനാമം ശൂന്യമാണ്</string>
-    <string formatted="false" name="error_register_username_as_email">ഇ-മെയിൽ വിലാസം ഉപയോക്തൃനാമമായി ഉപയോഗിക്കാനാകില്ല</string>
     <string formatted="false" name="error_register_invalid_username">ഉപയോക്തൃനാമത്തിൽ അക്ഷരങ്ങൾ (a–z), അക്കങ്ങൾ (0–9), ഡാഷുകൾ (-), അണ്ടർസ്കോറുകൾ (_), പൂർണ്ണവിരാമങ്ങൾ (.) എന്നിവ മാത്രമേ പാടുള്ളൂ.</string>
-    <string formatted="false" name="error_register_username_start_with">ഉപയോക്തൃനാമം ഡാഷ് (-), അണ്ടർസ്കോർ (_), പൂർണ്ണവിരാമം (.) എന്നിവയിൽ തുടങ്ങരുത്.</string>
-    <string formatted="false" name="error_register_invalid_email_format">ഇ-മെയിൽ ഫോർമാറ്റ് അസാധുവാണ്</string>
     <string formatted="false" name="error_register_empty_password">പാസ്‌വേഡ് ഫീൽഡ് ശൂന്യമാണ്</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">പാസ്‌വേഡിൽ കുറഞ്ഞത് 6 അക്ഷരങ്ങൾ ഉണ്ടായിരിക്കണം</string>
-    <string formatted="false" name="error_register_passwords_mismatch">പാസ്‌വേഡുകൾ പൊരുത്തപ്പെടുന്നില്ല</string>
-    <string formatted="false" name="error_register_empty_confirm_password">പാസ്‌വേഡ് സ്ഥിരീകരിക്കൽ ഫീൽഡ് ശൂന്യമാണ്</string>
-    <string formatted="false" name="error_register_username_already_exists">ഉപയോക്തൃനാമം ഇതിനകം നിലവിലുണ്ട്</string>
-    <string formatted="false" name="error_register_email_exists">ഇ-മെയിൽ വിലാസം ഇതിനകം നിലവിലുണ്ട്</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">പ്രോജക്റ്റ് നിലവിലുണ്ട്.</string>
@@ -1251,6 +1230,13 @@
     <string formatted="false" name="runtime_permission_general">ശരിയായി പ്രവർത്തിക്കാൻ ഈ ആപ്പിന് ആവശ്യപ്പെട്ട അനുമതികൾ വേണം. ഉദാഹരണത്തിന്, ക്യാമറ ബ്ലോക്കിന് ഉപകരണത്തിന്റെ ക്യാമറയിലേക്കും, \"സ്ഥാനം\" എന്ന സൂത്രവാക്യ ഘടകത്തിന് ഉപകരണത്തിന്റെ ഭൂസ്ഥാന സെൻസറിലേക്കും ആക്‌സസ് വേണം. ഉപകരണത്തിന്റെ മെമ്മറിയിലേക്ക് പ്രോജക്റ്റുകൾ എക്സ്പോർട്ട് ചെയ്യാനും അവിടെ നിന്ന് ഇമ്പോർട്ട് ചെയ്യാനും ആപ്പിന് അതിൽ വായിക്കാനും എഴുതാനുമുള്ള ആക്‌സസ് വേണം. ഉപകരണത്തിന്റെ ക്രമീകരണങ്ങളിൽ നിങ്ങൾക്ക് എപ്പോൾ വേണമെങ്കിലും അനുമതികൾ മാറ്റാം.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">പ്രോജക്റ്റ് അപ്‌ലോഡ് ചെയ്യുമ്പോൾ എന്തോ പിശക് സംഭവിച്ചു.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">വളരെയധികം അപ്‌ലോഡുകൾ. കുറച്ച് മിനിറ്റ് കാത്തിരുന്ന ശേഷം വീണ്ടും ശ്രമിക്കുക.</string>
+    <string formatted="false" name="error_project_upload_verify_email">പ്രോജക്റ്റ് പങ്കിടുന്നതിന് മുമ്പ് നിങ്ങളുടെ ഇ-മെയിൽ വിലാസം സ്ഥിരീകരിക്കുക. ഞങ്ങൾ നിങ്ങൾക്ക് ഒരു സ്ഥിരീകരണ ലിങ്ക് അയച്ചിട്ടുണ്ട്.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">നിങ്ങളുടെ അക്കൗണ്ട് താൽക്കാലികമായി നിർത്തിവച്ചിരിക്കുന്നു, അതിനാൽ ഇപ്പോൾ നിങ്ങൾക്ക് പ്രോജക്റ്റുകൾ പങ്കിടാൻ കഴിയില്ല.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">നിങ്ങൾക്ക് പ്രോജക്റ്റുകൾ പങ്കിടാൻ കഴിയുന്നതിന് മുമ്പ് നിങ്ങളുടെ മാതാപിതാക്കൾ ഇനിയും നിങ്ങളുടെ അക്കൗണ്ട് സ്ഥിരീകരിക്കേണ്ടതുണ്ട്.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">പ്രോജക്റ്റ് പങ്കിടുന്നതിന് മുമ്പ് നിങ്ങളുടെ രജിസ്ട്രേഷൻ പൂർത്തിയാക്കുക.</string>
+    <string formatted="false" name="error_project_upload_login_required">നിങ്ങളുടെ സെഷൻ കാലഹരണപ്പെട്ടു. വീണ്ടും ലോഗിൻ ചെയ്ത് അപ്‌ലോഡ് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">പ്രോജക്റ്റിന്റെ വലുപ്പം %1$s ആണ്, ഇത് %2$s MB അപ്‌ലോഡ് പരിധി കവിയുന്നു. പങ്കിടുന്നതിന് മുമ്പ് പ്രോജക്റ്റിന്റെ വലുപ്പം കുറയ്ക്കുക.</string>
     <string formatted="false" name="error_project_download">പ്രോജക്റ്റ് ഡൗൺലോഡ് ചെയ്യുമ്പോൾ എന്തോ പിശക് സംഭവിച്ചു.</string>
     <string formatted="false" name="error_project_already_in_queue">"%s എന്ന പ്രോജക്റ്റ് ഇതിനകം ക്യൂവിലുണ്ട്."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"നിങ്ങളുടെ ഡൗൺലോഡ് തുടങ്ങാനായില്ല, ഞങ്ങളുടെ സെർവറിൽ ഒരു പ്രശ്നമുള്ളതായി തോന്നുന്നു."</string>
@@ -1994,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">ഇപ്പോഴും ഉപയോഗത്തിലുള്ള ഒരു വേരിയബിളോ ലിസ്റ്റോ ഇല്ലാതാക്കുന്നത് പിശകുകൾക്ക് കാരണമാകാം. ഇത് പഴയപടിയാക്കാനാകില്ല!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">നിങ്ങളുടെ പ്രോജക്റ്റ് ആപ്പിന്റെ പങ്കിടൽ സൈറ്റിലേക്ക് അപ്‌ലോഡ് ചെയ്യുന്നു, അവിടെ മറ്റുള്ളവർക്ക് അത് ഉപയോഗിക്കാനും ഡൗൺലോഡ് ചെയ്യാനും കഴിയും. നിങ്ങളുടെ പ്രോജക്റ്റ് ഒരു സ്വതന്ത്ര ആപ്പായും ഡൗൺലോഡ് ചെയ്യാം.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">സെർവറിൽ പ്രോസസ്സ് ചെയ്യുന്നു…</string>
     <string formatted="false" name="progress_upload_dialog_failed">അപ്‌ലോഡ് പരാജയപ്പെട്ടു. അപ്‌ലോഡ് സവിശേഷത ഇപ്പോൾ ലഭ്യമല്ല. പിന്നീട് വീണ്ടും ശ്രമിക്കുക.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">പ്രോജക്റ്റ് കാണിക്കുക</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">നിങ്ങൾ അപ്‌ലോഡ് ചെയ്യാൻ ശ്രമിക്കുന്ന പ്രോജക്റ്റ് ഇതേ രൂപത്തിൽ കമ്മ്യൂണിറ്റി പ്ലാറ്റ്‌ഫോമിൽ ഇതിനകം നിലവിലുണ്ട്. നിങ്ങളുടെ റീമിക്സ് ചെയ്ത പ്രോജക്റ്റ് അപ്‌ലോഡ് ചെയ്യുന്നതിന് മുമ്പ് അതിൽ മാറ്റം വരുത്തുക, കഴിയുമെങ്കിൽ അത് മെച്ചപ്പെടുത്തുക.</string>

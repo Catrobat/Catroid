@@ -379,7 +379,7 @@ public final class SensorHandler implements SensorEventListener, SensorCustomEve
 			case NFC_TAG_ID:
 				return String.valueOf(NfcHandler.getLastNfcTagId());
 			case SPEECH_RECOGNITION_LANGUAGE:
-				return listeningLanguageSensor;
+				return listeningLanguageSensor != null ? listeningLanguageSensor : "";
 			case USER_LANGUAGE:
 				return userLocaleTag;
 			case STAGE_WIDTH:

@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Deseleziona tutto</string>
     <string formatted="false" name="skip">salta</string>
     <string formatted="false" name="warning">Attenzione</string>
-    <string formatted="false" name="error">Errore</string>
     <string formatted="false" name="loading">Caricamento in corso…</string>
-    <string formatted="false" name="please_wait">Attendi</string>
     <string formatted="false" name="search_hint">Cerca</string>
     <string formatted="false" name="backpack_add">Aggiungi allo zaino</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">inserisci qui la chiave API</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Verifica dei dati di accesso…</string>
-    <string formatted="false" name="loading_google_exchange_code">Scambio dei dati di accesso Google…</string>
-    <string formatted="false" name="loading_google_login">Accesso con Google sul nostro server completato…</string>
     <string formatted="false" name="logout_successful">Disconnessione effettuata</string>
     <string formatted="false" name="degrees">gradi</string>
     <string formatted="false" name="background">Sfondo</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Nuovo progetto</string>
     <string formatted="false" name="main_menu_programs">Progetti</string>
     <string formatted="false" name="main_menu_help">Aiuto</string>
-    <string formatted="false" name="main_menu_web">Comunità Catrobat</string>
+    <string formatted="false" name="explore_share">Esplora la nostra community</string>
     <string formatted="false" name="main_menu_upload">Carica il progetto</string>
     <string formatted="false" name="main_menu_play">Esegui il progetto</string>
     <string formatted="false" name="main_menu_rate_app">Valutaci!</string>
@@ -681,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Scena corrente (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Accedi</string>
     <string formatted="false" name="username">Nome utente</string>
     <string formatted="false" name="password">Password</string>
     <string formatted="false" name="reset_password">Ripristina la password</string>
-    <string formatted="false" name="new_user_registered">Nuovo account creato</string>
-    <string formatted="false" name="user_logged_in">Accesso riuscito</string>
-    <string formatted="false" name="register_error">Accesso non valido</string>
     <string formatted="false" name="register_terms">Registrandoti accetti le nostre</string>
     <string formatted="false" name="register_code_terms_of_use_text">Condizioni d\'uso e di servizio</string>
     <string formatted="false" name="login">Accedi</string>
     <string formatted="false" name="register">Registrati</string>
-    <string formatted="false" name="password_confirm">Conferma la password</string>
-    <string formatted="false" name="accountName">E-mail</string>
-    <string formatted="false" name="signin_thanks">Grazie per esserti registrato!</string>
-    <string formatted="false" name="signin_choose_username">Scegli il tuo nome utente:</string>
-    <string formatted="false" name="signin_choose_username_empty">Inserisci un nome utente.</string>
-    <string formatted="false" name="signin_choose_username_hint">Il nome utente non dovrebbe essere il tuo vero nome né un indirizzo e-mail.</string>
-    <string formatted="false" name="oauth_username_taken">Questo nome è già usato da qualcun altro. Scegline un altro!</string>
+    <string formatted="false" name="sign_in_or">oppure</string>
     <string formatted="false" name="show_password">Mostra la password</string>
     <string formatted="false" name="sign_in_error">Si è verificato un problema durante l\'accesso.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Nome utente o password errati.</string>
+    <string formatted="false" name="sign_in_account_suspended">Il tuo account è stato sospeso, quindi al momento non puoi accedere.</string>
     <string formatted="false" name="error_google_plus_sign_in">Errore di accesso con Google. Stato: %s</string>
-    <string formatted="false" name="error_session_expired">Sessione scaduta, accedi di nuovo.</string>
     <string formatted="false" name="error_register_empty_username">Nome utente vuoto</string>
-    <string formatted="false" name="error_register_username_as_email">Non puoi usare un indirizzo e-mail come nome utente</string>
     <string formatted="false" name="error_register_invalid_username">Il nome utente può contenere solo lettere (a–z), numeri (0–9), trattini (-), trattini bassi (_) e punti (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Il nome utente non può iniziare con trattini (-), trattini bassi (_) o punti (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Formato e-mail non valido</string>
     <string formatted="false" name="error_register_empty_password">Il campo della password è vuoto</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">La password deve contenere almeno 6 caratteri</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Le password non corrispondono</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Il campo di conferma della password è vuoto</string>
-    <string formatted="false" name="error_register_username_already_exists">Il nome utente esiste già</string>
-    <string formatted="false" name="error_register_email_exists">L\'indirizzo e-mail esiste già</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Il progetto esiste già.</string>
@@ -1251,6 +1230,13 @@
     <string formatted="false" name="runtime_permission_general">Questa app ha bisogno delle autorizzazioni richieste per funzionare correttamente. Ad esempio, il blocco Fotocamera deve accedere alla fotocamera del dispositivo, l\'elemento della formula \"posizione\" deve accedere al sensore di geolocalizzazione del dispositivo e, per importare ed esportare progetti dalla e nella memoria locale, l\'app deve potervi leggere e scrivere. Puoi sempre modificare le autorizzazioni nelle impostazioni del dispositivo.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Si è verificato un problema durante il caricamento del progetto.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Troppi caricamenti. Attendi qualche minuto e riprova.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Conferma il tuo indirizzo e-mail prima di condividere un progetto. Ti abbiamo inviato un link di conferma.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Il tuo account è stato sospeso, quindi al momento non puoi condividere progetti.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">I tuoi genitori devono ancora confermare il tuo account prima che tu possa condividere progetti.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Completa la registrazione prima di condividere un progetto.</string>
+    <string formatted="false" name="error_project_upload_login_required">La tua sessione è scaduta. Accedi di nuovo e riprova il caricamento.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">La dimensione del progetto (%1$s) supera il limite di caricamento di %2$s MB. Riduci la dimensione del progetto prima di condividerlo.</string>
     <string formatted="false" name="error_project_download">Si è verificato un problema durante il download del progetto.</string>
     <string formatted="false" name="error_project_already_in_queue">"Il progetto %s è già in coda."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Impossibile avviare il download, sembra che ci sia un problema con il nostro server."</string>
@@ -1994,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">Eliminare una variabile o una lista ancora in uso può causare errori. Non potrai annullare questa azione!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Il tuo progetto viene caricato sul sito di condivisione dell\'app, dove altri possono usarlo e scaricarlo. Puoi anche scaricare il tuo progetto come app autonoma.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Elaborazione sul server…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Caricamento non riuscito. La funzione di caricamento al momento non è disponibile. Riprova più tardi.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Mostra il progetto</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Il progetto che stai cercando di caricare esiste già identico sulla piattaforma della comunità. Modifica il tuo progetto, meglio ancora migliorandolo, prima di caricare il tuo remix.</string>

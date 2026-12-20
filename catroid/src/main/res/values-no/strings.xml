@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Fjern alle markeringer</string>
     <string formatted="false" name="skip">hopp over</string>
     <string formatted="false" name="warning">Advarsel</string>
-    <string formatted="false" name="error">Feil</string>
     <string formatted="false" name="loading">Laster inn…</string>
-    <string formatted="false" name="please_wait">Vent litt</string>
     <string formatted="false" name="search_hint">Søk</string>
     <string formatted="false" name="backpack_add">Legg i ryggsekken</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">sett inn API-nøkkel her</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Kontrollerer innloggingsdata…</string>
-    <string formatted="false" name="loading_google_exchange_code">Utveksler Google-innloggingsdata…</string>
-    <string formatted="false" name="loading_google_login">Google-innloggingen på serveren vår er fullført…</string>
     <string formatted="false" name="logout_successful">Du er logget ut</string>
     <string formatted="false" name="degrees">grader</string>
     <string formatted="false" name="background">Bakgrunn</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Nytt prosjekt</string>
     <string formatted="false" name="main_menu_programs">Prosjekter</string>
     <string formatted="false" name="main_menu_help">Hjelp</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Utforsk fellesskapet vårt</string>
     <string formatted="false" name="main_menu_upload">Last opp prosjekt</string>
     <string formatted="false" name="main_menu_play">Kjør prosjekt</string>
     <string formatted="false" name="main_menu_rate_app">Vurder oss!</string>
@@ -681,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Gjeldende scene (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Logg inn</string>
     <string formatted="false" name="username">Brukernavn</string>
     <string formatted="false" name="password">Passord</string>
     <string formatted="false" name="reset_password">Tilbakestill passord</string>
-    <string formatted="false" name="new_user_registered">Ny konto opprettet</string>
-    <string formatted="false" name="user_logged_in">Du er logget inn</string>
-    <string formatted="false" name="register_error">Ugyldig innlogging</string>
     <string formatted="false" name="register_terms">Ved å registrere deg godtar du våre</string>
     <string formatted="false" name="register_code_terms_of_use_text">bruks- og tjenestevilkår</string>
     <string formatted="false" name="login">Logg inn</string>
     <string formatted="false" name="register">Registrer deg</string>
-    <string formatted="false" name="password_confirm">Bekreft passord</string>
-    <string formatted="false" name="accountName">E-post</string>
-    <string formatted="false" name="signin_thanks">Takk for at du registrerte deg!</string>
-    <string formatted="false" name="signin_choose_username">Velg et brukernavn:</string>
-    <string formatted="false" name="signin_choose_username_empty">Skriv inn et brukernavn.</string>
-    <string formatted="false" name="signin_choose_username_hint">Brukernavnet bør verken være det virkelige navnet ditt eller en e-postadresse.</string>
-    <string formatted="false" name="oauth_username_taken">Noen andre bruker allerede dette navnet. Velg et annet!</string>
+    <string formatted="false" name="sign_in_or">eller</string>
     <string formatted="false" name="show_password">Vis passord</string>
     <string formatted="false" name="sign_in_error">Noe gikk galt under innloggingen.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Feil brukernavn eller passord.</string>
+    <string formatted="false" name="sign_in_account_suspended">Kontoen din er suspendert, så du kan ikke logge inn akkurat nå.</string>
     <string formatted="false" name="error_google_plus_sign_in">Feil ved Google-innlogging. Status: %s</string>
-    <string formatted="false" name="error_session_expired">Økten er utløpt. Logg inn på nytt.</string>
     <string formatted="false" name="error_register_empty_username">Brukernavnet er tomt</string>
-    <string formatted="false" name="error_register_username_as_email">En e-postadresse kan ikke brukes som brukernavn</string>
     <string formatted="false" name="error_register_invalid_username">Brukernavnet kan bare inneholde bokstaver (a–z), tall (0–9), bindestreker (-), understreker (_) og punktum (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Brukernavnet kan ikke begynne med bindestrek (-), understrek (_) eller punktum (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Ugyldig e-postformat</string>
     <string formatted="false" name="error_register_empty_password">Passordfeltet er tomt</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Passordet må ha minst 6 tegn</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Passordene samsvarer ikke</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Feltet for å bekrefte passordet er tomt</string>
-    <string formatted="false" name="error_register_username_already_exists">Brukernavnet finnes allerede</string>
-    <string formatted="false" name="error_register_email_exists">E-postadressen finnes allerede</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Prosjektet finnes.</string>
@@ -1251,6 +1230,13 @@
     <string formatted="false" name="runtime_permission_general">Denne appen trenger de forespurte tillatelsene for å fungere riktig. For eksempel trenger kameraklossen tilgang til kameraet på enheten, formelelementet \"posisjon\" trenger tilgang til posisjonssensoren på enheten, og for å importere og eksportere prosjekter fra og til det lokale minnet trenger appen lese- og skrivetilgang til det. Du kan når som helst endre tillatelsene i innstillingene på enheten.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Noe gikk galt under opplastingen av prosjektet.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">For mange opplastinger. Vent noen minutter og prøv igjen.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Bekreft e-postadressen din før du deler et prosjekt. Vi har sendt deg en bekreftelseslenke.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Kontoen din er suspendert, så du kan ikke dele prosjekter akkurat nå.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Foreldrene dine må fortsatt bekrefte kontoen din før du kan dele prosjekter.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Fullfør registreringen før du deler et prosjekt.</string>
+    <string formatted="false" name="error_project_upload_login_required">Økten din er utløpt. Logg inn på nytt og prøv opplastingen igjen.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Prosjektstørrelsen på %1$s overskrider opplastingsgrensen på %2$s MB. Gjør prosjektet mindre før du deler det.</string>
     <string formatted="false" name="error_project_download">Noe gikk galt under nedlastingen av prosjektet.</string>
     <string formatted="false" name="error_project_already_in_queue">"Prosjektet %s er allerede i køen."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Nedlastingen kunne ikke startes. Det ser ut til å være et problem med serveren vår."</string>
@@ -1994,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">Hvis du sletter en variabel eller liste som fortsatt er i bruk, kan det føre til feil. Du kan ikke angre dette!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Prosjektet ditt lastes opp til delingssiden for appen, der andre kan bruke og laste det ned. Du kan også laste ned prosjektet ditt som en frittstående app.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Behandles på serveren…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Opplastingen mislyktes. Opplastingsfunksjonen er ikke tilgjengelig akkurat nå. Prøv igjen senere.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Vis prosjektet</string>
+    <string name="upload_progress_percent">%1$d %%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Prosjektet du prøver å laste opp, finnes allerede i nøyaktig samme form på fellesskapsplattformen. Endre prosjektet ditt, helst ved å forbedre det, før du laster opp remikset.</string>

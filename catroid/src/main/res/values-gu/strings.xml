@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">બધી પસંદગી દૂર કરો</string>
     <string formatted="false" name="skip">છોડો</string>
     <string formatted="false" name="warning">ચેતવણી</string>
-    <string formatted="false" name="error">ભૂલ</string>
     <string formatted="false" name="loading">લોડ થઈ રહ્યું છે…</string>
-    <string formatted="false" name="please_wait">કૃપા કરીને રાહ જુઓ</string>
     <string formatted="false" name="search_hint">શોધો</string>
     <string formatted="false" name="backpack_add">બૅકપૅકમાં ઉમેરો</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">અહીં API કી દાખલ કરો</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">લૉગ ઇન ડેટા તપાસી રહ્યાં છીએ…</string>
-    <string formatted="false" name="loading_google_exchange_code">Google લૉગ ઇન ડેટાની આપ-લે થઈ રહી છે…</string>
-    <string formatted="false" name="loading_google_login">અમારા સર્વર પર Google લૉગ ઇન પૂર્ણ થયું…</string>
     <string formatted="false" name="logout_successful">સફળતાપૂર્વક લૉગ આઉટ થયું</string>
     <string formatted="false" name="degrees">ડિગ્રી</string>
     <string formatted="false" name="background">પૃષ્ઠભૂમિ</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">નવો પ્રોજેક્ટ</string>
     <string formatted="false" name="main_menu_programs">પ્રોજેક્ટ</string>
     <string formatted="false" name="main_menu_help">મદદ</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">અમારી કમ્યુનિટી જુઓ</string>
     <string formatted="false" name="main_menu_upload">પ્રોજેક્ટ અપલોડ કરો</string>
     <string formatted="false" name="main_menu_play">પ્રોજેક્ટ ચલાવો</string>
     <string formatted="false" name="main_menu_rate_app">અમને રેટ કરો!</string>
@@ -681,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">વર્તમાન દૃશ્ય (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">સાઇન ઇન કરો</string>
     <string formatted="false" name="username">યુઝરનેમ</string>
     <string formatted="false" name="password">પાસવર્ડ</string>
     <string formatted="false" name="reset_password">પાસવર્ડ રીસેટ કરો</string>
-    <string formatted="false" name="new_user_registered">નવું એકાઉન્ટ બનાવ્યું</string>
-    <string formatted="false" name="user_logged_in">સફળતાપૂર્વક લૉગ ઇન થયું</string>
-    <string formatted="false" name="register_error">લૉગ ઇન અમાન્ય છે</string>
     <string formatted="false" name="register_terms">નોંધણી કરીને તમે અમારી આ શરતો સાથે સંમત થાઓ છો:</string>
     <string formatted="false" name="register_code_terms_of_use_text">ઉપયોગ અને સેવાની શરતો</string>
     <string formatted="false" name="login">લૉગ ઇન કરો</string>
     <string formatted="false" name="register">નોંધણી કરો</string>
-    <string formatted="false" name="password_confirm">પાસવર્ડની પુષ્ટિ કરો</string>
-    <string formatted="false" name="accountName">ઈ-મેઇલ</string>
-    <string formatted="false" name="signin_thanks">સાઇન અપ કરવા બદલ આભાર!</string>
-    <string formatted="false" name="signin_choose_username">કૃપા કરીને તમારું યુઝરનેમ પસંદ કરો:</string>
-    <string formatted="false" name="signin_choose_username_empty">કૃપા કરીને યુઝરનેમ દાખલ કરો.</string>
-    <string formatted="false" name="signin_choose_username_hint">યુઝરનેમ તમારું સાચું નામ કે ઈ-મેઇલ સરનામું ન હોવું જોઈએ.</string>
-    <string formatted="false" name="oauth_username_taken">કોઈ બીજું આ નામ પહેલેથી વાપરે છે. કૃપા કરીને બીજું નામ પસંદ કરો!</string>
+    <string formatted="false" name="sign_in_or">અથવા</string>
     <string formatted="false" name="show_password">પાસવર્ડ બતાવો</string>
     <string formatted="false" name="sign_in_error">સાઇન ઇન કરતી વખતે કંઈક ખોટું થયું.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">ખોટું યુઝરનેમ અથવા પાસવર્ડ.</string>
+    <string formatted="false" name="sign_in_account_suspended">તમારું એકાઉન્ટ સસ્પેન્ડ કરવામાં આવ્યું છે, તેથી તમે હાલમાં સાઇન ઇન કરી શકતા નથી.</string>
     <string formatted="false" name="error_google_plus_sign_in">Google સાઇન-ઇનમાં ભૂલ. સ્થિતિ: %s</string>
-    <string formatted="false" name="error_session_expired">સત્ર સમાપ્ત થયું, કૃપા કરીને લૉગ ઇન કરો.</string>
     <string formatted="false" name="error_register_empty_username">યુઝરનેમ ખાલી છે</string>
-    <string formatted="false" name="error_register_username_as_email">ઈ-મેઇલ સરનામાનો યુઝરનેમ તરીકે ઉપયોગ કરી શકાતો નથી</string>
     <string formatted="false" name="error_register_invalid_username">યુઝરનેમમાં ફક્ત અક્ષરો (a–z), અંકો (0–9), ડૅશ (-), અન્ડરસ્કોર (_) અને પૂર્ણવિરામ (.) જ હોવા જોઈએ.</string>
-    <string formatted="false" name="error_register_username_start_with">યુઝરનેમ ડૅશ (-), અન્ડરસ્કોર (_) અથવા પૂર્ણવિરામ (.)થી શરૂ ન થવું જોઈએ.</string>
-    <string formatted="false" name="error_register_invalid_email_format">ઈ-મેઇલનું ફોર્મેટ અમાન્ય છે</string>
     <string formatted="false" name="error_register_empty_password">પાસવર્ડ ફીલ્ડ ખાલી છે</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">પાસવર્ડ ઓછામાં ઓછા 6 અક્ષરનો હોવો જોઈએ</string>
-    <string formatted="false" name="error_register_passwords_mismatch">પાસવર્ડ મેળ ખાતા નથી</string>
-    <string formatted="false" name="error_register_empty_confirm_password">પાસવર્ડની પુષ્ટિનું ફીલ્ડ ખાલી છે</string>
-    <string formatted="false" name="error_register_username_already_exists">યુઝરનેમ પહેલેથી અસ્તિત્વમાં છે</string>
-    <string formatted="false" name="error_register_email_exists">ઈ-મેઇલ સરનામું પહેલેથી અસ્તિત્વમાં છે</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">પ્રોજેક્ટ અસ્તિત્વમાં છે.</string>
@@ -1251,6 +1230,13 @@
     <string formatted="false" name="runtime_permission_general">આ ઍપને બરાબર કામ કરવા માટે માંગેલી પરવાનગીઓની જરૂર છે. ઉદાહરણ તરીકે, કૅમેરા બ્લોકને ડિવાઇસના કૅમેરાના ઍક્સેસની જરૂર છે, \"સ્થાન\" સૂત્ર ઘટકને ડિવાઇસના ભૌગોલિક સ્થાન સેન્સરના ઍક્સેસની જરૂર છે, અને ડિવાઇસની મેમરીમાંથી અને તેમાં પ્રોજેક્ટ આયાત અને નિકાસ કરવા માટે, ઍપને તેને વાંચવા અને તેમાં લખવાના ઍક્સેસની જરૂર છે. તમે તમારા ડિવાઇસની સેટિંગ્સમાં ક્યારેય પણ પરવાનગીઓ બદલી શકો છો.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">પ્રોજેક્ટ અપલોડ કરતી વખતે કંઈક ખોટું થયું.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">ઘણા બધા અપલોડ. કૃપા કરીને થોડી મિનિટ રાહ જુઓ અને ફરી પ્રયાસ કરો.</string>
+    <string formatted="false" name="error_project_upload_verify_email">પ્રોજેક્ટ શેર કરતા પહેલાં કૃપા કરીને તમારું ઈ-મેઇલ સરનામું કન્ફર્મ કરો. અમે તમને કન્ફર્મેશન લિંક મોકલી છે.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">તમારું એકાઉન્ટ સસ્પેન્ડ કરવામાં આવ્યું છે, તેથી તમે હાલમાં પ્રોજેક્ટ શેર કરી શકતા નથી.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">તમે પ્રોજેક્ટ શેર કરી શકો તે પહેલાં તમારાં માતા-પિતાએ હજી તમારું એકાઉન્ટ કન્ફર્મ કરવું પડશે.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">પ્રોજેક્ટ શેર કરતા પહેલાં કૃપા કરીને તમારી નોંધણી પૂર્ણ કરો.</string>
+    <string formatted="false" name="error_project_upload_login_required">તમારું સેશન સમાપ્ત થઈ ગયું છે. કૃપા કરીને ફરીથી લૉગ ઇન કરો અને અપલોડ ફરી પ્રયાસ કરો.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">પ્રોજેક્ટનું કદ %1$s છે, જે %2$s MBની અપલોડ મર્યાદા કરતાં વધારે છે. શેર કરતા પહેલાં કૃપા કરીને પ્રોજેક્ટનું કદ ઘટાડો.</string>
     <string formatted="false" name="error_project_download">પ્રોજેક્ટ ડાઉનલોડ કરતી વખતે કંઈક ખોટું થયું.</string>
     <string formatted="false" name="error_project_already_in_queue">"પ્રોજેક્ટ %s પહેલેથી કતારમાં છે."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"તમારું ડાઉનલોડ શરૂ થઈ શક્યું નહીં, એવું લાગે છે કે અમારા સર્વરમાં કોઈ સમસ્યા છે."</string>
@@ -1994,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">હજુ ઉપયોગમાં હોય તેવો ચલ અથવા યાદી કાઢી નાખવાથી ભૂલો આવી શકે છે. આ પૂર્વવત્ કરી શકાશે નહીં!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">તમારો પ્રોજેક્ટ ઍપની શેરિંગ સાઇટ પર અપલોડ થાય છે, જ્યાં બીજા લોકો તેનો ઉપયોગ કરી શકે છે અને તેને ડાઉનલોડ કરી શકે છે. તમે તમારા પ્રોજેક્ટને અલગ ઍપ તરીકે પણ ડાઉનલોડ કરી શકો છો.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">સર્વર પર પ્રક્રિયા થઈ રહી છે…</string>
     <string formatted="false" name="progress_upload_dialog_failed">અપલોડ નિષ્ફળ થયું. અપલોડ સુવિધા હાલમાં ઉપલબ્ધ નથી. કૃપા કરીને પછીથી ફરી પ્રયાસ કરો.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">પ્રોજેક્ટ બતાવો</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">તમે જે પ્રોજેક્ટ અપલોડ કરવાનો પ્રયાસ કરી રહ્યા છો તે સમુદાય પ્લૅટફૉર્મ પર બરાબર આ જ સ્વરૂપમાં પહેલેથી હાજર છે. તમારો રીમિક્સ કરેલો પ્રોજેક્ટ અપલોડ કરતાં પહેલાં કૃપા કરીને તેમાં ફેરફાર કરો, શક્ય હોય તો તેને વધુ સારો બનાવીને.</string>

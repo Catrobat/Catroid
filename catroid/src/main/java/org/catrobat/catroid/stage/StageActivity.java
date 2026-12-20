@@ -336,7 +336,7 @@ public class StageActivity extends AndroidApplication implements PermissionHandl
 			stageListener.finish();
 		}
 
-		TextToSpeechHolder.getInstance().shutDownTextToSpeech();
+		TextToSpeechHolder.getInstance().shutDownTextToSpeech(this);
 		get(SpeechRecognitionHolderFactory.class).getInstance().destroy();
 
 		BluetoothDeviceService service = ServiceProvider.getService(CatroidService.BLUETOOTH_DEVICE_SERVICE);

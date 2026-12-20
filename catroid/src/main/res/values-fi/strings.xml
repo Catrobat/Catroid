@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Poista valinnat</string>
     <string formatted="false" name="skip">ohita</string>
     <string formatted="false" name="warning">Varoitus</string>
-    <string formatted="false" name="error">Virhe</string>
     <string formatted="false" name="loading">Ladataan…</string>
-    <string formatted="false" name="please_wait">Odota hetki</string>
     <string formatted="false" name="search_hint">Hae</string>
     <string formatted="false" name="backpack_add">Lisää reppuun</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">lisää API-avain tähän</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Tarkistetaan kirjautumistietoja…</string>
-    <string formatted="false" name="loading_google_exchange_code">Vaihdetaan Google-kirjautumistietoja…</string>
-    <string formatted="false" name="loading_google_login">Google-kirjautuminen palvelimellemme on valmis…</string>
     <string formatted="false" name="logout_successful">Uloskirjautuminen onnistui</string>
     <string formatted="false" name="degrees">astetta</string>
     <string formatted="false" name="background">Tausta</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Uusi projekti</string>
     <string formatted="false" name="main_menu_programs">Projektit</string>
     <string formatted="false" name="main_menu_help">Ohje</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Tutustu yhteisöömme</string>
     <string formatted="false" name="main_menu_upload">Lähetä projekti</string>
     <string formatted="false" name="main_menu_play">Toista projekti</string>
     <string formatted="false" name="main_menu_rate_app">Arvioi meidät!</string>
@@ -681,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Nykyinen kohtaus (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Kirjaudu sisään</string>
     <string formatted="false" name="username">Käyttäjänimi</string>
     <string formatted="false" name="password">Salasana</string>
     <string formatted="false" name="reset_password">Nollaa salasana</string>
-    <string formatted="false" name="new_user_registered">Uusi tili luotu</string>
-    <string formatted="false" name="user_logged_in">Kirjautuminen onnistui</string>
-    <string formatted="false" name="register_error">Virheelliset kirjautumistiedot</string>
     <string formatted="false" name="register_terms">Rekisteröitymällä hyväksyt seuraavat:</string>
     <string formatted="false" name="register_code_terms_of_use_text">Käyttöehdot</string>
     <string formatted="false" name="login">Kirjaudu sisään</string>
     <string formatted="false" name="register">Rekisteröidy</string>
-    <string formatted="false" name="password_confirm">Vahvista salasana</string>
-    <string formatted="false" name="accountName">Sähköposti</string>
-    <string formatted="false" name="signin_thanks">Kiitos rekisteröitymisestä!</string>
-    <string formatted="false" name="signin_choose_username">Valitse käyttäjänimesi:</string>
-    <string formatted="false" name="signin_choose_username_empty">Kirjoita käyttäjänimi.</string>
-    <string formatted="false" name="signin_choose_username_hint">Käyttäjänimi ei saa olla oikea nimesi eikä sähköpostiosoite.</string>
-    <string formatted="false" name="oauth_username_taken">Joku muu käyttää jo tätä nimeä. Valitse toinen nimi!</string>
+    <string formatted="false" name="sign_in_or">tai</string>
     <string formatted="false" name="show_password">Näytä salasana</string>
     <string formatted="false" name="sign_in_error">Kirjautumisessa tapahtui virhe.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Väärä käyttäjänimi tai salasana.</string>
+    <string formatted="false" name="sign_in_account_suspended">Tilisi on jäädytetty, joten et voi kirjautua sisään tällä hetkellä.</string>
     <string formatted="false" name="error_google_plus_sign_in">Google-kirjautumisvirhe. Tila: %s</string>
-    <string formatted="false" name="error_session_expired">Istunto on vanhentunut. Kirjaudu sisään.</string>
     <string formatted="false" name="error_register_empty_username">Käyttäjänimi puuttuu</string>
-    <string formatted="false" name="error_register_username_as_email">Sähköpostiosoitetta ei voi käyttää käyttäjänimenä</string>
     <string formatted="false" name="error_register_invalid_username">Käyttäjänimessä saa olla vain kirjaimia (a–z), numeroita (0–9), yhdysmerkkejä (-), alaviivoja (_) ja pisteitä (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Käyttäjänimi ei saa alkaa yhdysmerkillä (-), alaviivalla (_) tai pisteellä (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Virheellinen sähköpostiosoite</string>
     <string formatted="false" name="error_register_empty_password">Salasanakenttä on tyhjä</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Salasanassa on oltava vähintään 6 merkkiä</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Salasanat eivät täsmää</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Salasanan vahvistuskenttä on tyhjä</string>
-    <string formatted="false" name="error_register_username_already_exists">Käyttäjänimi on jo olemassa</string>
-    <string formatted="false" name="error_register_email_exists">Sähköpostiosoite on jo käytössä</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Projekti on jo olemassa.</string>
@@ -1251,6 +1230,13 @@
     <string formatted="false" name="runtime_permission_general">Sovellus tarvitsee pyydetyt käyttöoikeudet toimiakseen oikein. Esimerkiksi kamerapalikka tarvitsee pääsyn laitteen kameraan, kaavan \"sijainti\"-elementti tarvitsee pääsyn laitteen sijaintianturiin, ja projektien tuomiseen ja viemiseen laitteen muistista ja muistiin sovellus tarvitsee luku- ja kirjoitusoikeuden. Voit aina muuttaa käyttöoikeuksia laitteesi asetuksista.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Projektin lähettämisessä tapahtui virhe.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Liian monta lähetystä. Odota muutama minuutti ja yritä uudelleen.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Vahvista sähköpostiosoitteesi ennen kuin jaat projektin. Lähetimme sinulle vahvistuslinkin.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Tilisi on jäädytetty, joten et voi jakaa projekteja tällä hetkellä.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Vanhempiesi täytyy vielä vahvistaa tilisi, ennen kuin voit jakaa projekteja.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Viimeistele rekisteröitymisesi ennen kuin jaat projektin.</string>
+    <string formatted="false" name="error_project_upload_login_required">Istuntosi on vanhentunut. Kirjaudu uudelleen sisään ja yritä lähettämistä uudelleen.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Projektin koko %1$s ylittää %2$s Mt:n lähetysrajan. Pienennä projektia ennen jakamista.</string>
     <string formatted="false" name="error_project_download">Projektin lataamisessa tapahtui virhe.</string>
     <string formatted="false" name="error_project_already_in_queue">"Projekti %s on jo jonossa."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Latausta ei voitu aloittaa. Palvelimessamme näyttää olevan ongelma."</string>
@@ -1994,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">Käytössä olevan muuttujan tai listan poistaminen voi aiheuttaa virheitä. Tätä ei voi kumota!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Projektisi lähetetään sovelluksen jakosivustolle, jossa muut voivat käyttää ja ladata sitä. Voit myös ladata projektisi erillisenä sovelluksena.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Käsitellään palvelimella…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Lähetys epäonnistui. Lähetystoiminto ei ole tällä hetkellä käytettävissä. Yritä myöhemmin uudelleen.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Näytä projekti</string>
+    <string name="upload_progress_percent">%1$d %%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Projekti, jota yrität lähettää, on jo yhteisöalustalla täsmälleen samanlaisena. Muuta projektiasi, mieluiten parantamalla sitä, ennen kuin lähetät remiksisi.</string>

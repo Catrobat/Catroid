@@ -1050,6 +1050,12 @@ public class FormulaEditorFragment extends Fragment implements ViewTreeObserver.
 	@Override
 	public void onHiddenChanged(boolean hidden) {
 		if (!hidden) {
+			if (!isAdded()) {
+				// A recreated SpriteActivity pops the restored formula editor (see onCreate). That pop
+				// shows it again and removes it in one transaction, so it is already detached here and
+				// has nothing to update.
+				return;
+			}
 			ActionBar actionBar = ((AppCompatActivity) getActivity()).getSupportActionBar();
 			boolean isRestoringPreviouslyDestroyedActivity = actionBar == null;
 			if (!isRestoringPreviouslyDestroyedActivity) {

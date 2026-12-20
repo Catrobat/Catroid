@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Cire zaɓin duka</string>
     <string formatted="false" name="skip">tsallake</string>
     <string formatted="false" name="warning">Gargaɗi</string>
-    <string formatted="false" name="error">Kuskure</string>
     <string formatted="false" name="loading">Ana lodawa…</string>
-    <string formatted="false" name="please_wait">Da fatan za a jira</string>
     <string formatted="false" name="search_hint">Bincika</string>
     <string formatted="false" name="backpack_add">Saka a jakar baya</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">saka maɓallin API a nan</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Ana duba bayanan shiga…</string>
-    <string formatted="false" name="loading_google_exchange_code">Ana musayar bayanan shiga na Google…</string>
-    <string formatted="false" name="loading_google_login">An kammala shiga da Google a sabar mu…</string>
     <string formatted="false" name="logout_successful">An fita cikin nasara</string>
     <string formatted="false" name="degrees">digiri</string>
     <string formatted="false" name="background">Bango</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Sabon shiri</string>
     <string formatted="false" name="main_menu_programs">Shirye-shirye</string>
     <string formatted="false" name="main_menu_help">Taimako</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Bincika al\'ummarmu</string>
     <string formatted="false" name="main_menu_upload">Ɗora shiri</string>
     <string formatted="false" name="main_menu_play">Kunna shiri</string>
     <string formatted="false" name="main_menu_rate_app">Ku ba mu maki!</string>
@@ -681,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Sashe na yanzu (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Shiga</string>
     <string formatted="false" name="username">Sunan mai amfani</string>
     <string formatted="false" name="password">Kalmar sirri</string>
     <string formatted="false" name="reset_password">Sake saita kalmar sirri</string>
-    <string formatted="false" name="new_user_registered">An ƙirƙiri sabon asusu</string>
-    <string formatted="false" name="user_logged_in">An shiga cikin nasara</string>
-    <string formatted="false" name="register_error">Bayanan shiga ba daidai ba ne</string>
     <string formatted="false" name="register_terms">Ta hanyar yin rajista kun amince da</string>
     <string formatted="false" name="register_code_terms_of_use_text">Sharuɗɗan amfani da sabis</string>
     <string formatted="false" name="login">Shiga</string>
     <string formatted="false" name="register">Yi rajista</string>
-    <string formatted="false" name="password_confirm">Tabbatar da kalmar sirri</string>
-    <string formatted="false" name="accountName">Imel</string>
-    <string formatted="false" name="signin_thanks">Mun gode da yin rajista!</string>
-    <string formatted="false" name="signin_choose_username">Da fatan ku zaɓi sunan mai amfani:</string>
-    <string formatted="false" name="signin_choose_username_empty">Da fatan ku shigar da sunan mai amfani.</string>
-    <string formatted="false" name="signin_choose_username_hint">Kada sunan mai amfani ya zama ainihin sunanku ko adireshin imel.</string>
-    <string formatted="false" name="oauth_username_taken">Wani yana amfani da wannan suna tuni. Da fatan ku zaɓi wani daban!</string>
+    <string formatted="false" name="sign_in_or">ko</string>
     <string formatted="false" name="show_password">Nuna kalmar sirri</string>
     <string formatted="false" name="sign_in_error">Wani abu ya faru ba daidai ba yayin shiga.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Sunan mai amfani ko kalmar sirri ba daidai ba ne.</string>
+    <string formatted="false" name="sign_in_account_suspended">An dakatar da asusunku, don haka ba za ku iya shiga a yanzu ba.</string>
     <string formatted="false" name="error_google_plus_sign_in">Kuskuren shiga da Google. Matsayi: %s</string>
-    <string formatted="false" name="error_session_expired">Zaman ya ƙare, da fatan ku sake shiga.</string>
     <string formatted="false" name="error_register_empty_username">Sunan mai amfani babu komai</string>
-    <string formatted="false" name="error_register_username_as_email">Ba za a iya amfani da adireshin imel a matsayin sunan mai amfani ba</string>
     <string formatted="false" name="error_register_invalid_username">Sunan mai amfani ya kamata ya ƙunshi haruffa (a–z), lambobi (0–9), layukan haɗi (-), layukan ƙasa (_), da ɗigo (.) kawai.</string>
-    <string formatted="false" name="error_register_username_start_with">Kada sunan mai amfani ya fara da layin haɗi (-), layin ƙasa (_), ko ɗigo (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Tsarin imel ba daidai ba ne</string>
     <string formatted="false" name="error_register_empty_password">Akwatin kalmar sirri babu komai</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Kalmar sirri ya kamata ta kasance aƙalla haruffa 6</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Kalmomin sirri ba su yi daidai ba</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Akwatin tabbatar da kalmar sirri babu komai</string>
-    <string formatted="false" name="error_register_username_already_exists">Sunan mai amfani ya riga ya wanzu</string>
-    <string formatted="false" name="error_register_email_exists">Adireshin imel ya riga ya wanzu</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Shirin ya wanzu.</string>
@@ -1251,6 +1230,13 @@
     <string formatted="false" name="runtime_permission_general">Wannan manhaja tana buƙatar izinin da aka nema don ta yi aiki yadda ya kamata. Misali, tubalin Kyamara yana buƙatar damar amfani da kyamarar na\'urar, sashen dabara na \"wuri\" yana buƙatar damar amfani da sensar wurin da na\'urar take, kuma don shigo da fitar da shirye-shirye daga ƙwaƙwalwar na\'ura da zuwa gare ta, manhajar tana buƙatar damar karantawa da rubutawa a cikinta. Kuna iya canza izini a kowane lokaci ta saitunan na\'urarku.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Wani abu ya faru ba daidai ba yayin ɗora shirin.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Ɗorawa sun yi yawa. Da fatan a jira \'yan mintuna sannan a sake gwadawa.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Da fatan a tabbatar da adireshin imel ɗinku kafin raba shiri. Mun aiko muku da hanyar haɗin tabbatarwa.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">An dakatar da asusunku, don haka ba za ku iya raba shirye-shirye a yanzu ba.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Iyayenku har yanzu suna buƙatar tabbatar da asusunku kafin ku iya raba shirye-shirye.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Da fatan a kammala rajistarku kafin raba shiri.</string>
+    <string formatted="false" name="error_project_upload_login_required">Zaman ku ya ƙare. Da fatan a sake shiga sannan a sake gwada ɗorawa.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Girman shirin %1$s ya wuce iyakar ɗorawa ta %2$s MB. Da fatan a rage girman shirin kafin raba shi.</string>
     <string formatted="false" name="error_project_download">Wani abu ya faru ba daidai ba yayin sauke shirin.</string>
     <string formatted="false" name="error_project_already_in_queue">"Shirin %s yana cikin layin jira tuni."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Ba a iya fara saukewarku ba, da alama akwai matsala a sabar mu."</string>
@@ -1994,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">Goge mai canzawa ko jerin da ake amfani da shi har yanzu na iya haifar da kurakurai. Ba za ku iya janye wannan ba!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Ana ɗora shirinku zuwa shafin rabawa na manhajar inda wasu za su iya amfani da shi su sauke shi. Kuna iya kuma sauke shirinku a matsayin manhaja mai zaman kanta.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Ana sarrafawa a kan sabar…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Ɗorawa ta gaza. Fasalin ɗorawa ba ya samuwa a yanzu. Da fatan a sake gwadawa daga baya.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Nuna shiri</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Shirin da kuke ƙoƙarin ɗorawa ya riga ya wanzu a dandalin al\'umma daidai da yadda yake. Da fatan ku canza shirinku, zai fi kyau ta hanyar inganta shi, kafin ku ɗora shirinku na remix.</string>
