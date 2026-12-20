@@ -148,6 +148,5 @@ class ReadVariableFromFileAction : Action(), IntentListener {
                 }
             }
         }
-        filePicker.onAnswered()
     }
 }

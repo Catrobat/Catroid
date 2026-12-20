@@ -169,6 +169,5 @@ class WriteEmbroideryToFileAction : Action(), IntentListener {
                 writeEmbroideryDataToUri(it)
             }
         }
-        filePicker.onAnswered()
     }
 }

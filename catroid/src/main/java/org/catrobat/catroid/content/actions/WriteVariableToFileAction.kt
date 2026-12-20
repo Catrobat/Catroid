@@ -145,6 +145,5 @@ class WriteVariableToFileAction : Action(), IntentListener {
                 writeToUri(it, content)
             }
         }
-        filePicker.onAnswered()
     }
 }

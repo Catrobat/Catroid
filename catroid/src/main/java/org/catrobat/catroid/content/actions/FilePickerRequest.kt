@@ -22,6 +22,7 @@
  */
 package org.catrobat.catroid.content.actions
 
+import android.content.Intent
 import org.catrobat.catroid.stage.StageActivity
 import org.catrobat.catroid.stage.StageActivity.IntentListener
 
@@ -30,9 +31,14 @@ import org.catrobat.catroid.stage.StageActivity.IntentListener
  * asks the stage once to open the picker and then waits, as an ask brick waits for its answer,
  * until the picker has answered with a file or a cancel. Without the wait, the next bricks run
  * while the picker is still open and do not see the file.
+ *
+ * Each request registers its own listener with the stage, which passes the answer on to the
+ * action. When the brick runs again before its picker has answered, the earlier picker's answer
+ * is ignored, so it neither ends the new wait nor overwrites the brick's variable.
  */
-class FilePickerRequest(private val listener: IntentListener) {
-    private var requested = false
+class FilePickerRequest(private val action: IntentListener) {
+    @Volatile
+    private var request: Request? = null
 
     @Volatile
     private var answered = false
@@ -43,27 +49,35 @@ class FilePickerRequest(private val listener: IntentListener) {
      * @return true once the picker has answered, or at once if there is no stage to open it
      */
     fun isAnswered(): Boolean {
-        if (!requested) {
-            requested = true
+        if (request == null) {
+            val newRequest = Request()
+            request = newRequest
             val handler = StageActivity.messageHandler
             if (handler == null) {
                 answered = true
             } else {
-                handler.obtainMessage(StageActivity.REGISTER_INTENT, arrayListOf(listener))
+                handler.obtainMessage(StageActivity.REGISTER_INTENT, arrayListOf(newRequest))
                     .sendToTarget()
             }
         }
         return answered
     }
 
-    /** The picker has answered; called from [IntentListener.onIntentResult]. */
-    fun onAnswered() {
-        answered = true
-    }
-
     /** The brick runs again, for example in a loop, and opens the picker again. */
     fun reset() {
-        requested = false
+        request = null
         answered = false
+    }
+
+    private inner class Request : IntentListener {
+        override fun getTargetIntent(): Intent = action.targetIntent
+
+        override fun onIntentResult(resultCode: Int, data: Intent?) {
+            if (request !== this) {
+                return
+            }
+            action.onIntentResult(resultCode, data)
+            answered = true
+        }
     }
 }
