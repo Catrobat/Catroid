@@ -261,7 +261,7 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
             binding.find.visibility = GONE
             binding.findNext.visibility = GONE
             binding.findPrevious.visibility = GONE
-            binding.progressBar.visibility = VISIBLE
+            binding.searchProgressBar.visibility = VISIBLE
         }
         Thread {
             try {
@@ -274,7 +274,7 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
                         binding.findNext.visibility = VISIBLE
                         binding.findPrevious.visibility = VISIBLE
                         binding.searchPositionIndicator.visibility = VISIBLE
-                        binding.progressBar.visibility = GONE
+                        binding.searchProgressBar.visibility = GONE
                         findNext()
                     }
                     FinderDataManager.instance.idlingResource.decrement()
