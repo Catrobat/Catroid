@@ -127,7 +127,9 @@ class WriteEmbroideryToFileAction : Action(), IntentListener {
                 writeEmbroideryDataToFile(stagingFile)
                 StorageOperations.copyFileContentToUri(contentResolver, uri, stagingFile)
             } finally {
-                stagingFile.delete()
+                if (!stagingFile.delete()) {
+                    Log.e(StageActivity.TAG, "Could not delete the embroidery staging file")
+                }
             }
         } catch (e: IOException) {
             message = context.getString(R.string.error_embroidery_file_write)
