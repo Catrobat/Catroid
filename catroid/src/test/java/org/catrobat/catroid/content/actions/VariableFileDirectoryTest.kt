@@ -25,6 +25,7 @@ package org.catrobat.catroid.content.actions
 import org.catrobat.catroid.common.Constants
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -71,5 +72,16 @@ class VariableFileDirectoryTest {
         val foundFile = action.getFile(testFileName)
         assertNotNull(foundFile)
         assertEquals(Constants.DOWNLOAD_DIRECTORY, foundFile?.parentFile)
+    }
+
+    @Test
+    fun retireLegacyFileDeletesSupersededExportFile() {
+        Constants.EXTERNAL_STORAGE_ROOT_EXPORT_DIRECTORY.mkdirs()
+        legacyExportFile.createNewFile()
+        assertTrue(legacyExportFile.exists())
+
+        WriteVariableToFileAction().retireLegacyFile(testFileName)
+
+        assertFalse(legacyExportFile.exists())
     }
 }

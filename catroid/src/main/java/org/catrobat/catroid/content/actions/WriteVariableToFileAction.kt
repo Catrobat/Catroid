@@ -100,9 +100,18 @@ class WriteVariableToFileAction : Action(), IntentListener {
     fun writeToFile(file: File, content: String) {
         try {
             file.writeText(content)
+            retireLegacyFile(file.name)
             showSuccessMessage(file.name)
         } catch (e: IOException) {
             Log.e(javaClass.simpleName, "Could not write variable value to storage.")
+        }
+    }
+
+    @VisibleForTesting
+    fun retireLegacyFile(fileName: String) {
+        val legacyFile = File(Constants.EXTERNAL_STORAGE_ROOT_EXPORT_DIRECTORY, fileName)
+        if (legacyFile.exists() && !legacyFile.delete()) {
+            Log.w(javaClass.simpleName, "Could not delete superseded legacy variable file.")
         }
     }
 
