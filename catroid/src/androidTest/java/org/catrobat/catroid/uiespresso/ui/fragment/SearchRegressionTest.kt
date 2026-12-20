@@ -25,6 +25,8 @@ package org.catrobat.catroid.uiespresso.ui.fragment
 
 import android.app.Activity
 import android.content.Intent
+import android.os.SystemClock
+import android.util.Log
 import android.view.View
 import android.widget.EditText
 import androidx.fragment.app.Fragment
@@ -36,10 +38,14 @@ import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.openActionBarOverflowOrOptionsMenu
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.IdlingRegistry
+import androidx.test.espresso.NoMatchingViewException
+import androidx.test.espresso.action.ViewActions
 import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.action.ViewActions.replaceText
 import androidx.test.espresso.assertion.ViewAssertions.doesNotExist
 import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.matcher.RootMatchers.isDialog
+import androidx.test.espresso.matcher.RootMatchers.isPlatformPopup
 import androidx.test.espresso.matcher.ViewMatchers.hasDescendant
 import androidx.test.espresso.matcher.ViewMatchers.hasFocus
 import androidx.test.espresso.matcher.ViewMatchers.hasSibling
@@ -350,7 +356,7 @@ class SearchRegressionTest {
         closeSoftKeyboard()
 
         openRowSettings(SPRITE_NAME)
-        onView(withText(R.string.delete)).perform(click())
+        onView(withText(R.string.delete)).inRoot(isPlatformPopup()).perform(click())
 
         onView(withId(R.id.search_bar)).check(matches(not(isDisplayed())))
     }
@@ -359,10 +365,9 @@ class SearchRegressionTest {
     fun theSettingsOfAProjectOfferNoSearch() {
         projectListRule.launchActivity(null)
 
-        openRowSettings(PROJECT_NAME)
+        openTheProjectSettings(PROJECT_NAME)
 
-        onView(withText(R.string.rename)).check(matches(isDisplayed()))
-        onView(withText(R.string.search)).check(doesNotExist())
+        onView(withText(R.string.search)).inRoot(isPlatformPopup()).check(doesNotExist())
         pressBack()
     }
 
@@ -380,19 +385,53 @@ class SearchRegressionTest {
     private fun finderView(activity: Activity, id: Int): View =
         activity.findViewById<View>(R.id.findview).findViewById(id)
 
-    private fun openRowSettings(title: String) {
-        onView(allOf(withId(R.id.settings_button), hasSibling(hasDescendant(withText(title)))))
-            .perform(click())
+    /**
+     * The project list loads its rows twice on background threads, which Espresso doesn't wait for:
+     * the row may not be shown yet, and a reload can rebind it in the middle of a tap. So this taps
+     * until the popup shows. The check uses the focused window and fails at once when the popup
+     * isn't there, and a tap finds no button once the popup has the focus.
+     */
+    private fun openTheProjectSettings(title: String) {
+        val deadline = SystemClock.uptimeMillis() + ACTIVITY_TIMEOUT_MILLIS
+        while (true) {
+            try {
+                openRowSettings(title)
+            } catch (exception: NoMatchingViewException) {
+                Log.d(TAG, "No settings button to tap", exception)
+            }
+            try {
+                onView(withText(R.string.rename)).check(matches(isDisplayed()))
+                return
+            } catch (exception: NoMatchingViewException) {
+                if (SystemClock.uptimeMillis() > deadline) {
+                    throw exception
+                }
+                SystemClock.sleep(POLL_INTERVAL_MILLIS)
+            }
+        }
     }
+
+    /**
+     * On a busy emulator a tap can turn into a long press, which opens no popup. With a rollback
+     * action, Espresso notices that and taps again; closing the keyboard is harmless here.
+     */
+    private fun openRowSettings(title: String) {
+        onView(rowSettingsButton(title)).perform(click(ViewActions.closeSoftKeyboard()))
+    }
+
+    private fun rowSettingsButton(title: String) =
+        allOf(withId(R.id.settings_button), hasSibling(hasDescendant(withText(title))))
 
     private fun renameTheFirstScene(newName: String) {
         openActionBarOverflowOrOptionsMenu(instrumentation.targetContext)
         onView(withText(R.string.rename)).perform(click())
         onRecyclerView().atPosition(0).perform(click())
+        onView(withText(R.string.rename_scene_dialog)).inRoot(isDialog()).check(matches(isDisplayed()))
         onView(allOf(withText(defaultSceneName), isDisplayed(), instanceOf(EditText::class.java)))
+            .inRoot(isDialog())
             .perform(replaceText(newName))
         closeSoftKeyboard()
-        onView(allOf(withId(android.R.id.button1), withText(R.string.ok))).perform(click())
+        onView(allOf(withId(android.R.id.button1), withText(R.string.ok))).inRoot(isDialog()).perform(click())
         onView(withText(newName)).check(matches(isDisplayed()))
     }
 
@@ -411,11 +450,20 @@ class SearchRegressionTest {
     }
 
     private fun openAndLeaveTheSettings(activity: Activity) {
-        instrumentation.runOnMainSync {
-            activity.startActivity(Intent(activity, SettingsActivity::class.java))
+        val monitor = instrumentation.addMonitor(SettingsActivity::class.java.name, null, false)
+        try {
+            instrumentation.runOnMainSync {
+                activity.startActivity(Intent(activity, SettingsActivity::class.java))
+            }
+            val settings = checkNotNull(
+                instrumentation.waitForMonitorWithTimeout(monitor, ACTIVITY_TIMEOUT_MILLIS)
+            ) { "The settings did not open" }
+            instrumentation.waitForIdleSync()
+            instrumentation.runOnMainSync { settings.finish() }
+            instrumentation.waitForIdleSync()
+        } finally {
+            instrumentation.removeMonitor(monitor)
         }
-        instrumentation.waitForIdleSync()
-        pressBack()
     }
 
     private fun recreate(activity: Activity) {
@@ -471,5 +519,8 @@ class SearchRegressionTest {
         private const val LOOK_QUERY = "ibis"
         private const val SECOND_SCENE_NAME = "second scene"
         private const val RENAMED_SCENE_NAME = "renamed scene"
+        private const val ACTIVITY_TIMEOUT_MILLIS = 5000L
+        private const val POLL_INTERVAL_MILLIS = 100L
+        private val TAG = SearchRegressionTest::class.java.simpleName
     }
 }
