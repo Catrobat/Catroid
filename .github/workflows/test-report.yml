@@ -26,3 +26,4 @@ jobs:
           name: JUnit $1                    # Name of the check run which will be created, e.g. "JUnit rtl-tests"
           path: '**/TEST-*.xml'             # Path to test results (inside artifact .zip)
           reporter: java-junit              # Format of test results
+          use-actions-summary: false        # Create the check runs; the default only writes this run's job summary
