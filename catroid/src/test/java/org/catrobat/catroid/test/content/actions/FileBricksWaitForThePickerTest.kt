@@ -40,6 +40,7 @@ import org.catrobat.catroid.embroidery.EmbroideryPatternManager
 import org.catrobat.catroid.formulaeditor.Formula
 import org.catrobat.catroid.formulaeditor.UserVariable
 import org.catrobat.catroid.stage.StageActivity
+import org.catrobat.catroid.stage.StageActivity.IntentListener
 import org.catrobat.catroid.stage.StageListener
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -67,7 +68,8 @@ class FileBricksWaitForThePickerTest {
     @get:Rule
     val folder = TemporaryFolder()
 
-    private val pickerRequests = mutableListOf<Any?>()
+    /** The listeners that the actions registered with the stage, which answers them. */
+    private val pickerRequests = mutableListOf<IntentListener>()
     private var savedHandler: Handler? = null
     private var savedStageListener: StageListener? = null
     private var savedStage: WeakReference<StageActivity>? = null
@@ -80,7 +82,8 @@ class FileBricksWaitForThePickerTest {
         StageActivity.messageHandler = object : Handler(Looper.getMainLooper()) {
             override fun handleMessage(message: Message) {
                 if (message.what == StageActivity.REGISTER_INTENT) {
-                    pickerRequests.add((message.obj as List<*>).firstOrNull())
+                    (message.obj as List<*>).filterIsInstance<IntentListener>()
+                        .forEach { pickerRequests.add(it) }
                 }
             }
         }
@@ -116,7 +119,9 @@ class FileBricksWaitForThePickerTest {
         assertWaitsForOnePickerRequest(action)
         assertEquals("old", variable.value)
 
-        action.onIntentResult(Activity.RESULT_OK, Intent().setData(Uri.fromFile(pickedFile)))
+        pickerRequests.single().onIntentResult(
+            Activity.RESULT_OK, Intent().setData(Uri.fromFile(pickedFile))
+        )
 
         assertTrue(action.act(1f))
         assertEquals("new", variable.value)
@@ -131,7 +136,7 @@ class FileBricksWaitForThePickerTest {
         }
 
         assertWaitsForOnePickerRequest(action)
-        action.onIntentResult(Activity.RESULT_CANCELED, null)
+        pickerRequests.single().onIntentResult(Activity.RESULT_CANCELED, null)
 
         assertTrue(action.act(1f))
         assertEquals("old", variable.value)
@@ -145,7 +150,7 @@ class FileBricksWaitForThePickerTest {
         }
 
         assertWaitsForOnePickerRequest(action)
-        action.onIntentResult(Activity.RESULT_CANCELED, null)
+        pickerRequests.single().onIntentResult(Activity.RESULT_CANCELED, null)
 
         assertTrue(action.act(1f))
     }
@@ -157,7 +162,7 @@ class FileBricksWaitForThePickerTest {
         }
 
         assertWaitsForOnePickerRequest(action)
-        action.onIntentResult(Activity.RESULT_CANCELED, null)
+        pickerRequests.single().onIntentResult(Activity.RESULT_CANCELED, null)
 
         assertTrue(action.act(1f))
     }
@@ -169,20 +174,46 @@ class FileBricksWaitForThePickerTest {
             userVariable = UserVariable("value", "old")
         }
         assertWaitsForOnePickerRequest(action)
-        action.onIntentResult(Activity.RESULT_CANCELED, null)
+        pickerRequests.single().onIntentResult(Activity.RESULT_CANCELED, null)
         assertTrue(action.act(1f))
 
         action.restart()
 
         assertFalse(action.act(1f))
         shadowOf(Looper.getMainLooper()).idle()
-        assertEquals(listOf(action, action), pickerRequests)
+        assertEquals(2, pickerRequests.size)
+    }
+
+    @Test
+    fun aRestartedFileBrickIgnoresTheAnswerOfItsEarlierPicker() {
+        val variable = UserVariable("value", "old")
+        val action = ReadVariableFromFileAction().apply {
+            formula = Formula("value.txt")
+            userVariable = variable
+        }
+        val earlierFile = folder.newFile("earlier.txt").apply { writeText("earlier") }
+        val laterFile = folder.newFile("later.txt").apply { writeText("later") }
+        assertWaitsForOnePickerRequest(action)
+        val earlierPicker = pickerRequests.single()
+
+        action.restart()
+        assertFalse(action.act(1f))
+        shadowOf(Looper.getMainLooper()).idle()
+        val laterPicker = pickerRequests.last()
+
+        earlierPicker.onIntentResult(Activity.RESULT_OK, Intent().setData(Uri.fromFile(earlierFile)))
+        assertFalse(action.act(1f))
+        assertEquals("old", variable.value)
+
+        laterPicker.onIntentResult(Activity.RESULT_OK, Intent().setData(Uri.fromFile(laterFile)))
+        assertTrue(action.act(1f))
+        assertEquals("later", variable.value)
     }
 
     private fun assertWaitsForOnePickerRequest(action: Action) {
         assertFalse(action.act(1f))
         assertFalse(action.act(1f))
         shadowOf(Looper.getMainLooper()).idle()
-        assertEquals(listOf(action), pickerRequests)
+        assertEquals(1, pickerRequests.size)
     }
 }
