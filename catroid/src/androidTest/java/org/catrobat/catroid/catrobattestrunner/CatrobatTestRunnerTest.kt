@@ -23,6 +23,7 @@
 package org.catrobat.catroid.catrobattestrunner
 
 import androidx.test.runner.AndroidJUnit4
+import org.junit.After
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.ExpectedException
@@ -35,6 +36,12 @@ class CatrobatTestRunnerTest {
     @Rule
     @JvmField
     val exception: ExpectedException = ExpectedException.none()
+
+    @After
+    fun tearDown() {
+        // testAsset() skips the runner's tearDown() when a CLT that is meant to fail throws.
+        CatrobatTestRunner.stopAnsweringFilePickers()
+    }
 
     @Test
     @Throws(Exception::class)

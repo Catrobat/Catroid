@@ -76,6 +76,17 @@ class CatrobatTestRunner {
         }
         private var filePickerAdded = false
 
+        /**
+         * Ends [answerFilePickers]. Also called by [CatrobatTestRunnerTest], which skips
+         * [tearDown] when a CLT that is meant to fail throws.
+         */
+        fun stopAnsweringFilePickers() {
+            if (filePickerAdded) {
+                InstrumentationRegistry.getInstrumentation().removeMonitor(filePicker)
+                filePickerAdded = false
+            }
+        }
+
         @JvmStatic
         @Parameterized.Parameters(name = "{0} - {1}")
         @Throws(IOException::class)
@@ -122,31 +133,26 @@ class CatrobatTestRunner {
     @After
     @Throws(IOException::class)
     fun tearDown() {
-        Assert.assertTrue(
-            "The stage was not destroyed within ${TIMEOUT}ms, so its files are kept",
-            finishRunningStage()
-        )
-        StorageOperations.deleteDir(Constants.CACHE_DIRECTORY)
-        TestUtils.deleteProjects(assetName.replace(Constants.CATROBAT_EXTENSION, ""))
-        stopAnsweringFilePickers()
+        try {
+            Assert.assertTrue(
+                "The stage was not destroyed within ${TIMEOUT}ms, so its files are kept",
+                finishRunningStage()
+            )
+            StorageOperations.deleteDir(Constants.CACHE_DIRECTORY)
+            TestUtils.deleteProjects(assetName.replace(Constants.CATROBAT_EXTENSION, ""))
+        } finally {
+            stopAnsweringFilePickers()
+        }
     }
 
     /**
      * Nobody is at the device to pick a file for the file bricks, so [CltFilePicker] answers the
-     * system file picker. It is added only once, because [CatrobatTestRunnerTest] skips [tearDown]
-     * after a CLT that is meant to fail, which leaves it registered.
+     * system file picker until [stopAnsweringFilePickers].
      */
     private fun answerFilePickers() {
         if (!filePickerAdded) {
             InstrumentationRegistry.getInstrumentation().addMonitor(filePicker)
             filePickerAdded = true
-        }
-    }
-
-    private fun stopAnsweringFilePickers() {
-        if (filePickerAdded) {
-            InstrumentationRegistry.getInstrumentation().removeMonitor(filePicker)
-            filePickerAdded = false
         }
     }
 
