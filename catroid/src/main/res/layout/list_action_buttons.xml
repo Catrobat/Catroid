@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2025 The Catrobat Team
+  ~ Copyright (C) 2010-2026 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -53,6 +53,7 @@
         android:layout_marginEnd="@dimen/material_design_spacing_large"
         android:layout_marginBottom="@dimen/material_design_spacing_large"
         android:src="@drawable/ic_play"
+        android:contentDescription="@string/content_description_play_project"
         android:tint="@color/solid_white"
         app:backgroundTint="@color/action_button"
         app:elevation="10dp"
@@ -67,6 +68,7 @@
         android:layout_marginEnd="@dimen/material_design_spacing_large"
         android:layout_marginBottom="@dimen/material_design_spacing_large"
         android:src="@drawable/ic_plus"
+        android:contentDescription="@string/content_description_add_actor_or_object"
         android:tint="@color/solid_white"
         app:backgroundTint="@color/action_button"
         app:elevation="10dp"
