@@ -129,29 +129,24 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
 
         if (FinderDataManager.instance.getInitiatingFragment() != FinderDataManager.FragmentType.NONE) {
             handleFinderDataManagerLogic()
-            if (FinderDataManager.instance.type != FinderDataManager.FragmentType.SCENE) {
-                unCollapseFoundObject(FinderDataManager.instance.currentMatchIndex)
-            }
         } else {
             finder.close()
         }
     }
 
     private fun handleFinderDataManagerLogic() {
-        val activity = getActivity() as ProjectActivity
+        val finderData = FinderDataManager.instance
+        val result = finderData.getCurrentResult()
 
-        if (FinderDataManager.instance.type == FinderDataManager.FragmentType.SCENE) {
-            activity.onBackPressed()
-        } else {
-            val searchIndex = FinderDataManager.instance.getSearchResultIndex()
-            val spriteIndex = FinderDataManager.instance.getSearchResults()[searchIndex].spriteIndex
-
-            projectManager.currentSprite = currentScene.spriteList[spriteIndex]
-
-            when (FinderDataManager.instance.type) {
-                FinderDataManager.FragmentType.SCENE -> activity.onBackPressed()
-                FinderDataManager.FragmentType.SPRITE -> {}
-                else -> startActivity(createSpriteActivityIntent(FinderDataManager.instance.type.id))
+        if (finderData.type == FinderDataManager.FragmentType.SCENE) {
+            (activity as? ProjectActivity)?.navigateBack()
+        } else if (result != null) {
+            currentScene.spriteList.getOrNull(result.spriteIndex)?.let {
+                projectManager.currentSprite = it
+            }
+            unCollapseFoundObject(result.spriteIndex)
+            if (finderData.type != FinderDataManager.FragmentType.SPRITE) {
+                startActivity(createSpriteActivityIntent(finderData.type))
             }
         }
         val sceneAndSpriteName = createActionBarTitle()
@@ -162,12 +157,10 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
-    ): View {
+    ): View? {
         val parentView = super.onCreateView(inflater, container, savedInstanceState)
-        recyclerView = parentView!!.findViewById(R.id.recycler_view)
         currentProject = ProjectManager.getInstance().currentProject
         currentScene = ProjectManager.getInstance().currentlyEditedScene
-        val activity = getActivity() as ProjectActivity
 
         finder?.setOnResultFoundListener(object : Finder.OnResultFoundListener {
             override fun onResultFound(
@@ -194,13 +187,13 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
                     }
 
                     FinderDataManager.FragmentType.SCENE -> {
-                        activity.onBackPressed()
+                        (activity as? ProjectActivity)?.navigateBack()
                     }
 
                     else -> {
                         projectManager.currentSprite =
                             currentProject.sceneList[sceneIndex].spriteList[spriteIndex]
-                        val intent = createSpriteActivityIntent(type.id)
+                        val intent = createSpriteActivityIntent(type)
                         startActivity(intent)
                     }
                 }
@@ -211,7 +204,7 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
         finder?.setOnCloseListener(object : Finder.OnCloseListener {
             override fun onClose() {
                 finishActionMode()
-                activity.findViewById<View>(R.id.toolbar).visibility = View.VISIBLE
+                activity?.findViewById<View>(R.id.toolbar)?.visibility = View.VISIBLE
                 FinderDataManager.instance.setSearchResultIndex(-1)
             }
         })
@@ -219,7 +212,7 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
         finder?.setOnOpenListener(object : Finder.OnOpenListener {
             override fun onOpen() {
                 currentProject = ProjectManager.getInstance().currentProject
-                activity.findViewById<View>(R.id.toolbar).visibility = View.GONE
+                activity?.findViewById<View>(R.id.toolbar)?.visibility = View.GONE
                 finder.setInitiatingFragment(FinderDataManager.FragmentType.SPRITE)
                 val sceneIndex =
                     ProjectManager.getInstance().currentProject.sceneList.indexOf(currentScene)
@@ -245,8 +238,7 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
     }
 
     private fun unCollapseFoundObject(spriteIndex: Int) {
-
-        val currentItem = currentScene.spriteList[spriteIndex]
+        val currentItem = currentScene.spriteList.getOrNull(spriteIndex)
         if (currentItem is GroupItemSprite && currentItem.isCollapsed) {
             for (i in spriteIndex downTo 1) {
                 val groupItem = currentScene.spriteList[i]
@@ -258,12 +250,13 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
         }
     }
 
-    private fun createSpriteActivityIntent(type: Int): Intent {
+    private fun createSpriteActivityIntent(type: FinderDataManager.FragmentType): Intent {
         val intent = Intent(requireContext(), SpriteActivity::class.java)
         intent.putExtra(
-            SpriteActivity.EXTRA_FRAGMENT_POSITION, when (type) {
-                FinderDataManager.FragmentType.SOUND.id -> SpriteActivity.FRAGMENT_SOUNDS
-                FinderDataManager.FragmentType.LOOK.id -> SpriteActivity.FRAGMENT_LOOKS
+            SpriteActivity.EXTRA_FRAGMENT_POSITION,
+            when (type) {
+                FinderDataManager.FragmentType.SOUND -> SpriteActivity.FRAGMENT_SOUNDS
+                FinderDataManager.FragmentType.LOOK -> SpriteActivity.FRAGMENT_LOOKS
                 else -> SpriteActivity.FRAGMENT_SCRIPTS
             }
         )
@@ -303,7 +296,7 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
     }
 
     private fun handleSelectedOptionItem(item: MenuItem) {
-        if (adapter.items.size == 1 && item.title.toString() != "Search") {
+        if (adapter.items.size == 1 && item.itemId != R.id.find) {
             ToastUtil.showError(getActivity(), R.string.am_empty_list)
             resetActionModeParameters()
         } else {

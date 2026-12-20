@@ -278,170 +278,167 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
     }
 
     private fun startThreadToFillIndices(query: String, activeScene: Scene, activeSprite: Sprite?) {
+        val activity = context as? Activity ?: return
+        FinderDataManager.instance.idlingResource.increment()
+        activity.runOnUiThread {
+            binding.find.visibility = GONE
+            binding.findNext.visibility = GONE
+            binding.findPrevious.visibility = GONE
+            binding.progressBar.visibility = VISIBLE
+        }
         Thread {
-            FinderDataManager.instance.idlingResource.increment()
-            val activity = context as Activity
-            if (!activity.isFinishing) {
-                activity.runOnUiThread {
-                    binding.find.visibility = GONE
-                    binding.findNext.visibility = GONE
-                    binding.findPrevious.visibility = GONE
-                    binding.progressBar.visibility = VISIBLE
-                }
-            }
-            val scenes = projectManager.currentProject.sceneList
+            try {
+                val scenes = projectManager.currentProject.sceneList
 
-            for (i in scenes.indices) {
-                val scene = scenes[i]
+                for (i in scenes.indices) {
+                    val scene = scenes[i]
 
-                if (scene.name.lowercase(Locale.ROOT).contains(query) && scenes.size > 1) {
-                    val exists = FinderDataManager.instance.getSearchResults().any { res ->
-                        res.sceneIndex == i && res.spriteIndex == i && res.elementIndex == i && res.fragmentType == FragmentType.SCENE
-                    }
-                    if (!exists) {
-                        FinderDataManager.instance.addtoSearchResults(
-                            i, i, i, FragmentType.SCENE
-                        )
-                        FinderDataManager.instance.addtoSearchResultsNames(
-                            scene.name.lowercase(
-                                Locale.ROOT
-                            )
-                        )
-                        val currentFind = arrayOf(
-                            -1, -1, FragmentType.SCENE
-                        )
-                        if (FinderDataManager.instance.getInitiatingPosition()
-                                .contentEquals(currentFind) && !FinderDataManager.instance.startingIndexSet
-                        ) {
-                            FinderDataManager.instance.setSearchResultIndex(
-                                (FinderDataManager.instance.getSearchResults().size - 2)
-                            )
-                            FinderDataManager.instance.startingIndexSet = true
+                    if (scene.name.lowercase(Locale.ROOT).contains(query) && scenes.size > 1) {
+                        val exists = FinderDataManager.instance.getSearchResults().any { res ->
+                            res.sceneIndex == i && res.spriteIndex == i && res.elementIndex == i && res.fragmentType == FragmentType.SCENE
                         }
-                    }
-                }
-
-                val spriteList = scene.spriteList
-                for (j in spriteList.indices) {
-                    val sprite = spriteList[j]
-                    val scriptList = sprite.scriptList
-                    val bricks: List<Brick> = ArrayList()
-                    projectManager.setCurrentSceneAndSprite(
-                        scene.name, sprite.name
-                    )
-                    for (script in scriptList) {
-                        script.setParents()
-                        script.addToFlatList(bricks)
-                    }
-
-                    if (sprite.name.lowercase(Locale.ROOT).contains(query)) {
-                        FinderDataManager.instance.addtoSearchResults(
-                            i, j, j, FragmentType.SPRITE
-                        )
-                        FinderDataManager.instance.addtoSearchResultsNames(
-                            sprite.name.lowercase(
-                                Locale.ROOT
-                            )
-                        )
-                        val currentFind = arrayOf(
-                            i, -1, FragmentType.SPRITE
-                        )
-                        if (FinderDataManager.instance.getInitiatingPosition()
-                                .contentEquals(currentFind) && !FinderDataManager.instance.startingIndexSet
-                        ) {
-                            FinderDataManager.instance.setSearchResultIndex(
-                                (FinderDataManager.instance.getSearchResults().size - 2)
-                            )
-                            FinderDataManager.instance.startingIndexSet = true
-                        }
-                    }
-
-                    for (k in bricks.indices) {
-                        val brick = bricks[k]
-                        if (searchBrickViews(brick.getView(context), query)) {
+                        if (!exists) {
                             FinderDataManager.instance.addtoSearchResults(
-                                i, j, k, FragmentType.SCRIPT
-                            )
-                            val currentFind = arrayOf(
-                                i, j, FragmentType.SCRIPT
-                            )
-                            if (FinderDataManager.instance.getInitiatingPosition()
-                                    .contentEquals(currentFind) && !FinderDataManager.instance.startingIndexSet
-                            ) {
-                                FinderDataManager.instance.setSearchResultIndex(
-                                    (FinderDataManager.instance.getSearchResults().size) - 2
-                                )
-                                FinderDataManager.instance.startingIndexSet = true
-                            }
-                        }
-                    }
-
-                    val lookList = sprite.lookList
-                    for (k in lookList.indices) {
-                        val look = lookList[k]
-                        if (look.name.lowercase(Locale.ROOT).contains(query)) {
-                            FinderDataManager.instance.addtoSearchResults(
-                                i, j, k, FragmentType.LOOK
+                                i, i, i, FragmentType.SCENE
                             )
                             FinderDataManager.instance.addtoSearchResultsNames(
-                                look.name.lowercase(
+                                scene.name.lowercase(
                                     Locale.ROOT
                                 )
                             )
                             val currentFind = arrayOf(
-                                i, j, FragmentType.LOOK
+                                -1, -1, FragmentType.SCENE
                             )
                             if (FinderDataManager.instance.getInitiatingPosition()
                                     .contentEquals(currentFind) && !FinderDataManager.instance.startingIndexSet
                             ) {
                                 FinderDataManager.instance.setSearchResultIndex(
-                                    (FinderDataManager.instance.getSearchResults().size) - 2
+                                    (FinderDataManager.instance.getSearchResults().size - 2)
                                 )
                                 FinderDataManager.instance.startingIndexSet = true
                             }
                         }
                     }
 
-                    val soundList = sprite.soundList
-                    for (k in soundList.indices) {
-                        val sound = soundList[k]
-                        if (sound.name.lowercase(Locale.ROOT).contains(query)) {
-                            FinderDataManager.instance.addtoSearchResults(
-                                i, j, k, FragmentType.SOUND
-                            )
-                            FinderDataManager.instance.addtoSearchResultsNames(
-                                sound.name.lowercase(
-                                    Locale.ROOT
-                                )
-                            )
-                            val currentFind = arrayOf(
-                                i, j, FragmentType.SOUND
-                            )
-                            if (FinderDataManager.instance.getInitiatingPosition()
-                                    .contentEquals(currentFind) && !FinderDataManager.instance.startingIndexSet
-                            ) {
-                                FinderDataManager.instance.setSearchResultIndex(
-                                    (FinderDataManager.instance.getSearchResults().size) - 2
-                                )
-                                FinderDataManager.instance.startingIndexSet = true
-                            }
-                        }
-                    }
-                }
-            }
-
-            if (!activity.isFinishing) {
-                activity.runOnUiThread {
-                    binding.findNext.visibility = VISIBLE
-                    binding.findPrevious.visibility = VISIBLE
-                    binding.searchPositionIndicator.visibility = VISIBLE
-                    binding.progressBar.visibility = GONE
-                    if (activeSprite != null) {
+                    val spriteList = scene.spriteList
+                    for (j in spriteList.indices) {
+                        val sprite = spriteList[j]
+                        val scriptList = sprite.scriptList
+                        val bricks: List<Brick> = ArrayList()
                         projectManager.setCurrentSceneAndSprite(
-                            activeScene.name, activeSprite.name
+                            scene.name, sprite.name
                         )
+                        for (script in scriptList) {
+                            script.setParents()
+                            script.addToFlatList(bricks)
+                        }
+
+                        if (sprite.name.lowercase(Locale.ROOT).contains(query)) {
+                            FinderDataManager.instance.addtoSearchResults(
+                                i, j, j, FragmentType.SPRITE
+                            )
+                            FinderDataManager.instance.addtoSearchResultsNames(
+                                sprite.name.lowercase(
+                                    Locale.ROOT
+                                )
+                            )
+                            val currentFind = arrayOf(
+                                i, -1, FragmentType.SPRITE
+                            )
+                            if (FinderDataManager.instance.getInitiatingPosition()
+                                    .contentEquals(currentFind) && !FinderDataManager.instance.startingIndexSet
+                            ) {
+                                FinderDataManager.instance.setSearchResultIndex(
+                                    (FinderDataManager.instance.getSearchResults().size - 2)
+                                )
+                                FinderDataManager.instance.startingIndexSet = true
+                            }
+                        }
+
+                        for (k in bricks.indices) {
+                            val brick = bricks[k]
+                            if (searchBrickViews(brick.getView(context), query)) {
+                                FinderDataManager.instance.addtoSearchResults(
+                                    i, j, k, FragmentType.SCRIPT
+                                )
+                                val currentFind = arrayOf(
+                                    i, j, FragmentType.SCRIPT
+                                )
+                                if (FinderDataManager.instance.getInitiatingPosition()
+                                        .contentEquals(currentFind) && !FinderDataManager.instance.startingIndexSet
+                                ) {
+                                    FinderDataManager.instance.setSearchResultIndex(
+                                        (FinderDataManager.instance.getSearchResults().size) - 2
+                                    )
+                                    FinderDataManager.instance.startingIndexSet = true
+                                }
+                            }
+                        }
+
+                        val lookList = sprite.lookList
+                        for (k in lookList.indices) {
+                            val look = lookList[k]
+                            if (look.name.lowercase(Locale.ROOT).contains(query)) {
+                                FinderDataManager.instance.addtoSearchResults(
+                                    i, j, k, FragmentType.LOOK
+                                )
+                                FinderDataManager.instance.addtoSearchResultsNames(
+                                    look.name.lowercase(
+                                        Locale.ROOT
+                                    )
+                                )
+                                val currentFind = arrayOf(
+                                    i, j, FragmentType.LOOK
+                                )
+                                if (FinderDataManager.instance.getInitiatingPosition()
+                                        .contentEquals(currentFind) && !FinderDataManager.instance.startingIndexSet
+                                ) {
+                                    FinderDataManager.instance.setSearchResultIndex(
+                                        (FinderDataManager.instance.getSearchResults().size) - 2
+                                    )
+                                    FinderDataManager.instance.startingIndexSet = true
+                                }
+                            }
+                        }
+
+                        val soundList = sprite.soundList
+                        for (k in soundList.indices) {
+                            val sound = soundList[k]
+                            if (sound.name.lowercase(Locale.ROOT).contains(query)) {
+                                FinderDataManager.instance.addtoSearchResults(
+                                    i, j, k, FragmentType.SOUND
+                                )
+                                FinderDataManager.instance.addtoSearchResultsNames(
+                                    sound.name.lowercase(
+                                        Locale.ROOT
+                                    )
+                                )
+                                val currentFind = arrayOf(
+                                    i, j, FragmentType.SOUND
+                                )
+                                if (FinderDataManager.instance.getInitiatingPosition()
+                                        .contentEquals(currentFind) && !FinderDataManager.instance.startingIndexSet
+                                ) {
+                                    FinderDataManager.instance.setSearchResultIndex(
+                                        (FinderDataManager.instance.getSearchResults().size) - 2
+                                    )
+                                    FinderDataManager.instance.startingIndexSet = true
+                                }
+                            }
+                        }
                     }
-                    findNext()
+                }
+            } finally {
+                activity.runOnUiThread {
+                    projectManager.setCurrentlyEditedScene(activeScene)
+                    projectManager.currentSprite = activeSprite
+                    if (!activity.isFinishing) {
+                        binding.findNext.visibility = VISIBLE
+                        binding.findPrevious.visibility = VISIBLE
+                        binding.searchPositionIndicator.visibility = VISIBLE
+                        binding.progressBar.visibility = GONE
+                        findNext()
+                    }
                     FinderDataManager.instance.idlingResource.decrement()
                 }
             }

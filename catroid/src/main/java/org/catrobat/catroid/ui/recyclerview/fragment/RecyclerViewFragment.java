@@ -40,7 +40,6 @@ import org.catrobat.catroid.common.Nameable;
 import org.catrobat.catroid.merge.NewProjectNameTextWatcher;
 import org.catrobat.catroid.ui.BottomBar;
 import org.catrobat.catroid.ui.Finder;
-import org.catrobat.catroid.ui.SpriteActivity;
 import org.catrobat.catroid.ui.controller.BackpackListManager;
 import org.catrobat.catroid.ui.recyclerview.adapter.ExtendedRVAdapter;
 import org.catrobat.catroid.ui.recyclerview.adapter.MultiViewSpriteAdapter;
@@ -90,8 +89,6 @@ public abstract class RecyclerViewFragment<T extends Nameable> extends Fragment 
 	protected View parentView;
 	protected RecyclerView recyclerView;
 	protected Finder finder;
-	protected SpriteActivity activity;
-
 	protected TextView emptyView;
 
 	protected ExtendedRVAdapter<T> adapter;
@@ -563,15 +560,19 @@ public abstract class RecyclerViewFragment<T extends Nameable> extends Fragment 
 	}
 
 	protected void scrollToSearchResult() {
-		int indexSearch = FinderDataManager.Companion.getInstance().getSearchResultIndex();
-		List<FinderDataManager.FinderObject> searchResults = FinderDataManager.Companion.getInstance().getSearchResults();
+		FinderDataManager.FinderObject result = FinderDataManager.Companion.getInstance().getCurrentResult();
+		if (result != null) {
+			recyclerView.scrollToPosition(result.getElementIndex());
+		}
+	}
 
-		if (indexSearch < searchResults.size()) {
-			FinderDataManager.FinderObject result = searchResults.get(indexSearch);
-			if (result != null) {
-				int value = result.getElementIndex();
-				recyclerView.scrollToPosition(value);
-			}
+	public boolean isFinderOpen() {
+		return finder != null && finder.isOpen();
+	}
+
+	public void closeFinder() {
+		if (finder != null && !finder.isClosed()) {
+			finder.close();
 		}
 	}
 }

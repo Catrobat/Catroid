@@ -305,18 +305,18 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			if (type != FinderDataManager.FragmentType.SCRIPT) {
 				switch (type) {
 					case SCENE:
-						activity.onBackPressed();
+						activity.returnToProject();
 						break;
 					case SPRITE:
 						ProjectManager.getInstance().setCurrentlyEditedScene(currentScene);
-						activity.onBackPressed();
+						activity.returnToProject();
 						break;
 					case LOOK:
-						SpriteActivityOnTabSelectedListenerKt.loadFragment(activity, 1);
+						SpriteActivityOnTabSelectedListenerKt.loadFragment(activity, SpriteActivity.FRAGMENT_LOOKS);
 						ProjectManager.getInstance().setCurrentSceneAndSprite(currentScene.getName(), currentSprite.getName());
 						break;
 					case SOUND:
-						SpriteActivityOnTabSelectedListenerKt.loadFragment(activity, 2);
+						SpriteActivityOnTabSelectedListenerKt.loadFragment(activity, SpriteActivity.FRAGMENT_SOUNDS);
 						ProjectManager.getInstance().setCurrentSceneAndSprite(currentScene.getName(), currentSprite.getName());
 						break;
 				}
@@ -350,13 +350,15 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		});
 
 		if (FinderDataManager.Companion.getInstance().getInitiatingFragment() != FinderDataManager.FragmentType.NONE) {
-			String sceneAndSpriteName = createActionBarTitle(ProjectManager.getInstance().getCurrentProject(), ProjectManager.getInstance().getStartScene(), ProjectManager.getInstance().getCurrentSprite(), 1);
+			ProjectManager projectManager = ProjectManager.getInstance();
+			String sceneAndSpriteName = createActionBarTitle(projectManager.getCurrentProject(),
+					projectManager.getCurrentlyEditedScene(), projectManager.getCurrentSprite(), 1);
 			finder.onFragmentChanged(sceneAndSpriteName);
-			int indexSearch = FinderDataManager.Companion.getInstance().getSearchResultIndex();
-			int brickIndex = FinderDataManager.Companion.getInstance().getSearchResults().get(indexSearch).getElementIndex();
-
-			listView.smoothScrollToPosition(brickIndex);
-			highlightBrickAtIndex(brickIndex);
+			FinderDataManager.FinderObject result = FinderDataManager.Companion.getInstance().getCurrentResult();
+			if (result != null) {
+				listView.smoothScrollToPosition(result.getElementIndex());
+				highlightBrickAtIndex(result.getElementIndex());
+			}
 		}
 
 		setHasOptionsMenu(true);

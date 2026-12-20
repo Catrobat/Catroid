@@ -46,7 +46,6 @@ import org.catrobat.catroid.io.XstreamSerializer
 import org.catrobat.catroid.io.asynctask.ProjectLoader.ProjectLoadListener
 import org.catrobat.catroid.io.asynctask.loadProject
 import org.catrobat.catroid.ui.FinderDataManager
-import org.catrobat.catroid.ui.ProjectActivity
 import org.catrobat.catroid.ui.Finder
 import org.catrobat.catroid.ui.UiUtils
 import org.catrobat.catroid.ui.controller.BackpackListManager
@@ -68,10 +67,8 @@ class SceneListFragment : RecyclerViewFragment<Scene?>(), ProjectLoadListener {
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
-    ): View {
+    ): View? {
         val parentView = super.onCreateView(inflater, container, savedInstanceState)
-        val activity = getActivity() as ProjectActivity
-        recyclerView = parentView!!.findViewById(R.id.recycler_view)
         currentProject = ProjectManager.getInstance().currentProject
         currentScene = ProjectManager.getInstance().currentlyEditedScene
 
@@ -102,7 +99,7 @@ class SceneListFragment : RecyclerViewFragment<Scene?>(), ProjectLoadListener {
         })
         finder?.setOnCloseListener(object : Finder.OnCloseListener {
             override fun onClose() {
-                activity.findViewById<View>(R.id.toolbar).visibility = View.VISIBLE
+                activity?.findViewById<View>(R.id.toolbar)?.visibility = View.VISIBLE
                 finishActionMode()
                 FinderDataManager.instance.setSearchResultIndex(-1)
             }
@@ -110,7 +107,7 @@ class SceneListFragment : RecyclerViewFragment<Scene?>(), ProjectLoadListener {
 
         finder?.setOnOpenListener(object : Finder.OnOpenListener {
             override fun onOpen() {
-                activity.findViewById<View>(R.id.toolbar).visibility = View.GONE
+                activity?.findViewById<View>(R.id.toolbar)?.visibility = View.GONE
                 finder.setInitiatingFragment(FinderDataManager.FragmentType.SCENE)
                 finder.setInitiatingPosition(
                     -1, -1, FinderDataManager.FragmentType.SCENE

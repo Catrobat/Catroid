@@ -107,6 +107,8 @@ class FinderDataManager {
         searchResults.clear()
     }
 
+    fun getCurrentResult(): FinderObject? = searchResults.getOrNull(searchResultIndex)
+
     fun getSearchResults(): MutableList<FinderObject> {
         return searchResults
     }

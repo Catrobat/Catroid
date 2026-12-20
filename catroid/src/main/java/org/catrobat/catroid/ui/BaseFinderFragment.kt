@@ -46,12 +46,13 @@ abstract class BaseFinderFragment<T : Nameable?> : RecyclerViewFragment<T>() {
     protected lateinit var currentScene: Scene
     protected lateinit var currentSprite: Sprite
 
+    private val spriteActivity: SpriteActivity?
+        get() = activity as? SpriteActivity
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
-    ): View {
+    ): View? {
         val parentView = super.onCreateView(inflater, container, savedInstanceState)
-        activity = getActivity() as SpriteActivity?
-        recyclerView = parentView!!.findViewById(R.id.recycler_view)
         currentProject = projectManager.currentProject
         currentScene = projectManager.currentlyEditedScene
         currentSprite = projectManager.currentSprite
@@ -80,7 +81,9 @@ abstract class BaseFinderFragment<T : Nameable?> : RecyclerViewFragment<T>() {
                 currentScene = currentProject.sceneList[sceneIndex]
                 FinderDataManager.instance.type = type
 
-                if (type == FinderDataManager.FragmentType.SPRITE) {
+                if (type == FinderDataManager.FragmentType.SPRITE ||
+                    type == FinderDataManager.FragmentType.SCENE
+                ) {
                     textView?.text = createActionBarTitle(2)
                 } else {
                     currentSprite = currentScene.spriteList[spriteIndex]
@@ -90,32 +93,32 @@ abstract class BaseFinderFragment<T : Nameable?> : RecyclerViewFragment<T>() {
                 FinderDataManager.instance.currentMatchIndex = elementIndex
 
                 when (type) {
-                    FinderDataManager.FragmentType.SCENE -> activity.onBackPressed()
+                    FinderDataManager.FragmentType.SCENE -> spriteActivity?.returnToProject()
 
                     FinderDataManager.FragmentType.SPRITE -> {
                         projectManager.setCurrentlyEditedScene(currentScene)
-                        activity.onBackPressed()
+                        spriteActivity?.returnToProject()
                     }
 
                     FinderDataManager.FragmentType.SCRIPT -> {
                         projectManager.setCurrentSceneAndSprite(
                             currentScene.name, currentSprite.name
                         )
-                        activity.loadFragment(0)
+                        spriteActivity?.loadFragment(SpriteActivity.FRAGMENT_SCRIPTS)
                     }
 
                     FinderDataManager.FragmentType.LOOK -> {
                         projectManager.setCurrentSceneAndSprite(
                             currentScene.name, currentSprite.name
                         )
-                        activity.loadFragment(1)
+                        spriteActivity?.loadFragment(SpriteActivity.FRAGMENT_LOOKS)
                     }
 
                     FinderDataManager.FragmentType.SOUND -> {
                         projectManager.setCurrentSceneAndSprite(
                             currentScene.name, currentSprite.name
                         )
-                        activity.loadFragment(2)
+                        spriteActivity?.loadFragment(SpriteActivity.FRAGMENT_SOUNDS)
                     }
 
                     FinderDataManager.FragmentType.NONE -> {
@@ -129,14 +132,15 @@ abstract class BaseFinderFragment<T : Nameable?> : RecyclerViewFragment<T>() {
         finder?.setOnCloseListener(object : Finder.OnCloseListener {
             override fun onClose() {
                 finishActionMode()
-                if (!activity.isFinishing) {
-                    activity.setCurrentSceneAndSprite(
+                val hostActivity = spriteActivity ?: return
+                if (!hostActivity.isFinishing) {
+                    hostActivity.setCurrentSceneAndSprite(
                         projectManager.currentlyEditedScene, projectManager.currentSprite
                     )
-                    activity.supportActionBar?.title = createActionBarTitle(1)
-                    activity.addTabs()
+                    hostActivity.supportActionBar?.title = createActionBarTitle(1)
+                    hostActivity.addTabs()
                 }
-                activity.findViewById<View>(R.id.toolbar).visibility = View.VISIBLE
+                hostActivity.findViewById<View>(R.id.toolbar)?.visibility = View.VISIBLE
             }
         })
 
@@ -146,8 +150,8 @@ abstract class BaseFinderFragment<T : Nameable?> : RecyclerViewFragment<T>() {
                     finder.setInitiatingFragment(getFragmentType())
                     setInitiatingPosition()
                 }
-                activity.removeTabs()
-                activity.findViewById<View>(R.id.toolbar).visibility = View.GONE
+                spriteActivity?.removeTabs()
+                spriteActivity?.findViewById<View>(R.id.toolbar)?.visibility = View.GONE
             }
         })
     }
