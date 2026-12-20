@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -83,7 +83,8 @@ class WriteVariableToFileAction : Action(), IntentListener {
 
     @VisibleForTesting
     fun createFile(fileName: String): File? {
-        val file = File(Constants.EXTERNAL_STORAGE_ROOT_EXPORT_DIRECTORY, fileName)
+        Constants.DOWNLOAD_DIRECTORY.mkdirs()
+        val file = File(Constants.DOWNLOAD_DIRECTORY, fileName)
         return if (file.exists() || file.createNewFile()) {
             file
         } else null
