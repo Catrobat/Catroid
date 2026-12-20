@@ -85,7 +85,6 @@ import static androidx.test.espresso.matcher.ViewMatchers.isRoot;
 import static androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
-import static org.catrobat.catroid.ui.FinderDataManager.Companion;
 
 public class SearchParameterTest {
 	@Rule
@@ -101,16 +100,16 @@ public class SearchParameterTest {
 
 	@Before
 	public void setUp() {
-		Companion.getInstance().clearSearchResults();
-		Companion.getInstance().clearSearchResultsNames();
-		Companion.getInstance().setSearchQuery(null);
-		Companion.getInstance().setStartingIndexSet(false);
-		Companion.getInstance().setCurrentMatchIndex(-1);
-		Companion.getInstance().setType(FinderDataManager.FragmentType.NONE);
-		Companion.getInstance().setInitiatingFragment(FinderDataManager.FragmentType.NONE);
+		FinderDataManager.Companion.getInstance().clearSearchResults();
+		FinderDataManager.Companion.getInstance().clearSearchResultsNames();
+		FinderDataManager.Companion.getInstance().setSearchQuery(null);
+		FinderDataManager.Companion.getInstance().setStartingIndexSet(false);
+		FinderDataManager.Companion.getInstance().setCurrentMatchIndex(-1);
+		FinderDataManager.Companion.getInstance().setType(FinderDataManager.FragmentType.NONE);
+		FinderDataManager.Companion.getInstance().setInitiatingFragment(FinderDataManager.FragmentType.NONE);
 
 		createProject(projectName);
-		IdlingRegistry.getInstance().register(Companion.getInstance().getIdlingResource());
+		IdlingRegistry.getInstance().register(FinderDataManager.Companion.getInstance().getIdlingResource());
 
 		for (int i = 0; i <= 5; i++) {
 			script1.addBrick(new SetXBrick(i));
@@ -281,7 +280,7 @@ public class SearchParameterTest {
 	@After
 	public void tearDown() {
 		baseActivityTestRule.finishActivity();
-		IdlingRegistry.getInstance().unregister(Companion.getInstance().getIdlingResource());
+		IdlingRegistry.getInstance().unregister(FinderDataManager.Companion.getInstance().getIdlingResource());
 
 		try {
 			deleteProjects(projectName);

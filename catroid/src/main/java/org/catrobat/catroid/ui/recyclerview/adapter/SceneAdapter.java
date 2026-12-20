@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,7 +23,6 @@
 
 package org.catrobat.catroid.ui.recyclerview.adapter;
 
-import android.graphics.Color;
 import android.view.View;
 
 import org.catrobat.catroid.ProjectManager;
@@ -37,8 +36,6 @@ import org.catrobat.catroid.ui.recyclerview.viewholder.ExtendedViewHolder;
 import java.io.File;
 import java.util.List;
 import java.util.Locale;
-
-import static android.view.View.GONE;
 
 public class SceneAdapter extends ExtendedRVAdapter<Scene> {
 
