@@ -92,7 +92,6 @@ class SceneListFragment : RecyclerViewFragment<Scene?>(), ProjectLoadListener {
                 } else {
                     textView?.text = createActionBarTitle()
                     initializeAdapter()
-                    adapter.notifyDataSetChanged()
                     scrollToSearchResult()
                     finder.disableFocusSearchBar()
                 }
@@ -103,7 +102,7 @@ class SceneListFragment : RecyclerViewFragment<Scene?>(), ProjectLoadListener {
             override fun onClose() {
                 activity?.findViewById<View>(R.id.toolbar)?.visibility = View.VISIBLE
                 finishActionMode()
-                FinderDataManager.instance.setSearchResultIndex(-1)
+                FinderDataManager.instance.searchResultIndex = -1
             }
         })
 

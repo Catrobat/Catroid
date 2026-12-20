@@ -123,8 +123,7 @@ abstract class BaseFinderFragment<T : Nameable?> : RecyclerViewFragment<T>() {
                         spriteActivity?.loadFragment(SpriteActivity.FRAGMENT_SOUNDS)
                     }
 
-                    FinderDataManager.FragmentType.NONE -> {
-                    }
+                    FinderDataManager.FragmentType.NONE -> Unit
                 }
 
                 hideKeyboard()

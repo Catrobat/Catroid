@@ -67,7 +67,7 @@ class SearchTest {
     fun setUp() {
         FinderDataManager.instance.clearSearchResults()
         FinderDataManager.instance.clearSearchResultsNames()
-        FinderDataManager.instance.setSearchQuery(null)
+        FinderDataManager.instance.searchQuery = null
         FinderDataManager.instance.startingIndexSet = false
         FinderDataManager.instance.currentMatchIndex = -1
         FinderDataManager.instance.setInitiatingFragment(FinderDataManager.FragmentType.NONE)
@@ -114,7 +114,7 @@ class SearchTest {
             .perform(ViewActions.click())
 
         for (i in expectedResults.indices) {
-            val currentIndex = FinderDataManager.instance.getSearchResultIndex()
+            val currentIndex = FinderDataManager.instance.searchResultIndex
             ViewMatchers.assertThat(
                 FinderDataManager.instance.getSearchResultsNames()[currentIndex],
                 Matchers.`is`(expectedResults[currentIndex])
@@ -124,7 +124,7 @@ class SearchTest {
         }
 
         for (i in expectedResults.indices.last downTo 0) {
-            val currentIndex = FinderDataManager.instance.getSearchResultIndex()
+            val currentIndex = FinderDataManager.instance.searchResultIndex
             ViewMatchers.assertThat(
                 FinderDataManager.instance.getSearchResultsNames()[currentIndex],
                 Matchers.`is`(expectedResults[currentIndex])

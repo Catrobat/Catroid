@@ -46,8 +46,8 @@ class FinderDataManager {
     private val initiatingFragmentInfo = FinderObject(-1, -1, -1, FragmentType.NONE)
     private val searchResults = mutableListOf<FinderObject>()
     private val searchResultsNames = mutableListOf<String>()
-    private var searchResultIndex = -1
-    private var searchQuery: String? = null
+    var searchResultIndex = -1
+    var searchQuery: String? = null
     var currentMatchIndex = -1
     var type = FragmentType.NONE
     var startingIndexSet = false
@@ -63,18 +63,6 @@ class FinderDataManager {
         initiatingFragmentInfo.spriteIndex = spriteIndex
         initiatingFragmentInfo.fragmentType = fragmentType
     }
-
-    fun setSearchQuery(query: String?) {
-        searchQuery = query
-    }
-
-    fun getSearchQuery(): String? = searchQuery
-
-    fun setSearchResultIndex(index: Int) {
-        searchResultIndex = index
-    }
-
-    fun getSearchResultIndex(): Int = searchResultIndex
 
     fun addtoSearchResults(result: FinderObject) {
         searchResults.add(result)

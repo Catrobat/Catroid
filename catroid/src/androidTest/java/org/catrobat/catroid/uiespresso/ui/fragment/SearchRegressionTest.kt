@@ -237,8 +237,8 @@ class SearchRegressionTest {
     private fun resetSearch() {
         finderData.clearSearchResults()
         finderData.clearSearchResultsNames()
-        finderData.setSearchQuery(null)
-        finderData.setSearchResultIndex(-1)
+        finderData.searchQuery = null
+        finderData.searchResultIndex = -1
         finderData.startingIndexSet = false
         finderData.currentMatchIndex = -1
         finderData.type = FinderDataManager.FragmentType.NONE

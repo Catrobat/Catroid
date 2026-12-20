@@ -92,7 +92,7 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
                 Unit
 
             override fun onTextChanged(newText: CharSequence, start: Int, before: Int, count: Int) {
-                if (FinderDataManager.instance.getSearchQuery() == formatSearchQuery(newText)) {
+                if (FinderDataManager.instance.searchQuery == formatSearchQuery(newText)) {
                     showNavigationButtons()
                 } else {
                     hideNavigationButtons()
@@ -171,8 +171,8 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
     private fun find() {
         val query = formatSearchQuery(binding.searchBar.text)
         if (query.isNotEmpty()) {
-            if (FinderDataManager.instance.getSearchQuery() != query) {
-                FinderDataManager.instance.setSearchQuery(query)
+            if (FinderDataManager.instance.searchQuery != query) {
+                FinderDataManager.instance.searchQuery = query
                 binding.searchBar.setText(query)
                 fillIndices(query)
                 binding.find.visibility = GONE
@@ -191,7 +191,7 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
     private fun findNext() {
         FinderDataManager.instance.getSearchResults().let {
             if (it.isNotEmpty()) {
-                FinderDataManager.instance.setSearchResultIndex((FinderDataManager.instance.getSearchResultIndex() + 1) % it.size)
+                FinderDataManager.instance.searchResultIndex = (FinderDataManager.instance.searchResultIndex + 1) % it.size
                 updateUI()
             } else {
                 binding.searchPositionIndicator.text = "0/0"
@@ -203,9 +203,9 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
     private fun findPrevious() {
         FinderDataManager.instance.getSearchResults().let {
             if (it.isNotEmpty()) {
-                FinderDataManager.instance.setSearchResultIndex(
-                    if (FinderDataManager.instance.getSearchResultIndex() == 0) it.size - 1 else FinderDataManager.instance.getSearchResultIndex() - 1
-                )
+                val finderData = FinderDataManager.instance
+                finderData.searchResultIndex =
+                    if (finderData.searchResultIndex == 0) it.size - 1 else finderData.searchResultIndex - 1
                 updateUI()
             } else {
                 binding.searchPositionIndicator.text = "0/0"
@@ -220,19 +220,18 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
         binding.searchPositionIndicator.text = String.format(
             Locale.ROOT,
             "%d/%d",
-            FinderDataManager.instance.getSearchResultIndex() + 1,
+            FinderDataManager.instance.searchResultIndex + 1,
             FinderDataManager.instance.getSearchResults().size
         )
         binding.sceneAndSpriteName.text = sceneAndSpriteName
     }
 
     private fun updateUI() {
-        val result = FinderDataManager.instance.getSearchResults()
-            .get(FinderDataManager.instance.getSearchResultIndex())
+        val result = FinderDataManager.instance.getCurrentResult() ?: return
         binding.searchPositionIndicator.text = String.format(
             Locale.ROOT,
             "%d/%d",
-            FinderDataManager.instance.getSearchResultIndex() + 1,
+            FinderDataManager.instance.searchResultIndex + 1,
             FinderDataManager.instance.getSearchResults().size
         )
         onResultFoundListener?.onResultFound(
@@ -245,7 +244,7 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
     }
 
     fun fillIndices(query: String) {
-        FinderDataManager.instance.setSearchResultIndex(-1)
+        FinderDataManager.instance.searchResultIndex = -1
         val activeScene = projectManager.currentlyEditedScene
         val activeSprite: Sprite? = projectManager.currentSprite
 
@@ -357,7 +356,7 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
         if (!finderData.startingIndexSet &&
             finderData.isInitiatingPosition(listSceneIndex, listSpriteIndex, result.fragmentType)
         ) {
-            finderData.setSearchResultIndex(finderData.getSearchResults().size - 2)
+            finderData.searchResultIndex = finderData.getSearchResults().size - 2
             finderData.startingIndexSet = true
         }
     }
@@ -392,7 +391,7 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
         this.visibility = VISIBLE
         showNavigationButtons()
         onOpenListener?.onOpen()
-        binding.searchBar.setText(FinderDataManager.instance.getSearchQuery())
+        binding.searchBar.setText(FinderDataManager.instance.searchQuery)
         binding.searchBar.isFocusable = false
     }
 
@@ -402,7 +401,7 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
         FinderDataManager.instance.clearSearchResultsNames()
         binding.searchBar.text.clear()
         binding.searchBar.isFocusableInTouchMode = true
-        FinderDataManager.instance.setSearchQuery(null)
+        FinderDataManager.instance.searchQuery = null
         FinderDataManager.instance.setInitiatingFragment(FragmentType.NONE)
         FinderDataManager.instance.type = FragmentType.NONE
         FinderDataManager.instance.currentMatchIndex = -1
@@ -427,7 +426,7 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
         this.onOpenListener = onOpenListener
     }
 
-    interface OnResultFoundListener {
+    fun interface OnResultFoundListener {
         fun onResultFound(
             sceneIndex: Int,
             spriteIndex: Int,
@@ -437,11 +436,11 @@ class Finder(context: Context, attrs: AttributeSet?) : LinearLayout(context, att
         )
     }
 
-    interface OnCloseListener {
+    fun interface OnCloseListener {
         fun onClose()
     }
 
-    interface OnOpenListener {
+    fun interface OnOpenListener {
         fun onOpen()
     }
 }

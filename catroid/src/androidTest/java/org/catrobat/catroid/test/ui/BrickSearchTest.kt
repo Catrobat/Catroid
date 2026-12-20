@@ -85,7 +85,7 @@ class BrickSearchTest {
     fun setUp() {
         instance.clearSearchResults()
         instance.clearSearchResultsNames()
-        instance.setSearchQuery(null)
+        instance.searchQuery = null
         instance.startingIndexSet = false
         instance.currentMatchIndex = -1
         instance.type = FinderDataManager.FragmentType.NONE

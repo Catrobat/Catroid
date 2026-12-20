@@ -39,6 +39,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.ListAdapter;
+import android.widget.TextView;
 
 import org.catrobat.catroid.BuildConfig;
 import org.catrobat.catroid.ProjectManager;
@@ -284,50 +285,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		SettingsFragment.setToChosenLanguage(activity);
 
 		finder = view.findViewById(R.id.findview);
-		finder.setOnResultFoundListener((sceneIndex, spriteIndex, brickIndex, type, textView) -> {
-			Project currentProject = ProjectManager.getInstance().getCurrentProject();
-			Scene currentScene = currentProject.getSceneList().get(sceneIndex);
-			Sprite currentSprite = null;
-			if (type != FinderDataManager.FragmentType.SCENE) {
-				currentSprite = currentScene.getSpriteList().get(spriteIndex);
-				ProjectManager.getInstance().setCurrentSceneAndSprite(currentScene.getName(), currentSprite.getName());
-			}
-			FinderDataManager.Companion.getInstance().setType(type);
-
-			if (type != FinderDataManager.FragmentType.SPRITE && type != FinderDataManager.FragmentType.SCENE) {
-				textView.setText(createSpriteTitle(currentProject, currentScene, currentSprite));
-			} else {
-				textView.setText(currentScene.getName());
-			}
-
-			FinderDataManager.Companion.getInstance().setCurrentMatchIndex(brickIndex);
-
-			if (type != FinderDataManager.FragmentType.SCRIPT) {
-				switch (type) {
-					case SCENE:
-						activity.returnToProject();
-						break;
-					case SPRITE:
-						ProjectManager.getInstance().setCurrentlyEditedScene(currentScene);
-						activity.returnToProject();
-						break;
-					case LOOK:
-						SpriteActivityOnTabSelectedListenerKt.loadFragment(activity, SpriteActivity.FRAGMENT_LOOKS);
-						ProjectManager.getInstance().setCurrentSceneAndSprite(currentScene.getName(), currentSprite.getName());
-						break;
-					case SOUND:
-						SpriteActivityOnTabSelectedListenerKt.loadFragment(activity, SpriteActivity.FRAGMENT_SOUNDS);
-						ProjectManager.getInstance().setCurrentSceneAndSprite(currentScene.getName(), currentSprite.getName());
-						break;
-				}
-			} else {
-				adapter.updateItems(currentSprite);
-				adapter.notifyDataSetChanged();
-				listView.smoothScrollToPosition(brickIndex);
-				highlightBrickAtIndex(brickIndex);
-				hideKeyboard();
-			}
-		});
+		finder.setOnResultFoundListener(this::onSearchResultFound);
 
 		finder.setOnCloseListener(() -> {
 			listView.cancelHighlighting();
@@ -373,6 +331,58 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		int spriteIndex = projectManager.getCurrentlyEditedScene().getSpriteList().indexOf(projectManager.getCurrentSprite());
 
 		finder.setInitiatingPosition(sceneIndex, spriteIndex, FinderDataManager.FragmentType.SCRIPT);
+	}
+
+	private void onSearchResultFound(int sceneIndex, int spriteIndex, int elementIndex,
+			FinderDataManager.FragmentType type, TextView textView) {
+		Project currentProject = ProjectManager.getInstance().getCurrentProject();
+		Scene currentScene = currentProject.getSceneList().get(sceneIndex);
+		Sprite currentSprite = null;
+		if (type != FinderDataManager.FragmentType.SCENE) {
+			currentSprite = currentScene.getSpriteList().get(spriteIndex);
+			ProjectManager.getInstance().setCurrentSceneAndSprite(currentScene.getName(), currentSprite.getName());
+		}
+		FinderDataManager.Companion.getInstance().setType(type);
+
+		if (textView != null) {
+			textView.setText(type == FinderDataManager.FragmentType.SPRITE || type == FinderDataManager.FragmentType.SCENE
+					? currentScene.getName()
+					: createSpriteTitle(currentProject, currentScene, currentSprite));
+		}
+
+		FinderDataManager.Companion.getInstance().setCurrentMatchIndex(elementIndex);
+
+		if (type == FinderDataManager.FragmentType.SCRIPT) {
+			adapter.updateItems(currentSprite);
+			adapter.notifyDataSetChanged();
+			listView.smoothScrollToPosition(elementIndex);
+			highlightBrickAtIndex(elementIndex);
+			hideKeyboard();
+		} else {
+			showSearchResultOutsideScripts(type, currentScene, currentSprite);
+		}
+	}
+
+	private void showSearchResultOutsideScripts(FinderDataManager.FragmentType type, Scene scene, Sprite sprite) {
+		switch (type) {
+			case SCENE:
+				activity.returnToProject();
+				break;
+			case SPRITE:
+				ProjectManager.getInstance().setCurrentlyEditedScene(scene);
+				activity.returnToProject();
+				break;
+			case LOOK:
+				SpriteActivityOnTabSelectedListenerKt.loadFragment(activity, SpriteActivity.FRAGMENT_LOOKS);
+				ProjectManager.getInstance().setCurrentSceneAndSprite(scene.getName(), sprite.getName());
+				break;
+			case SOUND:
+				SpriteActivityOnTabSelectedListenerKt.loadFragment(activity, SpriteActivity.FRAGMENT_SOUNDS);
+				ProjectManager.getInstance().setCurrentSceneAndSprite(scene.getName(), sprite.getName());
+				break;
+			default:
+				break;
+		}
 	}
 
 	private String createSpriteTitle(Project currentProject, Scene currentScene, Sprite currentSprite) {
@@ -991,7 +1001,6 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			}
 		}
 	}
-
 
 	@Override
 	public void onLoadFinished(boolean success) {

@@ -206,7 +206,7 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
             override fun onClose() {
                 finishActionMode()
                 activity?.findViewById<View>(R.id.toolbar)?.visibility = View.VISIBLE
-                FinderDataManager.instance.setSearchResultIndex(-1)
+                FinderDataManager.instance.searchResultIndex = -1
             }
         })
 
