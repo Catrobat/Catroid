@@ -25,17 +25,24 @@ package org.catrobat.catroid.uiespresso.ui.fragment
 
 import android.app.Activity
 import android.content.Intent
+import android.view.View
+import android.widget.EditText
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.Espresso.closeSoftKeyboard
+import androidx.test.espresso.Espresso.onIdle
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.openActionBarOverflowOrOptionsMenu
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.IdlingRegistry
 import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.action.ViewActions.replaceText
+import androidx.test.espresso.assertion.ViewAssertions.doesNotExist
 import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.matcher.ViewMatchers.hasDescendant
+import androidx.test.espresso.matcher.ViewMatchers.hasFocus
+import androidx.test.espresso.matcher.ViewMatchers.hasSibling
 import androidx.test.espresso.matcher.ViewMatchers.isDescendantOfA
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.withId
@@ -55,16 +62,21 @@ import org.catrobat.catroid.io.XstreamSerializer
 import org.catrobat.catroid.test.utils.TestUtils
 import org.catrobat.catroid.ui.FinderDataManager
 import org.catrobat.catroid.ui.ProjectActivity
+import org.catrobat.catroid.ui.ProjectListActivity
 import org.catrobat.catroid.ui.SettingsActivity
 import org.catrobat.catroid.ui.SpriteActivity
 import org.catrobat.catroid.ui.controller.BackpackListManager
 import org.catrobat.catroid.ui.recyclerview.fragment.ScriptFragment
 import org.catrobat.catroid.ui.recyclerview.fragment.SpriteListFragment
+import org.catrobat.catroid.uiespresso.ui.fragment.actionutils.ActionUtils
 import org.catrobat.catroid.uiespresso.ui.fragment.rvutils.RecyclerViewInteractionWrapper.onRecyclerView
+import org.catrobat.catroid.uiespresso.util.rules.BaseActivityTestRule
 import org.catrobat.catroid.uiespresso.util.rules.FragmentActivityTestRule
 import org.hamcrest.Matchers.allOf
+import org.hamcrest.Matchers.instanceOf
 import org.hamcrest.Matchers.not
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -103,7 +115,13 @@ class SearchRegressionTest {
         SpriteActivity.FRAGMENT_LOOKS
     )
 
+    @get:Rule
+    val projectListRule = BaseActivityTestRule(ProjectListActivity::class.java, false, false)
+
+    private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val finderData = FinderDataManager.instance
+    private lateinit var project: Project
+    private lateinit var sprite: Sprite
 
     @Before
     fun setUp() {
@@ -134,9 +152,7 @@ class SearchRegressionTest {
     @Test
     fun returningToTheObjectsAfterASearchWithoutResultsKeepsTheSearchOpen() {
         spriteListRule.launchActivity()
-        openSearch()
-        onView(withId(R.id.search_bar)).perform(replaceText(QUERY_WITHOUT_RESULTS))
-        onView(withId(R.id.find)).perform(click())
+        searchFor(QUERY_WITHOUT_RESULTS)
         closeSoftKeyboard()
 
         openAndLeaveTheSettings(spriteListRule.activity)
@@ -173,9 +189,7 @@ class SearchRegressionTest {
     @Test
     fun findingABrickFromTheSceneListOpensItsScript() {
         sceneListRule.launchActivity()
-        openSearch()
-        onView(withId(R.id.search_bar)).perform(replaceText(NOTE_TEXT))
-        onView(withId(R.id.find)).perform(click())
+        searchFor(NOTE_TEXT)
 
         onView(withId(R.id.search_position_indicator)).check(matches(withText("1/1")))
         onView(withId(R.id.search_bar)).check(matches(isDisplayed()))
@@ -184,20 +198,16 @@ class SearchRegressionTest {
     @Test
     fun findingASceneFromTheLooksReturnsToTheProject() {
         lookListRule.launchActivity()
-        openSearch()
-        onView(withId(R.id.search_bar)).perform(replaceText(SECOND_SCENE_NAME))
-        onView(withId(R.id.find)).perform(click())
+        searchFor(SECOND_SCENE_NAME)
 
-        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+        instrumentation.waitForIdleSync()
         assertTrue(lookListRule.activity.isFinishing)
     }
 
     @Test
     fun packingASceneOpensTheBackpack() {
         sceneListRule.launchActivity()
-        openActionBarOverflowOrOptionsMenu(
-            InstrumentationRegistry.getInstrumentation().targetContext
-        )
+        openActionBarOverflowOrOptionsMenu(instrumentation.targetContext)
         onView(withText(R.string.backpack)).perform(click())
         onRecyclerView().atPosition(0).performCheckItemClick()
         onView(withId(R.id.confirm)).perform(click())
@@ -206,15 +216,193 @@ class SearchRegressionTest {
             .check(matches(isDisplayed()))
     }
 
+    @Test
+    fun theNavigationStaysHiddenWhileTheSearchRuns() {
+        spriteListRule.launchActivity()
+        openSearch()
+        onView(withId(R.id.search_bar)).perform(replaceText(NOTE_TEXT))
+
+        var previousShownDuringTheSearch = true
+        instrumentation.runOnMainSync {
+            val activity = spriteListRule.activity
+            finderView(activity, R.id.find).performClick()
+            previousShownDuringTheSearch =
+                finderView(activity, R.id.find_previous).visibility == View.VISIBLE
+        }
+        onIdle()
+
+        assertFalse(previousShownDuringTheSearch)
+    }
+
+    @Test
+    fun closingARunningSearchStaysInTheLooks() {
+        lookListRule.launchActivity()
+        openSearch()
+        onView(withId(R.id.search_bar)).perform(replaceText(SECOND_SCENE_NAME))
+
+        instrumentation.runOnMainSync {
+            val activity = lookListRule.activity
+            finderView(activity, R.id.find).performClick()
+            finderView(activity, R.id.close).performClick()
+        }
+        onIdle()
+        instrumentation.waitForIdleSync()
+
+        assertFalse(lookListRule.activity.isFinishing)
+    }
+
+    @Test
+    fun aNewQueryStartsInTheCurrentScript() {
+        addNoteToTheBackgroundAndTheObject(SECOND_NOTE_TEXT)
+        scriptRule.launchActivity()
+        searchFor(NOTE_TEXT)
+        onView(withId(R.id.search_position_indicator)).check(matches(withText("1/1")))
+
+        onView(withId(R.id.search_bar)).perform(replaceText(SECOND_NOTE_TEXT))
+        onView(withId(R.id.find)).perform(click())
+
+        onView(withId(R.id.search_position_indicator)).check(matches(withText("2/2")))
+    }
+
+    @Test
+    fun theSearchFieldStaysEditableAfterAResultInTheSameList() {
+        spriteListRule.launchActivity()
+        searchFor(SPRITE_NAME)
+        onView(withId(R.id.search_position_indicator)).check(matches(withText("1/1")))
+
+        onView(withId(R.id.search_bar)).perform(click())
+
+        onView(withId(R.id.search_bar)).check(matches(hasFocus()))
+        closeSoftKeyboard()
+    }
+
+    @Test
+    fun findingAResultAfterRenamingASceneEditsTheLoadedProject() {
+        sceneListRule.launchActivity()
+        renameTheFirstScene(RENAMED_SCENE_NAME)
+
+        searchFor(NOTE_TEXT)
+        instrumentation.waitForIdleSync()
+
+        val projectManager = ProjectManager.getInstance()
+        val editedScene = projectManager.currentlyEditedScene
+        assertTrue(projectManager.currentProject.sceneList.any { it === editedScene })
+    }
+
+    @Test
+    fun findingALookOfAnotherObjectFromTheScriptsSwitchesTheObject() {
+        addObjectWithLook()
+        scriptRule.launchActivity()
+
+        searchFor(LOOK_QUERY)
+        instrumentation.waitForIdleSync()
+
+        assertEquals("$defaultSceneName: $OTHER_SPRITE_NAME", titleOf(scriptRule.activity))
+    }
+
+    @Test
+    fun findingALookOfAnotherObjectFromTheLooksSwitchesTheObject() {
+        addObjectWithLook()
+        lookListRule.launchActivity()
+
+        searchFor(LOOK_QUERY)
+        instrumentation.waitForIdleSync()
+
+        assertEquals("$defaultSceneName: $OTHER_SPRITE_NAME", titleOf(lookListRule.activity))
+    }
+
+    @Test
+    fun openingASceneAfterASceneResultShowsItsObjects() {
+        sceneListRule.launchActivity()
+        searchFor(SECOND_SCENE_NAME)
+        onView(withId(R.id.search_position_indicator)).check(matches(withText("1/1")))
+        closeSoftKeyboard()
+
+        onRecyclerView().atPosition(0).perform(click())
+
+        assertStillShows(sceneListRule.activity, SpriteListFragment::class.java)
+    }
+
+    @Test
+    fun resumingAfterAnObjectResultStaysInTheObjects() {
+        spriteListRule.launchActivity()
+        searchFor(SPRITE_NAME)
+        onView(withId(R.id.search_position_indicator)).check(matches(withText("1/1")))
+        closeSoftKeyboard()
+
+        val monitor = instrumentation.addMonitor(SpriteActivity::class.java.name, null, false)
+        try {
+            openAndLeaveTheSettings(spriteListRule.activity)
+            instrumentation.waitForIdleSync()
+
+            assertEquals(0, monitor.hits)
+        } finally {
+            monitor.lastActivity?.finish()
+            instrumentation.removeMonitor(monitor)
+        }
+    }
+
+    @Test
+    fun deletingAnObjectClosesTheSearch() {
+        spriteListRule.launchActivity()
+        searchFor(SPRITE_NAME)
+        closeSoftKeyboard()
+
+        openRowSettings(SPRITE_NAME)
+        onView(withText(R.string.delete)).perform(click())
+
+        onView(withId(R.id.search_bar)).check(matches(not(isDisplayed())))
+    }
+
+    @Test
+    fun theSettingsOfAProjectOfferNoSearch() {
+        projectListRule.launchActivity(null)
+
+        openRowSettings(PROJECT_NAME)
+
+        onView(withText(R.string.rename)).check(matches(isDisplayed()))
+        onView(withText(R.string.search)).check(doesNotExist())
+        pressBack()
+    }
+
     private fun openSearch() {
-        openActionBarOverflowOrOptionsMenu(
-            InstrumentationRegistry.getInstrumentation().targetContext
-        )
+        openActionBarOverflowOrOptionsMenu(instrumentation.targetContext)
         onView(withText(R.string.search)).perform(click())
     }
 
+    private fun searchFor(query: String) {
+        openSearch()
+        onView(withId(R.id.search_bar)).perform(replaceText(query))
+        onView(withId(R.id.find)).perform(click())
+    }
+
+    private fun finderView(activity: Activity, id: Int): View =
+        activity.findViewById<View>(R.id.findview).findViewById(id)
+
+    private fun openRowSettings(title: String) {
+        onView(allOf(withId(R.id.settings_button), hasSibling(hasDescendant(withText(title)))))
+            .perform(click())
+    }
+
+    private fun renameTheFirstScene(newName: String) {
+        openActionBarOverflowOrOptionsMenu(instrumentation.targetContext)
+        onView(withText(R.string.rename)).perform(click())
+        onRecyclerView().atPosition(0).perform(click())
+        onView(allOf(withText(defaultSceneName), isDisplayed(), instanceOf(EditText::class.java)))
+            .perform(replaceText(newName))
+        closeSoftKeyboard()
+        onView(allOf(withId(android.R.id.button1), withText(R.string.ok))).perform(click())
+        onView(withText(newName)).check(matches(isDisplayed()))
+    }
+
+    private fun titleOf(activity: SpriteActivity): String {
+        var title = ""
+        instrumentation.runOnMainSync { title = activity.createActionBarTitle() }
+        return title
+    }
+
     private fun assertStillShows(activity: FragmentActivity, fragmentClass: Class<out Fragment>) {
-        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+        instrumentation.waitForIdleSync()
         assertFalse(activity.isFinishing)
         val currentFragment =
             activity.supportFragmentManager.findFragmentById(R.id.fragment_container)
@@ -222,16 +410,16 @@ class SearchRegressionTest {
     }
 
     private fun openAndLeaveTheSettings(activity: Activity) {
-        InstrumentationRegistry.getInstrumentation().runOnMainSync {
+        instrumentation.runOnMainSync {
             activity.startActivity(Intent(activity, SettingsActivity::class.java))
         }
-        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+        instrumentation.waitForIdleSync()
         pressBack()
     }
 
     private fun recreate(activity: Activity) {
-        InstrumentationRegistry.getInstrumentation().runOnMainSync { activity.recreate() }
-        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+        instrumentation.runOnMainSync { activity.recreate() }
+        instrumentation.waitForIdleSync()
     }
 
     private fun resetSearch() {
@@ -245,9 +433,12 @@ class SearchRegressionTest {
         finderData.setInitiatingFragment(FinderDataManager.FragmentType.NONE)
     }
 
+    private val defaultSceneName: String
+        get() = project.defaultScene.name
+
     private fun createProject() {
-        val project = Project(ApplicationProvider.getApplicationContext(), PROJECT_NAME)
-        val sprite = Sprite("cat")
+        project = Project(ApplicationProvider.getApplicationContext(), PROJECT_NAME)
+        sprite = Sprite(SPRITE_NAME)
         val script = StartScript()
         script.addBrick(FinishStageBrick())
         script.addBrick(SetXBrick(0))
@@ -262,10 +453,33 @@ class SearchRegressionTest {
         XstreamSerializer.getInstance().saveProject(project)
     }
 
+    private fun addNoteToTheBackgroundAndTheObject(text: String) {
+        val backgroundScript = StartScript()
+        backgroundScript.addBrick(NoteBrick(text))
+        project.defaultScene.backgroundSprite.addScript(backgroundScript)
+        sprite.scriptList[0].addBrick(NoteBrick(text))
+        XstreamSerializer.getInstance().saveProject(project)
+    }
+
+    private fun addObjectWithLook() {
+        val projectManager = ProjectManager.getInstance()
+        val otherSprite = Sprite(OTHER_SPRITE_NAME)
+        project.defaultScene.addSprite(otherSprite)
+        projectManager.currentSprite = otherSprite
+        ActionUtils.addLook(projectManager, LOOK_NAME)
+        projectManager.currentSprite = sprite
+    }
+
     companion object {
         private const val PROJECT_NAME = "searchRegressionTestProject"
         private const val QUERY_WITHOUT_RESULTS = "no such name"
         private const val NOTE_TEXT = "zebra"
+        private const val SECOND_NOTE_TEXT = "okapi"
+        private const val SPRITE_NAME = "quokka"
+        private const val OTHER_SPRITE_NAME = "yak"
+        private const val LOOK_NAME = "ibis look"
+        private const val LOOK_QUERY = "ibis"
         private const val SECOND_SCENE_NAME = "second scene"
+        private const val RENAMED_SCENE_NAME = "renamed scene"
     }
 }
