@@ -9,8 +9,12 @@ Please review the [contributing guidelines](https://github.com/Catrobat/Catroid/
 - [ ] Confirm that the changes follow the project’s coding guidelines
 - [ ] Verify that the changes generate no compiler or linter warnings
 - [ ] Perform a self-review of the changes
+- [ ] Address [CodeRabbit](https://github.com/Catrobat/Catroid/blob/develop/README.md#ai-code-reviews)’s review comments by fixing them or replying why not
 - [ ] Verify to commit no other files than the intentionally changed ones
 - [ ] Include reasonable and readable tests verifying the added or changed behavior
+- [ ] Include [Catrobat Language Tests](https://github.com/Catrobat/Catroid/blob/develop/README.md#catrobat-language-tests) for new or changed language behavior, without duplicating them in unit tests
+- [ ] If the Catrobat language changes, increase `CURRENT_CATROBAT_LANGUAGE_VERSION` in this PR and add the *XML Change* label
+- [ ] If possible, translate new or changed strings into every language with AI; otherwise the PR gets the *Needs Translation* label
 - [ ] Confirm that new and existing unit tests pass locally
 - [ ] Check that the commits’ message style matches the [project’s guideline](https://github.com/Catrobat/Catroid/wiki/Branch-and-Commit-Message-Guidelines)
 - [ ] Stick to the project’s gitflow workflow

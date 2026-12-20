@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Seçimi kaldır</string>
     <string formatted="false" name="skip">atla</string>
     <string formatted="false" name="warning">Uyarı</string>
-    <string formatted="false" name="error">Hata</string>
     <string formatted="false" name="loading">Yükleniyor…</string>
-    <string formatted="false" name="please_wait">Lütfen bekleyin</string>
     <string formatted="false" name="search_hint">Ara…</string>
     <string formatted="false" name="backpack_add">Sırt çantasına ekle</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">API anahtarını buraya girin</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Giriş verileri kontrol ediliyor…</string>
-    <string formatted="false" name="loading_google_exchange_code">Google giriş verileri aktarılıyor…</string>
-    <string formatted="false" name="loading_google_login">Sunucumuzda Google ile giriş tamamlandı…</string>
     <string formatted="false" name="logout_successful">Çıkış başarılı</string>
     <string formatted="false" name="degrees">derece</string>
     <string formatted="false" name="background">Arka plan</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Yeni proje</string>
     <string formatted="false" name="main_menu_programs">Projeler</string>
     <string formatted="false" name="main_menu_help">Yardım</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Topluluğumuzu keşfedin</string>
     <string formatted="false" name="main_menu_upload">Projeyi yükle</string>
     <string formatted="false" name="main_menu_play">Projeyi oynat</string>
     <string formatted="false" name="main_menu_rate_app">Bizi değerlendirin!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Konuşma sentezi</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Konuşma sentezi bloklarını ve sensörlerini etkinleştirir</string>
     <string formatted="false" name="preference_title_ai_face_detection">Yüz algılama</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Yüz adı algılama</string>
     <string formatted="false" name="preference_description_ai_face_detection">Yüz algılama bloklarını ve sensörlerini etkinleştirir</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Yüz adı algılama bloklarını ve sensörlerini etkinleştirir</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Poz algılama</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Poz algılama bloklarını ve sensörlerini etkinleştirir</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Metin tanıma</string>
@@ -679,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Geçerli bölüm (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Giriş yap</string>
     <string formatted="false" name="username">Kullanıcı adı</string>
     <string formatted="false" name="password">Şifre</string>
     <string formatted="false" name="reset_password">Şifreyi sıfırla</string>
-    <string formatted="false" name="new_user_registered">Yeni hesap oluşturuldu</string>
-    <string formatted="false" name="user_logged_in">Giriş başarılı</string>
-    <string formatted="false" name="register_error">Giriş bilgileri geçersiz</string>
     <string formatted="false" name="register_terms">Kaydolarak şunları kabul etmiş olursunuz:</string>
     <string formatted="false" name="register_code_terms_of_use_text">Kullanım ve Hizmet Koşulları</string>
     <string formatted="false" name="login">Giriş yap</string>
     <string formatted="false" name="register">Kaydol</string>
-    <string formatted="false" name="password_confirm">Şifreyi onayla</string>
-    <string formatted="false" name="accountName">E-posta</string>
-    <string formatted="false" name="signin_thanks">Kayıt olduğunuz için teşekkür ederiz!</string>
-    <string formatted="false" name="signin_choose_username">Lütfen kullanıcı adınızı seçin:</string>
-    <string formatted="false" name="signin_choose_username_empty">Lütfen bir kullanıcı adı girin.</string>
-    <string formatted="false" name="signin_choose_username_hint">Kullanıcı adınız gerçek adınız ya da bir e-posta adresi olmamalıdır.</string>
-    <string formatted="false" name="oauth_username_taken">Bu adı başka biri kullanıyor. Lütfen farklı bir ad seçin!</string>
+    <string formatted="false" name="sign_in_or">veya</string>
     <string formatted="false" name="show_password">Şifreyi göster</string>
     <string formatted="false" name="sign_in_error">Giriş sırasında bir sorun oluştu.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Kullanıcı adı veya şifre yanlış.</string>
+    <string formatted="false" name="sign_in_account_suspended">Hesabınız askıya alındı, bu nedenle şu anda giriş yapamazsınız.</string>
     <string formatted="false" name="error_google_plus_sign_in">Google ile giriş hatası. Durum: %s</string>
-    <string formatted="false" name="error_session_expired">Oturumun süresi doldu, lütfen giriş yapın.</string>
     <string formatted="false" name="error_register_empty_username">Kullanıcı adı boş</string>
-    <string formatted="false" name="error_register_username_as_email">E-posta adresi kullanıcı adı olarak kullanılamaz</string>
     <string formatted="false" name="error_register_invalid_username">Kullanıcı adı yalnızca harf (a–z), rakam (0–9), tire (-), alt çizgi (_) ve nokta (.) içermelidir.</string>
-    <string formatted="false" name="error_register_username_start_with">Kullanıcı adı tire (-), alt çizgi (_) veya nokta (.) ile başlamamalıdır.</string>
-    <string formatted="false" name="error_register_invalid_email_format">Geçersiz e-posta biçimi</string>
     <string formatted="false" name="error_register_empty_password">Şifre alanı boş</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Şifre en az 6 karakter olmalıdır</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Şifreler eşleşmiyor</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Şifre onay alanı boş</string>
-    <string formatted="false" name="error_register_username_already_exists">Bu kullanıcı adı zaten var</string>
-    <string formatted="false" name="error_register_email_exists">Bu e-posta adresi zaten kayıtlı</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Proje zaten var.</string>
@@ -735,6 +716,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Metin okuma motoru\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Arka kamera\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Yüz algılama\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Yüz adı algılama\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Nesne tanıma\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Poz algılama\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Metin algılama\n</string>
@@ -886,6 +868,7 @@
     <string formatted="false" name="brick_delete_look">Görünümü sil</string>
     <string formatted="false" name="brick_delete_background">Arka planı sil</string>
     <string formatted="false" name="brick_flash">El fenerini</string>
+    <string formatted="false" name="brick_face_name">Yüz örnekleri ekle ve eğit</string>
     <string formatted="false" name="brick_flash_on">aç</string>
     <string formatted="false" name="brick_flash_off">kapat</string>
     <string formatted="false" name="brick_vibration">Titreş:</string>
@@ -973,6 +956,7 @@
     <string formatted="false" name="brick_reset_timer">Zamanlayıcıyı sıfırla</string>
     <string formatted="false" name="brick_open">Aç:</string>
     <string formatted="false" name="brick_in_browser">(tarayıcıda)</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">basıldığında</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Bölüm başladığında</string>
     <string formatted="false" name="brick_when">Dokunulduğunda</string>
@@ -1025,11 +1009,25 @@
     <string formatted="false" name="brick_touch_from_x">"başlangıç x:"</string>
     <string formatted="false" name="brick_finish_stage">Sahneyi bitir</string>
     <string formatted="false" name="brick_finish_tests">Testleri bitir</string>
+    <string formatted="false" name="brick_when_stage_exited">Sahneden çıkıldığında</string>
     <string formatted="false" name="brick_assert_lists">Listeleri doğrula</string>
     <string formatted="false" name="brick_assert_actual">Gerçek:</string>
     <string formatted="false" name="brick_assert_expected">Beklenen:</string>
     <string formatted="false" name="brick_parameterized_assert">doğrula:</string>
     <string formatted="false" name="brick_parameterized_equals">şu listenin beklenen öğesine eşit:</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Oyun kumandası düğmesini simüle et</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Oyun kumandası çubuğunu simüle et</string>
+    <string formatted="false" name="gamepad_stick_left">Sol</string>
+    <string formatted="false" name="gamepad_stick_right">Sağ</string>
+    <string formatted="false" name="gamepad_button_state_pressed">basılı</string>
+    <string formatted="false" name="gamepad_button_state_released">bırakılmış</string>
+    <string formatted="false" name="gamepad_button_up">Yukarı</string>
+    <string formatted="false" name="gamepad_button_down">Aşağı</string>
+    <string formatted="false" name="gamepad_button_left">Sol</string>
+    <string formatted="false" name="gamepad_button_right">Sağ</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Herhangi biri</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Şu listenin her öğesi için:</item>
         <item quantity="other">Şu listenin her öğe grubu için:</item>
@@ -1232,6 +1230,13 @@
     <string formatted="false" name="runtime_permission_general">Bu uygulamanın düzgün çalışması için istenen izinlere ihtiyacı vardır. Örneğin Kamera bloğunun cihazın kamerasına, \"konum\" formül öğesinin cihazın konum sensörüne erişmesi gerekir; projeleri yerel belleğe aktarmak ve oradan almak için de uygulamanın bu belleği okuma ve yazma iznine ihtiyacı vardır. İzinleri istediğiniz zaman cihazınızın ayarlarından değiştirebilirsiniz.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Proje yüklenirken bir sorun oluştu.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Çok fazla yükleme yapıldı. Lütfen birkaç dakika bekleyip tekrar deneyin.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Lütfen bir projeyi paylaşmadan önce e-posta adresinizi onaylayın. Size bir onay bağlantısı gönderdik.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Hesabınız askıya alındı, bu nedenle şu anda proje paylaşamazsınız.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Proje paylaşabilmeniz için ebeveynlerinizin önce hesabınızı onaylaması gerekiyor.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Lütfen bir projeyi paylaşmadan önce kaydınızı tamamlayın.</string>
+    <string formatted="false" name="error_project_upload_login_required">Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın ve yüklemeyi yeniden deneyin.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Proje boyutu (%1$s), %2$s MB yükleme sınırını aşıyor. Lütfen paylaşmadan önce proje boyutunu küçültün.</string>
     <string formatted="false" name="error_project_download">Proje indirilirken bir sorun oluştu.</string>
     <string formatted="false" name="error_project_already_in_queue">"%s projesi zaten sırada."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"İndirme başlatılamadı, sunucumuzda bir sorun var gibi görünüyor."</string>
@@ -1246,7 +1251,6 @@
     <string formatted="false" name="error_upload_default_project">Değiştirilmemiş bir örnek projeyi yükleyemezsiniz. Lütfen bir şeyi değiştirip tekrar deneyin.</string>
     <string formatted="false" name="error_adding_brick">Bu blok eklenirken bir sorun oluştu.</string>
     <string formatted="false" name="error_copying_brick">Bu blok kopyalanırken bir sorun oluştu.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Uyumsuz bir proje yeniden adlandırılamaz.</string>
     <string formatted="false" name="error_embroidery_file_export">Nakış dosyası paylaşılırken bir sorun oluştu.</string>
     <string formatted="false" name="error_embroidery_file_write">Nakış dosyası yazılırken bir sorun oluştu.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Nakış eksik.</string>
@@ -1698,6 +1702,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">oyun kumandası aşağı basılı</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">oyun kumandası sol basılı</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">oyun kumandası sağ basılı</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">oyun kumandası A▾ düğmesi basılı</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">oyun kumandası B▾ düğmesi basılı</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">oyun kumandası X▾ düğmesi basılı</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">oyun kumandası Y▾ düğmesi basılı</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">oyun kumandası yukarı▾ düğmesi basılı</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">oyun kumandası aşağı▾ düğmesi basılı</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">oyun kumandası sol▾ düğmesi basılı</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">oyun kumandası sağ▾ düğmesi basılı</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">oyun kumandası start▾ düğmesi basılı</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">oyun kumandası select▾ düğmesi basılı</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">oyun kumandası L1▾ düğmesi basılı</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">oyun kumandası L2▾ düğmesi basılı</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">oyun kumandası R1▾ düğmesi basılı</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">oyun kumandası R2▾ düğmesi basılı</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">oyun kumandası herhangi bir▾ düğmesi basılı</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">oyun kumandası sol çubuk x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">oyun kumandası sol çubuk y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">oyun kumandası sağ çubuk x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">oyun kumandası sağ çubuk y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Oyun kumandası uzantısı</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Fiziksel oyun kumandası kullanımına izin verir</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Blokları ve sensörleri etkinleştir</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">A/B ve X/Y\'yi değiştir</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">A ile B\'yi ve X ile Y\'yi ters bildiren oyun kumandaları için</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Düğme düzenini algıla</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">A\'ya bir kez basarak A/B ve X/Y\'nin değiştirilmesi gerekip gerekmediğini öğrenin</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Oyun kumandanızda A yazan düğmeye veya düğmelerinizde semboller varsa alttaki düğmeye basın.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A, A olarak bildiriliyor; bu yüzden A/B ve X/Y değiştirilmiyor</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A, B olarak bildiriliyor; bu yüzden A/B ve X/Y değiştiriliyor</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker uygulaması</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Bazı oyun kumandaları ShenZhen ZhiXu Technology Co., Ltd. firmasının KeyLinker uygulamasıyla ayarlanabilir; örneğin düğmeleri yeniden atamak veya çubukların merkezini ve tepki eğrisini ayarlamak için.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">sahne genişliği</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">sahne yüksekliği</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">phiro sol ön sensör</string>
@@ -1740,6 +1775,7 @@
     <string formatted="false" name="formula_editor_object_look">Görünüm özellikleri</string>
     <string formatted="false" name="formula_editor_object_movement">Hareket özellikleri</string>
     <string formatted="false" name="formula_editor_device_face_detection">Yüz algılama</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Yüz adı algılama</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Poz algılama</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Metin tanıma</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Nesne tanıma</string>
@@ -1753,6 +1789,7 @@
     <string formatted="false" name="formula_editor_device_drone">Drone</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Oyun kumandası</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1784,6 +1821,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">geçerli öğeler</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Liste yap</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">birinci yüz görünüyor</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">eşik değeriyle algılanan yüz adı</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">birinci yüz boyutu</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">birinci yüz x konumu</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">birinci yüz y konumu</string>
@@ -1939,8 +1978,10 @@
     <string formatted="false" name="deletion_alert_text">Hâlâ kullanılan bir değişkeni veya listeyi silmek hatalara yol açabilir. Bunu geri alamazsınız!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Projeniz, uygulamanın paylaşım sitesine yüklenir; orada başkaları onu kullanabilir ve indirebilir. Projenizi bağımsız bir uygulama olarak da indirebilirsiniz.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Sunucuda işleniyor…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Yükleme başarısız oldu. Yükleme özelliği şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Projeyi göster</string>
+    <string name="upload_progress_percent">%%%1$d</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Yüklemeye çalıştığınız proje topluluk platformunda tamamen aynı hâliyle zaten var. Remiks projenizi yüklemeden önce lütfen projenizi değiştirin, tercihen geliştirerek.</string>
@@ -2003,4 +2044,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Bu cihazda ana ekrana kısayol eklemeden önce kısayol izninin verilmesi gerekiyor. Lütfen izni ayarlardan verin.</string>
     <string formatted="false" name="miui_open_settings">Ayarları aç</string>
     <string formatted="false" name="shortcut_already_pinned">Bu proje ana ekranınıza zaten sabitlenmiş</string>
+    <string formatted="false" name="face_train_title">Yüz adları</string>
+    <string formatted="false" name="face_train_choose_name">Fotoğraf eklemek için bir ada dokun</string>
+    <string formatted="false" name="face_train_retrain">Yüz tanıma güncellendi. Her ada dokun ve fotoğraflarını yeniden ekle</string>
+    <string formatted="false" name="face_train_add_new_name">Yeni ad ekle</string>
+    <string formatted="false" name="face_train_no_names">Henüz ad yok.</string>
+    <string formatted="false" name="face_train_name_hint">Bir ad gir</string>
+    <string formatted="false" name="face_train_name_subtitle">Adı yaz, ardından yalnızca o kişiyi gösteren fotoğrafları seç</string>
+    <string formatted="false" name="face_train_delete">Bir adı sil</string>
+    <string formatted="false" name="face_train_delete_choose_title">Hangi ad silinsin?</string>
+    <string formatted="false" name="face_train_delete_title">\"%1$s\" silinsin mi?</string>
+    <string formatted="false" name="face_train_progress_title">Eğitiliyor</string>
+    <string formatted="false" name="face_train_progress_photo">Fotoğraf %1$d / %2$d</string>
+    <string formatted="false" name="face_train_success">Eğitim başarılı</string>
+    <string formatted="false" name="face_train_no_face">Seçilen fotoğraflarda yüz bulunamadı</string>
+    <string formatted="false" name="face_train_several_people">Yalnızca bu kişiyi gösteren fotoğrafları seç</string>
+    <string formatted="false" name="face_train_success_some_skipped">Eğitim başarılı. Birden fazla kişi içeren fotoğraflar atlandı</string>
+    <string formatted="false" name="face_train_error">Eğitim başarısız oldu: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Fotoğraf seçilmedi</string>
+    <string formatted="false" name="face_train_no_photo_picker">Fotoğraf seçmek için uygulama bulunamadı</string>
+    <string formatted="false" name="face_train_name_rejected">Bu ad kullanılamaz</string>
+    <string formatted="false" name="face_train_not_available">Yüz tanıma başlatılamadı</string>
+    <string formatted="false" name="face_train_name_missing">Bu ad artık listede değil</string>
+    <string formatted="false" name="face_train_not_saved">Adlar kaydedilemedi</string>
+    <string formatted="false" name="face_train_name_line_break">Ad satır sonu içeremez</string>
 </resources>

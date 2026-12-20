@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">सभी का चयन हटाएँ</string>
     <string formatted="false" name="skip">छोड़ें</string>
     <string formatted="false" name="warning">चेतावनी</string>
-    <string formatted="false" name="error">त्रुटि</string>
     <string formatted="false" name="loading">लोड हो रहा है…</string>
-    <string formatted="false" name="please_wait">कृपया इंतज़ार करें</string>
     <string formatted="false" name="search_hint">खोजें</string>
     <string formatted="false" name="backpack_add">बैकपैक में डालें</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">API कुंजी यहाँ डालें</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">लॉग इन डेटा जाँचा जा रहा है…</string>
-    <string formatted="false" name="loading_google_exchange_code">Google लॉग इन डेटा का आदान-प्रदान हो रहा है…</string>
-    <string formatted="false" name="loading_google_login">हमारे सर्वर पर Google लॉग इन पूरा हुआ…</string>
     <string formatted="false" name="logout_successful">लॉग आउट हो गया</string>
     <string formatted="false" name="degrees">डिग्री</string>
     <string formatted="false" name="background">पृष्ठभूमि</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">नया प्रोजेक्ट</string>
     <string formatted="false" name="main_menu_programs">प्रोजेक्ट</string>
     <string formatted="false" name="main_menu_help">सहायता</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">हमारी कम्युनिटी देखें</string>
     <string formatted="false" name="main_menu_upload">प्रोजेक्ट अपलोड करें</string>
     <string formatted="false" name="main_menu_play">प्रोजेक्ट चलाएँ</string>
     <string formatted="false" name="main_menu_rate_app">हमें रेटिंग दें!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">वाक् संश्लेषण</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">वाक् संश्लेषण के ब्लॉक और सेंसर चालू करें</string>
     <string formatted="false" name="preference_title_ai_face_detection">चेहरा पहचान</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">चेहरे के नाम की पहचान</string>
     <string formatted="false" name="preference_description_ai_face_detection">चेहरा पहचान के ब्लॉक और सेंसर चालू करें</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">चेहरे के नाम की पहचान के ब्लॉक और सेंसर चालू करें</string>
     <string formatted="false" name="preference_title_ai_pose_detection">मुद्रा पहचान</string>
     <string formatted="false" name="preference_description_ai_pose_detection">मुद्रा पहचान के ब्लॉक और सेंसर चालू करें</string>
     <string formatted="false" name="preference_title_ai_text_recognition">टेक्स्ट पहचान</string>
@@ -679,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">वर्तमान दृश्य (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">साइन इन करें</string>
     <string formatted="false" name="username">उपयोगकर्ता नाम</string>
     <string formatted="false" name="password">पासवर्ड</string>
     <string formatted="false" name="reset_password">पासवर्ड रीसेट करें</string>
-    <string formatted="false" name="new_user_registered">नया खाता बनाया गया</string>
-    <string formatted="false" name="user_logged_in">लॉग इन हो गया</string>
-    <string formatted="false" name="register_error">लॉग इन अमान्य है</string>
     <string formatted="false" name="register_terms">रजिस्टर करके आप इनसे सहमत होते हैं:</string>
     <string formatted="false" name="register_code_terms_of_use_text">उपयोग और सेवा की शर्तें</string>
     <string formatted="false" name="login">लॉग इन करें</string>
     <string formatted="false" name="register">रजिस्टर करें</string>
-    <string formatted="false" name="password_confirm">पासवर्ड की पुष्टि करें</string>
-    <string formatted="false" name="accountName">ईमेल</string>
-    <string formatted="false" name="signin_thanks">साइन अप करने के लिए धन्यवाद!</string>
-    <string formatted="false" name="signin_choose_username">कृपया अपना उपयोगकर्ता नाम चुनें:</string>
-    <string formatted="false" name="signin_choose_username_empty">कृपया उपयोगकर्ता नाम डालें।</string>
-    <string formatted="false" name="signin_choose_username_hint">उपयोगकर्ता नाम आपका असली नाम या ईमेल पता नहीं होना चाहिए।</string>
-    <string formatted="false" name="oauth_username_taken">यह नाम कोई और पहले से इस्तेमाल कर रहा है। कृपया कोई दूसरा नाम चुनें!</string>
+    <string formatted="false" name="sign_in_or">या</string>
     <string formatted="false" name="show_password">पासवर्ड दिखाएँ</string>
     <string formatted="false" name="sign_in_error">साइन इन करने के दौरान कुछ गड़बड़ हो गई।</string>
+    <string formatted="false" name="sign_in_wrong_credentials">उपयोगकर्ता नाम या पासवर्ड गलत है।</string>
+    <string formatted="false" name="sign_in_account_suspended">आपका खाता निलंबित कर दिया गया है, इसलिए आप अभी साइन इन नहीं कर सकते।</string>
     <string formatted="false" name="error_google_plus_sign_in">Google साइन इन में त्रुटि। स्थिति: %s</string>
-    <string formatted="false" name="error_session_expired">सत्र खत्म हो गया है, कृपया लॉग इन करें।</string>
     <string formatted="false" name="error_register_empty_username">उपयोगकर्ता नाम खाली है</string>
-    <string formatted="false" name="error_register_username_as_email">ईमेल पते को उपयोगकर्ता नाम के रूप में इस्तेमाल नहीं किया जा सकता</string>
     <string formatted="false" name="error_register_invalid_username">उपयोगकर्ता नाम में केवल अक्षर (a–z), अंक (0–9), डैश (-), अंडरस्कोर (_) और पूर्ण विराम (.) हो सकते हैं।</string>
-    <string formatted="false" name="error_register_username_start_with">उपयोगकर्ता नाम डैश (-), अंडरस्कोर (_) या पूर्ण विराम (.) से शुरू नहीं होना चाहिए।</string>
-    <string formatted="false" name="error_register_invalid_email_format">ईमेल का फ़ॉर्मेट अमान्य है</string>
     <string formatted="false" name="error_register_empty_password">पासवर्ड फ़ील्ड खाली है</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">पासवर्ड में कम से कम 6 वर्ण होने चाहिए</string>
-    <string formatted="false" name="error_register_passwords_mismatch">पासवर्ड मेल नहीं खाते</string>
-    <string formatted="false" name="error_register_empty_confirm_password">पासवर्ड की पुष्टि वाला फ़ील्ड खाली है</string>
-    <string formatted="false" name="error_register_username_already_exists">यह उपयोगकर्ता नाम पहले से मौजूद है</string>
-    <string formatted="false" name="error_register_email_exists">यह ईमेल पता पहले से मौजूद है</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">प्रोजेक्ट मौजूद है।</string>
@@ -735,6 +716,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 टेक्स्ट-टू-स्पीच इंजन\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 पीछे का कैमरा\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 चेहरा पहचान\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 चेहरे के नाम की पहचान\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 वस्तु पहचान\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 मुद्रा पहचान\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 टेक्स्ट पहचान\n</string>
@@ -886,6 +868,7 @@
     <string formatted="false" name="brick_delete_look">रूप हटाएँ</string>
     <string formatted="false" name="brick_delete_background">पृष्ठभूमि हटाएँ</string>
     <string formatted="false" name="brick_flash">टॉर्च</string>
+    <string formatted="false" name="brick_face_name">चेहरे के नमूने जोड़ें और प्रशिक्षित करें</string>
     <string formatted="false" name="brick_flash_on">चालू करें</string>
     <string formatted="false" name="brick_flash_off">बंद करें</string>
     <string formatted="false" name="brick_vibration">इतनी देर कंपन करें:</string>
@@ -973,6 +956,7 @@
     <string formatted="false" name="brick_reset_timer">टाइमर रीसेट करें</string>
     <string formatted="false" name="brick_open">खोलें</string>
     <string formatted="false" name="brick_in_browser">ब्राउज़र में</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">दबाया जाए</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">जब दृश्य शुरू हो</string>
     <string formatted="false" name="brick_when">जब टैप किया जाए</string>
@@ -1025,11 +1009,25 @@
     <string formatted="false" name="brick_touch_from_x">"शुरू x:"</string>
     <string formatted="false" name="brick_finish_stage">मंच बंद करें</string>
     <string formatted="false" name="brick_finish_tests">टेस्ट पूरे करें</string>
+    <string formatted="false" name="brick_when_stage_exited">जब मंच से बाहर निकला जाए</string>
     <string formatted="false" name="brick_assert_lists">सूचियाँ जाँचें</string>
     <string formatted="false" name="brick_assert_actual">असल:</string>
     <string formatted="false" name="brick_assert_expected">अपेक्षित:</string>
     <string formatted="false" name="brick_parameterized_assert">जाँचें कि</string>
     <string formatted="false" name="brick_parameterized_equals">इसके अपेक्षित आइटम के बराबर है</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">गेमपैड बटन सिम्युलेट करें</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">गेमपैड स्टिक सिम्युलेट करें</string>
+    <string formatted="false" name="gamepad_stick_left">बाईं</string>
+    <string formatted="false" name="gamepad_stick_right">दाईं</string>
+    <string formatted="false" name="gamepad_button_state_pressed">दबाया गया</string>
+    <string formatted="false" name="gamepad_button_state_released">छोड़ा गया</string>
+    <string formatted="false" name="gamepad_button_up">ऊपर</string>
+    <string formatted="false" name="gamepad_button_down">नीचे</string>
+    <string formatted="false" name="gamepad_button_left">बाएँ</string>
+    <string formatted="false" name="gamepad_button_right">दाएँ</string>
+    <string formatted="false" name="gamepad_button_start">स्टार्ट</string>
+    <string formatted="false" name="gamepad_button_select">सेलेक्ट</string>
+    <string formatted="false" name="gamepad_button_any">कोई भी</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">इसके हर आइटम के लिए</item>
         <item quantity="other">इसके आइटम के हर समूह के लिए</item>
@@ -1232,6 +1230,13 @@
     <string formatted="false" name="runtime_permission_general">ठीक से काम करने के लिए इस ऐप को माँगी गई अनुमतियाँ चाहिए। उदाहरण के लिए, कैमरा ब्लॉक को डिवाइस के कैमरे तक पहुँच चाहिए, \"जगह\" सूत्र तत्व को डिवाइस के जियोलोकेशन सेंसर तक पहुँच चाहिए, और डिवाइस की मेमोरी से प्रोजेक्ट आयात और उसमें निर्यात करने के लिए ऐप को उसे पढ़ने और उसमें लिखने की अनुमति चाहिए। आप अपने डिवाइस की सेटिंग में जाकर अनुमतियाँ कभी भी बदल सकते हैं।</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">प्रोजेक्ट अपलोड करते समय कुछ गड़बड़ हो गई।</string>
+    <string formatted="false" name="error_project_upload_rate_limit">बहुत ज़्यादा अपलोड हो गए। कृपया कुछ मिनट रुकें और फिर से कोशिश करें।</string>
+    <string formatted="false" name="error_project_upload_verify_email">प्रोजेक्ट साझा करने से पहले कृपया अपने ईमेल पते की पुष्टि करें। हमने आपको पुष्टि का एक लिंक भेजा है।</string>
+    <string formatted="false" name="error_project_upload_account_suspended">आपका खाता निलंबित कर दिया गया है, इसलिए आप अभी प्रोजेक्ट साझा नहीं कर सकते।</string>
+    <string formatted="false" name="error_project_upload_parental_consent">प्रोजेक्ट साझा करने से पहले आपके माता-पिता को अभी आपके खाते की पुष्टि करनी होगी।</string>
+    <string formatted="false" name="error_project_upload_complete_registration">प्रोजेक्ट साझा करने से पहले कृपया अपना रजिस्ट्रेशन पूरा करें।</string>
+    <string formatted="false" name="error_project_upload_login_required">आपका सेशन समाप्त हो गया है। कृपया फिर से लॉग इन करें और अपलोड दोबारा करने की कोशिश करें।</string>
+    <string formatted="false" name="error_project_too_large_for_upload">प्रोजेक्ट का आकार %1$s है, जो %2$s MB की अपलोड सीमा से ज़्यादा है। साझा करने से पहले कृपया प्रोजेक्ट का आकार कम करें।</string>
     <string formatted="false" name="error_project_download">प्रोजेक्ट डाउनलोड करते समय कुछ गड़बड़ हो गई।</string>
     <string formatted="false" name="error_project_already_in_queue">"प्रोजेक्ट %s पहले से कतार में है।"</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"आपका डाउनलोड शुरू नहीं हो सका, लगता है हमारे सर्वर में कोई समस्या है।"</string>
@@ -1246,7 +1251,6 @@
     <string formatted="false" name="error_upload_default_project">आप बिना बदलाव वाला उदाहरण प्रोजेक्ट अपलोड नहीं कर सकते। कृपया कुछ बदलें और फिर से कोशिश करें।</string>
     <string formatted="false" name="error_adding_brick">यह ब्लॉक जोड़ते समय कुछ गड़बड़ हो गई।</string>
     <string formatted="false" name="error_copying_brick">यह ब्लॉक कॉपी करते समय कुछ गड़बड़ हो गई।</string>
-    <string formatted="false" name="error_rename_incompatible_project">ऐसे प्रोजेक्ट का नाम नहीं बदला जा सकता जो इस ऐप के साथ काम नहीं करता।</string>
     <string formatted="false" name="error_embroidery_file_export">कढ़ाई फ़ाइल साझा करते समय कुछ गड़बड़ हो गई।</string>
     <string formatted="false" name="error_embroidery_file_write">कढ़ाई फ़ाइल लिखते समय कुछ गड़बड़ हो गई।</string>
     <string formatted="false" name="error_embroidery_data_not_found">कढ़ाई मौजूद नहीं है।</string>
@@ -1698,6 +1702,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">गेमपैड नीचे दबाया गया</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">गेमपैड बाएँ दबाया गया</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">गेमपैड दाएँ दबाया गया</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">गेमपैड बटन A▾ दबाया गया</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">गेमपैड बटन B▾ दबाया गया</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">गेमपैड बटन X▾ दबाया गया</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">गेमपैड बटन Y▾ दबाया गया</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">गेमपैड बटन ऊपर▾ दबाया गया</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">गेमपैड बटन नीचे▾ दबाया गया</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">गेमपैड बटन बाएँ▾ दबाया गया</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">गेमपैड बटन दाएँ▾ दबाया गया</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">गेमपैड बटन स्टार्ट▾ दबाया गया</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">गेमपैड बटन सेलेक्ट▾ दबाया गया</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">गेमपैड बटन L1▾ दबाया गया</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">गेमपैड बटन L2▾ दबाया गया</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">गेमपैड बटन R1▾ दबाया गया</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">गेमपैड बटन R2▾ दबाया गया</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">गेमपैड बटन कोई भी▾ दबाया गया</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">गेमपैड बाईं स्टिक x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">गेमपैड बाईं स्टिक y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">गेमपैड दाईं स्टिक x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">गेमपैड दाईं स्टिक y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">गेमपैड एक्सटेंशन</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">फ़िज़िकल गेमपैड के उपयोग की अनुमति दें</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">ब्लॉक और सेंसर चालू करें</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">A/B और X/Y की अदला-बदली करें</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">उन गेमपैड के लिए जो A और B, तथा X और Y उल्टा बताते हैं</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">बटन का लेआउट पहचानें</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">A एक बार दबाकर जानें कि A/B और X/Y की अदला-बदली करनी है या नहीं</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">अपने गेमपैड पर A लिखा बटन दबाएँ, या अगर बटनों पर चिह्न हैं तो नीचे वाला बटन दबाएँ।</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A को A के रूप में बताया जाता है, इसलिए A/B और X/Y की अदला-बदली नहीं होती</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A को B के रूप में बताया जाता है, इसलिए A/B और X/Y की अदला-बदली होती है</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker ऐप</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">कुछ गेमपैड ShenZhen ZhiXu Technology Co., Ltd. के KeyLinker ऐप से सेट किए जा सकते हैं, उदाहरण के लिए बटन दोबारा असाइन करने या स्टिक का केंद्र और रिस्पॉन्स कर्व बदलने के लिए।</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">मंच की चौड़ाई</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">मंच की ऊँचाई</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">Phiro सामने बायाँ सेंसर</string>
@@ -1740,6 +1775,7 @@
     <string formatted="false" name="formula_editor_object_look">रूप के गुण</string>
     <string formatted="false" name="formula_editor_object_movement">गति के गुण</string>
     <string formatted="false" name="formula_editor_device_face_detection">चेहरा पहचान</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">चेहरे के नाम की पहचान</string>
     <string formatted="false" name="formula_editor_device_pose_detection">मुद्रा पहचान</string>
     <string formatted="false" name="formula_editor_device_text_recognition">टेक्स्ट पहचान</string>
     <string formatted="false" name="formula_editor_device_object_recognition">वस्तु पहचान</string>
@@ -1753,6 +1789,7 @@
     <string formatted="false" name="formula_editor_device_drone">ड्रोन</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">गेमपैड</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1784,6 +1821,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">वर्तमान आइटम</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">इसे सूची बनाएँ</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">पहला चेहरा दिखाई दे रहा है</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">सीमा मान के साथ पहचाना गया चेहरे का नाम</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">पहले चेहरे का आकार</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">पहले चेहरे की x स्थिति</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">पहले चेहरे की y स्थिति</string>
@@ -1939,8 +1978,10 @@
     <string formatted="false" name="deletion_alert_text">अभी इस्तेमाल हो रहे चर या सूची को हटाने से त्रुटियाँ हो सकती हैं। आप इसे पहले जैसा नहीं कर सकते!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">आपका प्रोजेक्ट ऐप की साझा करने वाली साइट पर अपलोड होता है, जहाँ दूसरे लोग इसे इस्तेमाल और डाउनलोड कर सकते हैं। आप अपने प्रोजेक्ट को एक अलग ऐप के रूप में भी डाउनलोड कर सकते हैं।</string>
+    <string formatted="false" name="progress_upload_dialog_processing">सर्वर पर प्रोसेस हो रहा है…</string>
     <string formatted="false" name="progress_upload_dialog_failed">अपलोड नहीं हो सका। अपलोड की सुविधा अभी उपलब्ध नहीं है। कृपया बाद में फिर से कोशिश करें।</string>
     <string formatted="false" name="progress_upload_dialog_show_program">प्रोजेक्ट दिखाएँ</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">जो प्रोजेक्ट आप अपलोड करना चाहते हैं, वह समुदाय प्लैटफ़ॉर्म पर ठीक इसी रूप में पहले से मौजूद है। अपना रीमिक्स किया हुआ प्रोजेक्ट अपलोड करने से पहले कृपया उसमें बदलाव करें, अच्छा हो कि उसे बेहतर बनाकर।</string>
@@ -2003,4 +2044,28 @@
     <string formatted="false" name="shortcut_permission_required_message">होम स्क्रीन पर शॉर्टकट जोड़ने से पहले इस डिवाइस को शॉर्टकट की अनुमति चाहिए। कृपया सेटिंग में अनुमति दें।</string>
     <string formatted="false" name="miui_open_settings">सेटिंग खोलें</string>
     <string formatted="false" name="shortcut_already_pinned">यह प्रोजेक्ट पहले से आपकी होम स्क्रीन पर पिन है</string>
+    <string formatted="false" name="face_train_title">चेहरों के नाम</string>
+    <string formatted="false" name="face_train_choose_name">फ़ोटो जोड़ने के लिए किसी नाम पर टैप करें</string>
+    <string formatted="false" name="face_train_retrain">चेहरा पहचान अपडेट हो गई है। हर नाम पर टैप करके उसकी फ़ोटो फिर से जोड़ें</string>
+    <string formatted="false" name="face_train_add_new_name">नया नाम जोड़ें</string>
+    <string formatted="false" name="face_train_no_names">अभी कोई नाम नहीं है।</string>
+    <string formatted="false" name="face_train_name_hint">कोई नाम दर्ज करें</string>
+    <string formatted="false" name="face_train_name_subtitle">नाम लिखें, फिर ऐसी फ़ोटो चुनें जिनमें केवल वही व्यक्ति हो</string>
+    <string formatted="false" name="face_train_delete">कोई नाम मिटाएँ</string>
+    <string formatted="false" name="face_train_delete_choose_title">कौन सा नाम मिटाना है?</string>
+    <string formatted="false" name="face_train_delete_title">\"%1$s\" मिटाएँ?</string>
+    <string formatted="false" name="face_train_progress_title">प्रशिक्षण जारी है</string>
+    <string formatted="false" name="face_train_progress_photo">फ़ोटो %1$d / %2$d</string>
+    <string formatted="false" name="face_train_success">प्रशिक्षण सफल रहा</string>
+    <string formatted="false" name="face_train_no_face">चुनी गई फ़ोटो में कोई चेहरा नहीं मिला</string>
+    <string formatted="false" name="face_train_several_people">ऐसी फ़ोटो चुनें जिनमें केवल यही व्यक्ति हो</string>
+    <string formatted="false" name="face_train_success_some_skipped">प्रशिक्षण सफल रहा। कई लोगों वाली फ़ोटो छोड़ दी गईं</string>
+    <string formatted="false" name="face_train_error">प्रशिक्षण विफल: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">कोई फ़ोटो नहीं चुनी गई</string>
+    <string formatted="false" name="face_train_no_photo_picker">फ़ोटो चुनने के लिए कोई ऐप नहीं मिला</string>
+    <string formatted="false" name="face_train_name_rejected">इस नाम का उपयोग नहीं किया जा सकता</string>
+    <string formatted="false" name="face_train_not_available">चेहरा पहचान शुरू नहीं हो सकी</string>
+    <string formatted="false" name="face_train_name_missing">वह नाम अब सूची में नहीं है</string>
+    <string formatted="false" name="face_train_not_saved">नाम सहेजे नहीं जा सके</string>
+    <string formatted="false" name="face_train_name_line_break">नाम में पंक्ति विराम नहीं हो सकता</string>
 </resources>

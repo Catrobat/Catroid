@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Atžymėti viską</string>
     <string formatted="false" name="skip">praleisti</string>
     <string formatted="false" name="warning">Įspėjimas</string>
-    <string formatted="false" name="error">Klaida</string>
     <string formatted="false" name="loading">Įkeliama…</string>
-    <string formatted="false" name="please_wait">Palauk</string>
     <string formatted="false" name="search_hint">Ieškoti</string>
     <string formatted="false" name="backpack_add">Įdėti į kuprinę</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">čia įrašyk API raktą</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Tikrinami prisijungimo duomenys…</string>
-    <string formatted="false" name="loading_google_exchange_code">Keičiamasi Google prisijungimo duomenimis…</string>
-    <string formatted="false" name="loading_google_login">Google prisijungimas mūsų serveryje baigtas…</string>
     <string formatted="false" name="logout_successful">Sėkmingai atsijungta</string>
     <string formatted="false" name="degrees">laipsnių</string>
     <string formatted="false" name="background">Fonas</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Naujas projektas</string>
     <string formatted="false" name="main_menu_programs">Projektai</string>
     <string formatted="false" name="main_menu_help">Pagalba</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Tyrinėk mūsų bendruomenę</string>
     <string formatted="false" name="main_menu_upload">Įkelti projektą</string>
     <string formatted="false" name="main_menu_play">Paleisti projektą</string>
     <string formatted="false" name="main_menu_rate_app">Įvertink mus!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Kalbos sintezė</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Įjungti kalbos sintezės blokus ir jutiklius</string>
     <string formatted="false" name="preference_title_ai_face_detection">Veidų aptikimas</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Veido vardo aptikimas</string>
     <string formatted="false" name="preference_description_ai_face_detection">Įjungti veidų aptikimo blokus ir jutiklius</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Įjungti veido vardo aptikimo blokus ir jutiklius</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Pozų aptikimas</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Įjungti pozų aptikimo blokus ir jutiklius</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Teksto atpažinimas</string>
@@ -755,39 +752,23 @@
     <string formatted="false" name="play_scene_dialog_current">Dabartinis epizodas (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Prisijungti</string>
     <string formatted="false" name="username">Vartotojo vardas</string>
     <string formatted="false" name="password">Slaptažodis</string>
     <string formatted="false" name="reset_password">Atkurti slaptažodį</string>
-    <string formatted="false" name="new_user_registered">Paskyra sukurta</string>
-    <string formatted="false" name="user_logged_in">Sėkmingai prisijungta</string>
-    <string formatted="false" name="register_error">Neteisingi prisijungimo duomenys</string>
     <string formatted="false" name="register_terms">Registruodamasis sutinki su mūsų</string>
     <string formatted="false" name="register_code_terms_of_use_text">Naudojimo sąlygomis</string>
     <string formatted="false" name="login">Prisijungti</string>
     <string formatted="false" name="register">Registruotis</string>
-    <string formatted="false" name="password_confirm">Pakartok slaptažodį</string>
-    <string formatted="false" name="accountName">El. paštas</string>
-    <string formatted="false" name="signin_thanks">Ačiū, kad užsiregistravai!</string>
-    <string formatted="false" name="signin_choose_username">Pasirink vartotojo vardą:</string>
-    <string formatted="false" name="signin_choose_username_empty">Įvesk vartotojo vardą.</string>
-    <string formatted="false" name="signin_choose_username_hint">Vartotojo vardas neturėtų būti nei tavo tikrasis vardas, nei el. pašto adresas.</string>
-    <string formatted="false" name="oauth_username_taken">Šį vardą jau naudoja kažkas kitas. Pasirink kitą!</string>
+    <string formatted="false" name="sign_in_or">arba</string>
     <string formatted="false" name="show_password">Rodyti slaptažodį</string>
     <string formatted="false" name="sign_in_error">Prisijungiant kažkas nepavyko.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Neteisingas vartotojo vardas arba slaptažodis.</string>
+    <string formatted="false" name="sign_in_account_suspended">Tavo paskyra sustabdyta, todėl šiuo metu negali prisijungti.</string>
     <string formatted="false" name="error_google_plus_sign_in">Google prisijungimo klaida. Būsena: %s</string>
-    <string formatted="false" name="error_session_expired">Sesija baigėsi, prisijunk iš naujo.</string>
     <string formatted="false" name="error_register_empty_username">Tuščias vartotojo vardas</string>
-    <string formatted="false" name="error_register_username_as_email">El. pašto adreso negalima naudoti kaip vartotojo vardo</string>
     <string formatted="false" name="error_register_invalid_username">Vartotojo varde gali būti tik raidės (a–z), skaičiai (0–9), brūkšneliai (-), pabraukimo brūkšniai (_) ir taškai (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Vartotojo vardas negali prasidėti brūkšneliu (-), pabraukimo brūkšniu (_) ar tašku (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Neteisingas el. pašto formatas</string>
     <string formatted="false" name="error_register_empty_password">Slaptažodžio laukas tuščias</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Slaptažodį turi sudaryti bent 6 simboliai</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Slaptažodžiai nesutampa</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Slaptažodžio pakartojimo laukas tuščias</string>
-    <string formatted="false" name="error_register_username_already_exists">Toks vartotojo vardas jau yra</string>
-    <string formatted="false" name="error_register_email_exists">Toks el. pašto adresas jau yra</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Projektas jau yra.</string>
@@ -811,6 +792,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Teksto vertimo kalba variklis\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Galinė kamera\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Veidų aptikimas\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Veido vardo aptikimas\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Objektų atpažinimas\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Pozų aptikimas\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Teksto aptikimas\n</string>
@@ -966,6 +948,7 @@
     <string formatted="false" name="brick_delete_look">Ištrinti išvaizdą</string>
     <string formatted="false" name="brick_delete_background">Ištrinti foną</string>
     <string formatted="false" name="brick_flash">Žibintuvėlį</string>
+    <string formatted="false" name="brick_face_name">Pridėti veido pavyzdžių ir apmokyti</string>
     <string formatted="false" name="brick_flash_on">įjungti</string>
     <string formatted="false" name="brick_flash_off">išjungti</string>
     <string formatted="false" name="brick_vibration">Vibruoti</string>
@@ -1053,6 +1036,7 @@
     <string formatted="false" name="brick_reset_timer">Atstatyti laikmatį</string>
     <string formatted="false" name="brick_open">Atidaryti</string>
     <string formatted="false" name="brick_in_browser">naršyklėje</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">paspaudžiamas</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Kai epizodas prasideda</string>
     <string formatted="false" name="brick_when">Kai tave paliečia</string>
@@ -1107,11 +1091,25 @@
     <string formatted="false" name="brick_touch_from_x">"nuo x:"</string>
     <string formatted="false" name="brick_finish_stage">Baigti sceną</string>
     <string formatted="false" name="brick_finish_tests">Baigti testus</string>
+    <string formatted="false" name="brick_when_stage_exited">Kai išeinama iš scenos</string>
     <string formatted="false" name="brick_assert_lists">Patikrinti sąrašus</string>
     <string formatted="false" name="brick_assert_actual">Faktinė:</string>
     <string formatted="false" name="brick_assert_expected">Tikėtina:</string>
     <string formatted="false" name="brick_parameterized_assert">patikrinti, ar</string>
     <string formatted="false" name="brick_parameterized_equals">lygu tikėtinam elementui iš</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Imituoti žaidimų pulto mygtuką</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Imituoti žaidimų pulto svirtelę</string>
+    <string formatted="false" name="gamepad_stick_left">Kairioji</string>
+    <string formatted="false" name="gamepad_stick_right">Dešinioji</string>
+    <string formatted="false" name="gamepad_button_state_pressed">paspaustas</string>
+    <string formatted="false" name="gamepad_button_state_released">atleistas</string>
+    <string formatted="false" name="gamepad_button_up">Aukštyn</string>
+    <string formatted="false" name="gamepad_button_down">Žemyn</string>
+    <string formatted="false" name="gamepad_button_left">Kairėn</string>
+    <string formatted="false" name="gamepad_button_right">Dešinėn</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Bet kuris</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Kiekvienam elementui iš</item>
         <item quantity="few">Kiekvienam elementų rinkiniui iš</item>
@@ -1322,6 +1320,13 @@
     <string formatted="false" name="runtime_permission_general">Kad programėlė veiktų tinkamai, jai reikia prašomų leidimų. Pavyzdžiui, kameros blokui reikia prieigos prie įrenginio kameros, formulės elementui „vieta“ reikia prieigos prie įrenginio geografinės vietos jutiklio, o norint importuoti ir eksportuoti projektus iš vietinės atminties ir į ją, programėlei reikia teisės ją skaityti ir į ją rašyti. Leidimus visada gali pakeisti įrenginio nustatymuose.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Įkeliant projektą kažkas nepavyko.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Per daug įkėlimų. Palauk kelias minutes ir bandyk dar kartą.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Prieš bendrinant projektą, patvirtink savo el. pašto adresą. Išsiuntėme tau patvirtinimo nuorodą.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Tavo paskyra sustabdyta, todėl šiuo metu negali bendrinti projektų.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Kad galėtum bendrinti projektus, tavo tėvai dar turi patvirtinti tavo paskyrą.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Prieš bendrinant projektą, užbaik registraciją.</string>
+    <string formatted="false" name="error_project_upload_login_required">Tavo sesija baigėsi. Prisijunk iš naujo ir pabandyk įkelti dar kartą.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Projekto dydis (%1$s) viršija %2$s MB įkėlimo ribą. Prieš bendrinant sumažink projekto dydį.</string>
     <string formatted="false" name="error_project_download">Atsisiunčiant projektą kažkas nepavyko.</string>
     <string formatted="false" name="error_project_already_in_queue">"Projektas %s jau yra eilėje."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Nepavyko pradėti atsisiuntimo, panašu, kad kilo problema mūsų serveryje."</string>
@@ -1336,7 +1341,6 @@
     <string formatted="false" name="error_upload_default_project">Negali įkelti nepakeisto pavyzdinio projekto. Ką nors pakeisk ir bandyk dar kartą.</string>
     <string formatted="false" name="error_adding_brick">Pridedant šį bloką kažkas nepavyko.</string>
     <string formatted="false" name="error_copying_brick">Kopijuojant šį bloką kažkas nepavyko.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Nesuderinamo projekto pervadinti negalima.</string>
     <string formatted="false" name="error_embroidery_file_export">Bendrinant siuvinėjimo failą kažkas nepavyko.</string>
     <string formatted="false" name="error_embroidery_file_write">Įrašant siuvinėjimo failą kažkas nepavyko.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Trūksta siuvinėjimo.</string>
@@ -1788,6 +1792,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">žaidimų pulto „žemyn“ paspaustas</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">žaidimų pulto „kairėn“ paspaustas</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">žaidimų pulto „dešinėn“ paspaustas</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">žaidimų pulto mygtukas A▾ paspaustas</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">žaidimų pulto mygtukas B▾ paspaustas</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">žaidimų pulto mygtukas X▾ paspaustas</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">žaidimų pulto mygtukas Y▾ paspaustas</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">žaidimų pulto mygtukas „aukštyn“▾ paspaustas</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">žaidimų pulto mygtukas „žemyn“▾ paspaustas</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">žaidimų pulto mygtukas „kairėn“▾ paspaustas</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">žaidimų pulto mygtukas „dešinėn“▾ paspaustas</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">žaidimų pulto mygtukas „Start“▾ paspaustas</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">žaidimų pulto mygtukas „Select“▾ paspaustas</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">žaidimų pulto mygtukas L1▾ paspaustas</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">žaidimų pulto mygtukas L2▾ paspaustas</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">žaidimų pulto mygtukas R1▾ paspaustas</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">žaidimų pulto mygtukas R2▾ paspaustas</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">žaidimų pulto mygtukas „bet kuris“▾ paspaustas</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">žaidimų pulto kairioji svirtelė x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">žaidimų pulto kairioji svirtelė y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">žaidimų pulto dešinioji svirtelė x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">žaidimų pulto dešinioji svirtelė y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Žaidimų pulto plėtinys</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Leisti naudoti fizinį žaidimų pultą</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Įjungti blokus ir jutiklius</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Sukeisti A/B ir X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Žaidimų pultams, kurie A ir B bei X ir Y praneša atvirkščiai</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Atpažinti mygtukų išdėstymą</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Vienu A paspaudimu sužinok, ar reikia sukeisti A/B ir X/Y</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Paspausk žaidimų pulto mygtuką, pažymėtą A, arba apatinį mygtuką, jei ant mygtukų yra simboliai.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A pranešamas kaip A, todėl A/B ir X/Y nesukeičiami</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A pranešamas kaip B, todėl A/B ir X/Y sukeičiami</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Programėlė KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Kai kuriuos žaidimų pultus galima nustatyti ShenZhen ZhiXu Technology Co., Ltd. programėle KeyLinker, pavyzdžiui, iš naujo priskirti mygtukus arba sureguliuoti svirtelių centrą ir atsako kreivę.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">scenos plotis</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">scenos aukštis</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">phiro priekinis kairysis jutiklis</string>
@@ -1830,6 +1865,7 @@
     <string formatted="false" name="formula_editor_object_look">Išvaizdos savybės</string>
     <string formatted="false" name="formula_editor_object_movement">Judėjimo savybės</string>
     <string formatted="false" name="formula_editor_device_face_detection">Veidų aptikimas</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Veido vardo aptikimas</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Pozų aptikimas</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Teksto atpažinimas</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Objektų atpažinimas</string>
@@ -1843,6 +1879,7 @@
     <string formatted="false" name="formula_editor_device_drone">Dronas</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Žaidimų pultas</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1874,6 +1911,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">dabartiniai elementai</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Paversti sąrašu</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">pirmasis veidas matomas</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">aptiktas veido vardas su slenksčiu</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">pirmojo veido dydis</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">pirmojo veido padėtis x</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">pirmojo veido padėtis y</string>
@@ -2029,8 +2068,10 @@
     <string formatted="false" name="deletion_alert_text">Ištrynus kintamąjį ar sąrašą, kuris dar naudojamas, gali atsirasti klaidų. Šio veiksmo anuliuoti negalėsi!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Tavo projektas įkeliamas į programėlės bendrinimo svetainę, kur kiti galės jį naudoti ir atsisiųsti. Savo projektą taip pat gali atsisiųsti kaip atskirą programėlę.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Apdorojama serveryje…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Įkelti nepavyko. Įkėlimo funkcija šiuo metu nepasiekiama. Pabandyk vėliau.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Rodyti projektą</string>
+    <string name="upload_progress_percent">%1$d %%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Projektas, kurį bandai įkelti, bendruomenės platformoje jau yra lygiai toks pat. Prieš įkeldamas savo remiksą, pakeisk projektą, geriausia – jį patobulink.</string>
@@ -2093,4 +2134,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Šiame įrenginyje, prieš pridedant sparčiąją nuorodą prie pradžios ekrano, reikia suteikti leidimą kurti sparčiąsias nuorodas. Suteik leidimą nustatymuose.</string>
     <string formatted="false" name="miui_open_settings">Atidaryti nustatymus</string>
     <string formatted="false" name="shortcut_already_pinned">Šis projektas jau prisegtas prie tavo pradžios ekrano</string>
+    <string formatted="false" name="face_train_title">Veidų vardai</string>
+    <string formatted="false" name="face_train_choose_name">Palieskite vardą, kad pridėtumėte nuotraukų</string>
+    <string formatted="false" name="face_train_retrain">Veido atpažinimas atnaujintas. Palieskite kiekvieną vardą ir iš naujo pridėkite jo nuotraukas</string>
+    <string formatted="false" name="face_train_add_new_name">Pridėti naują vardą</string>
+    <string formatted="false" name="face_train_no_names">Vardų dar nėra.</string>
+    <string formatted="false" name="face_train_name_hint">Įveskite vardą</string>
+    <string formatted="false" name="face_train_name_subtitle">Įrašykite vardą, tada pasirinkite nuotraukas, kuriose yra tik tas asmuo</string>
+    <string formatted="false" name="face_train_delete">Ištrinti vardą</string>
+    <string formatted="false" name="face_train_delete_choose_title">Kurį vardą ištrinti?</string>
+    <string formatted="false" name="face_train_delete_title">Ištrinti \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Apmokoma</string>
+    <string formatted="false" name="face_train_progress_photo">Nuotrauka %1$d iš %2$d</string>
+    <string formatted="false" name="face_train_success">Sėkmingai apmokyta</string>
+    <string formatted="false" name="face_train_no_face">Pasirinktose nuotraukose veido nerasta</string>
+    <string formatted="false" name="face_train_several_people">Pasirinkite nuotraukas, kuriose yra tik šis asmuo</string>
+    <string formatted="false" name="face_train_success_some_skipped">Sėkmingai apmokyta. Nuotraukos su keliais žmonėmis praleistos</string>
+    <string formatted="false" name="face_train_error">Apmokyti nepavyko: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Nepasirinkta nuotraukų</string>
+    <string formatted="false" name="face_train_no_photo_picker">Nerasta programos nuotraukoms pasirinkti</string>
+    <string formatted="false" name="face_train_name_rejected">Šio vardo naudoti negalima</string>
+    <string formatted="false" name="face_train_not_available">Nepavyko paleisti veido atpažinimo</string>
+    <string formatted="false" name="face_train_name_missing">Šio vardo sąraše nebėra</string>
+    <string formatted="false" name="face_train_not_saved">Nepavyko išsaugoti vardų</string>
+    <string formatted="false" name="face_train_name_line_break">Varde negali būti eilutės lūžio</string>
 </resources>

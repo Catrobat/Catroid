@@ -29,6 +29,7 @@ import org.catrobat.catroid.content.Scope;
 import org.catrobat.catroid.content.bricks.Brick;
 import org.catrobat.catroid.formulaeditor.function.ArduinoFunctionProvider;
 import org.catrobat.catroid.formulaeditor.function.BinaryFunction;
+import org.catrobat.catroid.formulaeditor.function.FaceNameFunctionProvider;
 import org.catrobat.catroid.formulaeditor.function.FormulaFunction;
 import org.catrobat.catroid.formulaeditor.function.FunctionProvider;
 import org.catrobat.catroid.formulaeditor.function.MathFunctionProvider;
@@ -119,7 +120,8 @@ public class FormulaElement implements Serializable {
 				new MathFunctionProvider(),
 				new TouchFunctionProvider(),
 				textBlockFunctionProvider,
-				new ObjectDetectorFunctionProvider()
+				new ObjectDetectorFunctionProvider(),
+				new FaceNameFunctionProvider()
 		);
 
 		formulaFunctions = new EnumMap<>(Functions.class);
@@ -557,9 +559,16 @@ public class FormulaElement implements Serializable {
 	}
 
 	private Object interpretFunctionIndexOfItem(Object left, Scope scope) {
-		if (rightChild.getElementType() == ElementType.USER_LIST) {
-			UserList userList = UserDataWrapper.getUserList(rightChild.value, scope);
-			return (double) (userList.getIndexOf(left) + 1);
+		UserList userList = rightChild == null ? null : getUserListOfChild(rightChild, scope);
+		if (userList == null) {
+			return FALSE;
+		}
+
+		List<Object> items = userList.getValue();
+		for (int i = 0; i < items.size(); i++) {
+			if (interpretOperatorEqual(items.get(i), left)) {
+				return (double) (i + 1);
+			}
 		}
 
 		return FALSE;

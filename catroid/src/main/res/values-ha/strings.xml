@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Cire zaɓin duka</string>
     <string formatted="false" name="skip">tsallake</string>
     <string formatted="false" name="warning">Gargaɗi</string>
-    <string formatted="false" name="error">Kuskure</string>
     <string formatted="false" name="loading">Ana lodawa…</string>
-    <string formatted="false" name="please_wait">Da fatan za a jira</string>
     <string formatted="false" name="search_hint">Bincika</string>
     <string formatted="false" name="backpack_add">Saka a jakar baya</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">saka maɓallin API a nan</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Ana duba bayanan shiga…</string>
-    <string formatted="false" name="loading_google_exchange_code">Ana musayar bayanan shiga na Google…</string>
-    <string formatted="false" name="loading_google_login">An kammala shiga da Google a sabar mu…</string>
     <string formatted="false" name="logout_successful">An fita cikin nasara</string>
     <string formatted="false" name="degrees">digiri</string>
     <string formatted="false" name="background">Bango</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Sabon shiri</string>
     <string formatted="false" name="main_menu_programs">Shirye-shirye</string>
     <string formatted="false" name="main_menu_help">Taimako</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Bincika al\'ummarmu</string>
     <string formatted="false" name="main_menu_upload">Ɗora shiri</string>
     <string formatted="false" name="main_menu_play">Kunna shiri</string>
     <string formatted="false" name="main_menu_rate_app">Ku ba mu maki!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Samar da magana</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Kunna tubala da sensoshin samar da magana</string>
     <string formatted="false" name="preference_title_ai_face_detection">Gano fuska</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Gano sunan fuska</string>
     <string formatted="false" name="preference_description_ai_face_detection">Kunna tubala da sensoshin gano fuska</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Kunna tubala da sensoshin gano sunan fuska</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Gano yanayin jiki</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Kunna tubala da sensoshin gano yanayin jiki</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Gane rubutu</string>
@@ -679,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Sashe na yanzu (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Shiga</string>
     <string formatted="false" name="username">Sunan mai amfani</string>
     <string formatted="false" name="password">Kalmar sirri</string>
     <string formatted="false" name="reset_password">Sake saita kalmar sirri</string>
-    <string formatted="false" name="new_user_registered">An ƙirƙiri sabon asusu</string>
-    <string formatted="false" name="user_logged_in">An shiga cikin nasara</string>
-    <string formatted="false" name="register_error">Bayanan shiga ba daidai ba ne</string>
     <string formatted="false" name="register_terms">Ta hanyar yin rajista kun amince da</string>
     <string formatted="false" name="register_code_terms_of_use_text">Sharuɗɗan amfani da sabis</string>
     <string formatted="false" name="login">Shiga</string>
     <string formatted="false" name="register">Yi rajista</string>
-    <string formatted="false" name="password_confirm">Tabbatar da kalmar sirri</string>
-    <string formatted="false" name="accountName">Imel</string>
-    <string formatted="false" name="signin_thanks">Mun gode da yin rajista!</string>
-    <string formatted="false" name="signin_choose_username">Da fatan ku zaɓi sunan mai amfani:</string>
-    <string formatted="false" name="signin_choose_username_empty">Da fatan ku shigar da sunan mai amfani.</string>
-    <string formatted="false" name="signin_choose_username_hint">Kada sunan mai amfani ya zama ainihin sunanku ko adireshin imel.</string>
-    <string formatted="false" name="oauth_username_taken">Wani yana amfani da wannan suna tuni. Da fatan ku zaɓi wani daban!</string>
+    <string formatted="false" name="sign_in_or">ko</string>
     <string formatted="false" name="show_password">Nuna kalmar sirri</string>
     <string formatted="false" name="sign_in_error">Wani abu ya faru ba daidai ba yayin shiga.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Sunan mai amfani ko kalmar sirri ba daidai ba ne.</string>
+    <string formatted="false" name="sign_in_account_suspended">An dakatar da asusunku, don haka ba za ku iya shiga a yanzu ba.</string>
     <string formatted="false" name="error_google_plus_sign_in">Kuskuren shiga da Google. Matsayi: %s</string>
-    <string formatted="false" name="error_session_expired">Zaman ya ƙare, da fatan ku sake shiga.</string>
     <string formatted="false" name="error_register_empty_username">Sunan mai amfani babu komai</string>
-    <string formatted="false" name="error_register_username_as_email">Ba za a iya amfani da adireshin imel a matsayin sunan mai amfani ba</string>
     <string formatted="false" name="error_register_invalid_username">Sunan mai amfani ya kamata ya ƙunshi haruffa (a–z), lambobi (0–9), layukan haɗi (-), layukan ƙasa (_), da ɗigo (.) kawai.</string>
-    <string formatted="false" name="error_register_username_start_with">Kada sunan mai amfani ya fara da layin haɗi (-), layin ƙasa (_), ko ɗigo (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Tsarin imel ba daidai ba ne</string>
     <string formatted="false" name="error_register_empty_password">Akwatin kalmar sirri babu komai</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Kalmar sirri ya kamata ta kasance aƙalla haruffa 6</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Kalmomin sirri ba su yi daidai ba</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Akwatin tabbatar da kalmar sirri babu komai</string>
-    <string formatted="false" name="error_register_username_already_exists">Sunan mai amfani ya riga ya wanzu</string>
-    <string formatted="false" name="error_register_email_exists">Adireshin imel ya riga ya wanzu</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Shirin ya wanzu.</string>
@@ -735,6 +716,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Injin mayar da rubutu zuwa magana\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Kyamarar baya\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Gano fuska\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Gano sunan fuska\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Gane abubuwa\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Gano yanayin jiki\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Gano rubutu\n</string>
@@ -886,6 +868,7 @@
     <string formatted="false" name="brick_delete_look">Goge kamanni</string>
     <string formatted="false" name="brick_delete_background">Goge bango</string>
     <string formatted="false" name="brick_flash">Saita fitilar kyamara</string>
+    <string formatted="false" name="brick_face_name">Ƙara samfurin fuska kuma a horar</string>
     <string formatted="false" name="brick_flash_on">a kunne</string>
     <string formatted="false" name="brick_flash_off">a kashe</string>
     <string formatted="false" name="brick_vibration">Yi jijjiga na</string>
@@ -973,6 +956,7 @@
     <string formatted="false" name="brick_reset_timer">Sake saita agogon ƙirga</string>
     <string formatted="false" name="brick_open">Buɗe</string>
     <string formatted="false" name="brick_in_browser">a burauza</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">an danna shi</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Idan sashe ya fara</string>
     <string formatted="false" name="brick_when">Idan an taɓa</string>
@@ -1025,11 +1009,25 @@
     <string formatted="false" name="brick_touch_from_x">"daga x:"</string>
     <string formatted="false" name="brick_finish_stage">Kammala fage</string>
     <string formatted="false" name="brick_finish_tests">Kammala gwaje-gwaje</string>
+    <string formatted="false" name="brick_when_stage_exited">Idan an fita daga fage</string>
     <string formatted="false" name="brick_assert_lists">Tabbatar da jeri</string>
     <string formatted="false" name="brick_assert_actual">Ainihi:</string>
     <string formatted="false" name="brick_assert_expected">Abin da ake tsammani:</string>
     <string formatted="false" name="brick_parameterized_assert">tabbatar</string>
     <string formatted="false" name="brick_parameterized_equals">daidai yake da abin da ake tsammani na</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Kwaikwayi maɓallin gamepad</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Kwaikwayi sandar gamepad</string>
+    <string formatted="false" name="gamepad_stick_left">Hagu</string>
+    <string formatted="false" name="gamepad_stick_right">Dama</string>
+    <string formatted="false" name="gamepad_button_state_pressed">an danna</string>
+    <string formatted="false" name="gamepad_button_state_released">an saki</string>
+    <string formatted="false" name="gamepad_button_up">Sama</string>
+    <string formatted="false" name="gamepad_button_down">Ƙasa</string>
+    <string formatted="false" name="gamepad_button_left">Hagu</string>
+    <string formatted="false" name="gamepad_button_right">Dama</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Kowane</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Don kowane abu na</item>
         <item quantity="other">Don kowane rukunin abubuwa na</item>
@@ -1232,6 +1230,13 @@
     <string formatted="false" name="runtime_permission_general">Wannan manhaja tana buƙatar izinin da aka nema don ta yi aiki yadda ya kamata. Misali, tubalin Kyamara yana buƙatar damar amfani da kyamarar na\'urar, sashen dabara na \"wuri\" yana buƙatar damar amfani da sensar wurin da na\'urar take, kuma don shigo da fitar da shirye-shirye daga ƙwaƙwalwar na\'ura da zuwa gare ta, manhajar tana buƙatar damar karantawa da rubutawa a cikinta. Kuna iya canza izini a kowane lokaci ta saitunan na\'urarku.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Wani abu ya faru ba daidai ba yayin ɗora shirin.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Ɗorawa sun yi yawa. Da fatan a jira \'yan mintuna sannan a sake gwadawa.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Da fatan a tabbatar da adireshin imel ɗinku kafin raba shiri. Mun aiko muku da hanyar haɗin tabbatarwa.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">An dakatar da asusunku, don haka ba za ku iya raba shirye-shirye a yanzu ba.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Iyayenku har yanzu suna buƙatar tabbatar da asusunku kafin ku iya raba shirye-shirye.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Da fatan a kammala rajistarku kafin raba shiri.</string>
+    <string formatted="false" name="error_project_upload_login_required">Zaman ku ya ƙare. Da fatan a sake shiga sannan a sake gwada ɗorawa.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Girman shirin %1$s ya wuce iyakar ɗorawa ta %2$s MB. Da fatan a rage girman shirin kafin raba shi.</string>
     <string formatted="false" name="error_project_download">Wani abu ya faru ba daidai ba yayin sauke shirin.</string>
     <string formatted="false" name="error_project_already_in_queue">"Shirin %s yana cikin layin jira tuni."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Ba a iya fara saukewarku ba, da alama akwai matsala a sabar mu."</string>
@@ -1246,7 +1251,6 @@
     <string formatted="false" name="error_upload_default_project">Ba za ku iya ɗora shirin misali da ba a canza ba. Da fatan ku canza wani abu sannan ku sake gwadawa.</string>
     <string formatted="false" name="error_adding_brick">Wani abu ya faru ba daidai ba yayin ƙara wannan tubalin.</string>
     <string formatted="false" name="error_copying_brick">Wani abu ya faru ba daidai ba yayin kwafar wannan tubalin.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Ba zai yiwu a sake sunan shirin da bai dace ba.</string>
     <string formatted="false" name="error_embroidery_file_export">Wani abu ya faru ba daidai ba yayin raba fayil ɗin ɗinkin ado.</string>
     <string formatted="false" name="error_embroidery_file_write">Wani abu ya faru ba daidai ba yayin rubuta fayil ɗin ɗinkin ado.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Babu ɗinkin ado.</string>
@@ -1698,6 +1702,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">an danna ƙasa na gamepad</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">an danna hagu na gamepad</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">an danna dama na gamepad</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">an danna maɓallin gamepad A▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">an danna maɓallin gamepad B▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">an danna maɓallin gamepad X▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">an danna maɓallin gamepad Y▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">an danna maɓallin gamepad sama▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">an danna maɓallin gamepad ƙasa▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">an danna maɓallin gamepad hagu▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">an danna maɓallin gamepad dama▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">an danna maɓallin gamepad start▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">an danna maɓallin gamepad select▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">an danna maɓallin gamepad L1▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">an danna maɓallin gamepad L2▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">an danna maɓallin gamepad R1▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">an danna maɓallin gamepad R2▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">an danna maɓallin gamepad kowane▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">sandar gamepad ta hagu x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">sandar gamepad ta hagu y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">sandar gamepad ta dama x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">sandar gamepad ta dama y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Ƙarin gamepad</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Bari a yi amfani da gamepad na zahiri</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Kunna tubala da sensoshi</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Musanya A/B da X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Don gamepad da ke bayar da A da B, da X da Y, a juye</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Gano tsarin maɓallai</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Ka gano da danna A sau ɗaya ko ya kamata a musanya A/B da X/Y</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Danna maɓallin da aka rubuta A a kan gamepad ɗinka, ko maɓallin ƙasa idan maɓallanka suna da alamomi.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">Ana bayar da A a matsayin A, don haka ba a musanya A/B da X/Y ba</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">Ana bayar da A a matsayin B, don haka an musanya A/B da X/Y</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Manhajar KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Ana iya saita wasu gamepad da manhajar KeyLinker ta ShenZhen ZhiXu Technology Co., Ltd., misali don sake sanya maɓallai ko daidaita tsakiya da lanƙwasar amsa ta sanduna.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">faɗin fage</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">tsayin fage</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">sensar gaba ta hagu ta phiro</string>
@@ -1740,6 +1775,7 @@
     <string formatted="false" name="formula_editor_object_look">Kaddarorin kamanni</string>
     <string formatted="false" name="formula_editor_object_movement">Kaddarorin motsi</string>
     <string formatted="false" name="formula_editor_device_face_detection">Gano fuska</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Gano sunan fuska</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Gano yanayin jiki</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Gane rubutu</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Gane abubuwa</string>
@@ -1753,6 +1789,7 @@
     <string formatted="false" name="formula_editor_device_drone">Jirgi mara matuƙi</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Gamepad</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1784,6 +1821,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">abubuwan yanzu</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Mayar da shi jeri</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">fuska ta farko tana bayyane</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">sunan fuska da aka gano tare da iyaka</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">girman fuska ta farko</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">matsayin x na fuska ta farko</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">matsayin y na fuska ta farko</string>
@@ -1939,8 +1978,10 @@
     <string formatted="false" name="deletion_alert_text">Goge mai canzawa ko jerin da ake amfani da shi har yanzu na iya haifar da kurakurai. Ba za ku iya janye wannan ba!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Ana ɗora shirinku zuwa shafin rabawa na manhajar inda wasu za su iya amfani da shi su sauke shi. Kuna iya kuma sauke shirinku a matsayin manhaja mai zaman kanta.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Ana sarrafawa a kan sabar…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Ɗorawa ta gaza. Fasalin ɗorawa ba ya samuwa a yanzu. Da fatan a sake gwadawa daga baya.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Nuna shiri</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Shirin da kuke ƙoƙarin ɗorawa ya riga ya wanzu a dandalin al\'umma daidai da yadda yake. Da fatan ku canza shirinku, zai fi kyau ta hanyar inganta shi, kafin ku ɗora shirinku na remix.</string>
@@ -2003,4 +2044,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Wannan na\'ura tana buƙatar a ba da izinin gajeriyar hanya kafin a ƙara gajeriyar hanya zuwa allon gida. Da fatan ku ba da izinin a cikin saituna.</string>
     <string formatted="false" name="miui_open_settings">Buɗe Saituna</string>
     <string formatted="false" name="shortcut_already_pinned">An riga an maƙala wannan shirin a allon gidanku</string>
+    <string formatted="false" name="face_train_title">Sunayen fuskoki</string>
+    <string formatted="false" name="face_train_choose_name">Taɓa suna don ƙara hotuna</string>
+    <string formatted="false" name="face_train_retrain">An sabunta gane fuska. Taɓa kowane suna ka sake ƙara hotunansa</string>
+    <string formatted="false" name="face_train_add_new_name">Ƙara sabon suna</string>
+    <string formatted="false" name="face_train_no_names">Babu sunaye tukuna.</string>
+    <string formatted="false" name="face_train_name_hint">Shigar da suna</string>
+    <string formatted="false" name="face_train_name_subtitle">Rubuta sunan, sannan ka zaɓi hotunan da ke nuna mutumin kaɗai</string>
+    <string formatted="false" name="face_train_delete">Share suna</string>
+    <string formatted="false" name="face_train_delete_choose_title">Wane suna za a share?</string>
+    <string formatted="false" name="face_train_delete_title">A share \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Ana horarwa</string>
+    <string formatted="false" name="face_train_progress_photo">Hoto %1$d cikin %2$d</string>
+    <string formatted="false" name="face_train_success">An horar cikin nasara</string>
+    <string formatted="false" name="face_train_no_face">Ba a sami fuska a cikin hotunan da aka zaɓa ba</string>
+    <string formatted="false" name="face_train_several_people">Zaɓi hotunan da ke nuna wannan mutumin kaɗai</string>
+    <string formatted="false" name="face_train_success_some_skipped">An horar cikin nasara. An tsallake hotuna masu mutane da yawa</string>
+    <string formatted="false" name="face_train_error">Horarwa ta kasa: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Ba a zaɓi hotuna ba</string>
+    <string formatted="false" name="face_train_no_photo_picker">Ba a sami manhaja don zaɓar hotuna ba</string>
+    <string formatted="false" name="face_train_name_rejected">Ba za a iya amfani da wannan sunan ba</string>
+    <string formatted="false" name="face_train_not_available">Gane fuska ya kasa farawa</string>
+    <string formatted="false" name="face_train_name_missing">Wannan sunan ba ya cikin jerin kuma</string>
+    <string formatted="false" name="face_train_not_saved">Ba a iya adana sunayen ba</string>
+    <string formatted="false" name="face_train_name_line_break">Suna ba zai iya ƙunsar karya layi ba</string>
 </resources>

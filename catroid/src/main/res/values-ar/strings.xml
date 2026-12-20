@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">إلغاء تحديد الكل</string>
     <string formatted="false" name="skip">تخطٍّ</string>
     <string formatted="false" name="warning">تحذير</string>
-    <string formatted="false" name="error">خطأ</string>
     <string formatted="false" name="loading">جارٍ التحميل…</string>
-    <string formatted="false" name="please_wait">يُرجى الانتظار</string>
     <string formatted="false" name="search_hint">بحث</string>
     <string formatted="false" name="backpack_add">إضافة إلى حقيبة الظهر</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">أدخل مفتاح API هنا</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">جارٍ التحقق من بيانات تسجيل الدخول…</string>
-    <string formatted="false" name="loading_google_exchange_code">جارٍ تبادل بيانات تسجيل الدخول عبر Google…</string>
-    <string formatted="false" name="loading_google_login">اكتمل تسجيل الدخول عبر Google على خادمنا…</string>
     <string formatted="false" name="logout_successful">تم تسجيل الخروج بنجاح</string>
     <string formatted="false" name="degrees">درجة</string>
     <string formatted="false" name="background">الخلفية</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">مشروع جديد</string>
     <string formatted="false" name="main_menu_programs">المشاريع</string>
     <string formatted="false" name="main_menu_help">المساعدة</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">استكشف مجتمعنا</string>
     <string formatted="false" name="main_menu_upload">رفع المشروع</string>
     <string formatted="false" name="main_menu_play">تشغيل المشروع</string>
     <string formatted="false" name="main_menu_rate_app">قيّمنا!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">تركيب الكلام</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">تفعيل لبنات ومستشعرات تركيب الكلام</string>
     <string formatted="false" name="preference_title_ai_face_detection">اكتشاف الوجوه</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">اكتشاف اسم الوجه</string>
     <string formatted="false" name="preference_description_ai_face_detection">تفعيل لبنات ومستشعرات اكتشاف الوجوه</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">تفعيل لبنات ومستشعرات اكتشاف اسم الوجه</string>
     <string formatted="false" name="preference_title_ai_pose_detection">اكتشاف وضعية الجسم</string>
     <string formatted="false" name="preference_description_ai_pose_detection">تفعيل لبنات ومستشعرات اكتشاف وضعية الجسم</string>
     <string formatted="false" name="preference_title_ai_text_recognition">التعرّف على النصوص</string>
@@ -831,39 +828,23 @@
     <string formatted="false" name="play_scene_dialog_current">المشهد الحالي (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">تسجيل الدخول</string>
     <string formatted="false" name="username">اسم المستخدم</string>
     <string formatted="false" name="password">كلمة المرور</string>
     <string formatted="false" name="reset_password">إعادة تعيين كلمة المرور</string>
-    <string formatted="false" name="new_user_registered">تم إنشاء حساب جديد</string>
-    <string formatted="false" name="user_logged_in">تم تسجيل الدخول بنجاح</string>
-    <string formatted="false" name="register_error">بيانات تسجيل الدخول غير صالحة</string>
     <string formatted="false" name="register_terms">بالتسجيل، أنت توافق على</string>
     <string formatted="false" name="register_code_terms_of_use_text">شروط الاستخدام والخدمة</string>
     <string formatted="false" name="login">تسجيل الدخول</string>
     <string formatted="false" name="register">التسجيل</string>
-    <string formatted="false" name="password_confirm">تأكيد كلمة المرور</string>
-    <string formatted="false" name="accountName">البريد الإلكتروني</string>
-    <string formatted="false" name="signin_thanks">شكرًا لتسجيلك!</string>
-    <string formatted="false" name="signin_choose_username">يُرجى اختيار اسم المستخدم الخاص بك:</string>
-    <string formatted="false" name="signin_choose_username_empty">يُرجى إدخال اسم مستخدم.</string>
-    <string formatted="false" name="signin_choose_username_hint">يجب ألا يكون اسم المستخدم اسمك الحقيقي ولا عنوان بريد إلكتروني.</string>
-    <string formatted="false" name="oauth_username_taken">هذا الاسم يستخدمه شخص آخر بالفعل. يُرجى اختيار اسم مختلف!</string>
+    <string formatted="false" name="sign_in_or">أو</string>
     <string formatted="false" name="show_password">إظهار كلمة المرور</string>
     <string formatted="false" name="sign_in_error">حدث خطأ أثناء تسجيل الدخول.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">اسم المستخدم أو كلمة المرور غير صحيحة.</string>
+    <string formatted="false" name="sign_in_account_suspended">تم تعليق حسابك، لذا لا يمكنك تسجيل الدخول في الوقت الحالي.</string>
     <string formatted="false" name="error_google_plus_sign_in">خطأ في تسجيل الدخول عبر Google. الحالة: %s</string>
-    <string formatted="false" name="error_session_expired">انتهت صلاحية الجلسة، يُرجى تسجيل الدخول.</string>
     <string formatted="false" name="error_register_empty_username">اسم المستخدم فارغ</string>
-    <string formatted="false" name="error_register_username_as_email">لا يمكن استخدام عنوان البريد الإلكتروني كاسم مستخدم</string>
     <string formatted="false" name="error_register_invalid_username">يجب أن يحتوي اسم المستخدم على حروف (a–z) وأرقام (0–9) وشرطات (-) وشرطات سفلية (_) ونقاط (.) فقط.</string>
-    <string formatted="false" name="error_register_username_start_with">يجب ألا يبدأ اسم المستخدم بشرطة (-) أو شرطة سفلية (_) أو نقطة (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">تنسيق البريد الإلكتروني غير صالح</string>
     <string formatted="false" name="error_register_empty_password">حقل كلمة المرور فارغ</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">يجب أن تتكون كلمة المرور من 6 أحرف على الأقل</string>
-    <string formatted="false" name="error_register_passwords_mismatch">كلمتا المرور غير متطابقتين</string>
-    <string formatted="false" name="error_register_empty_confirm_password">حقل تأكيد كلمة المرور فارغ</string>
-    <string formatted="false" name="error_register_username_already_exists">اسم المستخدم موجود بالفعل</string>
-    <string formatted="false" name="error_register_email_exists">عنوان البريد الإلكتروني موجود بالفعل</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">المشروع موجود.</string>
@@ -887,6 +868,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 محرك تحويل النص إلى كلام\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 الكاميرا الخلفية\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 اكتشاف الوجوه\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 اكتشاف اسم الوجه\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 التعرّف على الأشياء\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 اكتشاف وضعية الجسم\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 اكتشاف النصوص\n</string>
@@ -1046,6 +1028,7 @@
     <string formatted="false" name="brick_delete_look">احذف المظهر</string>
     <string formatted="false" name="brick_delete_background">احذف الخلفية</string>
     <string formatted="false" name="brick_flash">اضبط الفلاش على</string>
+    <string formatted="false" name="brick_face_name">إضافة عينات وجه والتدريب</string>
     <string formatted="false" name="brick_flash_on">تشغيل</string>
     <string formatted="false" name="brick_flash_off">إيقاف</string>
     <string formatted="false" name="brick_vibration">اهتز لمدة</string>
@@ -1133,6 +1116,7 @@
     <string formatted="false" name="brick_reset_timer">أعد ضبط المؤقت</string>
     <string formatted="false" name="brick_open">افتح</string>
     <string formatted="false" name="brick_in_browser">في المتصفح</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">مضغوطًا</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">عند بدء المشهد</string>
     <string formatted="false" name="brick_when">عند النقر عليك</string>
@@ -1189,11 +1173,25 @@
     <string formatted="false" name="brick_touch_from_x">"من س:"</string>
     <string formatted="false" name="brick_finish_stage">أنهِ تشغيل المسرح</string>
     <string formatted="false" name="brick_finish_tests">أنهِ الاختبارات</string>
+    <string formatted="false" name="brick_when_stage_exited">عند الخروج من المسرح</string>
     <string formatted="false" name="brick_assert_lists">تحقّق من القوائم</string>
     <string formatted="false" name="brick_assert_actual">الفعلي:</string>
     <string formatted="false" name="brick_assert_expected">المتوقع:</string>
     <string formatted="false" name="brick_parameterized_assert">تحقّق من أن</string>
     <string formatted="false" name="brick_parameterized_equals">يساوي العنصر المتوقع من</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">حاكِ زر لوحة الألعاب</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">حاكِ عصا لوحة الألعاب</string>
+    <string formatted="false" name="gamepad_stick_left">اليسرى</string>
+    <string formatted="false" name="gamepad_stick_right">اليمنى</string>
+    <string formatted="false" name="gamepad_button_state_pressed">مضغوط</string>
+    <string formatted="false" name="gamepad_button_state_released">محرَّر</string>
+    <string formatted="false" name="gamepad_button_up">أعلى</string>
+    <string formatted="false" name="gamepad_button_down">أسفل</string>
+    <string formatted="false" name="gamepad_button_left">يسار</string>
+    <string formatted="false" name="gamepad_button_right">يمين</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">أي زر</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="zero">لكل مجموعة عناصر من</item>
         <item quantity="one">لكل عنصر من</item>
@@ -1412,6 +1410,13 @@
     <string formatted="false" name="runtime_permission_general">يحتاج هذا التطبيق إلى الأذونات المطلوبة ليعمل بشكل صحيح. فمثلًا، تحتاج لبنة الكاميرا إلى الوصول إلى كاميرا الجهاز، ويحتاج عنصر الصيغة \"الموقع\" إلى الوصول إلى مستشعر الموقع الجغرافي في الجهاز، ولاستيراد المشاريع وتصديرها من الذاكرة المحلية وإليها يحتاج التطبيق إلى إذن القراءة والكتابة فيها. يمكنك دائمًا تغيير الأذونات من إعدادات جهازك.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">حدث خطأ أثناء رفع المشروع.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">عدد كبير جدًا من عمليات الرفع. يُرجى الانتظار بضع دقائق ثم المحاولة مرة أخرى.</string>
+    <string formatted="false" name="error_project_upload_verify_email">يُرجى تأكيد عنوان بريدك الإلكتروني قبل مشاركة أي مشروع. لقد أرسلنا إليك رابط تأكيد.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">تم تعليق حسابك، لذا لا يمكنك مشاركة المشاريع في الوقت الحالي.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">لا يزال على والديك تأكيد حسابك قبل أن تتمكن من مشاركة المشاريع.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">يُرجى إكمال تسجيلك قبل مشاركة أي مشروع.</string>
+    <string formatted="false" name="error_project_upload_login_required">انتهت صلاحية جلستك. يُرجى تسجيل الدخول مرة أخرى وإعادة محاولة الرفع.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">حجم المشروع %1$s يتجاوز حد الرفع البالغ %2$s ميغابايت. يُرجى تقليل حجم المشروع قبل مشاركته.</string>
     <string formatted="false" name="error_project_download">حدث خطأ أثناء تنزيل المشروع.</string>
     <string formatted="false" name="error_project_already_in_queue">"المشروع %s موجود بالفعل في قائمة الانتظار."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"تعذّر بدء التنزيل، يبدو أن هناك مشكلة في خادمنا."</string>
@@ -1426,7 +1431,6 @@
     <string formatted="false" name="error_upload_default_project">لا يمكنك رفع مشروع نموذجي دون تعديله. يُرجى تغيير شيء ما ثم المحاولة مرة أخرى.</string>
     <string formatted="false" name="error_adding_brick">حدث خطأ أثناء إضافة هذه اللبنة.</string>
     <string formatted="false" name="error_copying_brick">حدث خطأ أثناء نسخ هذه اللبنة.</string>
-    <string formatted="false" name="error_rename_incompatible_project">لا يمكن إعادة تسمية مشروع غير متوافق.</string>
     <string formatted="false" name="error_embroidery_file_export">حدث خطأ أثناء مشاركة ملف التطريز.</string>
     <string formatted="false" name="error_embroidery_file_write">حدث خطأ أثناء كتابة ملف التطريز.</string>
     <string formatted="false" name="error_embroidery_data_not_found">بيانات التطريز مفقودة.</string>
@@ -1878,6 +1882,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">زر الأسفل في لوحة الألعاب مضغوط</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">زر اليسار في لوحة الألعاب مضغوط</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">زر اليمين في لوحة الألعاب مضغوط</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">زر لوحة الألعاب A▾ مضغوط</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">زر لوحة الألعاب B▾ مضغوط</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">زر لوحة الألعاب X▾ مضغوط</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">زر لوحة الألعاب Y▾ مضغوط</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">زر لوحة الألعاب الأعلى▾ مضغوط</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">زر لوحة الألعاب الأسفل▾ مضغوط</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">زر لوحة الألعاب اليسار▾ مضغوط</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">زر لوحة الألعاب اليمين▾ مضغوط</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">زر لوحة الألعاب Start▾ مضغوط</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">زر لوحة الألعاب Select▾ مضغوط</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">زر لوحة الألعاب L1▾ مضغوط</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">زر لوحة الألعاب L2▾ مضغوط</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">زر لوحة الألعاب R1▾ مضغوط</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">زر لوحة الألعاب R2▾ مضغوط</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">زر لوحة الألعاب أي▾ مضغوط</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">عصا لوحة الألعاب اليسرى x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">عصا لوحة الألعاب اليسرى y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">عصا لوحة الألعاب اليمنى x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">عصا لوحة الألعاب اليمنى y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">إضافة لوحة الألعاب</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">السماح باستخدام لوحة ألعاب فعلية</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">تفعيل اللبنات والمستشعرات</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">تبديل A/B و X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">للوحات الألعاب التي تُبلغ عن A وB، وX وY، بشكل معكوس</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">اكتشاف تخطيط الأزرار</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">اعرف بضغطة واحدة على A ما إذا كان يجب تبديل A/B و X/Y</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">اضغط الزر المكتوب عليه A في لوحة الألعاب، أو الزر السفلي إذا كانت الأزرار تحمل رموزًا.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">يُبلَّغ عن A على أنه A، لذلك لا يتم تبديل A/B و X/Y</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">يُبلَّغ عن A على أنه B، لذلك يتم تبديل A/B و X/Y</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">تطبيق KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">يمكن ضبط بعض لوحات الألعاب باستخدام تطبيق KeyLinker من ShenZhen ZhiXu Technology Co., Ltd.، مثلًا لإعادة تعيين الأزرار أو لضبط مركز العصي ومنحنى استجابتها.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">عرض المسرح</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">ارتفاع المسرح</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">المستشعر الأمامي الأيسر في Phiro</string>
@@ -1920,6 +1955,7 @@
     <string formatted="false" name="formula_editor_object_look">خصائص المظهر</string>
     <string formatted="false" name="formula_editor_object_movement">خصائص الحركة</string>
     <string formatted="false" name="formula_editor_device_face_detection">اكتشاف الوجوه</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">اكتشاف اسم الوجه</string>
     <string formatted="false" name="formula_editor_device_pose_detection">اكتشاف وضعية الجسم</string>
     <string formatted="false" name="formula_editor_device_text_recognition">التعرّف على النصوص</string>
     <string formatted="false" name="formula_editor_device_object_recognition">التعرّف على الأشياء</string>
@@ -1933,6 +1969,7 @@
     <string formatted="false" name="formula_editor_device_drone">الطائرة المسيّرة</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">لوحة الألعاب</string>
     <string formatted="false" name="formula_editor_string">أبج</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1964,6 +2001,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">العناصر الحالية</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">اجعله قائمة</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">الوجه الأول مرئي</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">اسم الوجه المكتشف مع حد</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">حجم الوجه الأول</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">موضع الوجه الأول س</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">موضع الوجه الأول ص</string>
@@ -2119,8 +2158,10 @@
     <string formatted="false" name="deletion_alert_text">قد يؤدي حذف متغير أو قائمة لا تزال قيد الاستخدام إلى حدوث أخطاء. لا يمكنك التراجع عن هذا!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">يُرفع مشروعك إلى موقع المشاركة الخاص بالتطبيق، حيث يمكن للآخرين استخدامه وتنزيله. يمكنك أيضًا تنزيل مشروعك كتطبيق مستقل.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">جارٍ المعالجة على الخادم…</string>
     <string formatted="false" name="progress_upload_dialog_failed">فشل الرفع. ميزة الرفع غير متاحة حاليًا. يُرجى المحاولة مرة أخرى لاحقًا.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">عرض المشروع</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">المشروع الذي تحاول رفعه موجود بالفعل على منصة المجتمع بالشكل نفسه تمامًا. يُرجى تغيير مشروعك، ويُفضّل أن يكون ذلك بتحسينه، قبل رفع مشروعك المُعاد مزجه.</string>
@@ -2183,4 +2224,28 @@
     <string formatted="false" name="shortcut_permission_required_message">يتطلب هذا الجهاز منح إذن الاختصارات قبل إضافة اختصار إلى الشاشة الرئيسية. يُرجى منح الإذن في الإعدادات.</string>
     <string formatted="false" name="miui_open_settings">فتح الإعدادات</string>
     <string formatted="false" name="shortcut_already_pinned">هذا المشروع مثبّت بالفعل على شاشتك الرئيسية</string>
+    <string formatted="false" name="face_train_title">أسماء الوجوه</string>
+    <string formatted="false" name="face_train_choose_name">اضغط على اسم لإضافة صور</string>
+    <string formatted="false" name="face_train_retrain">تم تحديث التعرف على الوجوه. اضغط على كل اسم وأضف صوره مرة أخرى</string>
+    <string formatted="false" name="face_train_add_new_name">إضافة اسم جديد</string>
+    <string formatted="false" name="face_train_no_names">لا توجد أسماء بعد.</string>
+    <string formatted="false" name="face_train_name_hint">أدخل اسمًا</string>
+    <string formatted="false" name="face_train_name_subtitle">اكتب الاسم، ثم اختر صورًا تُظهر ذلك الشخص فقط</string>
+    <string formatted="false" name="face_train_delete">حذف اسم</string>
+    <string formatted="false" name="face_train_delete_choose_title">أي اسم تريد حذفه؟</string>
+    <string formatted="false" name="face_train_delete_title">حذف \"%1$s\"؟</string>
+    <string formatted="false" name="face_train_progress_title">جارٍ التدريب</string>
+    <string formatted="false" name="face_train_progress_photo">الصورة %1$d من %2$d</string>
+    <string formatted="false" name="face_train_success">تم التدريب بنجاح</string>
+    <string formatted="false" name="face_train_no_face">لم يتم العثور على وجه في الصور المحددة</string>
+    <string formatted="false" name="face_train_several_people">اختر صورًا تُظهر هذا الشخص فقط</string>
+    <string formatted="false" name="face_train_success_some_skipped">تم التدريب بنجاح. تم تخطي الصور التي تضم عدة أشخاص</string>
+    <string formatted="false" name="face_train_error">فشل التدريب: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">لم يتم تحديد صور</string>
+    <string formatted="false" name="face_train_no_photo_picker">لم يتم العثور على تطبيق لاختيار الصور</string>
+    <string formatted="false" name="face_train_name_rejected">لا يمكن استخدام هذا الاسم</string>
+    <string formatted="false" name="face_train_not_available">تعذر بدء التعرف على الوجوه</string>
+    <string formatted="false" name="face_train_name_missing">لم يعد هذا الاسم موجودًا في القائمة</string>
+    <string formatted="false" name="face_train_not_saved">تعذر حفظ الأسماء</string>
+    <string formatted="false" name="face_train_name_line_break">لا يمكن أن يحتوي الاسم على فاصل أسطر</string>
 </resources>

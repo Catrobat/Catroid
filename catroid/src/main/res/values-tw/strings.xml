@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Gyaa ne nyinaa</string>
     <string formatted="false" name="skip">twa so</string>
     <string formatted="false" name="warning">Kɔkɔbɔ</string>
-    <string formatted="false" name="error">Mfomsoɔ</string>
     <string formatted="false" name="loading">Ɛreyɛ krado…</string>
-    <string formatted="false" name="please_wait">Mesrɛ wo, twɛn</string>
     <string formatted="false" name="search_hint">Hwehwɛ</string>
     <string formatted="false" name="backpack_add">Fa gu kotokuo mu</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">hyɛ API key wɔ ha</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Ɛrehwɛ wuramu nsɛm…</string>
-    <string formatted="false" name="loading_google_exchange_code">Ɛresesa Google wuramu nsɛm…</string>
-    <string formatted="false" name="loading_google_login">Google wuramu wɔ yɛn server so awie…</string>
     <string formatted="false" name="logout_successful">Woafiri mu yie</string>
     <string formatted="false" name="degrees">digrii</string>
     <string formatted="false" name="background">Akyiri mfonini</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Dwumadie foforɔ</string>
     <string formatted="false" name="main_menu_programs">Dwumadie ahodoɔ</string>
     <string formatted="false" name="main_menu_help">Mmoa</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Hwehwɛ yɛn kuo no mu</string>
     <string formatted="false" name="main_menu_upload">Fa dwumadie to intanɛt so</string>
     <string formatted="false" name="main_menu_play">Hyɛ dwumadie ase</string>
     <string formatted="false" name="main_menu_rate_app">Ka wo adwene kyerɛ yɛn!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Kasa kenkan</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Ma kasa kenkan blɔk ne sɛnsa nyɛ adwuma</string>
     <string formatted="false" name="preference_title_ai_face_detection">Anim hunu</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Anim din hunu</string>
     <string formatted="false" name="preference_description_ai_face_detection">Ma anim hunu blɔk ne sɛnsa nyɛ adwuma</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Ma anim din hunu blɔk ne sɛnsa nyɛ adwuma</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Nipadua gyinabea hunu</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Ma nipadua gyinabea hunu blɔk ne sɛnsa nyɛ adwuma</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Nkyerɛwee hunu</string>
@@ -679,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Ɔfa a ɛwɔ hɔ seesei (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Wura mu</string>
     <string formatted="false" name="username">Ɔdefoɔ din</string>
     <string formatted="false" name="password">Ahintasɛm</string>
     <string formatted="false" name="reset_password">Yɛ ahintasɛm foforɔ</string>
-    <string formatted="false" name="new_user_registered">Woayɛ akawnt foforɔ</string>
-    <string formatted="false" name="user_logged_in">Woawura mu yie</string>
-    <string formatted="false" name="register_error">Wuramu no nnyɛ papa</string>
     <string formatted="false" name="register_terms">Sɛ wokyerɛw wo din a, na wopene yɛn</string>
     <string formatted="false" name="register_code_terms_of_use_text">Mmara a ɛfa app yi ho</string>
     <string formatted="false" name="login">Wura mu</string>
     <string formatted="false" name="register">Kyerɛw wo din</string>
-    <string formatted="false" name="password_confirm">Si ahintasɛm no so dua</string>
-    <string formatted="false" name="accountName">E-mail</string>
-    <string formatted="false" name="signin_thanks">Yɛda wo ase sɛ wokyerɛɛ wo din!</string>
-    <string formatted="false" name="signin_choose_username">Mesrɛ wo, yi wo ɔdefoɔ din:</string>
-    <string formatted="false" name="signin_choose_username_empty">Mesrɛ wo, kyerɛw ɔdefoɔ din.</string>
-    <string formatted="false" name="signin_choose_username_hint">Ɛnsɛ sɛ ɔdefoɔ din no yɛ wo din ankasa, na ɛnsɛ sɛ ɛyɛ email address.</string>
-    <string formatted="false" name="oauth_username_taken">Obi foforɔ de din yi redi dwuma dada. Mesrɛ wo, yi din foforɔ!</string>
+    <string formatted="false" name="sign_in_or">anaa</string>
     <string formatted="false" name="show_password">Kyerɛ ahintasɛm no</string>
     <string formatted="false" name="sign_in_error">Biribi anyɛ yie berɛ a na worewura mu.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Ɔdefoɔ din anaa ahintasɛm no nteɛ.</string>
+    <string formatted="false" name="sign_in_account_suspended">Yɛasiw wo akawnt no kwan, enti seesei worentumi nwura mu.</string>
     <string formatted="false" name="error_google_plus_sign_in">Google wuramu mfomsoɔ. Tebea: %s</string>
-    <string formatted="false" name="error_session_expired">Berɛ no atwam, mesrɛ wo, san wura mu.</string>
     <string formatted="false" name="error_register_empty_username">Ɔdefoɔ din nni hɔ</string>
-    <string formatted="false" name="error_register_username_as_email">Wontumi mfa email address nyɛ ɔdefoɔ din</string>
     <string formatted="false" name="error_register_invalid_username">Ɛsɛ sɛ ɔdefoɔ din no wɔ nkyerɛwnsɛm (a–z), nɔma (0–9), dashes (-), underscores (_), ne periods (.) nko ara.</string>
-    <string formatted="false" name="error_register_username_start_with">Ɛnsɛ sɛ ɔdefoɔ din no fi ase de dashes (-), underscores (_), anaa periods (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Email no nhyehyɛ nnyɛ papa</string>
     <string formatted="false" name="error_register_empty_password">Ahintasɛm baabi no da mpan</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Ɛsɛ sɛ ahintasɛm no wɔ nkyerɛwnsɛm 6 anaa deɛ ɛboro saa</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Ahintasɛm no nhyia</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Ahintasɛm nsi so dua baabi no da mpan</string>
-    <string formatted="false" name="error_register_username_already_exists">Ɔdefoɔ din yi wɔ hɔ dada</string>
-    <string formatted="false" name="error_register_email_exists">Email address yi wɔ hɔ dada</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Dwumadie no wɔ hɔ dada.</string>
@@ -735,6 +716,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Nkyerɛwee-kɔ-kasa engine\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Akyiri kamera\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Anim hunu\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Anim din hunu\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Nneɛma hunu\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Nipadua gyinabea hunu\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Nkyerɛwee hunu\n</string>
@@ -886,6 +868,7 @@
     <string formatted="false" name="brick_delete_look">Pepa nsɛsoɔ</string>
     <string formatted="false" name="brick_delete_background">Pepa akyiri mfonini</string>
     <string formatted="false" name="brick_flash">Ma kanea no</string>
+    <string formatted="false" name="brick_face_name">Fa anim nhwɛso ka ho na tete no</string>
     <string formatted="false" name="brick_flash_on">nsɔ</string>
     <string formatted="false" name="brick_flash_off">nnum</string>
     <string formatted="false" name="brick_vibration">Wosow</string>
@@ -973,6 +956,7 @@
     <string formatted="false" name="brick_reset_timer">Ma berɛ susudeɛ nsan mfi ase</string>
     <string formatted="false" name="brick_open">Bue</string>
     <string formatted="false" name="brick_in_browser">wɔ browser mu</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">so a</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Sɛ ɔfa no fi ase a</string>
     <string formatted="false" name="brick_when">Sɛ wɔmia wo so a</string>
@@ -1025,11 +1009,25 @@
     <string formatted="false" name="brick_touch_from_x">"firi x:"</string>
     <string formatted="false" name="brick_finish_stage">Wie agoprama no</string>
     <string formatted="false" name="brick_finish_tests">Wie sɔhwɛ no</string>
+    <string formatted="false" name="brick_when_stage_exited">Sɛ wofi agoprama no so a</string>
     <string formatted="false" name="brick_assert_lists">Hwɛ ntoatoasoɔ</string>
     <string formatted="false" name="brick_assert_actual">Deɛ ɛwɔ hɔ:</string>
     <string formatted="false" name="brick_assert_expected">Deɛ yɛhwɛ kwan:</string>
     <string formatted="false" name="brick_parameterized_assert">hwɛ sɛ</string>
     <string formatted="false" name="brick_parameterized_equals">ne deɛ yɛhwɛ kwan a ɛwɔ yi mu yɛ pɛ:</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Suasua gamepad bɔtom</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Suasua gamepad dua</string>
+    <string formatted="false" name="gamepad_stick_left">Benkum</string>
+    <string formatted="false" name="gamepad_stick_right">Nifa</string>
+    <string formatted="false" name="gamepad_button_state_pressed">wɔamia</string>
+    <string formatted="false" name="gamepad_button_state_released">wɔagyae</string>
+    <string formatted="false" name="gamepad_button_up">Soro</string>
+    <string formatted="false" name="gamepad_button_down">Fam</string>
+    <string formatted="false" name="gamepad_button_left">Benkum</string>
+    <string formatted="false" name="gamepad_button_right">Nifa</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Biara</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Ma ade biara a ɛwɔ</item>
         <item quantity="other">Ma nneɛma kuo biara a ɛwɔ</item>
@@ -1232,6 +1230,13 @@
     <string formatted="false" name="runtime_permission_general">App yi hia kwan a ɛrebisa no na ama ayɛ adwuma yie. Sɛ nhwɛsoɔ no, Kamera blɔk no hia kwan na ɛde afidie no kamera adi dwuma, fɔmula ade \"baabi a wowɔ\" no hia kwan na ɛde afidie no GPS sɛnsa adi dwuma, na sɛ ɛbɛfa dwumadie aba mu anaa de akɔ abɔnten afiri afidie no korabea mu a, app no hia kwan na ɛkenkan na ɛkyerɛw wɔ hɔ. Wobɛtumi asesa kwan yi daa wɔ w\'afidie no nhyehyɛeɛ mu.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Biribi anyɛ yie berɛ a na yɛde dwumadie no reto intanɛt so.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Woato pii dodo. Mesrɛ wo, twɛn simma kakra na san bɔ mmɔden.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Mesrɛ wo, si wo e-mail address no so dua ansa na wo kyɛ dwumadie. Yɛde link bi akɔma wo sɛ wode bɛsi so dua.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Yɛasiw wo akawnt no kwan, enti seesei worentumi nkyɛ dwumadie biara.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Ɛsɛ sɛ wo awofoɔ si wo akawnt no so dua ansa na woatumi akyɛ dwumadie.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Mesrɛ wo, wie wo din kyerɛw no ansa na wo kyɛ dwumadie.</string>
+    <string formatted="false" name="error_project_upload_login_required">Wo berɛ no atwam. Mesrɛ wo, san wura mu na san bɔ mmɔden sɛ wode bɛto intanɛt so.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Dwumadie no kɛseɛ yɛ %1$s, ɛboro %2$s MB a ɛyɛ anohyeto ma intanɛt so de-to. Mesrɛ wo, te dwumadie no so ansa na wo kyɛ.</string>
     <string formatted="false" name="error_project_download">Biribi anyɛ yie berɛ a na yɛretwe dwumadie no.</string>
     <string formatted="false" name="error_project_already_in_queue">"Dwumadie %s retwɛn dada."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Yɛantumi amfi wo ntweeɛ no ase, ɛte sɛ ɔhaw bi wɔ yɛn server no so."</string>
@@ -1246,7 +1251,6 @@
     <string formatted="false" name="error_upload_default_project">Wontumi mfa dwumadie nhwɛsoɔ a wonsesaa hwee nto intanɛt so. Mesrɛ wo, sesa biribi na san bɔ mmɔden.</string>
     <string formatted="false" name="error_adding_brick">Biribi anyɛ yie berɛ a na yɛde blɔk yi reka ho.</string>
     <string formatted="false" name="error_copying_brick">Biribi anyɛ yie berɛ a na yɛrekɔpi blɔk yi.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Wontumi nsesa dwumadie a ɛne app yi nhyia no din.</string>
     <string formatted="false" name="error_embroidery_file_export">Biribi anyɛ yie berɛ a na yɛrekyɛ adepam fael no.</string>
     <string formatted="false" name="error_embroidery_file_write">Biribi anyɛ yie berɛ a na yɛrekyerɛw adepam fael no.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Adepam no nni hɔ.</string>
@@ -1698,6 +1702,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">wɔamia gamepad fam</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">wɔamia gamepad benkum</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">wɔamia gamepad nifa</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">wɔamia gamepad bɔtom A▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">wɔamia gamepad bɔtom B▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">wɔamia gamepad bɔtom X▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">wɔamia gamepad bɔtom Y▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">wɔamia gamepad bɔtom soro▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">wɔamia gamepad bɔtom fam▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">wɔamia gamepad bɔtom benkum▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">wɔamia gamepad bɔtom nifa▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">wɔamia gamepad bɔtom start▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">wɔamia gamepad bɔtom select▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">wɔamia gamepad bɔtom L1▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">wɔamia gamepad bɔtom L2▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">wɔamia gamepad bɔtom R1▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">wɔamia gamepad bɔtom R2▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">wɔamia gamepad bɔtom biara▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">gamepad dua benkum x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">gamepad dua benkum y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">gamepad dua nifa x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">gamepad dua nifa y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Gamepad ntrɛmu</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Ma kwan ma wɔmfa gamepad ankasa nni dwuma</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Ma blɔk ne sɛnsa nyɛ adwuma</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Sesa A/B ne X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Ma gamepad a ɛka A ne B, ne X ne Y, nnan</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Hu sɛnea wɔahyehyɛ bɔtom no</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Mia A pɛnkoro na hu sɛ ɛsɛ sɛ wosesa A/B ne X/Y anaa</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Mia bɔtom a wɔakyerɛw A wɔ so wɔ wo gamepad so, anaa bɔtom a ɛwɔ ase no sɛ wo bɔtom wɔ ahyɛnsode a.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">Wɔka A sɛ A, enti wɔnsesa A/B ne X/Y</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">Wɔka A sɛ B, enti wɔsesa A/B ne X/Y</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker app</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Wobetumi de ShenZhen ZhiXu Technology Co., Ltd. KeyLinker app ahyehyɛ gamepad binom, sɛ nhwɛso no, sɛ wobɛsesa bɔtom anaa wobɛsiesie dua no mfinimfini ne ne mmuae kwan.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">agoprama tɛtrɛtɛ</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">agoprama sorokɔ</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">phiro anim benkum sɛnsa</string>
@@ -1740,6 +1775,7 @@
     <string formatted="false" name="formula_editor_object_look">Nsɛsoɔ su ahodoɔ</string>
     <string formatted="false" name="formula_editor_object_movement">Nkanhoɔ su ahodoɔ</string>
     <string formatted="false" name="formula_editor_device_face_detection">Anim hunu</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Anim din hunu</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Nipadua gyinabea hunu</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Nkyerɛwee hunu</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Nneɛma hunu</string>
@@ -1753,6 +1789,7 @@
     <string formatted="false" name="formula_editor_device_drone">Drone</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Gamepad</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1784,6 +1821,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">nneɛma a ɛwɔ mu seesei</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Yɛ no ntoatoasoɔ</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">anim a ɛdi kan da adi</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">anim din a wɔahunu a ɛwɔ anohyeto</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">anim a ɛdi kan kɛseɛ</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">anim a ɛdi kan gyinabea x</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">anim a ɛdi kan gyinabea y</string>
@@ -1939,8 +1978,10 @@
     <string formatted="false" name="deletion_alert_text">Sɛ wopepa nsesadeɛ anaa ntoatoasoɔ a wɔda so de di dwuma a, ɛbɛtumi de mfomsoɔ aba. Wontumi nsan yei nkɔ akyi!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Yɛde wo dwumadie reto app no kyɛbea wɛbsaet so, baabi a afoforɔ bɛtumi de adi dwuma na wɔatwe. Wobɛtumi nso atwe wo dwumadie no sɛ app a ɛgyina ne ho.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Yɛreyɛ ho adwuma wɔ server no so…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Yɛantumi amfa anto intanɛt so. Seesei de wode to intanɛt so no nni hɔ. Mesrɛ wo, san bɔ mmɔden akyire yi.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Kyerɛ dwumadie no</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Dwumadie a worepɛ sɛ wode to intanɛt so no wɔ kuo no wɛbsaet so dada pɛpɛɛpɛ saa ara. Mesrɛ wo, sesa wo dwumadie no, ne titire no ma ɛnyɛ yie kɛseɛ, ansa na wode remix no ato intanɛt so.</string>
@@ -2003,4 +2044,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Afidie yi hia sɛ wode kwan ma ansa na wode ɛkwan tiawa bɛsi fie skrin so. Mesrɛ wo, ma kwan no wɔ nhyehyɛeɛ mu.</string>
     <string formatted="false" name="miui_open_settings">Bue nhyehyɛeɛ</string>
     <string formatted="false" name="shortcut_already_pinned">Wɔde dwumadie yi asi wo fie skrin so dada</string>
+    <string formatted="false" name="face_train_title">Anim din</string>
+    <string formatted="false" name="face_train_choose_name">Mia din so na fa mfonini ka ho</string>
+    <string formatted="false" name="face_train_retrain">Wɔayɛ anim nhunu foforɔ. Mia din biara so na fa ne mfonini ka ho bio</string>
+    <string formatted="false" name="face_train_add_new_name">Fa din foforɔ ka ho</string>
+    <string formatted="false" name="face_train_no_names">Din biara nni hɔ da.</string>
+    <string formatted="false" name="face_train_name_hint">Hyɛ din</string>
+    <string formatted="false" name="face_train_name_subtitle">Twerɛ din no, na afei yi mfonini a ɛkyerɛ saa onipa no nko ara</string>
+    <string formatted="false" name="face_train_delete">Popa din</string>
+    <string formatted="false" name="face_train_delete_choose_title">Din bɛn na wobɛpopa?</string>
+    <string formatted="false" name="face_train_delete_title">Popa \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Ɛretete</string>
+    <string formatted="false" name="face_train_progress_photo">Mfonini %1$d wɔ %2$d mu</string>
+    <string formatted="false" name="face_train_success">Wɔatete no yiye</string>
+    <string formatted="false" name="face_train_no_face">Wɔanhunu anim biara wɔ mfonini a woayi no mu</string>
+    <string formatted="false" name="face_train_several_people">Yi mfonini a ɛkyerɛ onipa yi nko ara</string>
+    <string formatted="false" name="face_train_success_some_skipped">Wɔatete no yiye. Wɔatwa mfonini a nnipa pii wom no mu</string>
+    <string formatted="false" name="face_train_error">Ntetee no anyɛ yie: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Woanyi mfonini biara</string>
+    <string formatted="false" name="face_train_no_photo_picker">Wɔanhunu app biara a wɔde yi mfonini</string>
+    <string formatted="false" name="face_train_name_rejected">Wɔrentumi mfa din yi nni dwuma</string>
+    <string formatted="false" name="face_train_not_available">Anim nhunu no antumi amfiri aseɛ</string>
+    <string formatted="false" name="face_train_name_missing">Saa din no nni nhyehyɛeɛ no mu bio</string>
+    <string formatted="false" name="face_train_not_saved">Wɔantumi ankora din no so</string>
+    <string formatted="false" name="face_train_name_line_break">Din ntumi nni nkyerɛwee mpaepaemu</string>
 </resources>

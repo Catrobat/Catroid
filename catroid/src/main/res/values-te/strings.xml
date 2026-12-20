@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">ఎంపిక అంతా తీసివేయి</string>
     <string formatted="false" name="skip">దాటవేయి</string>
     <string formatted="false" name="warning">హెచ్చరిక</string>
-    <string formatted="false" name="error">లోపం</string>
     <string formatted="false" name="loading">లోడ్ అవుతోంది…</string>
-    <string formatted="false" name="please_wait">దయచేసి వేచి ఉండండి</string>
     <string formatted="false" name="search_hint">వెతకండి</string>
     <string formatted="false" name="backpack_add">బ్యాక్‌ప్యాక్‌లో పెట్టు</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">API కీని ఇక్కడ ఇవ్వండి</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">లాగిన్ డేటాను తనిఖీ చేస్తోంది…</string>
-    <string formatted="false" name="loading_google_exchange_code">Google లాగిన్ డేటాను మార్పిడి చేస్తోంది…</string>
-    <string formatted="false" name="loading_google_login">మా సర్వర్‌లో Google లాగిన్ పూర్తయింది…</string>
     <string formatted="false" name="logout_successful">లాగ్ అవుట్ విజయవంతమైంది</string>
     <string formatted="false" name="degrees">డిగ్రీలు</string>
     <string formatted="false" name="background">నేపథ్యం</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">కొత్త ప్రాజెక్ట్</string>
     <string formatted="false" name="main_menu_programs">ప్రాజెక్ట్‌లు</string>
     <string formatted="false" name="main_menu_help">సహాయం</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">మా కమ్యూనిటీని అన్వేషించండి</string>
     <string formatted="false" name="main_menu_upload">ప్రాజెక్ట్‌ను అప్‌లోడ్ చేయి</string>
     <string formatted="false" name="main_menu_play">ప్రాజెక్ట్‌ను ప్లే చేయి</string>
     <string formatted="false" name="main_menu_rate_app">మాకు రేటింగ్ ఇవ్వండి!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">మాటల ఉత్పత్తి</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">మాటల ఉత్పత్తి బ్లాక్‌లు మరియు సెన్సార్‌లను ఆన్ చేయండి</string>
     <string formatted="false" name="preference_title_ai_face_detection">ముఖ గుర్తింపు</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">ముఖం పేరు గుర్తింపు</string>
     <string formatted="false" name="preference_description_ai_face_detection">ముఖ గుర్తింపు బ్లాక్‌లు మరియు సెన్సార్‌లను ఆన్ చేయండి</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">ముఖం పేరు గుర్తింపు బ్లాక్‌లు మరియు సెన్సార్‌లను ఆన్ చేయండి</string>
     <string formatted="false" name="preference_title_ai_pose_detection">భంగిమ గుర్తింపు</string>
     <string formatted="false" name="preference_description_ai_pose_detection">భంగిమ గుర్తింపు బ్లాక్‌లు మరియు సెన్సార్‌లను ఆన్ చేయండి</string>
     <string formatted="false" name="preference_title_ai_text_recognition">టెక్స్ట్ గుర్తింపు</string>
@@ -679,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">ప్రస్తుత దృశ్యం (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">సైన్ ఇన్</string>
     <string formatted="false" name="username">వినియోగదారు పేరు</string>
     <string formatted="false" name="password">పాస్‌వర్డ్</string>
     <string formatted="false" name="reset_password">పాస్‌వర్డ్‌ను రీసెట్ చేయి</string>
-    <string formatted="false" name="new_user_registered">కొత్త ఖాతా సృష్టించబడింది</string>
-    <string formatted="false" name="user_logged_in">లాగిన్ విజయవంతమైంది</string>
-    <string formatted="false" name="register_error">లాగిన్ చెల్లదు</string>
     <string formatted="false" name="register_terms">రిజిస్టర్ చేయడం ద్వారా మీరు వీటికి అంగీకరిస్తున్నారు:</string>
     <string formatted="false" name="register_code_terms_of_use_text">ఉపయోగ మరియు సేవా నిబంధనలు</string>
     <string formatted="false" name="login">లాగిన్</string>
     <string formatted="false" name="register">రిజిస్టర్ చేయి</string>
-    <string formatted="false" name="password_confirm">పాస్‌వర్డ్‌ను నిర్ధారించండి</string>
-    <string formatted="false" name="accountName">ఇ-మెయిల్</string>
-    <string formatted="false" name="signin_thanks">సైన్ అప్ చేసినందుకు ధన్యవాదాలు!</string>
-    <string formatted="false" name="signin_choose_username">దయచేసి మీ వినియోగదారు పేరును ఎంచుకోండి:</string>
-    <string formatted="false" name="signin_choose_username_empty">దయచేసి వినియోగదారు పేరును నమోదు చేయండి.</string>
-    <string formatted="false" name="signin_choose_username_hint">వినియోగదారు పేరు మీ అసలు పేరు కాకూడదు, ఇమెయిల్ చిరునామా కూడా కాకూడదు.</string>
-    <string formatted="false" name="oauth_username_taken">ఈ పేరును ఇప్పటికే వేరొకరు ఉపయోగిస్తున్నారు. దయచేసి వేరే పేరును ఎంచుకోండి!</string>
+    <string formatted="false" name="sign_in_or">లేదా</string>
     <string formatted="false" name="show_password">పాస్‌వర్డ్‌ను చూపు</string>
     <string formatted="false" name="sign_in_error">సైన్ ఇన్ చేస్తున్నప్పుడు ఏదో తప్పు జరిగింది.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">వినియోగదారు పేరు లేదా పాస్‌వర్డ్ తప్పు.</string>
+    <string formatted="false" name="sign_in_account_suspended">మీ ఖాతా నిలిపివేయబడింది, కాబట్టి మీరు ప్రస్తుతం సైన్ ఇన్ చేయలేరు.</string>
     <string formatted="false" name="error_google_plus_sign_in">Google సైన్ ఇన్ లోపం. స్థితి: %s</string>
-    <string formatted="false" name="error_session_expired">సెషన్ గడువు ముగిసింది, దయచేసి లాగిన్ చేయండి.</string>
     <string formatted="false" name="error_register_empty_username">వినియోగదారు పేరు ఖాళీగా ఉంది</string>
-    <string formatted="false" name="error_register_username_as_email">ఇమెయిల్ చిరునామాను వినియోగదారు పేరుగా ఉపయోగించకూడదు</string>
     <string formatted="false" name="error_register_invalid_username">వినియోగదారు పేరులో అక్షరాలు (a–z), అంకెలు (0–9), డాష్‌లు (-), అండర్‌స్కోర్‌లు (_) మరియు చుక్కలు (.) మాత్రమే ఉండాలి.</string>
-    <string formatted="false" name="error_register_username_start_with">వినియోగదారు పేరు డాష్‌లు (-), అండర్‌స్కోర్‌లు (_) లేదా చుక్కలు (.) తో ప్రారంభం కాకూడదు.</string>
-    <string formatted="false" name="error_register_invalid_email_format">ఇమెయిల్ ఫార్మాట్ చెల్లదు</string>
     <string formatted="false" name="error_register_empty_password">పాస్‌వర్డ్ ఫీల్డ్ ఖాళీగా ఉంది</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">పాస్‌వర్డ్‌లో కనీసం 6 అక్షరాలు ఉండాలి</string>
-    <string formatted="false" name="error_register_passwords_mismatch">పాస్‌వర్డ్‌లు సరిపోలలేదు</string>
-    <string formatted="false" name="error_register_empty_confirm_password">పాస్‌వర్డ్ నిర్ధారణ ఫీల్డ్ ఖాళీగా ఉంది</string>
-    <string formatted="false" name="error_register_username_already_exists">ఈ వినియోగదారు పేరు ఇప్పటికే ఉంది</string>
-    <string formatted="false" name="error_register_email_exists">ఈ ఇమెయిల్ చిరునామా ఇప్పటికే ఉంది</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">ప్రాజెక్ట్ ఇప్పటికే ఉంది.</string>
@@ -735,6 +716,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 టెక్స్ట్-టు-స్పీచ్ ఇంజిన్\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 వెనుక కెమెరా\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 ముఖ గుర్తింపు\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 ముఖం పేరు గుర్తింపు\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 వస్తువుల గుర్తింపు\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 భంగిమ గుర్తింపు\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 టెక్స్ట్ గుర్తింపు\n</string>
@@ -886,6 +868,7 @@
     <string formatted="false" name="brick_delete_look">రూపాన్ని తొలగించు</string>
     <string formatted="false" name="brick_delete_background">నేపథ్యాన్ని తొలగించు</string>
     <string formatted="false" name="brick_flash">ఫ్లాష్‌లైట్‌ను మార్చు:</string>
+    <string formatted="false" name="brick_face_name">ముఖ నమూనాలను జోడించి శిక్షణ ఇవ్వండి</string>
     <string formatted="false" name="brick_flash_on">ఆన్</string>
     <string formatted="false" name="brick_flash_off">ఆఫ్</string>
     <string formatted="false" name="brick_vibration">వైబ్రేట్ అవ్వు:</string>
@@ -973,6 +956,7 @@
     <string formatted="false" name="brick_reset_timer">టైమర్‌ను రీసెట్ చేయి</string>
     <string formatted="false" name="brick_open">తెరువు:</string>
     <string formatted="false" name="brick_in_browser">బ్రౌజర్‌లో</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">ఒత్తినప్పుడు</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">దృశ్యం ప్రారంభమైనప్పుడు</string>
     <string formatted="false" name="brick_when">నొక్కినప్పుడు</string>
@@ -1025,11 +1009,25 @@
     <string formatted="false" name="brick_touch_from_x">"నుండి x:"</string>
     <string formatted="false" name="brick_finish_stage">వేదికను ముగించు</string>
     <string formatted="false" name="brick_finish_tests">టెస్ట్‌లను ముగించు</string>
+    <string formatted="false" name="brick_when_stage_exited">వేదిక నుండి నిష్క్రమించినప్పుడు</string>
     <string formatted="false" name="brick_assert_lists">జాబితాలను నిర్ధారించు</string>
     <string formatted="false" name="brick_assert_actual">వాస్తవం:</string>
     <string formatted="false" name="brick_assert_expected">అంచనా:</string>
     <string formatted="false" name="brick_parameterized_assert">నిర్ధారించు:</string>
     <string formatted="false" name="brick_parameterized_equals">దీనిలోని అంచనా అంశానికి సమానం:</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">గేమ్‌ప్యాడ్ బటన్‌ను అనుకరించు</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">గేమ్‌ప్యాడ్ స్టిక్‌ను అనుకరించు</string>
+    <string formatted="false" name="gamepad_stick_left">ఎడమ</string>
+    <string formatted="false" name="gamepad_stick_right">కుడి</string>
+    <string formatted="false" name="gamepad_button_state_pressed">నొక్కబడింది</string>
+    <string formatted="false" name="gamepad_button_state_released">వదిలివేయబడింది</string>
+    <string formatted="false" name="gamepad_button_up">పైకి</string>
+    <string formatted="false" name="gamepad_button_down">కిందికి</string>
+    <string formatted="false" name="gamepad_button_left">ఎడమ</string>
+    <string formatted="false" name="gamepad_button_right">కుడి</string>
+    <string formatted="false" name="gamepad_button_start">స్టార్ట్</string>
+    <string formatted="false" name="gamepad_button_select">సెలెక్ట్</string>
+    <string formatted="false" name="gamepad_button_any">ఏదైనా</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">దీనిలోని ప్రతి అంశానికి:</item>
         <item quantity="other">దీనిలోని ప్రతి అంశాల సమూహానికి:</item>
@@ -1232,6 +1230,13 @@
     <string formatted="false" name="runtime_permission_general">ఈ యాప్ సరిగ్గా పని చేయడానికి అభ్యర్థించిన అనుమతులు అవసరం. ఉదాహరణకు, కెమెరా బ్లాక్‌కు పరికరం కెమెరాకు యాక్సెస్ అవసరం, \"స్థానం\" సూత్ర మూలకానికి పరికరం భౌగోళిక స్థాన సెన్సార్‌కు యాక్సెస్ అవసరం, అలాగే స్థానిక మెమరీ నుండి ప్రాజెక్ట్‌లను దిగుమతి చేయడానికి మరియు దానిలోకి ఎగుమతి చేయడానికి యాప్‌కు దానిని చదవడానికి మరియు రాయడానికి యాక్సెస్ అవసరం. మీరు ఎప్పుడైనా మీ పరికర సెట్టింగ్‌ల ద్వారా అనుమతులను మార్చవచ్చు.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">ప్రాజెక్ట్‌ను అప్‌లోడ్ చేస్తున్నప్పుడు ఏదో తప్పు జరిగింది.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">చాలా ఎక్కువ అప్‌లోడ్‌లు. దయచేసి కొన్ని నిమిషాలు ఆగి మళ్లీ ప్రయత్నించండి.</string>
+    <string formatted="false" name="error_project_upload_verify_email">ప్రాజెక్ట్‌ను షేర్ చేసే ముందు దయచేసి మీ ఇ-మెయిల్ చిరునామాను నిర్ధారించండి. మేము మీకు నిర్ధారణ లింక్ పంపాము.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">మీ ఖాతా నిలిపివేయబడింది, కాబట్టి మీరు ప్రస్తుతం ప్రాజెక్ట్‌లను షేర్ చేయలేరు.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">మీరు ప్రాజెక్ట్‌లను షేర్ చేయడానికి ముందు మీ తల్లిదండ్రులు ఇంకా మీ ఖాతాను నిర్ధారించాలి.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">ప్రాజెక్ట్‌ను షేర్ చేసే ముందు దయచేసి మీ రిజిస్ట్రేషన్‌ను పూర్తి చేయండి.</string>
+    <string formatted="false" name="error_project_upload_login_required">మీ సెషన్ గడువు ముగిసింది. దయచేసి మళ్లీ లాగిన్ చేసి అప్‌లోడ్‌ను మళ్లీ ప్రయత్నించండి.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">ప్రాజెక్ట్ పరిమాణం %1$s, ఇది %2$s MB అప్‌లోడ్ పరిమితిని మించిపోయింది. షేర్ చేసే ముందు దయచేసి ప్రాజెక్ట్ పరిమాణాన్ని తగ్గించండి.</string>
     <string formatted="false" name="error_project_download">ప్రాజెక్ట్‌ను డౌన్‌లోడ్ చేస్తున్నప్పుడు ఏదో తప్పు జరిగింది.</string>
     <string formatted="false" name="error_project_already_in_queue">"ప్రాజెక్ట్ %s ఇప్పటికే క్యూలో ఉంది."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"మీ డౌన్‌లోడ్‌ను ప్రారంభించలేకపోయాము, మా సర్వర్‌లో ఏదో సమస్య ఉన్నట్లుంది."</string>
@@ -1246,7 +1251,6 @@
     <string formatted="false" name="error_upload_default_project">మార్పులు చేయని ఉదాహరణ ప్రాజెక్ట్‌ను మీరు అప్‌లోడ్ చేయలేరు. దయచేసి ఏదైనా మార్చి, మళ్లీ ప్రయత్నించండి.</string>
     <string formatted="false" name="error_adding_brick">ఈ బ్లాక్‌ను జోడిస్తున్నప్పుడు ఏదో తప్పు జరిగింది.</string>
     <string formatted="false" name="error_copying_brick">ఈ బ్లాక్‌ను నకలు చేస్తున్నప్పుడు ఏదో తప్పు జరిగింది.</string>
-    <string formatted="false" name="error_rename_incompatible_project">అనుకూలంగా లేని ప్రాజెక్ట్ పేరు మార్చడం సాధ్యం కాదు.</string>
     <string formatted="false" name="error_embroidery_file_export">ఎంబ్రాయిడరీ ఫైల్‌ను షేర్ చేస్తున్నప్పుడు ఏదో తప్పు జరిగింది.</string>
     <string formatted="false" name="error_embroidery_file_write">ఎంబ్రాయిడరీ ఫైల్‌ను రాస్తున్నప్పుడు ఏదో తప్పు జరిగింది.</string>
     <string formatted="false" name="error_embroidery_data_not_found">ఎంబ్రాయిడరీ లేదు.</string>
@@ -1698,6 +1702,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">గేమ్‌ప్యాడ్ కిందికి నొక్కబడింది</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">గేమ్‌ప్యాడ్ ఎడమ నొక్కబడింది</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">గేమ్‌ప్యాడ్ కుడి నొక్కబడింది</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">గేమ్‌ప్యాడ్ బటన్ A▾ నొక్కబడింది</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">గేమ్‌ప్యాడ్ బటన్ B▾ నొక్కబడింది</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">గేమ్‌ప్యాడ్ బటన్ X▾ నొక్కబడింది</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">గేమ్‌ప్యాడ్ బటన్ Y▾ నొక్కబడింది</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">గేమ్‌ప్యాడ్ బటన్ పైకి▾ నొక్కబడింది</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">గేమ్‌ప్యాడ్ బటన్ కిందికి▾ నొక్కబడింది</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">గేమ్‌ప్యాడ్ బటన్ ఎడమ▾ నొక్కబడింది</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">గేమ్‌ప్యాడ్ బటన్ కుడి▾ నొక్కబడింది</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">గేమ్‌ప్యాడ్ బటన్ స్టార్ట్▾ నొక్కబడింది</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">గేమ్‌ప్యాడ్ బటన్ సెలెక్ట్▾ నొక్కబడింది</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">గేమ్‌ప్యాడ్ బటన్ L1▾ నొక్కబడింది</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">గేమ్‌ప్యాడ్ బటన్ L2▾ నొక్కబడింది</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">గేమ్‌ప్యాడ్ బటన్ R1▾ నొక్కబడింది</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">గేమ్‌ప్యాడ్ బటన్ R2▾ నొక్కబడింది</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">గేమ్‌ప్యాడ్ బటన్ ఏదైనా▾ నొక్కబడింది</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">గేమ్‌ప్యాడ్ ఎడమ స్టిక్ x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">గేమ్‌ప్యాడ్ ఎడమ స్టిక్ y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">గేమ్‌ప్యాడ్ కుడి స్టిక్ x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">గేమ్‌ప్యాడ్ కుడి స్టిక్ y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">గేమ్‌ప్యాడ్ ఎక్స్‌టెన్షన్</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">భౌతిక గేమ్‌ప్యాడ్ వాడకాన్ని అనుమతించండి</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">బ్లాక్‌లు మరియు సెన్సార్‌లను ఆన్ చేయి</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">A/B మరియు X/Y మార్చు</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">A మరియు B, X మరియు Y లను తారుమారుగా తెలిపే గేమ్‌ప్యాడ్‌ల కోసం</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">బటన్ లేఅవుట్‌ను గుర్తించు</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">A ను ఒకసారి నొక్కి A/B మరియు X/Y మార్చాలా అని తెలుసుకో</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">మీ గేమ్‌ప్యాడ్‌లో A అని ఉన్న బటన్‌ను నొక్కండి, లేదా బటన్‌లపై చిహ్నాలు ఉంటే కింది బటన్‌ను నొక్కండి.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A ను A గా తెలియజేస్తారు, కాబట్టి A/B మరియు X/Y మార్చబడవు</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A ను B గా తెలియజేస్తారు, కాబట్టి A/B మరియు X/Y మార్చబడతాయి</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker యాప్</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">కొన్ని గేమ్‌ప్యాడ్‌లను ShenZhen ZhiXu Technology Co., Ltd. వారి KeyLinker యాప్‌తో సెట్ చేయవచ్చు, ఉదాహరణకు బటన్‌లను మళ్లీ కేటాయించడానికి లేదా స్టిక్‌ల మధ్య భాగం మరియు ప్రతిస్పందన వక్రరేఖను సర్దుబాటు చేయడానికి.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">వేదిక వెడల్పు</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">వేదిక ఎత్తు</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">Phiro ముందు ఎడమ సెన్సార్</string>
@@ -1740,6 +1775,7 @@
     <string formatted="false" name="formula_editor_object_look">రూపం లక్షణాలు</string>
     <string formatted="false" name="formula_editor_object_movement">కదలిక లక్షణాలు</string>
     <string formatted="false" name="formula_editor_device_face_detection">ముఖ గుర్తింపు</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">ముఖం పేరు గుర్తింపు</string>
     <string formatted="false" name="formula_editor_device_pose_detection">భంగిమ గుర్తింపు</string>
     <string formatted="false" name="formula_editor_device_text_recognition">టెక్స్ట్ గుర్తింపు</string>
     <string formatted="false" name="formula_editor_device_object_recognition">వస్తువుల గుర్తింపు</string>
@@ -1753,6 +1789,7 @@
     <string formatted="false" name="formula_editor_device_drone">డ్రోన్</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">గేమ్‌ప్యాడ్</string>
     <string formatted="false" name="formula_editor_string">అఆఇ</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1784,6 +1821,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">ప్రస్తుత అంశాలు</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">దీన్ని జాబితాగా చేయి</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">మొదటి ముఖం కనిపిస్తోంది</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">పరిమితితో గుర్తించిన ముఖం పేరు</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">మొదటి ముఖం పరిమాణం</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">మొదటి ముఖం x స్థానం</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">మొదటి ముఖం y స్థానం</string>
@@ -1939,8 +1978,10 @@
     <string formatted="false" name="deletion_alert_text">ఇంకా ఉపయోగంలో ఉన్న చరరాశి లేదా జాబితాను తొలగిస్తే లోపాలు రావచ్చు. దీన్ని రద్దు చేయలేరు!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">మీ ప్రాజెక్ట్ యాప్ షేరింగ్ సైట్‌కు అప్‌లోడ్ అవుతుంది, అక్కడ ఇతరులు దాన్ని ఉపయోగించవచ్చు, డౌన్‌లోడ్ చేసుకోవచ్చు. మీరు మీ ప్రాజెక్ట్‌ను స్వతంత్ర యాప్‌గా కూడా డౌన్‌లోడ్ చేసుకోవచ్చు.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">సర్వర్‌లో ప్రాసెస్ అవుతోంది…</string>
     <string formatted="false" name="progress_upload_dialog_failed">అప్‌లోడ్ విఫలమైంది. అప్‌లోడ్ ఫీచర్ ప్రస్తుతం అందుబాటులో లేదు. దయచేసి కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">ప్రాజెక్ట్‌ను చూపు</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">మీరు అప్‌లోడ్ చేయాలనుకుంటున్న ప్రాజెక్ట్ కమ్యూనిటీ ప్లాట్‌ఫామ్‌లో సరిగ్గా ఇదే రూపంలో ఇప్పటికే ఉంది. మీ రీమిక్స్ ప్రాజెక్ట్‌ను అప్‌లోడ్ చేసే ముందు దయచేసి దాన్ని మార్చండి, వీలైతే మెరుగుపరచండి.</string>
@@ -2003,4 +2044,28 @@
     <string formatted="false" name="shortcut_permission_required_message">హోమ్ స్క్రీన్‌కు షార్ట్‌కట్ జోడించే ముందు ఈ పరికరానికి షార్ట్‌కట్ అనుమతి ఇవ్వాలి. దయచేసి సెట్టింగ్‌లలో అనుమతి ఇవ్వండి.</string>
     <string formatted="false" name="miui_open_settings">సెట్టింగ్‌లను తెరువు</string>
     <string formatted="false" name="shortcut_already_pinned">ఈ ప్రాజెక్ట్ ఇప్పటికే మీ హోమ్ స్క్రీన్‌కు పిన్ చేయబడింది</string>
+    <string formatted="false" name="face_train_title">ముఖాల పేర్లు</string>
+    <string formatted="false" name="face_train_choose_name">ఫోటోలను జోడించడానికి పేరుపై నొక్కండి</string>
+    <string formatted="false" name="face_train_retrain">ముఖ గుర్తింపు నవీకరించబడింది. ప్రతి పేరుపై నొక్కి దాని ఫోటోలను మళ్లీ జోడించండి</string>
+    <string formatted="false" name="face_train_add_new_name">కొత్త పేరు జోడించండి</string>
+    <string formatted="false" name="face_train_no_names">ఇంకా పేర్లు లేవు.</string>
+    <string formatted="false" name="face_train_name_hint">పేరు నమోదు చేయండి</string>
+    <string formatted="false" name="face_train_name_subtitle">పేరు టైప్ చేసి, ఆ వ్యక్తిని మాత్రమే చూపే ఫోటోలను ఎంచుకోండి</string>
+    <string formatted="false" name="face_train_delete">పేరును తొలగించండి</string>
+    <string formatted="false" name="face_train_delete_choose_title">ఏ పేరును తొలగించాలి?</string>
+    <string formatted="false" name="face_train_delete_title">\"%1$s\" తొలగించాలా?</string>
+    <string formatted="false" name="face_train_progress_title">శిక్షణ జరుగుతోంది</string>
+    <string formatted="false" name="face_train_progress_photo">ఫోటో %1$d / %2$d</string>
+    <string formatted="false" name="face_train_success">శిక్షణ విజయవంతమైంది</string>
+    <string formatted="false" name="face_train_no_face">ఎంచుకున్న ఫోటోలలో ముఖం కనిపించలేదు</string>
+    <string formatted="false" name="face_train_several_people">ఈ వ్యక్తిని మాత్రమే చూపే ఫోటోలను ఎంచుకోండి</string>
+    <string formatted="false" name="face_train_success_some_skipped">శిక్షణ విజయవంతమైంది. పలువురు ఉన్న ఫోటోలు దాటవేయబడ్డాయి</string>
+    <string formatted="false" name="face_train_error">శిక్షణ విఫలమైంది: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">ఫోటోలు ఏవీ ఎంచుకోలేదు</string>
+    <string formatted="false" name="face_train_no_photo_picker">ఫోటోలను ఎంచుకోవడానికి యాప్ కనిపించలేదు</string>
+    <string formatted="false" name="face_train_name_rejected">ఈ పేరును ఉపయోగించలేరు</string>
+    <string formatted="false" name="face_train_not_available">ముఖ గుర్తింపును ప్రారంభించలేకపోయింది</string>
+    <string formatted="false" name="face_train_name_missing">ఆ పేరు ఇక జాబితాలో లేదు</string>
+    <string formatted="false" name="face_train_not_saved">పేర్లను సేవ్ చేయలేకపోయింది</string>
+    <string formatted="false" name="face_train_name_line_break">పేరులో లైన్ బ్రేక్ ఉండకూడదు</string>
 </resources>

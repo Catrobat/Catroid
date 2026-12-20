@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Kijelölés megszüntetése</string>
     <string formatted="false" name="skip">kihagyás</string>
     <string formatted="false" name="warning">Figyelmeztetés</string>
-    <string formatted="false" name="error">Hiba</string>
     <string formatted="false" name="loading">Betöltés…</string>
-    <string formatted="false" name="please_wait">Kérlek, várj</string>
     <string formatted="false" name="search_hint">Keresés</string>
     <string formatted="false" name="backpack_add">Hozzáadás a hátizsákhoz</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">ide írd be az API-kulcsot</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Bejelentkezési adatok ellenőrzése…</string>
-    <string formatted="false" name="loading_google_exchange_code">Google bejelentkezési adatok cseréje…</string>
-    <string formatted="false" name="loading_google_login">A Google-bejelentkezés a szerverünkön befejeződött…</string>
     <string formatted="false" name="logout_successful">Sikeres kijelentkezés</string>
     <string formatted="false" name="degrees">fok</string>
     <string formatted="false" name="background">Háttér</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Új projekt</string>
     <string formatted="false" name="main_menu_programs">Projektek</string>
     <string formatted="false" name="main_menu_help">Súgó</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Fedezd fel a közösségünket</string>
     <string formatted="false" name="main_menu_upload">Projekt feltöltése</string>
     <string formatted="false" name="main_menu_play">Projekt lejátszása</string>
     <string formatted="false" name="main_menu_rate_app">Értékelj minket!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Beszédszintézis</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Beszédszintézis-blokkok és -érzékelők engedélyezése</string>
     <string formatted="false" name="preference_title_ai_face_detection">Arcfelismerés</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Arcnév-felismerés</string>
     <string formatted="false" name="preference_description_ai_face_detection">Arcfelismerő blokkok és érzékelők engedélyezése</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Arcnév-felismerő blokkok és érzékelők engedélyezése</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Testtartás-felismerés</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Testtartás-felismerő blokkok és érzékelők engedélyezése</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Szövegfelismerés</string>
@@ -679,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Aktuális jelenet (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Bejelentkezés</string>
     <string formatted="false" name="username">Felhasználónév</string>
     <string formatted="false" name="password">Jelszó</string>
     <string formatted="false" name="reset_password">Jelszó visszaállítása</string>
-    <string formatted="false" name="new_user_registered">Új fiók létrehozva</string>
-    <string formatted="false" name="user_logged_in">Sikeres bejelentkezés</string>
-    <string formatted="false" name="register_error">Érvénytelen bejelentkezés</string>
     <string formatted="false" name="register_terms">A regisztrációval elfogadod a következőt:</string>
     <string formatted="false" name="register_code_terms_of_use_text">Felhasználási és szolgáltatási feltételek</string>
     <string formatted="false" name="login">Bejelentkezés</string>
     <string formatted="false" name="register">Regisztráció</string>
-    <string formatted="false" name="password_confirm">Jelszó megerősítése</string>
-    <string formatted="false" name="accountName">E-mail</string>
-    <string formatted="false" name="signin_thanks">Köszönjük, hogy regisztráltál!</string>
-    <string formatted="false" name="signin_choose_username">Válassz felhasználónevet:</string>
-    <string formatted="false" name="signin_choose_username_empty">Adj meg egy felhasználónevet.</string>
-    <string formatted="false" name="signin_choose_username_hint">A felhasználónév ne a valódi neved és ne e-mail-cím legyen.</string>
-    <string formatted="false" name="oauth_username_taken">Ezt a nevet már valaki más használja. Válassz egy másikat!</string>
+    <string formatted="false" name="sign_in_or">vagy</string>
     <string formatted="false" name="show_password">Jelszó megjelenítése</string>
     <string formatted="false" name="sign_in_error">Hiba történt a bejelentkezés során.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Hibás felhasználónév vagy jelszó.</string>
+    <string formatted="false" name="sign_in_account_suspended">A fiókodat felfüggesztették, ezért jelenleg nem tudsz bejelentkezni.</string>
     <string formatted="false" name="error_google_plus_sign_in">Google-bejelentkezési hiba. Állapot: %s</string>
-    <string formatted="false" name="error_session_expired">A munkamenet lejárt, jelentkezz be.</string>
     <string formatted="false" name="error_register_empty_username">Üres felhasználónév</string>
-    <string formatted="false" name="error_register_username_as_email">E-mail-cím nem használható felhasználónévként</string>
     <string formatted="false" name="error_register_invalid_username">A felhasználónév csak betűket (a–z), számokat (0–9), kötőjelet (-), aláhúzásjelet (_) és pontot (.) tartalmazhat.</string>
-    <string formatted="false" name="error_register_username_start_with">A felhasználónév nem kezdődhet kötőjellel (-), aláhúzásjellel (_) vagy ponttal (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Érvénytelen e-mail-formátum</string>
     <string formatted="false" name="error_register_empty_password">A jelszómező üres</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">A jelszónak legalább 6 karakterből kell állnia</string>
-    <string formatted="false" name="error_register_passwords_mismatch">A jelszavak nem egyeznek</string>
-    <string formatted="false" name="error_register_empty_confirm_password">A jelszómegerősítő mező üres</string>
-    <string formatted="false" name="error_register_username_already_exists">Ez a felhasználónév már létezik</string>
-    <string formatted="false" name="error_register_email_exists">Ez az e-mail-cím már létezik</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">A projekt már létezik.</string>
@@ -735,6 +716,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Szövegfelolvasó motor\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Hátsó kamera\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Arcfelismerés\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Arcnév-felismerés\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Tárgyfelismerés\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Testtartás-felismerés\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Szövegfelismerés\n</string>
@@ -886,6 +868,7 @@
     <string formatted="false" name="brick_delete_look">Töröld a kinézetet</string>
     <string formatted="false" name="brick_delete_background">Töröld a hátteret</string>
     <string formatted="false" name="brick_flash">Kapcsold a zseblámpát</string>
+    <string formatted="false" name="brick_face_name">Arcminták hozzáadása és betanítás</string>
     <string formatted="false" name="brick_flash_on">be</string>
     <string formatted="false" name="brick_flash_off">ki</string>
     <string formatted="false" name="brick_vibration">Rezegj</string>
@@ -973,6 +956,7 @@
     <string formatted="false" name="brick_reset_timer">Nullázd az időmérőt</string>
     <string formatted="false" name="brick_open">Nyisd meg:</string>
     <string formatted="false" name="brick_in_browser">a böngészőben</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">gombját lenyomják</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Amikor a jelenet elindul</string>
     <string formatted="false" name="brick_when">Amikor rám koppintanak</string>
@@ -1025,11 +1009,25 @@
     <string formatted="false" name="brick_touch_from_x">"innen: x:"</string>
     <string formatted="false" name="brick_finish_stage">Állítsd le a színpadot</string>
     <string formatted="false" name="brick_finish_tests">Fejezd be a teszteket</string>
+    <string formatted="false" name="brick_when_stage_exited">Amikor kilépnek a színpadról</string>
     <string formatted="false" name="brick_assert_lists">Ellenőrizd a listákat</string>
     <string formatted="false" name="brick_assert_actual">Tényleges:</string>
     <string formatted="false" name="brick_assert_expected">Várt:</string>
     <string formatted="false" name="brick_parameterized_assert">Ellenőrizd, hogy</string>
     <string formatted="false" name="brick_parameterized_equals">egyenlő a várt elemmel ebből:</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Szimuláld a játékvezérlő gombját</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Szimuláld a játékvezérlő karját</string>
+    <string formatted="false" name="gamepad_stick_left">Bal</string>
+    <string formatted="false" name="gamepad_stick_right">Jobb</string>
+    <string formatted="false" name="gamepad_button_state_pressed">lenyomva</string>
+    <string formatted="false" name="gamepad_button_state_released">felengedve</string>
+    <string formatted="false" name="gamepad_button_up">Fel</string>
+    <string formatted="false" name="gamepad_button_down">Le</string>
+    <string formatted="false" name="gamepad_button_left">Balra</string>
+    <string formatted="false" name="gamepad_button_right">Jobbra</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Bármelyik</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Minden elemre ebből:</item>
         <item quantity="other">Minden elemcsoportra ezekből:</item>
@@ -1232,6 +1230,13 @@
     <string formatted="false" name="runtime_permission_general">Az alkalmazásnak a megfelelő működéshez szüksége van a kért engedélyekre. Például a Kamera blokknak hozzá kell férnie az eszköz kamerájához, a „hely” képletelemnek az eszköz helymeghatározó érzékelőjéhez, a projektek helyi tárhelyre exportálásához és onnan importálásához pedig az alkalmazásnak olvasási és írási hozzáférés kell. Az engedélyeket bármikor módosíthatod az eszközöd beállításaiban.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Hiba történt a projekt feltöltése közben.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Túl sok feltöltés. Várj néhány percet, és próbáld újra.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Projekt megosztása előtt erősítsd meg az e-mail-címedet. Küldtünk neked egy megerősítő linket.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">A fiókodat felfüggesztették, ezért jelenleg nem oszthatsz meg projekteket.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">A szüleidnek még meg kell erősíteniük a fiókodat, mielőtt projekteket oszthatnál meg.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Projekt megosztása előtt fejezd be a regisztrációt.</string>
+    <string formatted="false" name="error_project_upload_login_required">A munkameneted lejárt. Jelentkezz be újra, és próbáld meg ismét a feltöltést.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">A projekt mérete (%1$s) meghaladja a %2$s MB-os feltöltési korlátot. Megosztás előtt csökkentsd a projekt méretét.</string>
     <string formatted="false" name="error_project_download">Hiba történt a projekt letöltése közben.</string>
     <string formatted="false" name="error_project_already_in_queue">"A(z) %s projekt már a várólistán van."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Nem sikerült elindítani a letöltést, úgy tűnik, probléma van a szerverünkkel."</string>
@@ -1246,7 +1251,6 @@
     <string formatted="false" name="error_upload_default_project">Módosítatlan mintaprojektet nem tölthetsz fel. Változtass rajta valamit, és próbáld újra.</string>
     <string formatted="false" name="error_adding_brick">Hiba történt a blokk hozzáadása közben.</string>
     <string formatted="false" name="error_copying_brick">Hiba történt a blokk másolása közben.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Nem kompatibilis projekt nem nevezhető át.</string>
     <string formatted="false" name="error_embroidery_file_export">Hiba történt a hímzésfájl megosztása közben.</string>
     <string formatted="false" name="error_embroidery_file_write">Hiba történt a hímzésfájl írása közben.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Hiányzik a hímzés.</string>
@@ -1698,6 +1702,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">játékvezérlő le lenyomva</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">játékvezérlő balra lenyomva</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">játékvezérlő jobbra lenyomva</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">játékvezérlő A▾ gomb lenyomva</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">játékvezérlő B▾ gomb lenyomva</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">játékvezérlő X▾ gomb lenyomva</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">játékvezérlő Y▾ gomb lenyomva</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">játékvezérlő fel▾ gomb lenyomva</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">játékvezérlő le▾ gomb lenyomva</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">játékvezérlő balra▾ gomb lenyomva</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">játékvezérlő jobbra▾ gomb lenyomva</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">játékvezérlő start▾ gomb lenyomva</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">játékvezérlő select▾ gomb lenyomva</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">játékvezérlő L1▾ gomb lenyomva</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">játékvezérlő L2▾ gomb lenyomva</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">játékvezérlő R1▾ gomb lenyomva</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">játékvezérlő R2▾ gomb lenyomva</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">játékvezérlő bármelyik▾ gomb lenyomva</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">játékvezérlő bal kar x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">játékvezérlő bal kar y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">játékvezérlő jobb kar x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">játékvezérlő jobb kar y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Játékvezérlő bővítmény</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Engedélyezi egy fizikai játékvezérlő használatát</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Blokkok és érzékelők engedélyezése</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">A/B és X/Y felcserélése</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Olyan játékvezérlőkhöz, amelyek az A és B, valamint az X és Y gombot fordítva jelzik</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Gombelrendezés felismerése</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Egy A-gombnyomással kiderítheted, hogy fel kell-e cserélni az A/B és X/Y gombot</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Nyomd meg a játékvezérlőn az A feliratú gombot, vagy az alsó gombot, ha a gombokon szimbólumok vannak.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">Az A gomb A-ként jelentkezik, ezért az A/B és X/Y nincs felcserélve</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">Az A gomb B-ként jelentkezik, ezért az A/B és X/Y fel van cserélve</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker alkalmazás</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Egyes játékvezérlők beállíthatók a ShenZhen ZhiXu Technology Co., Ltd. KeyLinker alkalmazásával, például a gombok átrendelésére vagy a karok középpontjának és válaszgörbéjének beállítására.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">színpad szélessége</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">színpad magassága</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">phiro bal első érzékelő</string>
@@ -1740,6 +1775,7 @@
     <string formatted="false" name="formula_editor_object_look">Kinézet tulajdonságai</string>
     <string formatted="false" name="formula_editor_object_movement">Mozgás tulajdonságai</string>
     <string formatted="false" name="formula_editor_device_face_detection">Arcfelismerés</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Arcnév-felismerés</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Testtartás-felismerés</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Szövegfelismerés</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Tárgyfelismerés</string>
@@ -1753,6 +1789,7 @@
     <string formatted="false" name="formula_editor_device_drone">Drón</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Játékvezérlő</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1784,6 +1821,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">aktuális elemek</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Legyen lista</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">első arc látható</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">felismert arcnév küszöbértékkel</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">első arc mérete</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">első arc x pozíciója</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">első arc y pozíciója</string>
@@ -1939,8 +1978,10 @@
     <string formatted="false" name="deletion_alert_text">Egy még használatban lévő változó vagy lista törlése hibákat okozhat. Ez nem vonható vissza!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">A projekted felkerül az alkalmazás megosztóoldalára, ahol mások is használhatják és letölthetik. A projektedet önálló alkalmazásként is letöltheted.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Feldolgozás a szerveren…</string>
     <string formatted="false" name="progress_upload_dialog_failed">A feltöltés nem sikerült. A feltöltés funkció jelenleg nem érhető el. Próbáld újra később.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Projekt megtekintése</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">A feltölteni kívánt projekt pontosan ebben a formában már létezik a közösségi platformon. Mielőtt feltöltenéd a remixelt projektedet, változtass rajta, lehetőleg úgy, hogy jobbá teszed.</string>
@@ -2003,4 +2044,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Ezen az eszközön a parancsikon kezdőképernyőre helyezése előtt meg kell adni a parancsikon-engedélyt. Add meg az engedélyt a beállításokban.</string>
     <string formatted="false" name="miui_open_settings">Beállítások megnyitása</string>
     <string formatted="false" name="shortcut_already_pinned">Ez a projekt már rögzítve van a kezdőképernyődön</string>
+    <string formatted="false" name="face_train_title">Arcnevek</string>
+    <string formatted="false" name="face_train_choose_name">Koppints egy névre fotók hozzáadásához</string>
+    <string formatted="false" name="face_train_retrain">Az arcfelismerés frissült. Koppints minden névre, és add hozzá újra a fotóit</string>
+    <string formatted="false" name="face_train_add_new_name">Új név hozzáadása</string>
+    <string formatted="false" name="face_train_no_names">Még nincsenek nevek.</string>
+    <string formatted="false" name="face_train_name_hint">Adj meg egy nevet</string>
+    <string formatted="false" name="face_train_name_subtitle">Írd be a nevet, majd válassz olyan fotókat, amelyeken csak az a személy látható</string>
+    <string formatted="false" name="face_train_delete">Név törlése</string>
+    <string formatted="false" name="face_train_delete_choose_title">Melyik nevet töröljük?</string>
+    <string formatted="false" name="face_train_delete_title">Törlöd ezt: \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Betanítás</string>
+    <string formatted="false" name="face_train_progress_photo">%1$d. fotó / %2$d</string>
+    <string formatted="false" name="face_train_success">Sikeres betanítás</string>
+    <string formatted="false" name="face_train_no_face">A kiválasztott fotókon nem található arc</string>
+    <string formatted="false" name="face_train_several_people">Válassz olyan fotókat, amelyeken csak ez a személy látható</string>
+    <string formatted="false" name="face_train_success_some_skipped">Sikeres betanítás. A több személyt ábrázoló fotók kimaradtak</string>
+    <string formatted="false" name="face_train_error">A betanítás sikertelen: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Nincs kiválasztott fotó</string>
+    <string formatted="false" name="face_train_no_photo_picker">Nem található alkalmazás fotók kiválasztásához</string>
+    <string formatted="false" name="face_train_name_rejected">Ez a név nem használható</string>
+    <string formatted="false" name="face_train_not_available">Az arcfelismerést nem sikerült elindítani</string>
+    <string formatted="false" name="face_train_name_missing">Ez a név már nincs a listában</string>
+    <string formatted="false" name="face_train_not_saved">A neveket nem sikerült menteni</string>
+    <string formatted="false" name="face_train_name_line_break">A név nem tartalmazhat sortörést</string>
 </resources>

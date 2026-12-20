@@ -25,13 +25,33 @@ package org.catrobat.catroid.web
 
 import okhttp3.ConnectionSpec
 import okhttp3.FormBody
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import org.catrobat.catroid.BuildConfig
+import org.catrobat.catroid.common.Constants
 import java.io.IOException
 
 object CatrobatWebClient {
+    /**
+     * The app's identity on the share server, the same for the WebView and every HTTP call.
+     * Catroweb hides projects uploaded from a debug build unless the request says
+     * "BuildType/debug", so without it a debug build cannot download its own uploads.
+     */
+    @JvmField
+    val USER_AGENT = "Catrobat/${Constants.CURRENT_CATROBAT_LANGUAGE_VERSION} " +
+        "${Constants.FLAVOR_DEFAULT}/${BuildConfig.VERSION_NAME} " +
+        "Platform/${Constants.PLATFORM_DEFAULT} " +
+        "BuildType/${if (BuildConfig.FLAVOR == "pocketCodeBeta") "debug" else BuildConfig.BUILD_TYPE}"
+
+    @JvmField
+    val userAgentInterceptor = Interceptor { chain ->
+        chain.proceed(chain.request().newBuilder().header("User-Agent", USER_AGENT).build())
+    }
+
     val client: OkHttpClient = OkHttpClient.Builder()
         .connectionSpecs(listOf(ConnectionSpec.MODERN_TLS))
+        .addInterceptor(userAgentInterceptor)
         .build()
 }
 

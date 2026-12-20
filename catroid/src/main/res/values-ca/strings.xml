@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Desselecciona-ho tot</string>
     <string formatted="false" name="skip">omet</string>
     <string formatted="false" name="warning">Advertència</string>
-    <string formatted="false" name="error">Error</string>
     <string formatted="false" name="loading">S\'està carregant…</string>
-    <string formatted="false" name="please_wait">Espera, si us plau</string>
     <string formatted="false" name="search_hint">Cerca…</string>
     <string formatted="false" name="backpack_add">Afegeix a la motxilla</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">insereix aquí la clau d\'API</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">S\'estan comprovant les dades d\'inici de sessió…</string>
-    <string formatted="false" name="loading_google_exchange_code">S\'estan intercanviant les dades d\'inici de sessió de Google…</string>
-    <string formatted="false" name="loading_google_login">S\'ha completat l\'inici de sessió de Google al nostre servidor…</string>
     <string formatted="false" name="logout_successful">S\'ha tancat la sessió</string>
     <string formatted="false" name="degrees">graus</string>
     <string formatted="false" name="background">Fons</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Projecte nou</string>
     <string formatted="false" name="main_menu_programs">Projectes</string>
     <string formatted="false" name="main_menu_help">Ajuda</string>
-    <string formatted="false" name="main_menu_web">Comunitat Catrobat</string>
+    <string formatted="false" name="explore_share">Explora la nostra comunitat</string>
     <string formatted="false" name="main_menu_upload">Puja el projecte</string>
     <string formatted="false" name="main_menu_play">Executa el projecte</string>
     <string formatted="false" name="main_menu_rate_app">Valora\'ns!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Síntesi de veu</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Activa els blocs i sensors de síntesi de veu</string>
     <string formatted="false" name="preference_title_ai_face_detection">Detecció de cares</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Detecció del nom de la cara</string>
     <string formatted="false" name="preference_description_ai_face_detection">Activa els blocs i sensors de detecció de cares</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Activa els blocs i sensors de detecció del nom de la cara</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Detecció de postures</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Activa els blocs i sensors de detecció de postures</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Reconeixement de text</string>
@@ -679,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Escena actual (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Inicia la sessió</string>
     <string formatted="false" name="username">Nom d\'usuari</string>
     <string formatted="false" name="password">Contrasenya</string>
     <string formatted="false" name="reset_password">Restableix la contrasenya</string>
-    <string formatted="false" name="new_user_registered">S\'ha creat el compte nou</string>
-    <string formatted="false" name="user_logged_in">Has iniciat la sessió correctament</string>
-    <string formatted="false" name="register_error">Les dades d\'inici de sessió no són vàlides</string>
     <string formatted="false" name="register_terms">En registrar-te acceptes les nostres</string>
     <string formatted="false" name="register_code_terms_of_use_text">Condicions d\'ús i del servei</string>
     <string formatted="false" name="login">Inicia la sessió</string>
     <string formatted="false" name="register">Registra\'t</string>
-    <string formatted="false" name="password_confirm">Confirma la contrasenya</string>
-    <string formatted="false" name="accountName">Correu electrònic</string>
-    <string formatted="false" name="signin_thanks">Gràcies per registrar-te!</string>
-    <string formatted="false" name="signin_choose_username">Tria el teu nom d\'usuari:</string>
-    <string formatted="false" name="signin_choose_username_empty">Escriu un nom d\'usuari.</string>
-    <string formatted="false" name="signin_choose_username_hint">El nom d\'usuari no ha de ser el teu nom real ni una adreça de correu electrònic.</string>
-    <string formatted="false" name="oauth_username_taken">Una altra persona ja utilitza aquest nom. Tria\'n un altre!</string>
+    <string formatted="false" name="sign_in_or">o</string>
     <string formatted="false" name="show_password">Mostra la contrasenya</string>
     <string formatted="false" name="sign_in_error">S\'ha produït un error en iniciar la sessió.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">El nom d\'usuari o la contrasenya no són correctes.</string>
+    <string formatted="false" name="sign_in_account_suspended">El teu compte s\'ha suspès, així que ara mateix no pots iniciar la sessió.</string>
     <string formatted="false" name="error_google_plus_sign_in">Error en iniciar la sessió amb Google. Estat: %s</string>
-    <string formatted="false" name="error_session_expired">La sessió ha caducat. Torna a iniciar la sessió.</string>
     <string formatted="false" name="error_register_empty_username">El nom d\'usuari és buit</string>
-    <string formatted="false" name="error_register_username_as_email">No pots utilitzar una adreça de correu electrònic com a nom d\'usuari</string>
     <string formatted="false" name="error_register_invalid_username">El nom d\'usuari només pot contenir lletres (a–z), números (0–9), guions (-), guions baixos (_) i punts (.).</string>
-    <string formatted="false" name="error_register_username_start_with">El nom d\'usuari no pot començar amb guions (-), guions baixos (_) ni punts (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">El format de l\'adreça de correu electrònic no és vàlid</string>
     <string formatted="false" name="error_register_empty_password">El camp de la contrasenya és buit</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">La contrasenya ha de tenir com a mínim 6 caràcters</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Les contrasenyes no coincideixen</string>
-    <string formatted="false" name="error_register_empty_confirm_password">El camp de confirmació de la contrasenya és buit</string>
-    <string formatted="false" name="error_register_username_already_exists">Aquest nom d\'usuari ja existeix</string>
-    <string formatted="false" name="error_register_email_exists">Aquesta adreça de correu electrònic ja existeix</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">El projecte ja existeix.</string>
@@ -735,6 +716,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Motor de text a veu\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Càmera posterior\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Detecció de cares\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Detecció del nom de la cara\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Reconeixement d\'objectes\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Detecció de postures\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Detecció de text\n</string>
@@ -886,6 +868,7 @@
     <string formatted="false" name="brick_delete_look">Elimina l\'aparença</string>
     <string formatted="false" name="brick_delete_background">Elimina el fons</string>
     <string formatted="false" name="brick_flash">Posa la llanterna</string>
+    <string formatted="false" name="brick_face_name">Afegeix mostres de cares i entrena</string>
     <string formatted="false" name="brick_flash_on">encesa</string>
     <string formatted="false" name="brick_flash_off">apagada</string>
     <string formatted="false" name="brick_vibration">Vibra durant</string>
@@ -973,6 +956,7 @@
     <string formatted="false" name="brick_reset_timer">Reinicia el cronòmetre</string>
     <string formatted="false" name="brick_open">Obre</string>
     <string formatted="false" name="brick_in_browser">al navegador</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">es premi</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Quan comenci l\'escena</string>
     <string formatted="false" name="brick_when">Quan es toqui</string>
@@ -1025,11 +1009,25 @@
     <string formatted="false" name="brick_touch_from_x">"des de x:"</string>
     <string formatted="false" name="brick_finish_stage">Finalitza l\'escenari</string>
     <string formatted="false" name="brick_finish_tests">Finalitza les proves</string>
+    <string formatted="false" name="brick_when_stage_exited">Quan se surti de l\'escenari</string>
     <string formatted="false" name="brick_assert_lists">Comprova les llistes</string>
     <string formatted="false" name="brick_assert_actual">Real:</string>
     <string formatted="false" name="brick_assert_expected">Esperat:</string>
     <string formatted="false" name="brick_parameterized_assert">comprova que</string>
     <string formatted="false" name="brick_parameterized_equals">és igual a l\'element esperat de</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Simula el botó del comandament</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Simula la palanca del comandament</string>
+    <string formatted="false" name="gamepad_stick_left">Esquerra</string>
+    <string formatted="false" name="gamepad_stick_right">Dreta</string>
+    <string formatted="false" name="gamepad_button_state_pressed">premut</string>
+    <string formatted="false" name="gamepad_button_state_released">deixat anar</string>
+    <string formatted="false" name="gamepad_button_up">Amunt</string>
+    <string formatted="false" name="gamepad_button_down">Avall</string>
+    <string formatted="false" name="gamepad_button_left">Esquerra</string>
+    <string formatted="false" name="gamepad_button_right">Dreta</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Qualsevol</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Per a cada element de</item>
         <item quantity="other">Per a cada tupla d\'elements de</item>
@@ -1232,6 +1230,13 @@
     <string formatted="false" name="runtime_permission_general">Aquesta aplicació necessita els permisos sol·licitats per funcionar correctament. Per exemple, el bloc Càmera necessita accés a la càmera del dispositiu, l\'element de fórmula \"ubicació\" necessita accés al sensor de geolocalització del dispositiu i, per importar i exportar projectes des de la memòria local i cap a ella, l\'aplicació necessita accés de lectura i escriptura. Sempre pots canviar els permisos a la configuració del dispositiu.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">S\'ha produït un error en pujar el projecte.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Massa pujades. Espera uns minuts i torna-ho a provar.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Confirma la teva adreça de correu electrònic abans de compartir un projecte. T\'hem enviat un enllaç de confirmació.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">El teu compte s\'ha suspès, així que ara mateix no pots compartir projectes.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Els teus pares encara han de confirmar el teu compte abans que puguis compartir projectes.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Completa el registre abans de compartir un projecte.</string>
+    <string formatted="false" name="error_project_upload_login_required">La sessió ha caducat. Torna a iniciar la sessió i torna a provar de pujar el projecte.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">La mida del projecte (%1$s) supera el límit de pujada de %2$s MB. Redueix la mida del projecte abans de compartir-lo.</string>
     <string formatted="false" name="error_project_download">S\'ha produït un error en baixar el projecte.</string>
     <string formatted="false" name="error_project_already_in_queue">"El projecte %s ja és a la cua."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"No s\'ha pogut iniciar la baixada. Sembla que hi ha un problema amb el nostre servidor."</string>
@@ -1246,7 +1251,6 @@
     <string formatted="false" name="error_upload_default_project">No pots pujar un projecte d\'exemple sense modificar. Canvia alguna cosa i torna-ho a provar.</string>
     <string formatted="false" name="error_adding_brick">S\'ha produït un error en afegir aquest bloc.</string>
     <string formatted="false" name="error_copying_brick">S\'ha produït un error en copiar aquest bloc.</string>
-    <string formatted="false" name="error_rename_incompatible_project">No es pot canviar el nom d\'un projecte incompatible.</string>
     <string formatted="false" name="error_embroidery_file_export">S\'ha produït un error en compartir el fitxer de brodat.</string>
     <string formatted="false" name="error_embroidery_file_write">S\'ha produït un error en escriure el fitxer de brodat.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Falta el brodat.</string>
@@ -1698,6 +1702,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">botó avall del comandament premut</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">botó esquerra del comandament premut</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">botó dreta del comandament premut</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">botó A▾ del comandament físic premut</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">botó B▾ del comandament físic premut</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">botó X▾ del comandament físic premut</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">botó Y▾ del comandament físic premut</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">botó amunt▾ del comandament físic premut</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">botó avall▾ del comandament físic premut</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">botó esquerra▾ del comandament físic premut</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">botó dreta▾ del comandament físic premut</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">botó start▾ del comandament físic premut</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">botó select▾ del comandament físic premut</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">botó L1▾ del comandament físic premut</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">botó L2▾ del comandament físic premut</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">botó R1▾ del comandament físic premut</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">botó R2▾ del comandament físic premut</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">botó qualsevol▾ del comandament físic premut</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">palanca esquerra del comandament x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">palanca esquerra del comandament y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">palanca dreta del comandament x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">palanca dreta del comandament y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Extensió comandament</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Permet l\'ús d\'un comandament físic</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Activa els blocs i sensors</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Intercanvia A/B i X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Per a comandaments que indiquen A i B, i X i Y, al revés</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Detecta la disposició dels botons</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Esbrina amb una pulsació d\'A si cal intercanviar A/B i X/Y</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Prem el botó marcat amb A del comandament, o el botó inferior si els botons tenen símbols.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A s\'indica com a A, per tant A/B i X/Y no s\'intercanvien</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A s\'indica com a B, per tant A/B i X/Y s\'intercanvien</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Aplicació KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Alguns comandaments es poden configurar amb l\'aplicació KeyLinker de ShenZhen ZhiXu Technology Co., Ltd., per exemple per reassignar botons o per ajustar el centre i la corba de resposta de les palanques.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">amplada de l\'escenari</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">alçada de l\'escenari</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">sensor frontal esquerre del phiro</string>
@@ -1740,6 +1775,7 @@
     <string formatted="false" name="formula_editor_object_look">Propietats de l\'aparença</string>
     <string formatted="false" name="formula_editor_object_movement">Propietats del moviment</string>
     <string formatted="false" name="formula_editor_device_face_detection">Detecció de cares</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Detecció del nom de la cara</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Detecció de postures</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Reconeixement de text</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Reconeixement d\'objectes</string>
@@ -1753,6 +1789,7 @@
     <string formatted="false" name="formula_editor_device_drone">Dron</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Comandament</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1784,6 +1821,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">elements actuals</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Converteix-la en una llista</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">la primera cara és visible</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">nom de la cara detectat amb llindar</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">mida de la primera cara</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">posició x de la primera cara</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">posició y de la primera cara</string>
@@ -1939,8 +1978,10 @@
     <string formatted="false" name="deletion_alert_text">Eliminar una variable o llista que encara s\'utilitza pot provocar errors. Això no es pot desfer!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">El teu projecte es puja al lloc web de l\'aplicació per compartir projectes, on altres persones el poden utilitzar i baixar. També pots baixar el teu projecte com a aplicació independent.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">S\'està processant al servidor…</string>
     <string formatted="false" name="progress_upload_dialog_failed">No s\'ha pogut pujar. La funció de pujada no està disponible ara mateix. Torna-ho a provar més tard.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Mostra el projecte</string>
+    <string name="upload_progress_percent">%1$d %%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">El projecte que intentes pujar ja existeix exactament igual a la plataforma de la comunitat. Canvia el projecte, idealment millorant-lo, abans de pujar la teva remescla.</string>
@@ -2003,4 +2044,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Aquest dispositiu requereix que concedeixis el permís de dreceres abans d\'afegir una drecera a la pantalla d\'inici. Concedeix el permís a la configuració.</string>
     <string formatted="false" name="miui_open_settings">Obre la configuració</string>
     <string formatted="false" name="shortcut_already_pinned">Aquest projecte ja està fixat a la pantalla d\'inici</string>
+    <string formatted="false" name="face_train_title">Noms de cares</string>
+    <string formatted="false" name="face_train_choose_name">Toca un nom per afegir-hi fotos</string>
+    <string formatted="false" name="face_train_retrain">El reconeixement facial s\'ha actualitzat. Toca cada nom i torna a afegir-hi les fotos</string>
+    <string formatted="false" name="face_train_add_new_name">Afegeix un nom nou</string>
+    <string formatted="false" name="face_train_no_names">Encara no hi ha noms.</string>
+    <string formatted="false" name="face_train_name_hint">Introdueix un nom</string>
+    <string formatted="false" name="face_train_name_subtitle">Escriu el nom i després tria fotos que mostrin només aquesta persona</string>
+    <string formatted="false" name="face_train_delete">Elimina un nom</string>
+    <string formatted="false" name="face_train_delete_choose_title">Quin nom vols eliminar?</string>
+    <string formatted="false" name="face_train_delete_title">Vols eliminar \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Entrenament</string>
+    <string formatted="false" name="face_train_progress_photo">Foto %1$d de %2$d</string>
+    <string formatted="false" name="face_train_success">Entrenament correcte</string>
+    <string formatted="false" name="face_train_no_face">No s\'ha trobat cap cara a les fotos seleccionades</string>
+    <string formatted="false" name="face_train_several_people">Tria fotos que mostrin només aquesta persona</string>
+    <string formatted="false" name="face_train_success_some_skipped">Entrenament correcte. S\'han omès les fotos amb diverses persones</string>
+    <string formatted="false" name="face_train_error">L\'entrenament ha fallat: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">No s\'ha seleccionat cap foto</string>
+    <string formatted="false" name="face_train_no_photo_picker">No s\'ha trobat cap aplicació per triar fotos</string>
+    <string formatted="false" name="face_train_name_rejected">Aquest nom no es pot utilitzar</string>
+    <string formatted="false" name="face_train_not_available">No s\'ha pogut iniciar el reconeixement facial</string>
+    <string formatted="false" name="face_train_name_missing">Aquest nom ja no és a la llista</string>
+    <string formatted="false" name="face_train_not_saved">No s\'han pogut desar els noms</string>
+    <string formatted="false" name="face_train_name_line_break">Un nom no pot contenir un salt de línia</string>
 </resources>
