@@ -102,11 +102,11 @@ ext.copyGoogleServicesFile = { flavorName, flavorId ->
     }
 }
 
-def defaultVersionCode = 102
-def defaultVersionName = "1.4.1"
+def defaultVersionCode = 103
+def defaultVersionName = "1.4.2"
 
 android {
-    compileSdk = 35
+    compileSdk = 36
 
     namespace = 'org.catrobat.catroid'
 
@@ -117,7 +117,7 @@ android {
 
     defaultConfig {
         minSdkVersion 28
-        targetSdkVersion 35
+        targetSdkVersion 36
         applicationId appId
         testInstrumentationRunner 'org.catrobat.catroid.runner.UiTestApplicationRunner'
         versionCode defaultVersionCode
@@ -127,7 +127,7 @@ android {
         manifestPlaceholders += [appName: manifestAppName,
                                  appIcon: manifestAppIcon,
                                  intentFilterScheme: "https",
-                                 intentFilterHost: "share.catrob.at",
+                                 intentFilterHost: "share.catrobat.org",
                                  intentFilterPathPattern: "/.*/project/.*"]
 
         buildConfigField "String", "GIT_COMMIT_INFO", "\"${getGitCommitInfo()}\""
