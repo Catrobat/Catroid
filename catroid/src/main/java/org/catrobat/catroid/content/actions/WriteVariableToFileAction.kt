@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -50,27 +50,22 @@ class WriteVariableToFileAction : Action(), IntentListener {
     var scope: Scope? = null
     var formula: Formula? = null
     var userVariable: UserVariable? = null
+    private val filePicker = FilePickerRequest(this)
 
     override fun act(delta: Float): Boolean {
         if (userVariable == null || formula == null) {
             return true
         }
-        createAndWriteToFile()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            return filePicker.isAnswered()
+        }
+        writeUsingLegacyExternalStorage()
         return true
     }
 
-    @VisibleForTesting
-    fun createAndWriteToFile() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            writeUsingSystemFilePicker()
-        } else {
-            writeUsingLegacyExternalStorage()
-        }
-    }
-
-    private fun writeUsingSystemFilePicker() {
-        StageActivity.messageHandler?.obtainMessage(
-            StageActivity.REGISTER_INTENT, arrayListOf(this))?.sendToTarget()
+    override fun restart() {
+        filePicker.reset()
+        super.restart()
     }
 
     private fun writeUsingLegacyExternalStorage() {
@@ -150,5 +145,6 @@ class WriteVariableToFileAction : Action(), IntentListener {
                 writeToUri(it, content)
             }
         }
+        filePicker.onAnswered()
     }
 }

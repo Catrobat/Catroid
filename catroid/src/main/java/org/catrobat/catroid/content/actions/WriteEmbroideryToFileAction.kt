@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -52,30 +52,26 @@ class WriteEmbroideryToFileAction : Action(), IntentListener {
     var scope: Scope? = null
     var formula: Formula? = null
     val context: Context = CatroidApplication.getAppContext()
+    private val filePicker = FilePickerRequest(this)
 
     override fun act(delta: Float): Boolean {
         if (formula == null) {
             return true
         }
-        if (stageListener.embroideryPatternManager.validPatternExists()) {
-            writeEmbroideryToFile()
-        } else {
+        if (!stageListener.embroideryPatternManager.validPatternExists()) {
             showMessageEmbroideryIsMissing()
+            return true
         }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            return filePicker.isAnswered()
+        }
+        writeUsingLegacyExternalStorage()
         return true
     }
 
-    private fun writeEmbroideryToFile() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            writeUsingSystemFilePicker()
-        } else {
-            writeUsingLegacyExternalStorage()
-        }
-    }
-
-    private fun writeUsingSystemFilePicker() {
-        StageActivity.messageHandler?.obtainMessage(
-            StageActivity.REGISTER_INTENT, arrayListOf(this))?.sendToTarget()
+    override fun restart() {
+        filePicker.reset()
+        super.restart()
     }
 
     private fun writeUsingLegacyExternalStorage() {
@@ -173,5 +169,6 @@ class WriteEmbroideryToFileAction : Action(), IntentListener {
                 writeEmbroideryDataToUri(it)
             }
         }
+        filePicker.onAnswered()
     }
 }
