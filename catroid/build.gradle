@@ -103,8 +103,8 @@ ext.copyGoogleServicesFile = { flavorName, flavorId ->
     }
 }
 
-def defaultVersionCode = 102
-def defaultVersionName = "1.4.1"
+def defaultVersionCode = 103
+def defaultVersionName = "1.4.2"
 
 // Face-recognition fixtures for the instrumented tests. The archive stays in
 // src/androidTest/assets; its contents are unpacked into a build directory that
@@ -145,7 +145,7 @@ def unpackFaceTestAssets = tasks.register('unpackFaceTestAssets', UnpackFaceTest
 }
 
 android {
-    compileSdk = 35
+    compileSdk = 36
 
     namespace = 'org.catrobat.catroid'
 
@@ -156,7 +156,7 @@ android {
 
     defaultConfig {
         minSdkVersion 28
-        targetSdkVersion 35
+        targetSdkVersion 36
         applicationId appId
         testInstrumentationRunner 'org.catrobat.catroid.runner.UiTestApplicationRunner'
         versionCode defaultVersionCode
