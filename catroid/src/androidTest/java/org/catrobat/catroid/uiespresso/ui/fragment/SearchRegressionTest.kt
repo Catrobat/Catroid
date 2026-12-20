@@ -59,6 +59,7 @@ import org.catrobat.catroid.content.bricks.FinishStageBrick
 import org.catrobat.catroid.content.bricks.NoteBrick
 import org.catrobat.catroid.content.bricks.SetXBrick
 import org.catrobat.catroid.io.XstreamSerializer
+import org.catrobat.catroid.test.utils.SearchTestUtils
 import org.catrobat.catroid.test.utils.TestUtils
 import org.catrobat.catroid.ui.FinderDataManager
 import org.catrobat.catroid.ui.ProjectActivity
@@ -125,7 +126,7 @@ class SearchRegressionTest {
 
     @Before
     fun setUp() {
-        resetSearch()
+        SearchTestUtils.resetSearch()
         TestUtils.clearBackPack(BackpackListManager.getInstance())
         createProject()
         IdlingRegistry.getInstance().register(finderData.idlingResource)
@@ -134,7 +135,7 @@ class SearchRegressionTest {
     @After
     fun tearDown() {
         IdlingRegistry.getInstance().unregister(finderData.idlingResource)
-        resetSearch()
+        SearchTestUtils.resetSearch()
         TestUtils.clearBackPack(BackpackListManager.getInstance())
         TestUtils.deleteProjects(PROJECT_NAME)
     }
@@ -420,17 +421,6 @@ class SearchRegressionTest {
     private fun recreate(activity: Activity) {
         instrumentation.runOnMainSync { activity.recreate() }
         instrumentation.waitForIdleSync()
-    }
-
-    private fun resetSearch() {
-        finderData.clearSearchResults()
-        finderData.clearSearchResultsNames()
-        finderData.searchQuery = null
-        finderData.searchResultIndex = -1
-        finderData.startingIndexSet = false
-        finderData.currentMatchIndex = -1
-        finderData.type = FinderDataManager.FragmentType.NONE
-        finderData.setInitiatingFragment(FinderDataManager.FragmentType.NONE)
     }
 
     private val defaultSceneName: String

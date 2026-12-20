@@ -52,9 +52,8 @@ import org.catrobat.catroid.content.bricks.BroadcastBrick
 import org.catrobat.catroid.content.bricks.MoveNStepsBrick
 import org.catrobat.catroid.content.bricks.WhenStartedBrick
 import org.catrobat.catroid.runner.Flaky
+import org.catrobat.catroid.test.utils.SearchTestUtils
 import org.catrobat.catroid.test.utils.TestUtils
-import org.catrobat.catroid.ui.FinderDataManager
-import org.catrobat.catroid.ui.FinderDataManager.Companion.instance
 import org.catrobat.catroid.ui.SpriteActivity
 import org.catrobat.catroid.uiespresso.util.actions.CustomActions
 import org.catrobat.catroid.uiespresso.util.matchers.BrickPrototypeListMatchers
@@ -83,13 +82,7 @@ class BrickSearchTest {
 
     @Before
     fun setUp() {
-        instance.clearSearchResults()
-        instance.clearSearchResultsNames()
-        instance.searchQuery = null
-        instance.startingIndexSet = false
-        instance.currentMatchIndex = -1
-        instance.type = FinderDataManager.FragmentType.NONE
-        instance.setInitiatingFragment(FinderDataManager.FragmentType.NONE)
+        SearchTestUtils.resetSearch()
 
         createProject(projectName)
         baseActivityTestRule.launchActivity(Intent())
@@ -299,6 +292,7 @@ class BrickSearchTest {
     @After
     fun tearDown() {
         baseActivityTestRule.finishActivity()
+        SearchTestUtils.resetSearch()
         try {
             TestUtils.deleteProjects(projectName)
         } catch (e: IOException) {

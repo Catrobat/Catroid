@@ -49,6 +49,7 @@ import org.catrobat.catroid.content.bricks.SetXBrick;
 import org.catrobat.catroid.content.bricks.TapAtBrick;
 import org.catrobat.catroid.rules.FlakyTestRule;
 import org.catrobat.catroid.runner.Flaky;
+import org.catrobat.catroid.test.utils.SearchTestUtils;
 import org.catrobat.catroid.ui.FinderDataManager;
 import org.catrobat.catroid.ui.SpriteActivity;
 import org.catrobat.catroid.uiespresso.content.brick.utils.BrickDataInteractionWrapper;
@@ -100,13 +101,7 @@ public class SearchParameterTest {
 
 	@Before
 	public void setUp() {
-		FinderDataManager.Companion.getInstance().clearSearchResults();
-		FinderDataManager.Companion.getInstance().clearSearchResultsNames();
-		FinderDataManager.Companion.getInstance().setSearchQuery(null);
-		FinderDataManager.Companion.getInstance().setStartingIndexSet(false);
-		FinderDataManager.Companion.getInstance().setCurrentMatchIndex(-1);
-		FinderDataManager.Companion.getInstance().setType(FinderDataManager.FragmentType.NONE);
-		FinderDataManager.Companion.getInstance().setInitiatingFragment(FinderDataManager.FragmentType.NONE);
+		SearchTestUtils.resetSearch();
 
 		createProject(projectName);
 		IdlingRegistry.getInstance().register(FinderDataManager.Companion.getInstance().getIdlingResource());
@@ -281,6 +276,7 @@ public class SearchParameterTest {
 	public void tearDown() {
 		baseActivityTestRule.finishActivity();
 		IdlingRegistry.getInstance().unregister(FinderDataManager.Companion.getInstance().getIdlingResource());
+		SearchTestUtils.resetSearch();
 
 		try {
 			deleteProjects(projectName);

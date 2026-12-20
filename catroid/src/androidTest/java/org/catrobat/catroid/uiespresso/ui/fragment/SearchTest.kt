@@ -39,6 +39,7 @@ import org.catrobat.catroid.content.StartScript
 import org.catrobat.catroid.content.bricks.FinishStageBrick
 import org.catrobat.catroid.io.XstreamSerializer
 import org.catrobat.catroid.io.asynctask.saveProjectSerial
+import org.catrobat.catroid.test.utils.SearchTestUtils
 import org.catrobat.catroid.test.utils.TestUtils
 import org.catrobat.catroid.ui.FinderDataManager
 import org.catrobat.catroid.ui.ProjectActivity
@@ -64,12 +65,7 @@ class SearchTest {
 
     @Before
     fun setUp() {
-        FinderDataManager.instance.clearSearchResults()
-        FinderDataManager.instance.clearSearchResultsNames()
-        FinderDataManager.instance.searchQuery = null
-        FinderDataManager.instance.startingIndexSet = false
-        FinderDataManager.instance.currentMatchIndex = -1
-        FinderDataManager.instance.setInitiatingFragment(FinderDataManager.FragmentType.NONE)
+        SearchTestUtils.resetSearch()
 
         createProject(projectName)
 
@@ -81,6 +77,7 @@ class SearchTest {
     fun tearDown() {
         baseActivityTestRule.finishActivity()
         IdlingRegistry.getInstance().unregister(FinderDataManager.instance.idlingResource)
+        SearchTestUtils.resetSearch()
         TestUtils.deleteProjects(projectName)
     }
 
