@@ -33,15 +33,15 @@ import org.catrobat.catroid.stage.StageActivity.IntentListener
  * while the picker is still open and do not see the file.
  *
  * Each request registers its own listener with the stage, which passes the answer on to the
- * action. When the brick runs again before its picker has answered, the earlier picker's answer
- * is ignored, so it neither ends the new wait nor overwrites the brick's variable.
+ * action, and keeps its own answered state. When the brick runs again before its picker has
+ * answered, the earlier picker's answer is ignored, so it neither ends the new wait nor
+ * overwrites the brick's variable. An answer that the stage is already handling when the brick
+ * runs again counts as given before the restart: it can still reach the action, but only marks
+ * its own request answered, so the restarted brick waits for its own picker.
  */
 class FilePickerRequest(private val action: IntentListener) {
     @Volatile
     private var request: Request? = null
-
-    @Volatile
-    private var answered = false
 
     /**
      * Asks the stage to open the picker on the first call.
@@ -49,27 +49,32 @@ class FilePickerRequest(private val action: IntentListener) {
      * @return true once the picker has answered, or at once if there is no stage to open it
      */
     fun isAnswered(): Boolean {
-        if (request == null) {
-            val newRequest = Request()
-            request = newRequest
-            val handler = StageActivity.messageHandler
-            if (handler == null) {
-                answered = true
-            } else {
-                handler.obtainMessage(StageActivity.REGISTER_INTENT, arrayListOf(newRequest))
-                    .sendToTarget()
-            }
+        val current = request ?: Request().also {
+            request = it
+            it.open()
         }
-        return answered
+        return current.answered
     }
 
     /** The brick runs again, for example in a loop, and opens the picker again. */
     fun reset() {
         request = null
-        answered = false
     }
 
     private inner class Request : IntentListener {
+        @Volatile
+        var answered = false
+
+        fun open() {
+            val handler = StageActivity.messageHandler
+            if (handler == null) {
+                answered = true
+            } else {
+                handler.obtainMessage(StageActivity.REGISTER_INTENT, arrayListOf(this))
+                    .sendToTarget()
+            }
+        }
+
         override fun getTargetIntent(): Intent = action.targetIntent
 
         override fun onIntentResult(resultCode: Int, data: Intent?) {
