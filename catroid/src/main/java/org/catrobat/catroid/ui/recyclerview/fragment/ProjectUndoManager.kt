@@ -34,6 +34,8 @@ import org.catrobat.catroid.io.StorageOperations
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 
 /**
  * Undo/redo history of one script editing session. Snapshots live in the app cache, outside the
@@ -92,8 +94,7 @@ class ProjectUndoManager @JvmOverloads constructor(
         variableSnapshot: VariableSnapshot
     ): Boolean {
         val entry = captureState(sceneName, spriteName, variableSnapshot) ?: return false
-        addUndoStep(entry)
-        return true
+        return addUndoStep(entry)
     }
 
     /** Takes a snapshot without publishing it; see [pushCapturedIfChanged] and [discardCaptured]. */
@@ -108,6 +109,11 @@ class ProjectUndoManager @JvmOverloads constructor(
     @Synchronized
     fun pushCapturedIfChanged(entry: UndoEntry): Boolean {
         val snapshot = File(undoDir, entry.snapshotFileName)
+        if (!snapshot.exists()) {
+            // Android may clear the cache at any time; a step without its snapshot cannot be undone.
+            discardCaptured(entry)
+            return false
+        }
         val currentCodeFile = File(projectDir, Constants.CODE_XML_FILE_NAME)
         val changed = try {
             !haveSameContent(snapshot, currentCodeFile)
@@ -119,8 +125,7 @@ class ProjectUndoManager @JvmOverloads constructor(
             discardCaptured(entry)
             return false
         }
-        addUndoStep(entry)
-        return true
+        return addUndoStep(entry)
     }
 
     @Synchronized
@@ -128,7 +133,7 @@ class ProjectUndoManager @JvmOverloads constructor(
 
     /** Publishes [entry] without comparing, for an edit that is applied but could not be saved. */
     @Synchronized
-    fun pushCaptured(entry: UndoEntry) = addUndoStep(entry)
+    fun pushCaptured(entry: UndoEntry): Boolean = addUndoStep(entry)
 
     /** Takes a snapshot for an edit that may turn out to change nothing; see [finishEdit]. */
     @Synchronized
@@ -153,16 +158,21 @@ class ProjectUndoManager @JvmOverloads constructor(
         if (haveSameValues(entry.variableSnapshot, currentValues)) {
             return pushCapturedIfChanged(entry)
         }
-        addUndoStep(entry)
-        return true
+        return addUndoStep(entry)
     }
 
-    private fun addUndoStep(entry: UndoEntry) {
+    /** Returns false if the snapshot is gone; Redo is cleared either way, since the project changed. */
+    private fun addUndoStep(entry: UndoEntry): Boolean {
         confirmRestore()
-        undoStack.add(entry)
         redoStack.forEach { deleteSnapshotFile(it) }
         redoStack.clear()
+        if (!File(undoDir, entry.snapshotFileName).exists()) {
+            discardCaptured(entry)
+            return false
+        }
+        undoStack.add(entry)
         trim(undoStack)
+        return true
     }
 
     @Synchronized
@@ -308,9 +318,7 @@ class ProjectUndoManager @JvmOverloads constructor(
             }
             // Only adds missing values, so it is harmless if replacing code.xml fails afterwards.
             restoreDeviceValues(entry.snapshotFileName)
-            if (!stagingFile.renameTo(currentCodeFile)) {
-                throw IOException("Cannot replace ${currentCodeFile.absolutePath}")
-            }
+            Files.move(stagingFile.toPath(), currentCodeFile.toPath(), StandardCopyOption.REPLACE_EXISTING)
             true
         } catch (e: IOException) {
             Log.e(TAG, "Failed to restore snapshot ${entry.snapshotFileName}", e)
@@ -362,13 +370,14 @@ class ProjectUndoManager @JvmOverloads constructor(
     }
 
     @Synchronized
-    private fun hasAllSnapshotFiles(): Boolean =
-        (undoStack + redoStack).all { File(undoDir, it.snapshotFileName).exists() }
+    private fun hasAllSnapshotFiles(): Boolean = snapshotFiles().all { it.exists() }
 
     @Synchronized
     private fun snapshotFiles(): List<File> =
         (undoStack + redoStack + listOfNotNull(pendingRestore?.entry, openEdit))
             .map { File(undoDir, it.snapshotFileName) }
+
+    private fun belongsTo(directory: File): Boolean = projectDir.absoluteFile == directory.absoluteFile
 
     @Synchronized
     fun canUndo(): Boolean = undoStack.isNotEmpty()
@@ -478,7 +487,8 @@ class ProjectUndoManager @JvmOverloads constructor(
             activeManagerFor(projectDir)?.snapshotFiles() ?: emptyList()
 
         private fun activeManagerFor(projectDir: File): ProjectUndoManager? = current?.takeIf {
-            it.projectDir.absoluteFile == projectDir.absoluteFile && it.hasAllSnapshotFiles()
+            // A restore in progress must still be confirmed or rolled back by the same manager.
+            it.belongsTo(projectDir) && (it.isRestoring() || it.hasAllSnapshotFiles())
         }
 
         /**
@@ -499,11 +509,16 @@ class ProjectUndoManager @JvmOverloads constructor(
             return ProjectUndoManager(projectDir, undoDir).also { current = it }
         }
 
-        /** Starts a script editing session with an empty history and returns its id. */
+        /**
+         * Starts a script editing session and returns its id. Its history is empty, unless a step
+         * is still being restored: that needs its files, so the caller ends the history afterwards.
+         */
         @JvmStatic
         @Synchronized
         fun startSession(projectDir: File): Int {
-            clearUndoHistoryForProject(projectDir)
+            if (current?.let { it.belongsTo(projectDir) && it.isRestoring() } != true) {
+                clearUndoHistoryForProject(projectDir)
+            }
             return ++session
         }
 
@@ -527,7 +542,7 @@ class ProjectUndoManager @JvmOverloads constructor(
         @Synchronized
         fun clearUndoHistoryForProject(projectDir: File) {
             val manager = current
-            if (manager != null && manager.projectDir.absoluteFile == projectDir.absoluteFile) {
+            if (manager != null && manager.belongsTo(projectDir)) {
                 manager.clearHistory()
                 current = null
             }

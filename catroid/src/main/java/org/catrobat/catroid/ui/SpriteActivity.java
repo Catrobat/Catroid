@@ -186,7 +186,7 @@ public class SpriteActivity extends BaseActivity {
 
 		projectManager = ProjectManager.getInstance();
 		currentProject = projectManager.getCurrentProject();
-		currentSprite = projectManager.getCurrentSprite();
+		currentSprite = ScriptFragment.getEditedSprite();
 		currentScene = projectManager.getCurrentlyEditedScene();
 
 		setContentView(R.layout.activity_sprite);
@@ -217,7 +217,7 @@ public class SpriteActivity extends BaseActivity {
 	private static boolean isProjectInMemory() {
 		ProjectManager manager = ProjectManager.getInstance();
 		return manager.getCurrentProject() != null && manager.getCurrentlyEditedScene() != null
-				&& manager.getCurrentSprite() != null;
+				&& ScriptFragment.getEditedSprite() != null;
 	}
 
 	public void syncWithProjectManager() {
@@ -274,7 +274,8 @@ public class SpriteActivity extends BaseActivity {
 
 	public void checkForChange() {
 		if (optionsMenu != null) {
-			if (optionsMenu.findItem(R.id.menu_undo).isEnabled()) {
+			MenuItem undoItem = optionsMenu.findItem(R.id.menu_undo);
+			if (undoItem.isVisible() && undoItem.isEnabled()) {
 				ProjectManager.getInstance().changedProject(currentProject.getName());
 			} else {
 				ProjectManager.getInstance().resetChangedFlag(currentProject);
@@ -312,6 +313,10 @@ public class SpriteActivity extends BaseActivity {
 
 	@Override
 	public boolean onOptionsItemSelected(MenuItem item) {
+		if (item.getItemId() == android.R.id.home && rejectLeavingWhileRestoring()) {
+			return true;
+		}
+
 		boolean isDragAndDropActiveInFragment = getCurrentFragment() instanceof ScriptFragment scriptFragment
 				&& scriptFragment.isCurrentlyMoving();
 
@@ -359,6 +364,9 @@ public class SpriteActivity extends BaseActivity {
 
 	@Override
 	public void onBackPressed() {
+		if (rejectLeavingWhileRestoring()) {
+			return;
+		}
 		saveProject();
 
 		Fragment currentFragment = getCurrentFragment();
@@ -391,6 +399,14 @@ public class SpriteActivity extends BaseActivity {
 			return;
 		}
 		super.onBackPressed();
+	}
+
+	private boolean rejectLeavingWhileRestoring() {
+		if (!ScriptFragment.isRestoreLoading()) {
+			return false;
+		}
+		ToastUtil.showError(this, R.string.undo_restore_in_progress);
+		return true;
 	}
 
 	private void saveProject() {
@@ -1019,6 +1035,9 @@ public class SpriteActivity extends BaseActivity {
 	}
 
 	public void handlePlayButton(View view) {
+		if (rejectLeavingWhileRestoring()) {
+			return;
+		}
 		Fragment currentFragment = getCurrentFragment();
 		if (currentFragment instanceof ScriptFragment) {
 			if (((ScriptFragment) currentFragment).isCurrentlyHighlighted()) {

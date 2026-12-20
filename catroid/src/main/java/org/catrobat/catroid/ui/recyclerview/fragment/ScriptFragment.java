@@ -90,6 +90,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 import androidx.annotation.IntDef;
 import androidx.annotation.Nullable;
@@ -139,6 +140,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 	private SpriteActivity activity;
 	private boolean pendingMoveUndoSnapshot = false;
 	private ProjectUndoManager.UndoEntry capturedMoveEntry;
+	private UserDefinedBrick pendingDefinition;
 	private int undoSession;
 
 	public static ScriptFragment newInstance(Brick brickToFocus) {
@@ -172,6 +174,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		undoSession = savedInstanceState == null
 				? RestoreLoadListener.startSession(ProjectManager.getInstance().getCurrentProject())
 				: ProjectUndoManager.currentSession();
+		RestoreLoadListener.showResultIn(this, savedInstanceState == null);
 	}
 
 	@Override
@@ -347,13 +350,13 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 
 		Project currentProject = ProjectManager.getInstance().getCurrentProject();
 		Scene currentScene = ProjectManager.getInstance().getCurrentlyEditedScene();
-		Sprite currentSprite = ProjectManager.getInstance().getCurrentSprite();
+		Sprite currentSprite = getEditedSprite();
 		currentProject.getBroadcastMessageContainer().update();
 
 		currentSceneName = currentScene.getName();
 		currentSpriteName = currentSprite.getName();
 
-		adapter = new BrickAdapter(ProjectManager.getInstance().getCurrentSprite());
+		adapter = new BrickAdapter(currentSprite);
 		adapter.setSelectionListener(this);
 		adapter.setOnItemClickListener(this);
 
@@ -375,7 +378,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 
 		Project project = ProjectManager.getInstance().getCurrentProject();
 		Scene scene = ProjectManager.getInstance().getCurrentlyEditedScene();
-		Sprite sprite = ProjectManager.getInstance().getCurrentSprite();
+		Sprite sprite = getEditedSprite();
 
 		ActionBar actionBar = ((AppCompatActivity) getActivity()).getSupportActionBar();
 
@@ -399,12 +402,14 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			RestoreLoadListener.recoverWithProjectInMemory(undoManager);
 		}
 		finishFormulaEdit();
+		// Scripts unpacked from the backpack meanwhile are a new undo step.
+		getActivity().invalidateOptionsMenu();
 
 		if (BuildConfig.FEATURE_AI_ASSIST_ENABLED) {
 			BottomBar.showAiAssistButton(getActivity());
 		}
 
-		adapter.updateItems(ProjectManager.getInstance().getCurrentSprite());
+		adapter.updateItems(getEditedSprite());
 
 		if (savedListViewState != null) {
 			listView.onRestoreInstanceState(savedListViewState);
@@ -496,6 +501,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 
 	public void cancelMove() {
 		pendingMoveUndoSnapshot = false;
+		pendingDefinition = null;
 		discardCapturedMove();
 		listView.cancelMove();
 		Sprite sprite = ProjectManager.getInstance().getCurrentSprite();
@@ -509,6 +515,19 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			discardCapturedMove();
 			capturedMoveEntry = captureUndoState();
 		}
+		registerDefinition(pendingDefinition);
+		pendingDefinition = null;
+	}
+
+	@Override
+	public void onMoveCancelled() {
+		cancelMove();
+	}
+
+	private static void registerDefinition(@Nullable UserDefinedBrick definition) {
+		if (definition != null) {
+			ProjectManager.getInstance().getCurrentSprite().addUserDefinedBrick(definition);
+		}
 	}
 
 	@Override
@@ -519,17 +538,47 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		if (entry == null || undoManager == null) {
 			return;
 		}
-		Project project = ProjectManager.getInstance().getCurrentProject();
-		if (XstreamSerializer.getInstance().saveProjectWithResult(project) == XstreamSerializer.SaveResult.FAILED) {
-			// The move is applied in memory, so the old Redo branch no longer fits it.
-			undoManager.pushCaptured(entry);
-		} else {
-			// Dropping a brick where it was leaves the script unchanged and must not clear Redo.
-			undoManager.pushCapturedIfChanged(entry);
-		}
+		publishCaptured(undoManager, entry);
 		if (getActivity() instanceof SpriteActivity spriteActivity) {
 			spriteActivity.invalidateOptionsMenu();
 		}
+	}
+
+	private static void publishCaptured(ProjectUndoManager undoManager, ProjectUndoManager.UndoEntry entry) {
+		if (saveProjectForUndo()) {
+			// Dropping a brick where it was leaves the script unchanged and must not clear Redo.
+			undoManager.pushCapturedIfChanged(entry);
+		} else {
+			// The edit is applied in memory, so the old Redo branch no longer fits it.
+			undoManager.pushCaptured(entry);
+		}
+	}
+
+	/**
+	 * Runs an edit made outside the script editor, such as unpacking a script, as one undo step.
+	 * If the state before it cannot be recorded the history is dropped, because an older step
+	 * would undo this edit too.
+	 */
+	public static <T> T runAsUndoStep(Supplier<T> edit) {
+		if (!isEditedSpriteLoaded() || isRestoreLoading()) {
+			return edit.get();
+		}
+		ProjectManager projectManager = ProjectManager.getInstance();
+		Project project = projectManager.getCurrentProject();
+		Sprite sprite = projectManager.getCurrentSprite();
+		RestoreLoadListener.recoverUnfinishedRestore(project);
+		ProjectUndoManager undoManager = ProjectUndoManager.forProject(project.getDirectory());
+		ProjectUndoManager.UndoEntry entry = saveProjectForUndo()
+				? undoManager.captureState(projectManager.getCurrentlyEditedScene().getName(), sprite.getName(),
+						createVariableSnapshot(project, sprite))
+				: null;
+		T result = edit.get();
+		if (entry == null) {
+			undoManager.clearHistory();
+		} else {
+			publishCaptured(undoManager, entry);
+		}
+		return result;
 	}
 
 	private void discardCapturedMove() {
@@ -662,10 +711,14 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		if (rejectEditWhileRestoring()) {
 			return;
 		}
+		UserDefinedBrick newDefinition = brick instanceof UserDefinedReceiverBrick receiverBrick
+				? receiverBrick.getUserDefinedBrick() : null;
 		if (willHoverBeforeInsert(brick, adapter)) {
 			pendingMoveUndoSnapshot = true;
+			pendingDefinition = newDefinition;
 		} else {
 			copyProjectForUndoOption();
+			registerDefinition(newDefinition);
 		}
 		try {
 			if (!brick.getClass().equals(UserDefinedReceiverBrick.class) && !brick.getClass().equals(UserDefinedBrick.class)) {
@@ -999,7 +1052,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		}
 		ProjectManager projectManager = ProjectManager.getInstance();
 		if (undoManager.finishEdit(createVariableSnapshot(projectManager.getCurrentProject(),
-				projectManager.getCurrentSprite()))) {
+				projectManager.getCurrentSprite())) && getActivity() != null) {
 			getActivity().invalidateOptionsMenu();
 		}
 	}
@@ -1037,6 +1090,13 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 				createVariableSnapshot(projectManager.getCurrentProject(), currentSprite));
 	}
 
+	/** The sprite shown here; while an undo or redo is loading there may be no current one yet. */
+	@Nullable
+	public static Sprite getEditedSprite() {
+		Sprite sprite = ProjectManager.getInstance().getCurrentSprite();
+		return sprite != null ? sprite : RestoreLoadListener.getReplacedSprite();
+	}
+
 	private static boolean isEditedSpriteLoaded() {
 		ProjectManager projectManager = ProjectManager.getInstance();
 		Project project = projectManager.getCurrentProject();
@@ -1044,7 +1104,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 				&& projectManager.getCurrentlyEditedScene() != null && projectManager.getCurrentSprite() != null;
 	}
 
-	private boolean saveProjectForUndo() {
+	private static boolean saveProjectForUndo() {
 		Project project = ProjectManager.getInstance().getCurrentProject();
 		return XstreamSerializer.getInstance().saveProjectWithResult(project) != XstreamSerializer.SaveResult.FAILED;
 	}
@@ -1139,6 +1199,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		spriteActivity.showUndo(false);
 		spriteActivity.showRedo(false);
 		pendingMoveUndoSnapshot = false;
+		pendingDefinition = null;
 		discardCapturedMove();
 		listView.cancelMove();
 		listView.cancelHighlighting();
@@ -1151,9 +1212,10 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			return;
 		}
 		Sprite sprite = ProjectManager.getInstance().getCurrentSprite();
-		if (sprite != null) {
+		Scene scene = ProjectManager.getInstance().getCurrentlyEditedScene();
+		if (sprite != null && scene != null) {
 			currentSpriteName = sprite.getName();
-			currentSceneName = ProjectManager.getInstance().getCurrentlyEditedScene().getName();
+			currentSceneName = scene.getName();
 			if (adapter != null) {
 				adapter.updateItems(sprite);
 			}
@@ -1171,15 +1233,16 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		private static Integer sessionToEnd;
 
 		private final Context appContext;
-		private final WeakReference<SpriteActivity> activityReference;
-		private final WeakReference<ScriptFragment> fragmentReference;
+		private WeakReference<SpriteActivity> activityReference;
+		private WeakReference<ScriptFragment> fragmentReference;
 		private final ProjectUndoManager undoManager;
 		private final Project replacedProject;
 		private final File projectDir;
 		private final ProjectUndoManager.UndoEntry entry;
 		private final boolean isRollback;
-		private final String sceneNameToShow;
-		private final String spriteNameToShow;
+		private String sceneNameToShow;
+		private String spriteNameToShow;
+		private boolean showsChangedSprite = true;
 
 		RestoreLoadListener(SpriteActivity activity, ScriptFragment fragment, ProjectUndoManager undoManager,
 				Project replacedProject, ProjectUndoManager.UndoEntry entry, String sceneNameToShow,
@@ -1207,10 +1270,17 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			this.isRollback = true;
 			this.sceneNameToShow = failedRestore.sceneNameToShow;
 			this.spriteNameToShow = failedRestore.spriteNameToShow;
+			this.showsChangedSprite = failedRestore.showsChangedSprite;
 		}
 
 		static boolean isLoading() {
 			return active != null;
+		}
+
+		@Nullable
+		static Sprite getReplacedSprite() {
+			return isLoading()
+					? findSprite(active.replacedProject, active.sceneNameToShow, active.spriteNameToShow) : null;
 		}
 
 		private static void setActive(@Nullable RestoreLoadListener listener) {
@@ -1222,7 +1292,28 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 				return ProjectUndoManager.currentSession();
 			}
 			recoverUnfinishedRestore(project);
-			return ProjectUndoManager.startSession(project.getDirectory());
+			int session = ProjectUndoManager.startSession(project.getDirectory());
+			if (isLoading()) {
+				// The step still loading belongs to the previous session, so drop it once it is done.
+				sessionToEnd = session;
+			}
+			return session;
+		}
+
+		/** Lets a script editor created during a load show its result instead of the old project. */
+		static void showResultIn(ScriptFragment fragment, boolean isNewSession) {
+			ProjectManager projectManager = ProjectManager.getInstance();
+			if (!isLoading() || !active.isRestoredProject(projectManager.getCurrentProject())) {
+				return;
+			}
+			active.activityReference = new WeakReference<>((SpriteActivity) fragment.getActivity());
+			active.fragmentReference = new WeakReference<>(fragment);
+			Sprite sprite = projectManager.getCurrentSprite();
+			if (isNewSession && sprite != null) {
+				active.sceneNameToShow = projectManager.getCurrentlyEditedScene().getName();
+				active.spriteNameToShow = sprite.getName();
+				active.showsChangedSprite = false;
+			}
 		}
 
 		/** Ends a script editing session: its history is dropped, after any restore in progress. */
@@ -1374,7 +1465,8 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		/** Shows the sprite the step changed, so the change is visible. */
 		private void showLocation() {
 			ProjectManager projectManager = ProjectManager.getInstance();
-			if (!projectManager.setCurrentSceneAndSprite(entry.sceneName, entry.spriteName)) {
+			if (!showsChangedSprite
+					|| !projectManager.setCurrentSceneAndSprite(entry.sceneName, entry.spriteName)) {
 				projectManager.setCurrentSceneAndSprite(sceneNameToShow, spriteNameToShow);
 			}
 		}

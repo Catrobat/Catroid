@@ -45,6 +45,8 @@ import java.io.InputStreamReader;
 import java.io.Reader;
 import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -167,9 +169,7 @@ public abstract class DeviceUserDataAccessor {
 					outputStream.write(new Gson().toJson(current, mapType).getBytes(StandardCharsets.UTF_8));
 					outputStream.getFD().sync();
 				}
-				if (!tempFile.renameTo(deviceFile)) {
-					throw new IOException("Cannot replace " + deviceFile.getAbsolutePath());
-				}
+				Files.move(tempFile.toPath(), deviceFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
 			} finally {
 				if (tempFile.exists() && !tempFile.delete()) {
 					Log.w(TAG, "Cannot delete " + tempFile.getAbsolutePath());

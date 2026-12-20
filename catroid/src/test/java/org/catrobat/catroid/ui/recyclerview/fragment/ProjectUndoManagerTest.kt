@@ -454,6 +454,56 @@ class ProjectUndoManagerTest {
     }
 
     @Test
+    fun testNewSessionKeepsStepThatIsStillRestoring() {
+        val codeFile = File(projectDir, "code.xml")
+        codeFile.writeText("<xml>before</xml>")
+        val manager = ProjectUndoManager.forProject(projectDir)
+        manager.pushState("scene", "sprite", emptySnapshot)
+        codeFile.writeText("<xml>after</xml>")
+        manager.popUndo("scene", "sprite", emptySnapshot)
+
+        ProjectUndoManager.startSession(projectDir)
+
+        assertSame(manager, ProjectUndoManager.forProject(projectDir))
+        assertNotNull(manager.revertRestore())
+        assertEquals("<xml>after</xml>", codeFile.readText())
+    }
+
+    @Test
+    fun testForProjectKeepsRestoringManagerWhoseFilesAreGone() {
+        val manager = ProjectUndoManager.forProject(projectDir)
+        manager.pushState("scene", "sprite", emptySnapshot)
+        manager.popUndo("scene", "sprite", emptySnapshot)
+        historyDir.deleteRecursively()
+
+        assertSame(manager, ProjectUndoManager.forProject(projectDir))
+        manager.confirmRestore()
+        assertNotSame(manager, ProjectUndoManager.forProject(projectDir))
+    }
+
+    @Test
+    fun testForProjectDropsOpenEditWhoseFileIsGone() {
+        val manager = ProjectUndoManager.forProject(projectDir)
+        manager.beginEdit("scene", "sprite", emptySnapshot)
+        historyDir.deleteRecursively()
+
+        assertFalse(ProjectUndoManager.forProject(projectDir).hasOpenEdit())
+    }
+
+    @Test
+    fun testStepWithoutSnapshotIsNotRecorded() {
+        val codeFile = File(projectDir, "code.xml")
+        val compared = undoManager.captureState("scene", "sprite", emptySnapshot)!!
+        val published = undoManager.captureState("scene", "sprite", emptySnapshot)!!
+        historyDir.listFiles()!!.forEach { it.delete() }
+        codeFile.writeText("<xml>changed</xml>")
+
+        assertFalse(undoManager.pushCapturedIfChanged(compared))
+        assertFalse(undoManager.pushCaptured(published))
+        assertFalse(undoManager.canUndo())
+    }
+
+    @Test
     fun testForProjectDeletesHistoryOfOtherProjects() {
         val staleHistory = File(historyDir.parentFile, "otherProject").apply { mkdirs() }
         File(staleHistory, "snap_1.xml").createNewFile()

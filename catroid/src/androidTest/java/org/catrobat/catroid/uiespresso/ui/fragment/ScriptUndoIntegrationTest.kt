@@ -313,6 +313,63 @@ class ScriptUndoIntegrationTest {
             .check(matches(not(isEnabled())))
     }
 
+    @Test
+    fun testDropInOriginalSlotKeepsRedo() {
+        makeRedoAvailable()
+        onBrickAtPosition(6).performClick()
+        onView(withText(R.string.brick_context_dialog_move_brick))
+            .perform(click())
+
+        dropHoveringBrick()
+
+        assertOnlyRedoAvailable()
+    }
+
+    @Test
+    fun testCancelledTouchKeepsScriptAndRedo() {
+        makeRedoAvailable()
+        onBrickAtPosition(6).performClick()
+        onView(withText(R.string.brick_context_dialog_move_brick))
+            .perform(click())
+        moveHoveringBrick(fromPosition = 6, up = true)
+
+        onBrickListView("cancel the touch") { uiController, listView ->
+            val time = SystemClock.uptimeMillis()
+            val cancel = MotionEvent.obtain(time, time, MotionEvent.ACTION_CANCEL, 0f, 0f, 0)
+            listView.onTouchEvent(cancel)
+            cancel.recycle()
+            uiController.loopMainThreadUntilIdle()
+        }
+
+        assertOnlyRedoAvailable()
+    }
+
+    private fun makeRedoAvailable() {
+        onBrickAtPosition(6).performDeleteBrick()
+        onView(withId(R.id.menu_undo)).perform(waitFor(isEnabled(), waitThreshold))
+        onView(withId(R.id.menu_undo)).perform(click())
+        onView(withId(R.id.menu_redo)).perform(waitFor(isEnabled(), waitThreshold))
+    }
+
+    private fun assertOnlyRedoAvailable() {
+        onView(withId(R.id.menu_redo)).check(matches(isEnabled()))
+        onView(withId(R.id.menu_undo)).check(matches(not(isEnabled())))
+        assertEquals(initialProject, getProjectAsXmlString())
+    }
+
+    private fun onBrickListView(description: String, action: (UiController, BrickListView) -> Unit) {
+        onView(allOf(isAssignableFrom(BrickListView::class.java), isDisplayed()))
+            .perform(object : ViewAction {
+                override fun getConstraints(): Matcher<View> =
+                    allOf(isAssignableFrom(BrickListView::class.java), isDisplayed())
+
+                override fun getDescription(): String = description
+
+                override fun perform(uiController: UiController, view: View) =
+                    action(uiController, view as BrickListView)
+            })
+    }
+
     /**
      * Commits a hovering brick by calling [BrickListView.stopMoving] directly.
      * This is the same production path triggered when the user lifts their finger

@@ -33,6 +33,7 @@ import org.catrobat.catroid.content.bricks.UserDefinedBrick;
 import org.catrobat.catroid.ui.controller.BackpackListManager;
 import org.catrobat.catroid.ui.recyclerview.adapter.ScriptAdapter;
 import org.catrobat.catroid.ui.recyclerview.controller.ScriptController;
+import org.catrobat.catroid.ui.recyclerview.fragment.ScriptFragment;
 import org.catrobat.catroid.utils.ToastUtil;
 
 import java.util.HashMap;
@@ -56,6 +57,17 @@ public class BackpackScriptFragment extends BackpackRecyclerViewFragment<String>
 	@Override
 	protected void unpackItems(List<String> selectedItems) {
 		setShowProgressBar(true);
+		int unpackedItemCnt = ScriptFragment.runAsUndoStep(() -> unpackScripts(selectedItems));
+
+		if (unpackedItemCnt > 0) {
+			ToastUtil.showSuccess(getActivity(), getResources().getQuantityString(R.plurals.unpacked_scripts, unpackedItemCnt, unpackedItemCnt));
+			getActivity().finish();
+		}
+
+		finishActionMode();
+	}
+
+	private int unpackScripts(List<String> selectedItems) {
 		int unpackedItemCnt = 0;
 		Sprite sprite = ProjectManager.getInstance().getCurrentSprite();
 
@@ -75,13 +87,7 @@ public class BackpackScriptFragment extends BackpackRecyclerViewFragment<String>
 				}
 			}
 		}
-
-		if (unpackedItemCnt > 0) {
-			ToastUtil.showSuccess(getActivity(), getResources().getQuantityString(R.plurals.unpacked_scripts, unpackedItemCnt, unpackedItemCnt));
-			getActivity().finish();
-		}
-
-		finishActionMode();
+		return unpackedItemCnt;
 	}
 
 	@Override

@@ -57,6 +57,7 @@ class BrickListView : ListView {
     interface OnMoveCommittedListener {
         fun onMoveCommitted()
         fun onMoveFinished()
+        fun onMoveCancelled()
     }
 
     private var upperScrollBound = 0
@@ -155,15 +156,20 @@ class BrickListView : ListView {
     }
 
     fun stopMoving() {
-        removeCallbacks(scrollRunnable)
-        isScrollRunnableRunning = false
+        stopScrolling()
         onMoveCommittedListener?.onMoveCommitted()
         brickAdapterInterface?.moveItemTo(currentPositionOfHoveringBrick, brickToMove)
         cancelMove()
         onMoveCommittedListener?.onMoveFinished()
     }
 
+    private fun stopScrolling() {
+        removeCallbacks(scrollRunnable)
+        isScrollRunnableRunning = false
+    }
+
     fun cancelMove() {
+        stopScrolling()
         brickAdapterInterface?.setAllPositionsVisible()
         brickToMove = null
         hoveringDrawable = null
@@ -176,7 +182,11 @@ class BrickListView : ListView {
             return super.onTouchEvent(event)
         }
         when (event.action) {
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> stopMoving()
+            MotionEvent.ACTION_UP -> stopMoving()
+            MotionEvent.ACTION_CANCEL -> {
+                cancelMove()
+                onMoveCommittedListener?.onMoveCancelled()
+            }
             MotionEvent.ACTION_DOWN -> {
                 downY = event.y
                 motionEventId = event.getPointerId(0)
