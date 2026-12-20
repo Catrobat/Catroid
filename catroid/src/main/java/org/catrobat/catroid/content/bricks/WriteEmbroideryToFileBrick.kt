@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,6 +22,7 @@
  */
 package org.catrobat.catroid.content.bricks
 
+import android.os.Build
 import org.catrobat.catroid.R
 import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.content.actions.ScriptSequenceAction
@@ -53,7 +54,10 @@ class WriteEmbroideryToFileBrick constructor() : FormulaBrick() {
     }
 
     override fun addRequiredResources(requiredResourcesSet: ResourcesSet) {
-        requiredResourcesSet.addAll(listOf(Brick.STORAGE_READ, Brick.STORAGE_WRITE))
+        // From Android 10 on, the system file picker needs no storage permission.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            requiredResourcesSet.addAll(listOf(Brick.STORAGE_READ, Brick.STORAGE_WRITE))
+        }
         super.addRequiredResources(requiredResourcesSet)
     }
 }
