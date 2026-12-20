@@ -36,7 +36,6 @@ import org.catrobat.catroid.common.Constants
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
-import android.widget.TextView
 
 import org.catrobat.catroid.common.SharedPreferenceKeys
 import org.catrobat.catroid.content.Project
@@ -46,7 +45,6 @@ import org.catrobat.catroid.io.XstreamSerializer
 import org.catrobat.catroid.io.asynctask.ProjectLoader.ProjectLoadListener
 import org.catrobat.catroid.io.asynctask.loadProject
 import org.catrobat.catroid.ui.FinderDataManager
-import org.catrobat.catroid.ui.Finder
 import org.catrobat.catroid.ui.UiUtils
 import org.catrobat.catroid.ui.controller.BackpackListManager
 import org.catrobat.catroid.ui.recyclerview.adapter.SceneAdapter
@@ -74,47 +72,34 @@ class SceneListFragment : RecyclerViewFragment<Scene?>(), ProjectLoadListener {
         currentProject = ProjectManager.getInstance().currentProject
         currentScene = ProjectManager.getInstance().currentlyEditedScene
 
-        finder?.setOnResultFoundListener(object : Finder.OnResultFoundListener {
-            override fun onResultFound(
-                sceneIndex: Int,
-                spriteIndex: Int,
-                elementIndex: Int,
-                type: FinderDataManager.FragmentType,
-                textView: TextView?
-            ) {
+        finder?.setOnResultFoundListener { sceneIndex, _, elementIndex, type, textView ->
+            currentScene = currentProject.sceneList[sceneIndex]
+            FinderDataManager.instance.type = type
+            FinderDataManager.instance.currentMatchIndex = elementIndex
 
-                currentScene = currentProject.sceneList[sceneIndex]
-                FinderDataManager.instance.type = type
-                FinderDataManager.instance.currentMatchIndex = elementIndex
+            if (type != FinderDataManager.FragmentType.SCENE) {
+                onItemClick(currentScene, MultiSelectionManager())
+            } else {
+                textView?.text = createActionBarTitle()
+                initializeAdapter()
+                scrollToSearchResult()
+                finder.disableFocusSearchBar()
+            }
+            hideKeyboard()
+        }
+        finder?.setOnCloseListener {
+            activity?.findViewById<View>(R.id.toolbar)?.visibility = View.VISIBLE
+            finishActionMode()
+            FinderDataManager.instance.searchResultIndex = -1
+        }
 
-                if (type != FinderDataManager.FragmentType.SCENE) {
-                    onItemClick(currentScene, MultiSelectionManager())
-                } else {
-                    textView?.text = createActionBarTitle()
-                    initializeAdapter()
-                    scrollToSearchResult()
-                    finder.disableFocusSearchBar()
-                }
-                hideKeyboard()
-            }
-        })
-        finder?.setOnCloseListener(object : Finder.OnCloseListener {
-            override fun onClose() {
-                activity?.findViewById<View>(R.id.toolbar)?.visibility = View.VISIBLE
-                finishActionMode()
-                FinderDataManager.instance.searchResultIndex = -1
-            }
-        })
-
-        finder?.setOnOpenListener(object : Finder.OnOpenListener {
-            override fun onOpen() {
-                activity?.findViewById<View>(R.id.toolbar)?.visibility = View.GONE
-                finder.setInitiatingFragment(FinderDataManager.FragmentType.SCENE)
-                finder.setInitiatingPosition(
-                    -1, -1, FinderDataManager.FragmentType.SCENE
-                )
-            }
-        })
+        finder?.setOnOpenListener {
+            activity?.findViewById<View>(R.id.toolbar)?.visibility = View.GONE
+            finder.setInitiatingFragment(FinderDataManager.FragmentType.SCENE)
+            finder.setInitiatingPosition(
+                -1, -1, FinderDataManager.FragmentType.SCENE
+            )
+        }
 
         return parentView
     }

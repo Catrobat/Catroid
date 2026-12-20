@@ -29,7 +29,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
-import android.widget.TextView
 import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.R
 import org.catrobat.catroid.common.Nameable
@@ -71,90 +70,78 @@ abstract class BaseFinderFragment<T : Nameable?> : RecyclerViewFragment<T>() {
     }
 
     private fun setupFinderListeners() {
-        finder?.setOnResultFoundListener(object : Finder.OnResultFoundListener {
-            override fun onResultFound(
-                sceneIndex: Int,
-                spriteIndex: Int,
-                elementIndex: Int,
-                type: FinderDataManager.FragmentType,
-                textView: TextView?
+        finder?.setOnResultFoundListener { sceneIndex, spriteIndex, elementIndex, type, textView ->
+            currentProject = projectManager.currentProject
+            currentScene = currentProject.sceneList[sceneIndex]
+            FinderDataManager.instance.type = type
+
+            if (type == FinderDataManager.FragmentType.SPRITE ||
+                type == FinderDataManager.FragmentType.SCENE
             ) {
-                currentProject = projectManager.currentProject
-                currentScene = currentProject.sceneList[sceneIndex]
-                FinderDataManager.instance.type = type
-
-                if (type == FinderDataManager.FragmentType.SPRITE ||
-                    type == FinderDataManager.FragmentType.SCENE
-                ) {
-                    textView?.text = currentScene.name
-                } else {
-                    currentSprite = currentScene.spriteList[spriteIndex]
-                    textView?.text = createSpriteTitle()
-                }
-
-                FinderDataManager.instance.currentMatchIndex = elementIndex
-
-                when (type) {
-                    FinderDataManager.FragmentType.SCENE -> spriteActivity?.returnToProject()
-
-                    FinderDataManager.FragmentType.SPRITE -> {
-                        projectManager.setCurrentlyEditedScene(currentScene)
-                        spriteActivity?.returnToProject()
-                    }
-
-                    FinderDataManager.FragmentType.SCRIPT -> {
-                        projectManager.setCurrentSceneAndSprite(
-                            currentScene.name, currentSprite.name
-                        )
-                        spriteActivity?.loadFragment(SpriteActivity.FRAGMENT_SCRIPTS)
-                    }
-
-                    FinderDataManager.FragmentType.LOOK -> {
-                        projectManager.setCurrentSceneAndSprite(
-                            currentScene.name, currentSprite.name
-                        )
-                        spriteActivity?.loadFragment(SpriteActivity.FRAGMENT_LOOKS)
-                    }
-
-                    FinderDataManager.FragmentType.SOUND -> {
-                        projectManager.setCurrentSceneAndSprite(
-                            currentScene.name, currentSprite.name
-                        )
-                        spriteActivity?.loadFragment(SpriteActivity.FRAGMENT_SOUNDS)
-                    }
-
-                    FinderDataManager.FragmentType.NONE -> Unit
-                }
-
-                hideKeyboard()
+                textView?.text = currentScene.name
+            } else {
+                currentSprite = currentScene.spriteList[spriteIndex]
+                textView?.text = createSpriteTitle()
             }
-        })
 
-        finder?.setOnCloseListener(object : Finder.OnCloseListener {
-            override fun onClose() {
-                finishActionMode()
-                val hostActivity = spriteActivity ?: return
-                if (!hostActivity.isFinishing) {
-                    hostActivity.setCurrentSceneAndSprite(
-                        projectManager.currentlyEditedScene, projectManager.currentSprite
+            FinderDataManager.instance.currentMatchIndex = elementIndex
+
+            when (type) {
+                FinderDataManager.FragmentType.SCENE -> spriteActivity?.returnToProject()
+
+                FinderDataManager.FragmentType.SPRITE -> {
+                    projectManager.setCurrentlyEditedScene(currentScene)
+                    spriteActivity?.returnToProject()
+                }
+
+                FinderDataManager.FragmentType.SCRIPT -> {
+                    projectManager.setCurrentSceneAndSprite(
+                        currentScene.name, currentSprite.name
                     )
-                    hostActivity.supportActionBar?.title = createSpriteTitle()
-                    hostActivity.addTabs()
+                    spriteActivity?.loadFragment(SpriteActivity.FRAGMENT_SCRIPTS)
                 }
-                hostActivity.findViewById<View>(R.id.toolbar)?.visibility = View.VISIBLE
-            }
-        })
 
-        finder?.setOnOpenListener(object : Finder.OnOpenListener {
-            override fun onOpen() {
-                if (FinderDataManager.instance.getInitiatingFragment() == FinderDataManager.FragmentType.NONE) {
-                    finder.setInitiatingFragment(getFragmentType())
-                    setInitiatingPosition()
+                FinderDataManager.FragmentType.LOOK -> {
+                    projectManager.setCurrentSceneAndSprite(
+                        currentScene.name, currentSprite.name
+                    )
+                    spriteActivity?.loadFragment(SpriteActivity.FRAGMENT_LOOKS)
                 }
-                spriteActivity?.removeTabs()
-                spriteActivity?.findViewById<View>(R.id.toolbar)?.visibility = View.GONE
+
+                FinderDataManager.FragmentType.SOUND -> {
+                    projectManager.setCurrentSceneAndSprite(
+                        currentScene.name, currentSprite.name
+                    )
+                    spriteActivity?.loadFragment(SpriteActivity.FRAGMENT_SOUNDS)
+                }
+
+                FinderDataManager.FragmentType.NONE -> Unit
             }
-        })
+
+            hideKeyboard()
+        }
+
+        finder?.setOnCloseListener {
+            finishActionMode()
+            val hostActivity = spriteActivity ?: return@setOnCloseListener
+            if (!hostActivity.isFinishing) {
+                hostActivity.setCurrentSceneAndSprite(
+                    projectManager.currentlyEditedScene, projectManager.currentSprite
+                )
+                hostActivity.supportActionBar?.title = createSpriteTitle()
+                hostActivity.addTabs()
+            }
+            hostActivity.findViewById<View>(R.id.toolbar)?.visibility = View.VISIBLE
+        }
+
+        finder?.setOnOpenListener {
+            if (FinderDataManager.instance.getInitiatingFragment() == FinderDataManager.FragmentType.NONE) {
+                finder.setInitiatingFragment(getFragmentType())
+                setInitiatingPosition()
+            }
+            spriteActivity?.removeTabs()
+            spriteActivity?.findViewById<View>(R.id.toolbar)?.visibility = View.GONE
+        }
     }
 
     private fun createSpriteTitle(): String =

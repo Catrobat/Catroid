@@ -37,7 +37,6 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
-import android.widget.TextView
 import androidx.annotation.PluralsRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.ItemTouchHelper
@@ -59,7 +58,6 @@ import org.catrobat.catroid.ui.ProjectActivity
 import org.catrobat.catroid.ui.ProjectListActivity
 import org.catrobat.catroid.ui.ProjectListActivity.Companion.IMPORT_LOCAL_INTENT
 import org.catrobat.catroid.ui.SpriteActivity
-import org.catrobat.catroid.ui.Finder
 import org.catrobat.catroid.ui.UiUtils
 import org.catrobat.catroid.ui.WebViewActivity
 import org.catrobat.catroid.ui.controller.BackpackListManager
@@ -164,64 +162,52 @@ class SpriteListFragment : RecyclerViewFragment<Sprite?>() {
         currentProject = ProjectManager.getInstance().currentProject
         currentScene = ProjectManager.getInstance().currentlyEditedScene
 
-        finder?.setOnResultFoundListener(object : Finder.OnResultFoundListener {
-            override fun onResultFound(
-                sceneIndex: Int,
-                spriteIndex: Int,
-                elementIndex: Int,
-                type: FinderDataManager.FragmentType,
-                textView: TextView?
-            ) {
-                currentProject = ProjectManager.getInstance().currentProject
-                currentScene = currentProject.sceneList[sceneIndex]
-                ProjectManager.getInstance().setCurrentlyEditedScene(currentScene)
-                makeTitle()
-                FinderDataManager.instance.currentMatchIndex = elementIndex
+        finder?.setOnResultFoundListener { sceneIndex, spriteIndex, elementIndex, type, textView ->
+            currentProject = ProjectManager.getInstance().currentProject
+            currentScene = currentProject.sceneList[sceneIndex]
+            ProjectManager.getInstance().setCurrentlyEditedScene(currentScene)
+            makeTitle()
+            FinderDataManager.instance.currentMatchIndex = elementIndex
 
-                when (type) {
-                    FinderDataManager.FragmentType.SPRITE -> {
-                        textView?.text = createActionBarTitle()
-                        initializeAdapter()
-                        unCollapseFoundObject(spriteIndex)
-                        adapter.notifyDataSetChanged()
-                        scrollToSearchResult()
-                        finder.disableFocusSearchBar()
-                    }
-
-                    FinderDataManager.FragmentType.SCENE ->
-                        (activity as? ProjectActivity)?.navigateBack()
-
-                    else -> {
-                        projectManager.currentSprite =
-                            currentProject.sceneList[sceneIndex].spriteList[spriteIndex]
-                        val intent = createSpriteActivityIntent(type)
-                        startActivity(intent)
-                    }
+            when (type) {
+                FinderDataManager.FragmentType.SPRITE -> {
+                    textView?.text = createActionBarTitle()
+                    initializeAdapter()
+                    unCollapseFoundObject(spriteIndex)
+                    adapter.notifyDataSetChanged()
+                    scrollToSearchResult()
+                    finder.disableFocusSearchBar()
                 }
-                hideKeyboard()
-            }
-        })
 
-        finder?.setOnCloseListener(object : Finder.OnCloseListener {
-            override fun onClose() {
-                finishActionMode()
-                activity?.findViewById<View>(R.id.toolbar)?.visibility = View.VISIBLE
-                FinderDataManager.instance.searchResultIndex = -1
-            }
-        })
+                FinderDataManager.FragmentType.SCENE ->
+                    (activity as? ProjectActivity)?.navigateBack()
 
-        finder?.setOnOpenListener(object : Finder.OnOpenListener {
-            override fun onOpen() {
-                currentProject = ProjectManager.getInstance().currentProject
-                activity?.findViewById<View>(R.id.toolbar)?.visibility = View.GONE
-                finder.setInitiatingFragment(FinderDataManager.FragmentType.SPRITE)
-                val sceneIndex =
-                    ProjectManager.getInstance().currentProject.sceneList.indexOf(currentScene)
-                finder.setInitiatingPosition(
-                    sceneIndex, -1, FinderDataManager.FragmentType.SPRITE
-                )
+                else -> {
+                    projectManager.currentSprite =
+                        currentProject.sceneList[sceneIndex].spriteList[spriteIndex]
+                    val intent = createSpriteActivityIntent(type)
+                    startActivity(intent)
+                }
             }
-        })
+            hideKeyboard()
+        }
+
+        finder?.setOnCloseListener {
+            finishActionMode()
+            activity?.findViewById<View>(R.id.toolbar)?.visibility = View.VISIBLE
+            FinderDataManager.instance.searchResultIndex = -1
+        }
+
+        finder?.setOnOpenListener {
+            currentProject = ProjectManager.getInstance().currentProject
+            activity?.findViewById<View>(R.id.toolbar)?.visibility = View.GONE
+            finder.setInitiatingFragment(FinderDataManager.FragmentType.SPRITE)
+            val sceneIndex =
+                ProjectManager.getInstance().currentProject.sceneList.indexOf(currentScene)
+            finder.setInitiatingPosition(
+                sceneIndex, -1, FinderDataManager.FragmentType.SPRITE
+            )
+        }
         return parentView
     }
 
