@@ -32,7 +32,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.UiTestCatroidApplication.Companion.projectManager
-import org.catrobat.catroid.common.LookData
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.Scene
 import org.catrobat.catroid.content.Sprite
@@ -45,8 +44,8 @@ import org.catrobat.catroid.ui.FinderDataManager
 import org.catrobat.catroid.ui.ProjectActivity
 import org.catrobat.catroid.uiespresso.ui.fragment.actionutils.ActionUtils
 import org.catrobat.catroid.uiespresso.util.rules.BaseActivityTestRule
-import org.hamcrest.Matchers
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -113,24 +112,28 @@ class SearchTest {
         Espresso.onView(ViewMatchers.withId(org.catrobat.catroid.R.id.find))
             .perform(ViewActions.click())
 
-        for (i in expectedResults.indices) {
-            val currentIndex = FinderDataManager.instance.searchResultIndex
-            ViewMatchers.assertThat(
-                FinderDataManager.instance.getSearchResultsNames()[currentIndex],
-                Matchers.`is`(expectedResults[currentIndex])
-            )
+        val finderData = FinderDataManager.instance
+        assertEquals(expectedResults.toList(), finderData.getSearchResultsNames())
+
+        val firstSceneResult = expectedResults.indexOf("testscene2")
+        assertEquals(firstSceneResult, finderData.searchResultIndex)
+
+        for (step in 1..expectedResults.size) {
             Espresso.onView(ViewMatchers.withId(org.catrobat.catroid.R.id.find_next))
                 .perform(ViewActions.click())
+            assertEquals(
+                (firstSceneResult + step) % expectedResults.size,
+                finderData.searchResultIndex
+            )
         }
 
-        for (i in expectedResults.indices.last downTo 0) {
-            val currentIndex = FinderDataManager.instance.searchResultIndex
-            ViewMatchers.assertThat(
-                FinderDataManager.instance.getSearchResultsNames()[currentIndex],
-                Matchers.`is`(expectedResults[currentIndex])
-            )
+        for (step in 1..expectedResults.size) {
             Espresso.onView(ViewMatchers.withId(org.catrobat.catroid.R.id.find_previous))
                 .perform(ViewActions.click())
+            assertEquals(
+                Math.floorMod(firstSceneResult - step, expectedResults.size),
+                finderData.searchResultIndex
+            )
         }
     }
 
@@ -175,10 +178,10 @@ class SearchTest {
         ActionUtils.addSound(projectManager, "testSound4")
         ActionUtils.addSound(projectManager, "Sound4")
 
-        val l1 = LookData(); l1.setName("testLook3"); sprite2.lookList.add(l1)
-        val l2 = LookData(); l2.setName("Look3"); sprite2.lookList.add(l2)
-        val l3 = LookData(); l3.setName("testLook4"); sprite2.lookList.add(l3)
-        val l4 = LookData(); l4.setName("Look4"); sprite2.lookList.add(l4)
+        ActionUtils.addLook(projectManager, "testLook3")
+        ActionUtils.addLook(projectManager, "Look3")
+        ActionUtils.addLook(projectManager, "testLook4")
+        ActionUtils.addLook(projectManager, "Look4")
 
         project.getSceneByName(scene1Name).addSprite(sprite1)
         project.getSceneByName(scene1Name).addSprite(sprite2)
