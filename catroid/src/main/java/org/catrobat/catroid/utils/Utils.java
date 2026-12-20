@@ -222,7 +222,16 @@ public final class Utils {
 		if (url == null || url.isEmpty()) {
 			return "";
 		}
-		String path = url.split("[?&#]", 2)[0];
+		String urlWithoutQuery = url.split("[?#]", 2)[0];
+		int schemeIndex = urlWithoutQuery.indexOf("://");
+		int pathStartIndex = 0;
+		if (schemeIndex >= 0) {
+			pathStartIndex = urlWithoutQuery.indexOf('/', schemeIndex + 3);
+			if (pathStartIndex < 0) {
+				return "";
+			}
+		}
+		String path = urlWithoutQuery.substring(pathStartIndex);
 		int fileNameIndex = path.lastIndexOf('/') + 1;
 		String fileName = path.substring(fileNameIndex);
 		int colonIndex = fileName.indexOf(':');

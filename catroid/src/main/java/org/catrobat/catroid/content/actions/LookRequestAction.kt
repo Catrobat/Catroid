@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -71,7 +71,10 @@ open class LookRequestAction : WebAction() {
             errorCode != null -> handleError(errorCode!!)
             response == null -> handleInvalidFormat()
             else -> try {
-                val lookFile = File.createTempFile(lookName, fileExtension)
+                val prefix = lookName.orEmpty().ifBlank { "look" }.let {
+                    if (it.length < 3) it.padEnd(3, '_') else it
+                }
+                val lookFile = File.createTempFile(prefix, fileExtension)
                 StorageOperations.copyStreamToFile(response, lookFile)
                 LookData(lookName, lookFile).apply {
                     collisionInformation.calculate()
@@ -114,7 +117,7 @@ open class LookRequestAction : WebAction() {
         response = httpResponse.body()?.byteStream()
         val fileName = Utils.getFileNameFromHttpResponse(httpResponse) ?: Utils.getFileNameFromURL(url)
         fileName.split('.', limit = 2).let { name ->
-            lookName = name[0]
+            lookName = name[0].ifBlank { "look" }
             name.getOrNull(1)?.let { type ->
                 fileExtension = ".$type"
             }
