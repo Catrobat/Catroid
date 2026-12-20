@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Αποεπιλογή όλων</string>
     <string formatted="false" name="skip">παράλειψη</string>
     <string formatted="false" name="warning">Προσοχή</string>
-    <string formatted="false" name="error">Σφάλμα</string>
     <string formatted="false" name="loading">Φόρτωση…</string>
-    <string formatted="false" name="please_wait">Περίμενε λίγο</string>
     <string formatted="false" name="search_hint">Αναζήτηση</string>
     <string formatted="false" name="backpack_add">Προσθήκη στο σακίδιο</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">βάλε εδώ το κλειδί API</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Έλεγχος στοιχείων σύνδεσης…</string>
-    <string formatted="false" name="loading_google_exchange_code">Ανταλλαγή στοιχείων σύνδεσης Google…</string>
-    <string formatted="false" name="loading_google_login">Η σύνδεση Google στον διακομιστή μας ολοκληρώθηκε…</string>
     <string formatted="false" name="logout_successful">Επιτυχής αποσύνδεση</string>
     <string formatted="false" name="degrees">μοίρες</string>
     <string formatted="false" name="background">Φόντο</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Νέο έργο</string>
     <string formatted="false" name="main_menu_programs">Έργα</string>
     <string formatted="false" name="main_menu_help">Βοήθεια</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Εξερεύνησε την κοινότητά μας</string>
     <string formatted="false" name="main_menu_upload">Ανέβασμα έργου</string>
     <string formatted="false" name="main_menu_play">Παίξε το έργο</string>
     <string formatted="false" name="main_menu_rate_app">Βαθμολόγησέ μας!</string>
@@ -681,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Τρέχον σκηνικό (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Σύνδεση</string>
     <string formatted="false" name="username">Όνομα χρήστη</string>
     <string formatted="false" name="password">Κωδικός πρόσβασης</string>
     <string formatted="false" name="reset_password">Επαναφορά κωδικού πρόσβασης</string>
-    <string formatted="false" name="new_user_registered">Ο νέος λογαριασμός δημιουργήθηκε</string>
-    <string formatted="false" name="user_logged_in">Επιτυχής σύνδεση</string>
-    <string formatted="false" name="register_error">Μη έγκυρα στοιχεία σύνδεσης</string>
     <string formatted="false" name="register_terms">Με την εγγραφή σου αποδέχεσαι τους εξής όρους:</string>
     <string formatted="false" name="register_code_terms_of_use_text">Όροι χρήσης και παροχής υπηρεσιών</string>
     <string formatted="false" name="login">Σύνδεση</string>
     <string formatted="false" name="register">Εγγραφή</string>
-    <string formatted="false" name="password_confirm">Επιβεβαίωση κωδικού πρόσβασης</string>
-    <string formatted="false" name="accountName">E-mail</string>
-    <string formatted="false" name="signin_thanks">Ευχαριστούμε για την εγγραφή σου!</string>
-    <string formatted="false" name="signin_choose_username">Διάλεξε όνομα χρήστη:</string>
-    <string formatted="false" name="signin_choose_username_empty">Γράψε ένα όνομα χρήστη.</string>
-    <string formatted="false" name="signin_choose_username_hint">Το όνομα χρήστη δεν πρέπει να είναι το πραγματικό σου όνομα ούτε μια διεύθυνση e-mail.</string>
-    <string formatted="false" name="oauth_username_taken">Αυτό το όνομα το χρησιμοποιεί ήδη κάποιος άλλος. Διάλεξε ένα διαφορετικό!</string>
+    <string formatted="false" name="sign_in_or">ή</string>
     <string formatted="false" name="show_password">Εμφάνιση κωδικού πρόσβασης</string>
     <string formatted="false" name="sign_in_error">Κάτι πήγε στραβά κατά τη σύνδεση.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Λάθος όνομα χρήστη ή κωδικός πρόσβασης.</string>
+    <string formatted="false" name="sign_in_account_suspended">Ο λογαριασμός σου έχει ανασταλεί, οπότε δεν μπορείς να συνδεθείς αυτή τη στιγμή.</string>
     <string formatted="false" name="error_google_plus_sign_in">Σφάλμα σύνδεσης Google. Κατάσταση: %s</string>
-    <string formatted="false" name="error_session_expired">Η συνεδρία έληξε. Συνδέσου ξανά.</string>
     <string formatted="false" name="error_register_empty_username">Κενό όνομα χρήστη</string>
-    <string formatted="false" name="error_register_username_as_email">Η διεύθυνση e-mail δεν μπορεί να χρησιμοποιηθεί ως όνομα χρήστη</string>
     <string formatted="false" name="error_register_invalid_username">Το όνομα χρήστη πρέπει να περιέχει μόνο λατινικά γράμματα (a–z), αριθμούς (0–9), παύλες (-), κάτω παύλες (_) και τελείες (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Το όνομα χρήστη δεν πρέπει να ξεκινά με παύλα (-), κάτω παύλα (_) ή τελεία (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Μη έγκυρη μορφή e-mail</string>
     <string formatted="false" name="error_register_empty_password">Το πεδίο κωδικού πρόσβασης είναι κενό</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Ο κωδικός πρόσβασης πρέπει να έχει τουλάχιστον 6 χαρακτήρες</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Οι κωδικοί πρόσβασης δεν ταιριάζουν</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Το πεδίο επιβεβαίωσης κωδικού πρόσβασης είναι κενό</string>
-    <string formatted="false" name="error_register_username_already_exists">Το όνομα χρήστη υπάρχει ήδη</string>
-    <string formatted="false" name="error_register_email_exists">Η διεύθυνση e-mail υπάρχει ήδη</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Το έργο υπάρχει.</string>
@@ -1251,6 +1230,13 @@
     <string formatted="false" name="runtime_permission_general">Αυτή η εφαρμογή χρειάζεται τις άδειες που ζητούνται για να λειτουργεί σωστά. Για παράδειγμα, το μπλοκ κάμερας χρειάζεται πρόσβαση στην κάμερα της συσκευής, το στοιχείο τύπου «τοποθεσία» χρειάζεται πρόσβαση στον αισθητήρα γεωεντοπισμού της συσκευής και, για να εισάγει και να εξάγει έργα από και προς την τοπική μνήμη, η εφαρμογή χρειάζεται πρόσβαση ανάγνωσης και εγγραφής σε αυτήν. Μπορείς πάντα να αλλάξεις τις άδειες από τις ρυθμίσεις της συσκευής σου.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Κάτι πήγε στραβά κατά το ανέβασμα του έργου.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Πάρα πολλά ανεβάσματα. Περίμενε λίγα λεπτά και δοκίμασε ξανά.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Επιβεβαίωσε τη διεύθυνση e-mail σου πριν κοινοποιήσεις ένα έργο. Σου στείλαμε έναν σύνδεσμο επιβεβαίωσης.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Ο λογαριασμός σου έχει ανασταλεί, οπότε δεν μπορείς να κοινοποιήσεις έργα αυτή τη στιγμή.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Οι γονείς σου πρέπει ακόμα να επιβεβαιώσουν τον λογαριασμό σου για να μπορείς να κοινοποιείς έργα.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Ολοκλήρωσε την εγγραφή σου πριν κοινοποιήσεις ένα έργο.</string>
+    <string formatted="false" name="error_project_upload_login_required">Η συνεδρία σου έληξε. Συνδέσου ξανά και δοκίμασε πάλι το ανέβασμα.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Το μέγεθος του έργου (%1$s) ξεπερνά το όριο ανεβάσματος των %2$s MB. Μείωσε το μέγεθος του έργου πριν το κοινοποιήσεις.</string>
     <string formatted="false" name="error_project_download">Κάτι πήγε στραβά κατά τη λήψη του έργου.</string>
     <string formatted="false" name="error_project_already_in_queue">"Το έργο %s είναι ήδη στην ουρά."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Δεν ήταν δυνατό να ξεκινήσει η λήψη. Φαίνεται ότι υπάρχει πρόβλημα με τον διακομιστή μας."</string>
@@ -1992,8 +1978,10 @@
     <string formatted="false" name="deletion_alert_text">Η διαγραφή μιας μεταβλητής ή λίστας που χρησιμοποιείται ακόμα μπορεί να προκαλέσει σφάλματα. Αυτό δεν μπορεί να αναιρεθεί!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Το έργο σου ανεβαίνει στον ιστότοπο κοινοποίησης της εφαρμογής, όπου άλλοι μπορούν να το χρησιμοποιήσουν και να το κατεβάσουν. Μπορείς επίσης να κατεβάσεις το έργο σου ως αυτόνομη εφαρμογή.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Γίνεται επεξεργασία στον διακομιστή…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Το ανέβασμα απέτυχε. Η λειτουργία ανεβάσματος δεν είναι διαθέσιμη αυτή τη στιγμή. Δοκίμασε ξανά αργότερα.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Εμφάνιση έργου</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Το έργο που προσπαθείς να ανεβάσεις υπάρχει ήδη ακριβώς ίδιο στην πλατφόρμα της κοινότητας. Άλλαξε το έργο σου, ιδανικά βελτιώνοντάς το, πριν ανεβάσεις τη δική σου εκδοχή (remix).</string>

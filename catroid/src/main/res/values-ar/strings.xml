@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">إلغاء تحديد الكل</string>
     <string formatted="false" name="skip">تخطٍّ</string>
     <string formatted="false" name="warning">تحذير</string>
-    <string formatted="false" name="error">خطأ</string>
     <string formatted="false" name="loading">جارٍ التحميل…</string>
-    <string formatted="false" name="please_wait">يُرجى الانتظار</string>
     <string formatted="false" name="search_hint">بحث</string>
     <string formatted="false" name="backpack_add">إضافة إلى حقيبة الظهر</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">أدخل مفتاح API هنا</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">جارٍ التحقق من بيانات تسجيل الدخول…</string>
-    <string formatted="false" name="loading_google_exchange_code">جارٍ تبادل بيانات تسجيل الدخول عبر Google…</string>
-    <string formatted="false" name="loading_google_login">اكتمل تسجيل الدخول عبر Google على خادمنا…</string>
     <string formatted="false" name="logout_successful">تم تسجيل الخروج بنجاح</string>
     <string formatted="false" name="degrees">درجة</string>
     <string formatted="false" name="background">الخلفية</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">مشروع جديد</string>
     <string formatted="false" name="main_menu_programs">المشاريع</string>
     <string formatted="false" name="main_menu_help">المساعدة</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">استكشف مجتمعنا</string>
     <string formatted="false" name="main_menu_upload">رفع المشروع</string>
     <string formatted="false" name="main_menu_play">تشغيل المشروع</string>
     <string formatted="false" name="main_menu_rate_app">قيّمنا!</string>
@@ -833,39 +828,23 @@
     <string formatted="false" name="play_scene_dialog_current">المشهد الحالي (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">تسجيل الدخول</string>
     <string formatted="false" name="username">اسم المستخدم</string>
     <string formatted="false" name="password">كلمة المرور</string>
     <string formatted="false" name="reset_password">إعادة تعيين كلمة المرور</string>
-    <string formatted="false" name="new_user_registered">تم إنشاء حساب جديد</string>
-    <string formatted="false" name="user_logged_in">تم تسجيل الدخول بنجاح</string>
-    <string formatted="false" name="register_error">بيانات تسجيل الدخول غير صالحة</string>
     <string formatted="false" name="register_terms">بالتسجيل، أنت توافق على</string>
     <string formatted="false" name="register_code_terms_of_use_text">شروط الاستخدام والخدمة</string>
     <string formatted="false" name="login">تسجيل الدخول</string>
     <string formatted="false" name="register">التسجيل</string>
-    <string formatted="false" name="password_confirm">تأكيد كلمة المرور</string>
-    <string formatted="false" name="accountName">البريد الإلكتروني</string>
-    <string formatted="false" name="signin_thanks">شكرًا لتسجيلك!</string>
-    <string formatted="false" name="signin_choose_username">يُرجى اختيار اسم المستخدم الخاص بك:</string>
-    <string formatted="false" name="signin_choose_username_empty">يُرجى إدخال اسم مستخدم.</string>
-    <string formatted="false" name="signin_choose_username_hint">يجب ألا يكون اسم المستخدم اسمك الحقيقي ولا عنوان بريد إلكتروني.</string>
-    <string formatted="false" name="oauth_username_taken">هذا الاسم يستخدمه شخص آخر بالفعل. يُرجى اختيار اسم مختلف!</string>
+    <string formatted="false" name="sign_in_or">أو</string>
     <string formatted="false" name="show_password">إظهار كلمة المرور</string>
     <string formatted="false" name="sign_in_error">حدث خطأ أثناء تسجيل الدخول.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">اسم المستخدم أو كلمة المرور غير صحيحة.</string>
+    <string formatted="false" name="sign_in_account_suspended">تم تعليق حسابك، لذا لا يمكنك تسجيل الدخول في الوقت الحالي.</string>
     <string formatted="false" name="error_google_plus_sign_in">خطأ في تسجيل الدخول عبر Google. الحالة: %s</string>
-    <string formatted="false" name="error_session_expired">انتهت صلاحية الجلسة، يُرجى تسجيل الدخول.</string>
     <string formatted="false" name="error_register_empty_username">اسم المستخدم فارغ</string>
-    <string formatted="false" name="error_register_username_as_email">لا يمكن استخدام عنوان البريد الإلكتروني كاسم مستخدم</string>
     <string formatted="false" name="error_register_invalid_username">يجب أن يحتوي اسم المستخدم على حروف (a–z) وأرقام (0–9) وشرطات (-) وشرطات سفلية (_) ونقاط (.) فقط.</string>
-    <string formatted="false" name="error_register_username_start_with">يجب ألا يبدأ اسم المستخدم بشرطة (-) أو شرطة سفلية (_) أو نقطة (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">تنسيق البريد الإلكتروني غير صالح</string>
     <string formatted="false" name="error_register_empty_password">حقل كلمة المرور فارغ</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">يجب أن تتكون كلمة المرور من 6 أحرف على الأقل</string>
-    <string formatted="false" name="error_register_passwords_mismatch">كلمتا المرور غير متطابقتين</string>
-    <string formatted="false" name="error_register_empty_confirm_password">حقل تأكيد كلمة المرور فارغ</string>
-    <string formatted="false" name="error_register_username_already_exists">اسم المستخدم موجود بالفعل</string>
-    <string formatted="false" name="error_register_email_exists">عنوان البريد الإلكتروني موجود بالفعل</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">المشروع موجود.</string>
@@ -1431,6 +1410,13 @@
     <string formatted="false" name="runtime_permission_general">يحتاج هذا التطبيق إلى الأذونات المطلوبة ليعمل بشكل صحيح. فمثلًا، تحتاج لبنة الكاميرا إلى الوصول إلى كاميرا الجهاز، ويحتاج عنصر الصيغة \"الموقع\" إلى الوصول إلى مستشعر الموقع الجغرافي في الجهاز، ولاستيراد المشاريع وتصديرها من الذاكرة المحلية وإليها يحتاج التطبيق إلى إذن القراءة والكتابة فيها. يمكنك دائمًا تغيير الأذونات من إعدادات جهازك.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">حدث خطأ أثناء رفع المشروع.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">عدد كبير جدًا من عمليات الرفع. يُرجى الانتظار بضع دقائق ثم المحاولة مرة أخرى.</string>
+    <string formatted="false" name="error_project_upload_verify_email">يُرجى تأكيد عنوان بريدك الإلكتروني قبل مشاركة أي مشروع. لقد أرسلنا إليك رابط تأكيد.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">تم تعليق حسابك، لذا لا يمكنك مشاركة المشاريع في الوقت الحالي.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">لا يزال على والديك تأكيد حسابك قبل أن تتمكن من مشاركة المشاريع.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">يُرجى إكمال تسجيلك قبل مشاركة أي مشروع.</string>
+    <string formatted="false" name="error_project_upload_login_required">انتهت صلاحية جلستك. يُرجى تسجيل الدخول مرة أخرى وإعادة محاولة الرفع.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">حجم المشروع %1$s يتجاوز حد الرفع البالغ %2$s ميغابايت. يُرجى تقليل حجم المشروع قبل مشاركته.</string>
     <string formatted="false" name="error_project_download">حدث خطأ أثناء تنزيل المشروع.</string>
     <string formatted="false" name="error_project_already_in_queue">"المشروع %s موجود بالفعل في قائمة الانتظار."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"تعذّر بدء التنزيل، يبدو أن هناك مشكلة في خادمنا."</string>
@@ -2172,8 +2158,10 @@
     <string formatted="false" name="deletion_alert_text">قد يؤدي حذف متغير أو قائمة لا تزال قيد الاستخدام إلى حدوث أخطاء. لا يمكنك التراجع عن هذا!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">يُرفع مشروعك إلى موقع المشاركة الخاص بالتطبيق، حيث يمكن للآخرين استخدامه وتنزيله. يمكنك أيضًا تنزيل مشروعك كتطبيق مستقل.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">جارٍ المعالجة على الخادم…</string>
     <string formatted="false" name="progress_upload_dialog_failed">فشل الرفع. ميزة الرفع غير متاحة حاليًا. يُرجى المحاولة مرة أخرى لاحقًا.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">عرض المشروع</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">المشروع الذي تحاول رفعه موجود بالفعل على منصة المجتمع بالشكل نفسه تمامًا. يُرجى تغيير مشروعك، ويُفضّل أن يكون ذلك بتحسينه، قبل رفع مشروعك المُعاد مزجه.</string>

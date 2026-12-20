@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Kijelölés megszüntetése</string>
     <string formatted="false" name="skip">kihagyás</string>
     <string formatted="false" name="warning">Figyelmeztetés</string>
-    <string formatted="false" name="error">Hiba</string>
     <string formatted="false" name="loading">Betöltés…</string>
-    <string formatted="false" name="please_wait">Kérlek, várj</string>
     <string formatted="false" name="search_hint">Keresés</string>
     <string formatted="false" name="backpack_add">Hozzáadás a hátizsákhoz</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">ide írd be az API-kulcsot</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Bejelentkezési adatok ellenőrzése…</string>
-    <string formatted="false" name="loading_google_exchange_code">Google bejelentkezési adatok cseréje…</string>
-    <string formatted="false" name="loading_google_login">A Google-bejelentkezés a szerverünkön befejeződött…</string>
     <string formatted="false" name="logout_successful">Sikeres kijelentkezés</string>
     <string formatted="false" name="degrees">fok</string>
     <string formatted="false" name="background">Háttér</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Új projekt</string>
     <string formatted="false" name="main_menu_programs">Projektek</string>
     <string formatted="false" name="main_menu_help">Súgó</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Fedezd fel a közösségünket</string>
     <string formatted="false" name="main_menu_upload">Projekt feltöltése</string>
     <string formatted="false" name="main_menu_play">Projekt lejátszása</string>
     <string formatted="false" name="main_menu_rate_app">Értékelj minket!</string>
@@ -681,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Aktuális jelenet (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Bejelentkezés</string>
     <string formatted="false" name="username">Felhasználónév</string>
     <string formatted="false" name="password">Jelszó</string>
     <string formatted="false" name="reset_password">Jelszó visszaállítása</string>
-    <string formatted="false" name="new_user_registered">Új fiók létrehozva</string>
-    <string formatted="false" name="user_logged_in">Sikeres bejelentkezés</string>
-    <string formatted="false" name="register_error">Érvénytelen bejelentkezés</string>
     <string formatted="false" name="register_terms">A regisztrációval elfogadod a következőt:</string>
     <string formatted="false" name="register_code_terms_of_use_text">Felhasználási és szolgáltatási feltételek</string>
     <string formatted="false" name="login">Bejelentkezés</string>
     <string formatted="false" name="register">Regisztráció</string>
-    <string formatted="false" name="password_confirm">Jelszó megerősítése</string>
-    <string formatted="false" name="accountName">E-mail</string>
-    <string formatted="false" name="signin_thanks">Köszönjük, hogy regisztráltál!</string>
-    <string formatted="false" name="signin_choose_username">Válassz felhasználónevet:</string>
-    <string formatted="false" name="signin_choose_username_empty">Adj meg egy felhasználónevet.</string>
-    <string formatted="false" name="signin_choose_username_hint">A felhasználónév ne a valódi neved és ne e-mail-cím legyen.</string>
-    <string formatted="false" name="oauth_username_taken">Ezt a nevet már valaki más használja. Válassz egy másikat!</string>
+    <string formatted="false" name="sign_in_or">vagy</string>
     <string formatted="false" name="show_password">Jelszó megjelenítése</string>
     <string formatted="false" name="sign_in_error">Hiba történt a bejelentkezés során.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Hibás felhasználónév vagy jelszó.</string>
+    <string formatted="false" name="sign_in_account_suspended">A fiókodat felfüggesztették, ezért jelenleg nem tudsz bejelentkezni.</string>
     <string formatted="false" name="error_google_plus_sign_in">Google-bejelentkezési hiba. Állapot: %s</string>
-    <string formatted="false" name="error_session_expired">A munkamenet lejárt, jelentkezz be.</string>
     <string formatted="false" name="error_register_empty_username">Üres felhasználónév</string>
-    <string formatted="false" name="error_register_username_as_email">E-mail-cím nem használható felhasználónévként</string>
     <string formatted="false" name="error_register_invalid_username">A felhasználónév csak betűket (a–z), számokat (0–9), kötőjelet (-), aláhúzásjelet (_) és pontot (.) tartalmazhat.</string>
-    <string formatted="false" name="error_register_username_start_with">A felhasználónév nem kezdődhet kötőjellel (-), aláhúzásjellel (_) vagy ponttal (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Érvénytelen e-mail-formátum</string>
     <string formatted="false" name="error_register_empty_password">A jelszómező üres</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">A jelszónak legalább 6 karakterből kell állnia</string>
-    <string formatted="false" name="error_register_passwords_mismatch">A jelszavak nem egyeznek</string>
-    <string formatted="false" name="error_register_empty_confirm_password">A jelszómegerősítő mező üres</string>
-    <string formatted="false" name="error_register_username_already_exists">Ez a felhasználónév már létezik</string>
-    <string formatted="false" name="error_register_email_exists">Ez az e-mail-cím már létezik</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">A projekt már létezik.</string>
@@ -1251,6 +1230,13 @@
     <string formatted="false" name="runtime_permission_general">Az alkalmazásnak a megfelelő működéshez szüksége van a kért engedélyekre. Például a Kamera blokknak hozzá kell férnie az eszköz kamerájához, a „hely” képletelemnek az eszköz helymeghatározó érzékelőjéhez, a projektek helyi tárhelyre exportálásához és onnan importálásához pedig az alkalmazásnak olvasási és írási hozzáférés kell. Az engedélyeket bármikor módosíthatod az eszközöd beállításaiban.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Hiba történt a projekt feltöltése közben.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Túl sok feltöltés. Várj néhány percet, és próbáld újra.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Projekt megosztása előtt erősítsd meg az e-mail-címedet. Küldtünk neked egy megerősítő linket.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">A fiókodat felfüggesztették, ezért jelenleg nem oszthatsz meg projekteket.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">A szüleidnek még meg kell erősíteniük a fiókodat, mielőtt projekteket oszthatnál meg.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Projekt megosztása előtt fejezd be a regisztrációt.</string>
+    <string formatted="false" name="error_project_upload_login_required">A munkameneted lejárt. Jelentkezz be újra, és próbáld meg ismét a feltöltést.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">A projekt mérete (%1$s) meghaladja a %2$s MB-os feltöltési korlátot. Megosztás előtt csökkentsd a projekt méretét.</string>
     <string formatted="false" name="error_project_download">Hiba történt a projekt letöltése közben.</string>
     <string formatted="false" name="error_project_already_in_queue">"A(z) %s projekt már a várólistán van."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Nem sikerült elindítani a letöltést, úgy tűnik, probléma van a szerverünkkel."</string>
@@ -1992,8 +1978,10 @@
     <string formatted="false" name="deletion_alert_text">Egy még használatban lévő változó vagy lista törlése hibákat okozhat. Ez nem vonható vissza!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">A projekted felkerül az alkalmazás megosztóoldalára, ahol mások is használhatják és letölthetik. A projektedet önálló alkalmazásként is letöltheted.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Feldolgozás a szerveren…</string>
     <string formatted="false" name="progress_upload_dialog_failed">A feltöltés nem sikerült. A feltöltés funkció jelenleg nem érhető el. Próbáld újra később.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Projekt megtekintése</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">A feltölteni kívánt projekt pontosan ebben a formában már létezik a közösségi platformon. Mielőtt feltöltenéd a remixelt projektedet, változtass rajta, lehetőleg úgy, hogy jobbá teszed.</string>

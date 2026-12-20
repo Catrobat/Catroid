@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,6 +22,10 @@
  */
 package org.catrobat.catroid.ui
 
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import android.content.ActivityNotFoundException
 import android.content.DialogInterface
 import android.content.Intent
@@ -38,8 +42,8 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.ImageView
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import com.google.common.base.Charsets
 import com.google.common.io.Files
 import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.R
@@ -54,18 +58,19 @@ import org.catrobat.catroid.io.ProjectAndSceneScreenshotLoader
 import org.catrobat.catroid.io.asynctask.ProjectLoader.ProjectLoadListener
 import org.catrobat.catroid.io.asynctask.loadProject
 import org.catrobat.catroid.io.asynctask.renameProject
-import org.catrobat.catroid.transfers.CheckTokenTask
-import org.catrobat.catroid.transfers.CheckTokenTask.TokenCheckListener
-import org.catrobat.catroid.transfers.GetTagsTask
-import org.catrobat.catroid.transfers.GetTagsTask.TagResponseListener
+import org.catrobat.catroid.retrofit.WebService
+import org.catrobat.catroid.web.CatrobatWebClient
+import org.catrobat.catroid.web.LoginRepository
+import org.catrobat.catroid.transfers.project.UploadFailureText
+import org.catrobat.catroid.transfers.project.ProjectUploadService
 import org.catrobat.catroid.transfers.project.ResultReceiverWrapper
 import org.catrobat.catroid.transfers.project.ResultReceiverWrapperInterface
 import org.catrobat.catroid.ui.controller.ProjectUploadController
 import org.catrobat.catroid.ui.controller.ProjectUploadController.ProjectUploadInterface
+import org.catrobat.catroid.utils.DispatcherProvider
 import org.catrobat.catroid.utils.FileMetaDataExtractor
 import org.catrobat.catroid.utils.ToastUtil
 import org.catrobat.catroid.utils.Utils
-import org.catrobat.catroid.web.ServerAuthenticationConstants
 import org.koin.android.ext.android.inject
 import java.io.File
 import java.io.FileOutputStream
@@ -84,30 +89,50 @@ private const val WIKI_URL =
     "<a href='https://catrobat.org/docs/brickdocumentation/data/send-web-request-to-and-store-answer-in/'>" + "https://catrobat.org/docs/brickdocumentation/data/send-web-request-to-and-store-answer-in/</a>"
 private const val LICENSE_TO_PLAY_URL =
     "<a href='https://share.catrobat.org/app/licenseToPlay'>" + "https://share.catrobat.org/app/licenseToPlay</a>"
-private const val PROGRAM_NAME_START_TAG = "<programName>"
-private const val PROGRAM_NAME_END_TAG = "</programName>"
+private val HEADER_REGEX = Regex("<header>.*?</header>", RegexOption.DOT_MATCHES_ALL)
 private const val THUMBNAIL_SIZE = 100
+private const val COMPLETE_PERCENT = 100
+private const val BYTES_PER_MB = 1024 * 1024
+private const val UPLOAD_RATING_THRESHOLD = 2
 private val TAG = ProjectUploadActivity::class.java.simpleName
 
 const val PROJECT_DIR = "projectDir"
 const val SIGN_IN_CODE = 42
 const val NUMBER_OF_UPLOADED_PROJECTS = "number_of_uploaded_projects"
 
+/**
+ * The scripts of [backupXml], whose API keys were blanked only for the upload, under the header of
+ * [currentXml]. The header holds what the upload saved (name, description, notes, tags, share URL)
+ * and never an API key: only brick values are checked for those.
+ */
+internal fun restoreScripts(backupXml: String, currentXml: String): String {
+    val backupHeader = HEADER_REGEX.find(backupXml) ?: return currentXml
+    val currentHeader = HEADER_REGEX.find(currentXml) ?: return currentXml
+    return backupXml.replaceRange(backupHeader.range, currentHeader.value)
+}
+
+/** The tags of the last upload that the server still offers, so a re-upload starts with them checked. */
+internal fun preselectedTags(savedTags: List<String>, availableTags: List<String>): List<String> =
+    savedTags.filter { it in availableTags }.distinct().take(Constants.MAX_NUMBER_OF_CHECKED_TAGS)
+
 open class ProjectUploadActivity : BaseActivity(),
     ProjectLoadListener,
-    TokenCheckListener,
-    TagResponseListener,
     ResultReceiverWrapperInterface,
     ProjectUploadInterface {
+
+    private val loginRepository: LoginRepository by inject()
+    private val webService: WebService by inject()
+    private val dispatcherProvider: DispatcherProvider by inject()
 
     private lateinit var project: Project
     private lateinit var xmlFile: File
     private lateinit var xml: String
-    private lateinit var originalProjectName: String
     private lateinit var backUpXml: String
+    private var secretsReplaced = false
     private lateinit var apiMatcher: Matcher
 
     private var uploadProgressDialog: AlertDialog? = null
+    private var verifyTokenJob: Job? = null
     private val uploadResultReceiver = ResultReceiverWrapper(this, Handler())
 
     private val nameInputTextWatcher = NameInputTextWatcher()
@@ -159,7 +184,7 @@ open class ProjectUploadActivity : BaseActivity(),
         verifyUserIdentity()
     }
 
-    private fun onCreateView() {
+    protected open fun onCreateView() {
         val thumbnailSize = THUMBNAIL_SIZE
         val screenshotLoader = ProjectAndSceneScreenshotLoader(
             thumbnailSize,
@@ -173,18 +198,34 @@ open class ProjectUploadActivity : BaseActivity(),
             findViewById(R.id.project_image_view)
         )
 
+        val projectSizeBytes = FileMetaDataExtractor.getSizeOfFileOrDirectoryInByte(project.directory)
         binding.projectSizeView.text =
             FileMetaDataExtractor.getSizeAsString(project.directory, this)
+
+        if (projectSizeBytes > Constants.UPLOAD_MAX_SIZE_BYTES) {
+            val maxSizeMb = Constants.UPLOAD_MAX_SIZE_BYTES / BYTES_PER_MB
+            binding.projectSizeView.text = getString(
+                R.string.error_project_too_large_for_upload,
+                FileMetaDataExtractor.getSizeAsString(project.directory, this),
+                maxSizeMb.toString()
+            )
+            binding.projectSizeView.setTextColor(getColor(android.R.color.holo_red_dark))
+            setShowProgressBar(false)
+            setNextButtonEnabled(false)
+            return
+        }
 
         if (!projectManager.isChangedProject(project)) {
             showUploadIsUnchangedDialog()
         }
 
+        // Catroweb shows uploads from a debug build only to their owner; say so before they wonder.
+        binding.uploadDebugBuildHint.visibility =
+            if (CatrobatWebClient.USER_AGENT.endsWith("BuildType/debug")) View.VISIBLE else View.GONE
         binding.inputProjectName.editText?.setText(project.name)
         binding.inputProjectDescription.editText?.setText(project.description)
         binding.inputProjectNotesAndCredits.editText?.setText(project.notesAndCredits)
         binding.inputProjectName.editText?.addTextChangedListener(nameInputTextWatcher)
-        originalProjectName = project.name
 
         checkCodeForApiKey()
         setShowProgressBar(false)
@@ -215,6 +256,7 @@ open class ProjectUploadActivity : BaseActivity(),
     }
 
     override fun onDestroy() {
+        verifyTokenJob?.cancel()
         if (uploadProgressDialog?.isShowing == true) {
             uploadProgressDialog?.dismiss()
         }
@@ -291,7 +333,7 @@ open class ProjectUploadActivity : BaseActivity(),
         xmlFile = File(project.directory, Constants.CODE_XML_FILE_NAME)
 
         try {
-            xml = Files.asCharSource(xmlFile, Charsets.UTF_8).read()
+            xml = Files.asCharSource(xmlFile, StandardCharsets.UTF_8).read()
             backUpXml = xml
         } catch (exception: IOException) {
             Log.e(TAG, Log.getStackTraceString(exception))
@@ -323,6 +365,7 @@ open class ProjectUploadActivity : BaseActivity(),
     }
 
     private fun replaceSecret(secret: String) {
+        secretsReplaced = true
         xml = xml.replace(secret.toRegex(), getString(R.string.api_replacement))
         try {
             val stream = FileOutputStream(xmlFile)
@@ -344,20 +387,19 @@ open class ProjectUploadActivity : BaseActivity(),
         }
     }
 
+    /**
+     * Puts back the API keys the user blanked for the upload. Everything else in code.xml stays as
+     * the upload left it: restoring the whole old file used to drop the share URL, the server id
+     * link, the tags, the description and the notes.
+     */
     private fun loadBackup() {
-        val currentName = project.name
-        if (currentName != originalProjectName) {
-            val toReplace = PROGRAM_NAME_START_TAG + originalProjectName + PROGRAM_NAME_END_TAG
-            val replaceWith = PROGRAM_NAME_START_TAG + currentName + PROGRAM_NAME_END_TAG
-            xmlFile = File(project.directory, Constants.CODE_XML_FILE_NAME)
-            backUpXml = backUpXml.replace(toReplace, replaceWith)
-        }
-        try {
-            val stream = FileOutputStream(xmlFile)
-            stream.write(backUpXml.toByteArray(StandardCharsets.UTF_8))
-            stream.close()
-        } catch (exception: IOException) {
-            Log.e(TAG, Log.getStackTraceString(exception))
+        if (secretsReplaced) {
+            val codeXml = File(project.directory, Constants.CODE_XML_FILE_NAME)
+            try {
+                codeXml.writeText(restoreScripts(backUpXml, codeXml.readText()))
+            } catch (exception: IOException) {
+                Log.e(TAG, Log.getStackTraceString(exception))
+            }
         }
         reloadProject()
     }
@@ -394,14 +436,14 @@ open class ProjectUploadActivity : BaseActivity(),
     }
 
     private fun showSelectTagsDialog() {
-        val checkedTags: MutableList<String> = ArrayList()
         val availableTags = tags.toTypedArray()
+        val checkedTags = preselectedTags(project.tags, tags).toMutableList()
 
         AlertDialog.Builder(this)
             .setTitle(R.string.upload_tag_dialog_title)
             .setMultiChoiceItems(
                 availableTags,
-                null
+                availableTags.map { it in checkedTags }.toBooleanArray()
             ) { dialog: DialogInterface, indexSelected: Int, isChecked: Boolean ->
                 if (isChecked) {
                     if (checkedTags.size >= Constants.MAX_NUMBER_OF_CHECKED_TAGS) {
@@ -478,16 +520,17 @@ open class ProjectUploadActivity : BaseActivity(),
                 loadBackup()
                 projectManager.resetChangedFlag(project)
             }
+            // The upload carries on in the background service, so this only closes the screen.
             .setNegativeButton(R.string.done) { _, _ ->
                 loadBackup()
                 projectManager.resetChangedFlag(project)
-                MainMenuActivity.surveyCampaign?.showSurvey(this)
-
                 finish()
             }
             .setCancelable(false)
             .create()
         uploadProgressDialog?.show()
+        uploadProgressDialog?.findViewById<TextView>(R.id.dialog_upload_progress_percent)
+            ?.text = getString(R.string.upload_progress_percent, 0)
         uploadProgressDialog?.getButton(AlertDialog.BUTTON_POSITIVE)?.isEnabled = false
     }
 
@@ -500,19 +543,48 @@ open class ProjectUploadActivity : BaseActivity(),
         startService(intent)
     }
 
-    override fun onReceiveResult(resultCode: Int, resultData: Bundle?) {
+    private fun handleUploadProgress(progress: Int) {
+        val dialog = uploadProgressDialog ?: return
+        val progressBar = dialog.findViewById<android.widget.ProgressBar>(R.id.dialog_upload_progress_progressbar)
+        val percentView = dialog.findViewById<TextView>(R.id.dialog_upload_progress_percent)
+        progressBar?.isIndeterminate = false
+        progressBar?.progress = progress
+        percentView?.text = getString(R.string.upload_progress_percent, progress)
+        if (progress >= COMPLETE_PERCENT) {
+            progressBar?.visibility = View.GONE
+            percentView?.visibility = View.GONE
+            dialog.findViewById<View>(R.id.dialog_upload_processing_container)?.visibility = View.VISIBLE
+        }
+    }
 
-        if (resultCode != Constants.UPLOAD_RESULT_RECEIVER_RESULT_CODE || resultData == null || uploadProgressDialog?.isShowing == false) {
-            uploadProgressDialog?.findViewById<View>(R.id.dialog_upload_progress_progressbar)?.visibility =
-                View.GONE
-            uploadProgressDialog?.findViewById<View>(R.id.dialog_upload_message_failed)?.visibility =
-                View.VISIBLE
-            val image =
-                uploadProgressDialog?.findViewById<ImageView>(R.id.dialog_upload_progress_image)
-            image?.setImageResource(R.drawable.ic_upload_failed)
-            image?.visibility = View.VISIBLE
+    private fun handleUploadFailure(errorCode: Int, errorMessage: String?) {
+        val dialog = uploadProgressDialog ?: return
+        dialog.findViewById<View>(R.id.dialog_upload_progress_progressbar)?.visibility = View.GONE
+        dialog.findViewById<View>(R.id.dialog_upload_progress_percent)?.visibility = View.GONE
+        dialog.findViewById<View>(R.id.dialog_upload_processing_container)?.visibility = View.GONE
+        val failedMessage = dialog.findViewById<TextView>(R.id.dialog_upload_message_failed)
+        failedMessage?.visibility = View.VISIBLE
+        failedMessage?.text = UploadFailureText.of(this, errorCode, errorMessage)
+        val image = dialog.findViewById<ImageView>(R.id.dialog_upload_progress_image)
+        image?.setImageResource(R.drawable.ic_upload_failed)
+        image?.visibility = View.VISIBLE
+    }
+
+    override fun onReceiveResult(resultCode: Int, resultData: Bundle?) {
+        if (resultCode == Constants.UPLOAD_PROGRESS_RESULT_CODE && resultData != null) {
+            handleUploadProgress(resultData.getInt(Constants.EXTRA_UPLOAD_PROGRESS, 0))
             return
         }
+
+        if (resultCode != Constants.UPLOAD_RESULT_RECEIVER_RESULT_CODE || resultData == null || uploadProgressDialog?.isShowing == false) {
+            handleUploadFailure(
+                resultData?.getInt(ProjectUploadService.EXTRA_ERROR_CODE, 0) ?: 0,
+                resultData?.getString(ProjectUploadService.EXTRA_ERROR_MESSAGE)
+            )
+            return
+        }
+
+        uploadProgressDialog?.findViewById<View>(R.id.dialog_upload_processing_container)?.visibility = View.GONE
 
         val projectId = resultData.getString(Constants.EXTRA_PROJECT_ID)
         val positiveButton = uploadProgressDialog?.getButton(DialogInterface.BUTTON_POSITIVE)
@@ -528,6 +600,16 @@ open class ProjectUploadActivity : BaseActivity(),
         }
 
         positiveButton?.isEnabled = true
+
+        val negativeButton = uploadProgressDialog?.getButton(DialogInterface.BUTTON_NEGATIVE)
+        negativeButton?.setText(R.string.done)
+        negativeButton?.setOnClickListener {
+            loadBackup()
+            projectManager.resetChangedFlag(project)
+            MainMenuActivity.surveyCampaign?.showSurvey(this)
+            finish()
+        }
+
         uploadProgressDialog?.findViewById<View>(R.id.dialog_upload_progress_progressbar)?.visibility =
             View.GONE
 
@@ -541,7 +623,7 @@ open class ProjectUploadActivity : BaseActivity(),
             .putInt(NUMBER_OF_UPLOADED_PROJECTS, numberOfUploadedProjects)
             .apply()
 
-        if (numberOfUploadedProjects != 2) {
+        if (numberOfUploadedProjects != UPLOAD_RATING_THRESHOLD) {
             return
         }
 
@@ -578,34 +660,26 @@ open class ProjectUploadActivity : BaseActivity(),
     }
 
     protected open fun verifyUserIdentity() {
-        val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this)
-        val token = sharedPreferences.getString(Constants.TOKEN, Constants.NO_TOKEN)
-        val username = sharedPreferences.getString(Constants.USERNAME, Constants.NO_USERNAME)
-        val isTokenSetInPreferences =
-            token != Constants.NO_TOKEN && token?.length == ServerAuthenticationConstants.TOKEN_LENGTH && token != ServerAuthenticationConstants.TOKEN_CODE_INVALID
-        if (isTokenSetInPreferences) {
-            CheckTokenTask(this)
-                .execute(token, username)
-        } else {
-            startSignInWorkflow()
-        }
-    }
-
-    override fun onTokenCheckComplete(tokenValid: Boolean, connectionFailed: Boolean) {
-        if (connectionFailed) {
-            if (!tokenValid) {
-                ToastUtil.showError(this, R.string.error_session_expired)
-                Utils.logoutUser(this)
-                startSignInWorkflow()
-            } else {
-                ToastUtil.showError(this, R.string.error_internet_connection)
-                return
-            }
-        } else if (!tokenValid) {
+        if (!loginRepository.isLoggedIn()) {
             startSignInWorkflow()
             return
         }
-        onCreateView()
+        verifyTokenJob = CoroutineScope(dispatcherProvider.io).launch {
+            val isValid = loginRepository.validateToken()
+            withContext(dispatcherProvider.main) {
+                when (isValid) {
+                    true -> onCreateView()
+                    false -> {
+                        loginRepository.clearLocalSession()
+                        startSignInWorkflow()
+                    }
+                    null -> {
+                        ToastUtil.showError(this@ProjectUploadActivity, R.string.error_internet_connection)
+                        finish()
+                    }
+                }
+            }
+        }
     }
 
     fun startSignInWorkflow() {
@@ -625,13 +699,17 @@ open class ProjectUploadActivity : BaseActivity(),
     }
 
     private fun getTags() {
-        val getTagsTask = GetTagsTask()
-        getTagsTask.setOnTagsResponseListener(this)
-        getTagsTask.execute()
-    }
-
-    override fun onTagsReceived(tags: List<String>) {
-        this.tags = tags
+        CoroutineScope(dispatcherProvider.io).launch {
+            try {
+                val response = webService.getProjectTags().execute()
+                if (response.isSuccessful) {
+                    val tagNames = response.body()?.data?.map { it.text } ?: emptyList()
+                    withContext(dispatcherProvider.main) { this@ProjectUploadActivity.tags = tagNames }
+                }
+            } catch (_: Exception) {
+                // Tags are optional
+            }
+        }
     }
 
     inner class NameInputTextWatcher : TextWatcher {
@@ -652,7 +730,9 @@ open class ProjectUploadActivity : BaseActivity(),
                     .contains(name)
             ) {
                 getString(R.string.name_already_exists)
-            } else null
+            } else {
+                null
+            }
         }
 
         override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) = Unit
