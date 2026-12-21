@@ -84,6 +84,7 @@ import java.util.List;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
 import static org.catrobat.catroid.common.Constants.DEFAULT_IMAGE_EXTENSION;
 import static org.catrobat.catroid.common.Constants.DEFAULT_SOUND_EXTENSION;
@@ -969,8 +970,14 @@ public class SpriteActivity extends BaseActivity {
 			}
 		}
 
-		while (getSupportFragmentManager().getBackStackEntryCount() > 0) {
-			getSupportFragmentManager().popBackStack();
+		FragmentManager fragmentManager = getSupportFragmentManager();
+		if (fragmentManager.isStateSaved() || fragmentManager.isDestroyed()) {
+			return;
+		}
+		// An asynchronous pop cannot change the back stack until this click handler returns.
+		if (fragmentManager.getBackStackEntryCount() > 0) {
+			int firstEntryId = fragmentManager.getBackStackEntryAt(0).getId();
+			fragmentManager.popBackStackImmediate(firstEntryId, FragmentManager.POP_BACK_STACK_INCLUSIVE);
 		}
 		StageActivity.handlePlayButton(projectManager, this);
 	}
