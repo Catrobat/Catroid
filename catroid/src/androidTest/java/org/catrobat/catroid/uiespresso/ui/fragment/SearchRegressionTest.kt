@@ -76,6 +76,7 @@ import org.catrobat.catroid.ui.SpriteActivity
 import org.catrobat.catroid.ui.controller.BackpackListManager
 import org.catrobat.catroid.ui.recyclerview.fragment.ScriptFragment
 import org.catrobat.catroid.ui.recyclerview.fragment.SpriteListFragment
+import org.catrobat.catroid.uiespresso.content.brick.utils.BrickDataInteractionWrapper.onBrickAtPosition
 import org.catrobat.catroid.uiespresso.ui.fragment.actionutils.ActionUtils
 import org.catrobat.catroid.uiespresso.ui.fragment.rvutils.RecyclerViewInteractionWrapper.onRecyclerView
 import org.catrobat.catroid.uiespresso.util.rules.BaseActivityTestRule
@@ -400,6 +401,18 @@ class SearchRegressionTest {
     }
 
     @Test
+    fun movingABrickClosesTheSearch() {
+        scriptRule.launchActivity()
+        searchFor(NOTE_TEXT)
+        onView(withId(R.id.search_position_indicator)).check(matches(withText("1/1")))
+        closeSoftKeyboard()
+
+        onBrickAtPosition(FINISH_STAGE_BRICK_POSITION).perform(longClick())
+
+        onView(withId(R.id.search_bar)).check(matches(not(isDisplayed())))
+    }
+
+    @Test
     fun theSettingsOfAProjectOfferNoSearch() {
         projectListRule.launchActivity(null)
 
@@ -566,6 +579,7 @@ class SearchRegressionTest {
         private const val LOOK_NAME = "ibis look"
         private const val LOOK_QUERY = "ibis"
         private const val SOUND_NAME = "lemur sound"
+        private const val FINISH_STAGE_BRICK_POSITION = 1
         private const val SECOND_SCENE_NAME = "second scene"
         private const val RENAMED_SCENE_NAME = "renamed scene"
         private const val ACTIVITY_TIMEOUT_MILLIS = 5000L
