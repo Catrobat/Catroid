@@ -28,7 +28,7 @@ concurrency:
 env:
   # The commit of Catroweb's main branch whose player/ builds the export. Raise it when a new brick needs a change in
   # player/, as soon as that change is in main.
-  CATROWEB_COMMIT: 98515cc163fb54836f01fa9a398b3d3be4db9266
+  CATROWEB_COMMIT: db648802783fc3b798748ed8eedad36d5fcaaeb9
 
 jobs:
   changes:
