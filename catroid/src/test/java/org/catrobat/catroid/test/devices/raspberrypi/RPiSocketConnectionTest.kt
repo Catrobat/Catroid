@@ -27,22 +27,38 @@ import org.catrobat.catroid.devices.raspberrypi.RPiSocketConnection
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.BeforeClass
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.Timeout
+import org.mockito.Mockito.`when`
+import org.mockito.Mockito.doThrow
+import org.mockito.Mockito.mockConstruction
+import java.io.BufferedReader
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
 import java.io.Closeable
 import java.io.DataInputStream
+import java.io.FilterInputStream
 import java.io.IOException
+import java.io.InputStream
+import java.io.SequenceInputStream
 import java.net.InetAddress
+import java.net.Proxy
+import java.net.ProxySelector
 import java.net.ServerSocket
 import java.net.Socket
+import java.net.SocketAddress
 import java.net.SocketException
 import java.net.SocketTimeoutException
+import java.net.URI
 import java.util.concurrent.Callable
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
@@ -57,8 +73,10 @@ private const val PIN_THE_MODEL_DOES_NOT_HAVE = 4
 private const val TEST_TIMEOUT_IN_SECONDS = 30L
 private const val CALL_LIMIT_IN_SECONDS = 10L
 private const val LATE_ANSWER_DELAY_IN_MS = 3000L
+private const val LONGER_THAN_A_CONNECT_MAY_TAKE_IN_MS = 2500L
 private const val PI_TIMEOUT_IN_MS = 5000
 private const val CLOSE_WAIT_IN_MS = 1000
+private const val POLL_INTERVAL_IN_MS = 10L
 private const val END_OF_STREAM = -1
 
 /**
@@ -183,6 +201,7 @@ class RPiSocketConnectionTest {
         pi.receiveAndStaySilent("read $PIN")
         val waitingCommand = appThreads.submit(Callable { connection.getPin(PIN) })
         pi.awaitSteps()
+        awaitACommandThatReadsItsAnswer()
         pi.receiveAndStaySilent("quit")
 
         val failure = disconnectAndWait()
@@ -226,6 +245,15 @@ class RPiSocketConnectionTest {
             connection.getVersion()
         }
     }
+
+    /** The Pi receives a command shortly before the app starts to read the answer. */
+    private fun awaitACommandThatReadsItsAnswer() {
+        while (Thread.getAllStackTraces().values.none { it.readsAnAnswer() }) Thread.sleep(POLL_INTERVAL_IN_MS)
+    }
+
+    private fun Array<StackTraceElement>.readsAnAnswer(): Boolean =
+        any { it.methodName == "getPin" && it.className == RPiSocketConnection::class.java.name } &&
+            any { it.methodName == "readLine" && it.className == BufferedReader::class.java.name }
 
     private fun disconnectAndWait(): Throwable? =
         appThreads.failureOf("disconnect()") { connection.disconnect() }
@@ -333,6 +361,153 @@ class RPiSocketConnectionHandshakeTest {
     }
 }
 
+/** Checks that no connection stays open, or opens late, when closing or connecting goes wrong. */
+class RPiSocketConnectionCleanupTest {
+
+    @get:Rule
+    val timeout: Timeout = Timeout.seconds(TEST_TIMEOUT_IN_SECONDS)
+
+    private val connection = RPiSocketConnection()
+    private val closeFailure = IOException("The socket fails to close")
+    private val defaultProxySelector: ProxySelector? = ProxySelector.getDefault()
+    private lateinit var pi: FakeRaspberryPi
+    private lateinit var appThread: ExecutorService
+
+    @Before
+    fun setUp() {
+        pi = FakeRaspberryPi()
+        appThread = Executors.newSingleThreadExecutor()
+    }
+
+    @After
+    fun tearDown() {
+        ProxySelector.setDefault(defaultProxySelector)
+        appThread.shutdownNow()
+        pi.close()
+    }
+
+    @Test
+    fun disconnectClosesTheInterruptConnectionEvenIfTheCommandConnectionFailsToClose() {
+        connectOverASocketThatFailsToClose(piSays("hello", "rev $REVISION", pi.interruptPortAnswer))
+        pi.acceptInterrupts()
+        pi.awaitSteps()
+
+        disconnectAndWait()
+
+        assertTrue("the app keeps the interrupt connection open", pi.appClosedInterruptConnection())
+    }
+
+    @Test
+    fun disconnectReportsTheMissingAnswerEvenIfTheCommandConnectionFailsToClose() {
+        connectOverASocketThatFailsToClose(piSays("hello", "rev $REVISION", pi.interruptPortAnswer))
+
+        val failure = disconnectAndWait()
+
+        assertTrue("disconnect() reports the missing answer, got $failure", failure is IOException)
+        assertNotSame("the failed close hides the missing answer", closeFailure, failure)
+    }
+
+    @Test
+    fun connectReportsTheRefusalEvenIfTheConnectionFailsToClose() {
+        assertThrows(RPiSocketConnection.NoConnectionException::class.java) {
+            connectOverASocketThatFailsToClose(piSays("quit"))
+        }
+    }
+
+    @Test
+    fun aDisconnectBeforeTheInterruptReceiverStartsKeepsItFromConnecting() {
+        val lastAnswer = BeforeItIsRead(piSays(pi.interruptPortAnswer)) { disconnectAndWait() }
+
+        connectOverASocketThatFailsToClose(
+            SequenceInputStream(piSays("hello", "rev $REVISION"), lastAnswer)
+        )
+
+        assertFalse("the app still reports a connection", connection.isConnected)
+        assertFalse("the app opens an interrupt connection", pi.receivesAnInterruptConnection())
+    }
+
+    @Test
+    fun disconnectEndsAnInterruptReceiverThatIsStillConnecting() {
+        val connecting = CountDownLatch(1)
+        val disconnected = CountDownLatch(1)
+        beforeTheReceiverConnects {
+            connecting.countDown()
+            // disconnect() interrupts the receiver, which would end any wait on the latch.
+            while (disconnected.count > 0) Thread.yield()
+        }
+        pi.greet()
+        connection.connect(LOOPBACK, pi.port)
+        connecting.await()
+        pi.answer("quit", "quit")
+
+        assertNull(disconnectAndWait())
+        disconnected.countDown()
+
+        assertFalse("the app opens an interrupt connection", pi.receivesAnInterruptConnection())
+    }
+
+    @Test
+    fun theInterruptReceiverGivesUpIfConnectingTakesTooLong() {
+        val slowConnectIsOver = CountDownLatch(1)
+        beforeTheReceiverConnects {
+            Thread.sleep(LONGER_THAN_A_CONNECT_MAY_TAKE_IN_MS)
+            slowConnectIsOver.countDown()
+        }
+        pi.greet()
+
+        connection.connect(LOOPBACK, pi.port)
+        slowConnectIsOver.await()
+
+        assertFalse("the app opens an interrupt connection", pi.receivesAnInterruptConnection())
+    }
+
+    private fun disconnectAndWait(): Throwable? =
+        appThread.failureOf("disconnect()") { connection.disconnect() }
+
+    /** Mockito only replaces the sockets of the calling thread, so the interrupt receiver uses a real one. */
+    private fun connectOverASocketThatFailsToClose(input: InputStream) {
+        mockConstruction(Socket::class.java) { socket, _ ->
+            `when`(socket.getInputStream()).thenReturn(input)
+            `when`(socket.getOutputStream()).thenReturn(ByteArrayOutputStream())
+            doThrow(closeFailure).`when`(socket).close()
+        }.use { connection.connect(LOOPBACK, pi.port) }
+    }
+
+    /** Java asks for a proxy at the start of each connect, also for the sockets of other threads. */
+    private fun beforeTheReceiverConnects(action: () -> Unit) {
+        ProxySelector.setDefault(object : ProxySelector() {
+            override fun select(uri: URI): List<Proxy> {
+                if (uri.port == pi.interruptPort) action()
+                return listOf(Proxy.NO_PROXY)
+            }
+
+            override fun connectFailed(uri: URI, address: SocketAddress, failure: IOException) = Unit
+        })
+    }
+
+    private fun piSays(vararg lines: String): InputStream =
+        ByteArrayInputStream(lines.joinToString("") { "$it\n" }.toByteArray(Charsets.UTF_8))
+
+    private class BeforeItIsRead(input: InputStream, private val action: () -> Unit) : FilterInputStream(input) {
+        private var isFirstRead = true
+
+        override fun read(bytes: ByteArray, offset: Int, length: Int): Int {
+            if (isFirstRead) {
+                isFirstRead = false
+                action()
+            }
+            return super.read(bytes, offset, length)
+        }
+    }
+
+    companion object {
+        /** On a busy machine, Mockito's first mock takes many seconds, which must not count as time of a test. */
+        @BeforeClass
+        @JvmStatic
+        fun prepareMockito() = mockConstruction(Socket::class.java).close()
+    }
+}
+
 /** Runs a call of the app and returns what it threw, or null; fails if it does not return in time. */
 private fun ExecutorService.failureOf(name: String, call: () -> Unit): Throwable? {
     val runningCall = submit(Callable(call))
@@ -363,6 +538,8 @@ private class FakeRaspberryPi : Closeable {
     private var interruptConnection: Socket? = null
 
     val port: Int = commandServer.localPort
+    val interruptPort: Int = interruptServer.localPort
+    val interruptPortAnswer = "serverport $interruptPort"
 
     init {
         commandServer.soTimeout = PI_TIMEOUT_IN_MS
@@ -370,12 +547,18 @@ private class FakeRaspberryPi : Closeable {
     }
 
     fun acceptAndGreet() {
+        greet()
+        acceptInterrupts()
+    }
+
+    fun greet() {
         accept()
         send("hello")
         answer("rev", "rev $REVISION")
-        answer("serverport", "serverport ${interruptServer.localPort}")
-        step { interruptConnection = interruptServer.accept() }
+        answer("serverport", interruptPortAnswer)
     }
+
+    fun acceptInterrupts() = step { interruptConnection = interruptServer.accept() }
 
     fun accept() = step {
         commandConnection = commandServer.accept().apply { soTimeout = PI_TIMEOUT_IN_MS }
@@ -401,6 +584,16 @@ private class FakeRaspberryPi : Closeable {
     fun appClosedCommandConnection(): Boolean = ask { commands().readsEndOfStream() }
 
     fun appClosedInterruptConnection(): Boolean = ask { interrupts().readsEndOfStream() }
+
+    fun receivesAnInterruptConnection(): Boolean = ask {
+        interruptServer.soTimeout = CLOSE_WAIT_IN_MS
+        try {
+            interruptServer.accept().close()
+            true
+        } catch (expectedWithoutAConnection: SocketTimeoutException) {
+            false
+        }
+    }
 
     /** Waits until all steps so far have run, and fails with what went wrong in them. */
     fun awaitSteps() {
