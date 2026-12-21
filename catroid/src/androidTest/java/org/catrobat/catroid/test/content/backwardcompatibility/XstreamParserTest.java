@@ -156,10 +156,12 @@ public class XstreamParserTest {
 	private void assertGhostEffects(List<Brick> bricks) {
 		assertEquals(SetTransparencyBrick.class, bricks.get(0).getClass());
 		assertEquals(ChangeTransparencyByNBrick.class, bricks.get(1).getClass());
-		assertEquals("50.0", ((FormulaBrick) bricks.get(0))
-				.getFormulaWithBrickField(BrickField.TRANSPARENCY).getRoot().getValue());
-		assertEquals("25.0", ((FormulaBrick) bricks.get(1))
-				.getFormulaWithBrickField(BrickField.TRANSPARENCY_CHANGE).getRoot().getValue());
+		String value = ((FormulaBrick) bricks.get(0))
+				.getFormulaWithBrickField(BrickField.TRANSPARENCY).getRoot().getValue();
+		String change = ((FormulaBrick) bricks.get(1))
+				.getFormulaWithBrickField(BrickField.TRANSPARENCY_CHANGE).getRoot().getValue();
+		assertEquals(50.0, Double.parseDouble(value), 0.0);
+		assertEquals(25.0, Double.parseDouble(change), 0.0);
 	}
 
 	@Test
