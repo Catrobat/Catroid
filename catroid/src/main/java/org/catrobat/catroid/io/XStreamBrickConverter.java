@@ -97,14 +97,15 @@ public class XStreamBrickConverter extends ReflectionConverter {
 	// 1.4.2 could fall back to the last registered brick alias when reading a
 	// ghost effect. Only repair its exact signature. A real particle uses COLOR.
 	private Brick restoreGhostEffect(SetParticleColorBrick brick) {
-		if (brick.getFormulaMap().size() != 1) {
+		if (brick.getFormulas().size() != 1) {
 			return brick;
 		}
 		FormulaBrick restored;
-		if (brick.getFormulaMap().containsKey(BrickField.TRANSPARENCY)) {
-			restored = new SetTransparencyBrick(brick.getFormulaWithBrickField(BrickField.TRANSPARENCY));
-		} else if (brick.getFormulaMap().containsKey(BrickField.TRANSPARENCY_CHANGE)) {
-			restored = new ChangeTransparencyByNBrick(brick.getFormulaWithBrickField(BrickField.TRANSPARENCY_CHANGE));
+		Brick.FormulaField field = brick.getDefaultBrickField();
+		if (field == BrickField.TRANSPARENCY) {
+			restored = new SetTransparencyBrick(brick.getFormulaWithBrickField(field));
+		} else if (field == BrickField.TRANSPARENCY_CHANGE) {
+			restored = new ChangeTransparencyByNBrick(brick.getFormulaWithBrickField(field));
 		} else {
 			return brick;
 		}
