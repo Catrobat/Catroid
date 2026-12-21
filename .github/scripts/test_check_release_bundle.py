@@ -3,7 +3,7 @@ import unittest
 from io import BytesIO
 from zipfile import ZipFile
 
-from check_release_bundle import PERSISTED_TYPES, XSTREAM_TYPES, verify_bundle
+from check_release_bundle import PERSISTED_TYPES, REFLECTIVE_TYPES, verify_bundle
 
 
 class ReleaseBundleTest(unittest.TestCase):
@@ -12,7 +12,7 @@ class ReleaseBundleTest(unittest.TestCase):
         stats = {f"no{name}Percentage": 75 for name in ("Obfuscation", "Optimization", "Shrinking")}
         stats["noObfuscationPercentage"] = disabled
         names = ["org.catrobat.catroid." + name for name in PERSISTED_TYPES]
-        names.extend(XSTREAM_TYPES)
+        names.extend(REFLECTIVE_TYPES)
         mapping = "".join(f"{name} -> {name}:\n" for name in names)
         if rename:
             mapping = mapping.replace(f" -> {rename}:", " -> x.y:")
@@ -37,3 +37,7 @@ class ReleaseBundleTest(unittest.TestCase):
     def test_renamed_xstream_mapper_fails(self):
         with self.assertRaisesRegex(ValueError, "SecurityMapper"):
             verify_bundle(self.bundle(rename="com.thoughtworks.xstream.mapper.SecurityMapper"))
+
+    def test_missing_startup_preference_fails(self):
+        with self.assertRaisesRegex(ValueError, "TrustListEditorPreference"):
+            verify_bundle(self.bundle(rename="android.preference.TrustListEditorPreference"))

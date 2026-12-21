@@ -1,3 +1,9 @@
+# PreferenceManager prefixes the short tag in res/xml/preferences.xml with
+# android.preference and inflates it while initializing the main menu.
+-keep class android.preference.TrustListEditorPreference {
+    public <init>(android.content.Context,android.util.AttributeSet);
+}
+
 # Project XML, Backpack and recent bricks are shared across releases. XStream reads
 # simple names in fixed packages, Gson also persists fully qualified class names.
 # Both use declared fields (including those on superclasses) and generic types.
