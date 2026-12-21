@@ -47,6 +47,7 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import static junit.framework.Assert.assertNotNull;
 import static junit.framework.Assert.assertNull;
 
+import static org.catrobat.catroid.common.Constants.CURRENT_CATROBAT_LANGUAGE_VERSION;
 import static org.catrobat.catroid.common.FlavoredConstants.DEFAULT_ROOT_DIRECTORY;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotSame;
@@ -131,6 +132,16 @@ public class XstreamParserTest {
 
 		assertEquals(projectName, project.getName());
 
+		assertConvertedUserData(project);
+
+		project.setCatrobatLanguageVersion(CURRENT_CATROBAT_LANGUAGE_VERSION);
+		XstreamSerializer serializer = XstreamSerializer.getInstance();
+		assertEquals(XstreamSerializer.SaveResult.SAVED, serializer.saveProjectWithResult(project));
+		Project reopened = serializer.loadProject(projectDir, ApplicationProvider.getApplicationContext());
+		assertConvertedUserData(reopened);
+	}
+
+	private void assertConvertedUserData(Project project) {
 		assertEquals(2, project.getSceneList().size());
 
 		Scene scene1 = project.getSceneList().get(0);

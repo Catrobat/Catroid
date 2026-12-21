@@ -141,6 +141,12 @@ public class XstreamSerializerTest {
 
 		saveProjectSerial(project, ApplicationProvider.getApplicationContext());
 
+		// A round trip within one APK would also succeed with consistently renamed types.
+		String xml = Files.asCharSource(new File(project.getDirectory(), CODE_XML_FILE_NAME), Charsets.UTF_8).read();
+		assertTrue(xml.contains("type=\"StartScript\""));
+		assertTrue(xml.contains("type=\"PlaceAtBrick\""));
+		assertTrue(xml.contains("<brickList>"));
+
 		Project loadedProject = XstreamSerializer.getInstance()
 				.loadProject(project.getDirectory(), ApplicationProvider.getApplicationContext());
 

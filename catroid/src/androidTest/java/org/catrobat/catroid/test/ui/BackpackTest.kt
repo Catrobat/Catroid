@@ -23,17 +23,23 @@
 
 package org.catrobat.catroid.test.ui
 
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
 import junit.framework.TestCase.assertEquals
+import junit.framework.TestCase.assertTrue
 import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.content.Scene
 import org.catrobat.catroid.content.Script
 import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.content.bricks.AddItemToUserListBrick
 import org.catrobat.catroid.content.bricks.Brick
+import org.catrobat.catroid.content.bricks.HideBrick
 import org.catrobat.catroid.content.bricks.SetVariableBrick
 import org.catrobat.catroid.formulaeditor.Formula
 import org.catrobat.catroid.formulaeditor.UserList
 import org.catrobat.catroid.formulaeditor.UserVariable
+import org.catrobat.catroid.io.BackpackSerializer
+import org.catrobat.catroid.io.RecentBrickListSerializer
 import org.catrobat.catroid.test.utils.TestUtils
 import org.catrobat.catroid.ui.controller.BackpackListManager
 import org.catrobat.catroid.ui.recyclerview.controller.ScriptController
@@ -42,6 +48,7 @@ import org.catrobat.catroid.uiespresso.util.UiTestUtils
 import org.junit.After
 import org.junit.Test
 import org.koin.java.KoinJavaComponent.inject
+import java.io.File
 
 class BackpackTest {
 
@@ -51,6 +58,39 @@ class BackpackTest {
     @After
     fun tearDown() {
         TestUtils.deleteProjects(projectName + "_1", projectName + "_2")
+    }
+
+    @Test
+    fun loadsAndSavesLegacyBackpackAndRecentBricksWithStableNames() {
+        val cache = ApplicationProvider.getApplicationContext<Context>().cacheDir
+        val backpackFile = File.createTempFile("backpack", ".json", cache)
+        val recentFile = File.createTempFile("recent", ".json", cache)
+        // Literal on-disk names catch renaming even when both reader and writer are optimized.
+        val brickName = "org.catrobat.catroid.content.bricks.HideBrick"
+        val brick = """{"type":"$brickName","properties":{}}"""
+        val script = """{"scripttype":"StartScript","properties":{"brickList":[$brick]}}"""
+        try {
+            backpackFile.writeText("""{"backpackedScripts":{"Legacy":[$script]}}""")
+            recentFile.writeText("""{"recentBricks":[$brick]}""")
+            val serializer = BackpackSerializer(backpackFile)
+            val backpack = serializer.loadBackpack()
+            val scripts = backpack.backpackedScripts.getValue("Legacy")
+            assertEquals("StartScript", scripts.single().javaClass.simpleName)
+            assertTrue(scripts.single().brickList.single() is HideBrick)
+            assertTrue(serializer.saveBackpack(backpack))
+            assertTrue(backpackFile.readText().contains(brickName))
+            val restored = BackpackSerializer(backpackFile).loadBackpack()
+            assertTrue(restored.backpackedScripts.getValue("Legacy").single().brickList.single() is HideBrick)
+
+            val recent = RecentBrickListSerializer(recentFile)
+            val holder = recent.loadRecentBricks()
+            assertTrue(holder.recentBricks.single() is HideBrick)
+            assertTrue(recent.saveRecentBricks(holder))
+            assertTrue(recentFile.readText().contains(brickName))
+        } finally {
+            backpackFile.delete()
+            recentFile.delete()
+        }
     }
 
     @Test

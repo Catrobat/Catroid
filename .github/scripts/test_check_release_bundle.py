@@ -1,0 +1,34 @@
+import json
+import unittest
+from io import BytesIO
+from zipfile import ZipFile
+
+from check_release_bundle import PERSISTED_TYPES, verify_bundle
+
+
+class ReleaseBundleTest(unittest.TestCase):
+    def bundle(self, disabled=75, rename=False):
+        data = BytesIO()
+        stats = {f"no{name}Percentage": 75 for name in ("Obfuscation", "Optimization", "Shrinking")}
+        stats["noObfuscationPercentage"] = disabled
+        names = ["org.catrobat.catroid." + name for name in PERSISTED_TYPES]
+        mapping = "".join(f"{name} -> {name}:\n" for name in names)
+        if rename:
+            mapping = mapping.replace(" -> org.catrobat.catroid.content.StartScript:", " -> x.y:")
+        with ZipFile(data, "w") as archive:
+            archive.writestr("base/dex/classes.dex", b"dex")
+            archive.writestr("BUNDLE-METADATA/com.android.tools/r8.json",
+                             json.dumps({"version": "8.13.19", "stats": stats}))
+            archive.writestr("BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map", mapping)
+        return data
+
+    def test_exact_threshold_passes(self):
+        verify_bundle(self.bundle())
+
+    def test_one_metric_below_threshold_fails(self):
+        with self.assertRaisesRegex(ValueError, "Obfuscation"):
+            verify_bundle(self.bundle(disabled=75.01))
+
+    def test_renamed_script_fails_even_with_good_coverage(self):
+        with self.assertRaisesRegex(ValueError, "StartScript"):
+            verify_bundle(self.bundle(rename=True))
