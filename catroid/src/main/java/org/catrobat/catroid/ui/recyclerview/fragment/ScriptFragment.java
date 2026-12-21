@@ -856,6 +856,11 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 	@Override
 	public boolean onBrickLongClick(Brick brick, int position) {
 		showUndo(false);
+		if (finder.isOpen()) {
+			// A moved brick would leave the results at the wrong bricks.
+			finder.close();
+			return true;
+		}
 		if (listView.isCurrentlyHighlighted()) {
 			listView.cancelHighlighting();
 		} else {
