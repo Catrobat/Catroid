@@ -37,6 +37,9 @@ import org.catrobat.catroid.retrofit.models.ProjectsCategory
 @SuppressWarnings("UnnecessaryAbstractClass")
 abstract class ProjectsCategoryDao {
 
+    @Query("SELECT EXISTS(SELECT 1 FROM project_category)")
+    abstract fun hasProjectCategories(): Boolean
+
     @Transaction
     @Query("SELECT * FROM project_category")
     abstract fun getProjectsCategories(): Flow<List<ProjectCategoryWithResponses>>

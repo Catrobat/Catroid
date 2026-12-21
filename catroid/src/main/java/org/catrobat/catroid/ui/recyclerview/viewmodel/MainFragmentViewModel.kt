@@ -28,13 +28,6 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
-import androidx.work.BackoffPolicy
-import androidx.work.Constraints
-import androidx.work.ExistingPeriodicWorkPolicy
-import androidx.work.ListenableWorker
-import androidx.work.NetworkType
-import androidx.work.PeriodicWorkRequest
-import androidx.work.WorkManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -42,8 +35,6 @@ import org.catrobat.catroid.common.Constants
 import org.catrobat.catroid.common.FlavoredConstants
 import org.catrobat.catroid.common.ProjectData
 import org.catrobat.catroid.content.backwardcompatibility.ProjectMetaDataParser
-import org.catrobat.catroid.sync.FeaturedProjectSyncWorker
-import org.catrobat.catroid.sync.ProjectsCategoriesSyncWorker
 import org.catrobat.catroid.ui.recyclerview.repository.FeaturedProjectsRepository
 import org.catrobat.catroid.ui.recyclerview.repository.ProjectCategoriesRepository
 import org.catrobat.catroid.utils.DispatcherProvider
@@ -51,10 +42,8 @@ import org.catrobat.catroid.utils.NetworkConnectionMonitor
 import org.catrobat.catroid.utils.combineWith
 import java.io.File
 import java.io.IOException
-import java.util.concurrent.TimeUnit
 
 class MainFragmentViewModel(
-    private val workManager: WorkManager,
     private val featuredProjectsRepository: FeaturedProjectsRepository,
     private val projectCategoriesRepository: ProjectCategoriesRepository,
     private val connectionMonitor: NetworkConnectionMonitor,
@@ -103,24 +92,6 @@ class MainFragmentViewModel(
         })
     }
 
-    init {
-        update()
-    }
-
-    fun update() {
-        workManager.enqueueUniquePeriodicWork(
-            FEATURED_PROJECTS_WORK_NAME,
-            ExistingPeriodicWorkPolicy.REPLACE,
-            createPeriodicWorkerRequestOf(FeaturedProjectSyncWorker::class.java)
-        )
-
-        workManager.enqueueUniquePeriodicWork(
-            PROJECTS_CATEGORIES_WORK_NAME,
-            ExistingPeriodicWorkPolicy.REPLACE,
-            createPeriodicWorkerRequestOf(ProjectsCategoriesSyncWorker::class.java)
-        )
-    }
-
     private val isLoadingData = MutableLiveData<Boolean>(true)
 
     fun isLoading(): LiveData<Boolean> = isLoadingData
@@ -143,37 +114,7 @@ class MainFragmentViewModel(
         connectionMonitor.unregisterDefaultNetworkCallback()
     }
 
-    private fun createPeriodicWorkerRequestOf(workerClass: Class<out ListenableWorker?>):
-        PeriodicWorkRequest {
-
-        val constraints = Constraints.Builder()
-            .setRequiredNetworkType(NetworkType.CONNECTED)
-            .setRequiresStorageNotLow(true)
-            .setRequiresBatteryNotLow(true)
-            .build()
-
-        return PeriodicWorkRequest.Builder(
-            workerClass,
-            REPEATED_INTERVAL,
-            TimeUnit.DAYS
-        )
-            .setConstraints(constraints)
-            .setBackoffCriteria(
-                BackoffPolicy.EXPONENTIAL,
-                BACKOFF_DELAY,
-                TimeUnit.SECONDS
-            )
-            .build()
-    }
-
     interface Callback {
         fun onProjectLoaded(projectData: List<ProjectData>?)
-    }
-
-    companion object {
-        private const val FEATURED_PROJECTS_WORK_NAME = "featured_projects_work"
-        private const val PROJECTS_CATEGORIES_WORK_NAME = "projects_categories_work"
-        private const val REPEATED_INTERVAL = 1L
-        private const val BACKOFF_DELAY = 20L
     }
 }

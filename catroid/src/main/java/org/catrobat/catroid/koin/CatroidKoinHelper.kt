@@ -40,6 +40,7 @@ import org.catrobat.catroid.retrofit.CatroidWebServer
 import org.catrobat.catroid.stage.HmsSpeechRecognitionHolder
 import org.catrobat.catroid.stage.SpeechRecognitionHolder
 import org.catrobat.catroid.stage.SpeechRecognitionHolderFactory
+import org.catrobat.catroid.sync.CommunitySyncScheduler
 import org.catrobat.catroid.sync.DefaultFeaturedProjectSync
 import org.catrobat.catroid.sync.DefaultProjectsCategoriesSync
 import org.catrobat.catroid.sync.FeaturedProjectsSync
@@ -131,10 +132,12 @@ val componentsModules = module(createdAtStart = true, override = false) {
  * https://github.com/InsertKoinIO/koin/blob/master/koin-projects/docs/reference/koin-android/viewmodel.md
  */
 val viewModelModules = module {
-    viewModel { MainFragmentViewModel(get(), get(), get(), get(), get()) }
+    viewModel { MainFragmentViewModel(get(), get(), get(), get()) }
 }
 
 val repositoryModules = module {
+    single { CommunitySyncScheduler(get(), get(), get()) }
+
     single {
         DefaultLocalHashVersionRepository(androidContext()) as LocalHashVersionRepository
     }
