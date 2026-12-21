@@ -22,6 +22,8 @@
  */
 package org.catrobat.catroid.ui.settingsfragments;
 
+import android.util.Log;
+
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -637,7 +639,13 @@ public class SettingsFragment extends PreferenceFragment {
 			setLanguageSharedPreference(getActivity().getBaseContext(), selectedLanguageTag);
 			startActivity(new Intent(getActivity().getBaseContext(), MainMenuActivity.class));
 			getActivity().finishAffinity();
-			new Thread(() -> inject(ProjectsCategoriesSync.class).getValue().sync(true)).start();
+			new Thread(() -> {
+                try {
+                    inject(ProjectsCategoriesSync.class).getValue().sync(true);
+                } catch (Exception e) {
+                    Log.e(TAG, "Category sync after language change failed", e);
+                }
+            }).start();
 			return true;
 		});
 	}
