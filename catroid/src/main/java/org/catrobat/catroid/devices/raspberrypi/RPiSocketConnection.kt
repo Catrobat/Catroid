@@ -69,7 +69,7 @@ class RPiSocketConnection {
         } finally {
             if (!handshakeCompleted) {
                 isConnected = false
-                socket.close()
+                closeQuietly(socket)
             }
         }
     }
@@ -112,9 +112,9 @@ class RPiSocketConnection {
             Log.d(TAG, "Error during quit, this should not happen!", exception)
         } finally {
             isConnected = false
-            currentLink.socket.close()
+            closeQuietly(currentLink.socket)
             receiverThread?.interrupt()
-            receiverSocket?.close()
+            receiverSocket?.let { closeQuietly(it) }
         }
     }
 
@@ -311,6 +311,15 @@ class RPiSocketConnection {
         private const val NO_TIMEOUT = 0
         private const val PIN_ANSWER_TOKEN_COUNT = 3
         private const val INTERRUPT_MESSAGE_TOKEN_COUNT = 3
+
+        /** A socket that fails to close must not hide an earlier exception or keep the next one open. */
+        private fun closeQuietly(socket: Socket) {
+            try {
+                socket.close()
+            } catch (exception: IOException) {
+                Log.e(TAG, "Could not close the socket", exception)
+            }
+        }
 
         /** Splits like Java's String.split(" "), which drops trailing empty tokens. */
         private fun tokensOf(line: String): List<String> =
