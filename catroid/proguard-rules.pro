@@ -37,7 +37,14 @@
 -keep interface org.catrobat.catroid.content.Setting
 -keep enum org.catrobat.catroid.** { public static <fields>; }
 
-# XStream 1.4 loads version-dependent converters and mappers by name.
+# XStream 1.4.21 also compiles class literals as class$(String) calls.
+# Preserve lookup names while still removing unused desktop implementations.
+-keep,allowshrinking,allowoptimization class com.thoughtworks.xstream.**
+-keep interface com.thoughtworks.xstream.mapper.AnnotationConfiguration
+-keep class com.thoughtworks.xstream.mapper.DynamicProxyMapper$DynamicProxy
+-keep class com.thoughtworks.xstream.core.util.SerializationMembers$NO_METHOD_MARKER
+
+# Version-dependent converters and mappers need their reflective constructors.
 -keep class com.thoughtworks.xstream.converters.reflection.FieldUtil15 { <init>(...); }
 -keep class com.thoughtworks.xstream.converters.extended.StackTraceElementFactory15 { <init>(...); }
 -keep class com.thoughtworks.xstream.mapper.AnnotationMapper { <init>(...); }

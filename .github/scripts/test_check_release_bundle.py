@@ -3,18 +3,19 @@ import unittest
 from io import BytesIO
 from zipfile import ZipFile
 
-from check_release_bundle import PERSISTED_TYPES, verify_bundle
+from check_release_bundle import PERSISTED_TYPES, XSTREAM_TYPES, verify_bundle
 
 
 class ReleaseBundleTest(unittest.TestCase):
-    def bundle(self, disabled=75, rename=False):
+    def bundle(self, disabled=75, rename=None):
         data = BytesIO()
         stats = {f"no{name}Percentage": 75 for name in ("Obfuscation", "Optimization", "Shrinking")}
         stats["noObfuscationPercentage"] = disabled
         names = ["org.catrobat.catroid." + name for name in PERSISTED_TYPES]
+        names.extend(XSTREAM_TYPES)
         mapping = "".join(f"{name} -> {name}:\n" for name in names)
         if rename:
-            mapping = mapping.replace(" -> org.catrobat.catroid.content.StartScript:", " -> x.y:")
+            mapping = mapping.replace(f" -> {rename}:", " -> x.y:")
         with ZipFile(data, "w") as archive:
             archive.writestr("base/dex/classes.dex", b"dex")
             archive.writestr("BUNDLE-METADATA/com.android.tools/r8.json",
@@ -31,4 +32,8 @@ class ReleaseBundleTest(unittest.TestCase):
 
     def test_renamed_script_fails_even_with_good_coverage(self):
         with self.assertRaisesRegex(ValueError, "StartScript"):
-            verify_bundle(self.bundle(rename=True))
+            verify_bundle(self.bundle(rename="org.catrobat.catroid.content.StartScript"))
+
+    def test_renamed_xstream_mapper_fails(self):
+        with self.assertRaisesRegex(ValueError, "SecurityMapper"):
+            verify_bundle(self.bundle(rename="com.thoughtworks.xstream.mapper.SecurityMapper"))

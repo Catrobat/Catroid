@@ -21,6 +21,16 @@ PERSISTED_TYPES = (
 )
 
 
+# XStream resolves these using its own class$(String) helper. Optimizing
+# its target names away would prevent even a new project from loading.
+XSTREAM_TYPES = (
+    "com.thoughtworks.xstream.mapper.Mapper",
+    "com.thoughtworks.xstream.mapper.AnnotationConfiguration",
+    "com.thoughtworks.xstream.mapper.SecurityMapper",
+    "com.thoughtworks.xstream.core.ClassLoaderReference",
+)
+
+
 def verify_bundle(path):
     with ZipFile(path) as bundle:
         dex_bytes = sum(f.file_size for f in bundle.infolist() if f.filename.endswith(".dex"))
@@ -33,14 +43,15 @@ def verify_bundle(path):
                 raise ValueError(f"{metric} coverage outside the expected 25–100% range")
 
         expected = {f"org.catrobat.catroid.{name}" for name in PERSISTED_TYPES}
+        expected.update(XSTREAM_TYPES)
         with bundle.open("BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map") as mapping:
             for line in mapping:
-                if line.startswith(b"org.catrobat.catroid."):
+                if line.startswith((b"org.catrobat.catroid.", b"com.thoughtworks.xstream.")):
                     original, _, renamed = line.decode().strip().partition(" -> ")
                     if renamed == original + ":":
                         expected.discard(original)
         if expected:
-            raise ValueError(f"Missing or renamed persisted types: {sorted(expected)}")
+            raise ValueError(f"Missing or renamed required types: {sorted(expected)}")
 
 
 if __name__ == "__main__":
