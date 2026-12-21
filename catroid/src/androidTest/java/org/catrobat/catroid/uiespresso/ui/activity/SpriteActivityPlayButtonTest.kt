@@ -25,21 +25,24 @@ package org.catrobat.catroid.uiespresso.ui.activity
 import android.app.Activity
 import android.app.Instrumentation
 import android.content.Intent
+import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
-import androidx.test.espresso.intent.Intents
 import androidx.test.espresso.intent.Intents.intended
 import androidx.test.espresso.intent.Intents.intending
+import androidx.test.espresso.intent.VerificationModes.times
 import androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent
+import androidx.test.espresso.intent.rule.IntentsRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import org.catrobat.catroid.R
 import org.catrobat.catroid.stage.StageActivity
 import org.catrobat.catroid.ui.SpriteActivity
 import org.catrobat.catroid.uiespresso.util.UiTestUtils
 import org.catrobat.catroid.uiespresso.util.rules.FragmentActivityTestRule
-import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -54,18 +57,15 @@ class SpriteActivityPlayButtonTest {
         SpriteActivity.FRAGMENT_SCRIPTS
     )
 
+    @get:Rule
+    val intentsRule = IntentsRule()
+
     @Before
     fun setUp() {
         UiTestUtils.createProjectAndGetStartScript("SpriteActivityPlayButtonTest")
         activityRule.launchActivity()
-        Intents.init()
         intending(hasComponent(StageActivity::class.java.name))
             .respondWith(Instrumentation.ActivityResult(Activity.RESULT_CANCELED, Intent()))
-    }
-
-    @After
-    fun tearDown() {
-        Intents.release()
     }
 
     @Test
@@ -91,6 +91,28 @@ class SpriteActivityPlayButtonTest {
         }
     }
 
+    @Test
+    fun playClearsPendingAdditionToEmptyStack() {
+        checkPlayWithBackStackDepth(0) { addEntry() }
+    }
+
+    @Test
+    fun playAfterStateSavedKeepsStackAndDoesNotLaunchStage() {
+        activityRule.runOnUiThread {
+            val activity = activityRule.activity
+            val manager = activity.supportFragmentManager
+            manager.addEntry()
+            manager.executePendingTransactions()
+            InstrumentationRegistry.getInstrumentation().callActivityOnSaveInstanceState(activity, Bundle())
+            assertTrue(manager.isStateSaved)
+
+            activity.requireViewById<View>(R.id.button_play).performClick()
+
+            assertEquals(1, manager.backStackEntryCount)
+        }
+        intended(hasComponent(StageActivity::class.java.name), times(0))
+    }
+
     private fun checkPlayWithBackStackDepth(depth: Int, beforeClick: FragmentManager.() -> Unit = {}) {
         activityRule.runOnUiThread {
             val activity = activityRule.activity
@@ -103,6 +125,8 @@ class SpriteActivityPlayButtonTest {
             activity.requireViewById<View>(R.id.button_play).performClick()
 
             // Check before the main looper can process any deferred pops.
+            assertEquals(0, manager.backStackEntryCount)
+            manager.executePendingTransactions()
             assertEquals(0, manager.backStackEntryCount)
         }
         intended(hasComponent(StageActivity::class.java.name))

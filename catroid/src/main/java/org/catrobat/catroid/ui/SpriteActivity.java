@@ -959,6 +959,11 @@ public class SpriteActivity extends BaseActivity {
 	}
 
 	public void handlePlayButton(View view) {
+		FragmentManager fragmentManager = getSupportFragmentManager();
+		if (fragmentManager.isStateSaved() || fragmentManager.isDestroyed()) {
+			return;
+		}
+
 		Fragment currentFragment = getCurrentFragment();
 		if (currentFragment instanceof ScriptFragment) {
 			if (((ScriptFragment) currentFragment).isCurrentlyHighlighted()) {
@@ -970,10 +975,6 @@ public class SpriteActivity extends BaseActivity {
 			}
 		}
 
-		FragmentManager fragmentManager = getSupportFragmentManager();
-		if (fragmentManager.isStateSaved() || fragmentManager.isDestroyed()) {
-			return;
-		}
 		// A queued pop cannot run until this click returns. Clear the whole stack, including pending additions.
 		fragmentManager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
 		StageActivity.handlePlayButton(projectManager, this);
