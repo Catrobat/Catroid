@@ -49,7 +49,8 @@
 # MapperWrapper builds its delegation table by matching getMethods() names
 # against literals like "realClass". Renaming an override bypasses XML aliases.
 -keep interface com.thoughtworks.xstream.mapper.Mapper { public <methods>; }
--keep class * implements com.thoughtworks.xstream.mapper.Mapper { public <methods>; }
+# Only keep methods on live mappers. The desktop CGLIB mapper is optional.
+-keepclassmembers class * implements com.thoughtworks.xstream.mapper.Mapper { public <methods>; }
 -keep interface com.thoughtworks.xstream.mapper.AnnotationConfiguration
 -keep class com.thoughtworks.xstream.mapper.DynamicProxyMapper$DynamicProxy
 # SerializationMembers initializes a sentinel with getDeclaredMethods()[0].
