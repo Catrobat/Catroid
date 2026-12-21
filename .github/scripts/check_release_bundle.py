@@ -21,7 +21,14 @@ PERSISTED_TYPES = (
 )
 
 
+# XStream indexes the first declared method on its sentinel, and MapperWrapper
+# dispatches overrides by comparing Method.getName() with hard-coded strings.
+REFLECTIVE_METHODS = {
+    "com.thoughtworks.xstream.core.util.SerializationMembers$NO_METHOD_MARKER": "noMethod",
+    "com.thoughtworks.xstream.mapper.ClassAliasingMapper": "realClass",
+}
 REFLECTIVE_TYPES = (
+    *REFLECTIVE_METHODS,
     # Inflated by name during main menu startup.
     "android.preference.TrustListEditorPreference",
     # XStream resolves these using its own class$(String) helper.
@@ -45,14 +52,23 @@ def verify_bundle(path):
 
         expected = {f"org.catrobat.catroid.{name}" for name in PERSISTED_TYPES}
         expected.update(REFLECTIVE_TYPES)
+        methods = REFLECTIVE_METHODS.copy()
+        owner = None
         with bundle.open("BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map") as mapping:
             for line in mapping:
-                if line.startswith((b"org.catrobat.catroid.", b"com.thoughtworks.xstream.", b"android.preference.")):
-                    original, _, renamed = line.decode().strip().partition(" -> ")
-                    if renamed == original + ":":
-                        expected.discard(original)
+                if line.startswith(b"#"):
+                    continue
+                if line.startswith(b" "):
+                    if owner in methods and line.rstrip().endswith(b" -> " + methods[owner].encode()):
+                        del methods[owner]
+                    continue
+                original, _, renamed = line.decode().strip().partition(" -> ")
+                owner = original
+                if renamed == original + ":":
+                    expected.discard(original)
+        expected.update(f"{name}.{method}()" for name, method in methods.items())
         if expected:
-            raise ValueError(f"Missing or renamed required types: {sorted(expected)}")
+            raise ValueError(f"Missing or renamed required types or methods: {sorted(expected)}")
 
 
 if __name__ == "__main__":

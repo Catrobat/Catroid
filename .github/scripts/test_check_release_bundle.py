@@ -3,17 +3,21 @@ import unittest
 from io import BytesIO
 from zipfile import ZipFile
 
-from check_release_bundle import PERSISTED_TYPES, REFLECTIVE_TYPES, verify_bundle
+from check_release_bundle import PERSISTED_TYPES, REFLECTIVE_METHODS, REFLECTIVE_TYPES, verify_bundle
 
 
 class ReleaseBundleTest(unittest.TestCase):
-    def bundle(self, disabled=75, rename=None):
+    def bundle(self, disabled=75, rename=None, missing_method=None):
         data = BytesIO()
         stats = {f"no{name}Percentage": 75 for name in ("Obfuscation", "Optimization", "Shrinking")}
         stats["noObfuscationPercentage"] = disabled
         names = ["org.catrobat.catroid." + name for name in PERSISTED_TYPES]
         names.extend(REFLECTIVE_TYPES)
         mapping = "".join(f"{name} -> {name}:\n" for name in names)
+        for owner, method in REFLECTIVE_METHODS.items():
+            if missing_method != method:
+                header = f"{owner} -> {owner}:"
+                mapping = mapping.replace(header, header + f"\n    1:1:void {method}():1:1 -> {method}")
         if rename:
             mapping = mapping.replace(f" -> {rename}:", " -> x.y:")
         with ZipFile(data, "w") as archive:
@@ -41,3 +45,11 @@ class ReleaseBundleTest(unittest.TestCase):
     def test_missing_startup_preference_fails(self):
         with self.assertRaisesRegex(ValueError, "TrustListEditorPreference"):
             verify_bundle(self.bundle(rename="android.preference.TrustListEditorPreference"))
+
+    def test_empty_xstream_sentinel_fails(self):
+        with self.assertRaisesRegex(ValueError, "noMethod"):
+            verify_bundle(self.bundle(missing_method="noMethod"))
+
+    def test_missing_mapper_override_fails(self):
+        with self.assertRaisesRegex(ValueError, "realClass"):
+            verify_bundle(self.bundle(missing_method="realClass"))

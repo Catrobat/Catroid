@@ -46,9 +46,16 @@
 # XStream 1.4.21 also compiles class literals as class$(String) calls.
 # Preserve lookup names while still removing unused desktop implementations.
 -keep,allowshrinking,allowoptimization class com.thoughtworks.xstream.**
+# MapperWrapper builds its delegation table by matching getMethods() names
+# against literals like "realClass". Renaming an override bypasses XML aliases.
+-keep interface com.thoughtworks.xstream.mapper.Mapper { public <methods>; }
+-keep class * implements com.thoughtworks.xstream.mapper.Mapper { public <methods>; }
 -keep interface com.thoughtworks.xstream.mapper.AnnotationConfiguration
 -keep class com.thoughtworks.xstream.mapper.DynamicProxyMapper$DynamicProxy
--keep class com.thoughtworks.xstream.core.util.SerializationMembers$NO_METHOD_MARKER
+# SerializationMembers initializes a sentinel with getDeclaredMethods()[0].
+-keep class com.thoughtworks.xstream.core.util.SerializationMembers$NO_METHOD_MARKER {
+    private void noMethod();
+}
 
 # Version-dependent converters and mappers need their reflective constructors.
 -keep class com.thoughtworks.xstream.converters.reflection.FieldUtil15 { <init>(...); }
