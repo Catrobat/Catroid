@@ -41,6 +41,7 @@ import androidx.test.espresso.IdlingRegistry
 import androidx.test.espresso.NoMatchingViewException
 import androidx.test.espresso.action.ViewActions
 import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.action.ViewActions.longClick
 import androidx.test.espresso.action.ViewActions.replaceText
 import androidx.test.espresso.assertion.ViewAssertions.doesNotExist
 import androidx.test.espresso.assertion.ViewAssertions.matches
@@ -120,6 +121,13 @@ class SearchRegressionTest {
         SpriteActivity::class.java,
         SpriteActivity.EXTRA_FRAGMENT_POSITION,
         SpriteActivity.FRAGMENT_LOOKS
+    )
+
+    @get:Rule
+    val soundListRule = FragmentActivityTestRule(
+        SpriteActivity::class.java,
+        SpriteActivity.EXTRA_FRAGMENT_POSITION,
+        SpriteActivity.FRAGMENT_SOUNDS
     )
 
     @get:Rule
@@ -362,6 +370,36 @@ class SearchRegressionTest {
     }
 
     @Test
+    fun draggingALookClosesTheSearch() {
+        ActionUtils.addLook(ProjectManager.getInstance(), LOOK_NAME)
+        lookListRule.launchActivity()
+
+        assertDraggingClosesTheSearch(LOOK_NAME)
+    }
+
+    @Test
+    fun draggingASoundClosesTheSearch() {
+        ActionUtils.addSound(ProjectManager.getInstance(), SOUND_NAME)
+        soundListRule.launchActivity()
+
+        assertDraggingClosesTheSearch(SOUND_NAME)
+    }
+
+    @Test
+    fun draggingAnObjectClosesTheSearch() {
+        spriteListRule.launchActivity()
+
+        assertDraggingClosesTheSearch(SPRITE_NAME)
+    }
+
+    @Test
+    fun draggingASceneClosesTheSearch() {
+        sceneListRule.launchActivity()
+
+        assertDraggingClosesTheSearch(SECOND_SCENE_NAME)
+    }
+
+    @Test
     fun theSettingsOfAProjectOfferNoSearch() {
         projectListRule.launchActivity(null)
 
@@ -380,6 +418,16 @@ class SearchRegressionTest {
         openSearch()
         onView(withId(R.id.search_bar)).perform(replaceText(query))
         onView(withId(R.id.find)).perform(click())
+    }
+
+    private fun assertDraggingClosesTheSearch(rowTitle: String) {
+        searchFor(rowTitle)
+        onView(withId(R.id.search_position_indicator)).check(matches(withText("1/1")))
+        closeSoftKeyboard()
+
+        onView(allOf(withId(R.id.title_view), withText(rowTitle))).perform(longClick())
+
+        onView(withId(R.id.search_bar)).check(matches(not(isDisplayed())))
     }
 
     private fun finderView(activity: Activity, id: Int): View =
@@ -517,6 +565,7 @@ class SearchRegressionTest {
         private const val OTHER_SPRITE_NAME = "yak"
         private const val LOOK_NAME = "ibis look"
         private const val LOOK_QUERY = "ibis"
+        private const val SOUND_NAME = "lemur sound"
         private const val SECOND_SCENE_NAME = "second scene"
         private const val RENAMED_SCENE_NAME = "renamed scene"
         private const val ACTIVITY_TIMEOUT_MILLIS = 5000L
