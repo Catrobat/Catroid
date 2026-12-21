@@ -3,7 +3,13 @@ import unittest
 from io import BytesIO
 from zipfile import ZipFile
 
-from check_release_bundle import PERSISTED_TYPES, REFLECTIVE_METHODS, REFLECTIVE_TYPES, verify_bundle
+from check_release_bundle import (
+    KRYO_FLOAT_SERIALIZER,
+    PERSISTED_TYPES,
+    REFLECTIVE_METHODS,
+    REFLECTIVE_TYPES,
+    verify_bundle,
+)
 
 
 class ReleaseBundleTest(unittest.TestCase):
@@ -18,6 +24,9 @@ class ReleaseBundleTest(unittest.TestCase):
             if missing_method != method:
                 header = f"{owner} -> {owner}:"
                 mapping = mapping.replace(header, header + f"\n    1:1:void {method}():1:1 -> {method}")
+        mapping += f"{KRYO_FLOAT_SERIALIZER} -> a.b:\n"
+        if missing_method != "<init>":
+            mapping += "    1:1:void <init>():1:1 -> <init>\n"
         if rename:
             mapping = mapping.replace(f" -> {rename}:", " -> x.y:")
         with ZipFile(data, "w") as archive:
@@ -53,3 +62,7 @@ class ReleaseBundleTest(unittest.TestCase):
     def test_missing_mapper_override_fails(self):
         with self.assertRaisesRegex(ValueError, "realClass"):
             verify_bundle(self.bundle(missing_method="realClass"))
+
+    def test_missing_paintroid_serializer_constructor_fails(self):
+        with self.assertRaisesRegex(ValueError, "FloatArraySerializer"):
+            verify_bundle(self.bundle(missing_method="<init>"))

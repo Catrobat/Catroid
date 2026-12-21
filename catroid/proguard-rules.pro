@@ -91,6 +91,16 @@
 -keep class org.catrobat.catroid.retrofit.models.* { *; }
 -keep interface org.catrobat.catroid.retrofit.*Service { *; }
 
+# Paintroid saves drawing commands with Kryo. ReflectionSerializerFactory
+# constructs the selected serializers by class, including the float[] serializer.
+-keepclassmembers class * extends com.esotericsoftware.kryo.Serializer {
+    public <init>(...);
+}
+-keep class org.catrobat.paintroid.command.** {
+    <init>(...);
+    !static !transient <fields>;
+}
+
 # libGDX pools instantiate actions by reflection. Box2D calls World from native code.
 -keepclassmembers class * extends com.badlogic.gdx.scenes.scene2d.Action { <init>(); }
 -keepclassmembers class * implements com.badlogic.gdx.utils.Pool$Poolable { <init>(); }

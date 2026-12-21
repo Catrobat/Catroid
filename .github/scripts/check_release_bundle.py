@@ -23,6 +23,9 @@ PERSISTED_TYPES = (
 
 # XStream indexes the first declared method on its sentinel, and MapperWrapper
 # dispatches overrides by comparing Method.getName() with hard-coded strings.
+# Kryo calls newInstance() on this class when the user opens a look in Paintroid.
+# The class may be renamed as long as its constructor survives.
+KRYO_FLOAT_SERIALIZER = "com.esotericsoftware.kryo.serializers.DefaultArraySerializers$FloatArraySerializer"
 REFLECTIVE_METHODS = {
     "com.thoughtworks.xstream.core.util.SerializationMembers$NO_METHOD_MARKER": "noMethod",
     "com.thoughtworks.xstream.mapper.ClassAliasingMapper": "realClass",
@@ -52,7 +55,7 @@ def verify_bundle(path):
 
         expected = {f"org.catrobat.catroid.{name}" for name in PERSISTED_TYPES}
         expected.update(REFLECTIVE_TYPES)
-        methods = REFLECTIVE_METHODS.copy()
+        methods = {**REFLECTIVE_METHODS, KRYO_FLOAT_SERIALIZER: "<init>"}
         owner = None
         with bundle.open("BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map") as mapping:
             for line in mapping:
