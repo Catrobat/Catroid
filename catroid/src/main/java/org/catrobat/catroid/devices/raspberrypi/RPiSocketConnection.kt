@@ -27,7 +27,6 @@ import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.content.EventWrapper
 import org.catrobat.catroid.content.eventids.RaspiEventId
 import java.io.BufferedReader
-import java.io.DataOutputStream
 import java.io.IOException
 import java.io.InputStreamReader
 import java.io.InterruptedIOException
@@ -52,7 +51,10 @@ class RPiSocketConnection {
     @Volatile
     private var receiverSocket: Socket? = null
 
+    @Volatile
     private var rpiVersion: String? = null
+
+    @Volatile
     private var availableGPIOs: List<Int>? = null
 
     @Throws(IOException::class, NoConnectionException::class)
@@ -256,7 +258,7 @@ class RPiSocketConnection {
     }
 
     private class Link(val socket: Socket) {
-        private val output = DataOutputStream(socket.getOutputStream())
+        private val output = socket.getOutputStream()
         private val reader = BufferedReader(InputStreamReader(socket.getInputStream()))
         private val readLock = ReentrantLock()
 
