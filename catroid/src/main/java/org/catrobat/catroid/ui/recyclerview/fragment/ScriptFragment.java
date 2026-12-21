@@ -1184,6 +1184,12 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		return actionModeType;
 	}
 
+	@Override
+	public void onDestroyView() {
+		finder.onScreenDestroyed();
+		super.onDestroyView();
+	}
+
 	public boolean isFinderOpen() {
 		return finder.isOpen();
 	}

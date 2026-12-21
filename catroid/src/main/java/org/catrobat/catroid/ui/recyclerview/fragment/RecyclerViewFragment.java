@@ -297,6 +297,14 @@ public abstract class RecyclerViewFragment<T extends Nameable> extends Fragment 
 	}
 
 	@Override
+	public void onDestroyView() {
+		if (finder != null) {
+			finder.onScreenDestroyed();
+		}
+		super.onDestroyView();
+	}
+
+	@Override
 	public void onPause() {
 		super.onPause();
 
@@ -474,6 +482,12 @@ public abstract class RecyclerViewFragment<T extends Nameable> extends Fragment 
 
 	@Override
 	public void onItemLongClick(T item, CheckableViewHolder holder) {
+		if (isFinderOpen()) {
+			// A moved row would leave the results at the wrong rows. Closing the search rebinds
+			// all rows, so the drag has to wait for the next long press.
+			closeFinder();
+			return;
+		}
 		touchHelper.startDrag(holder);
 	}
 
