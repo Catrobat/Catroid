@@ -103,7 +103,6 @@ public final class BrickValues {
 	//Constants Drone
 	public static final int DRONE_MOVE_BRICK_DEFAULT_TIME_MILLISECONDS = 1000;
 	public static final int DRONE_MOVE_BRICK_DEFAULT_POWER_PERCENT = 20;
-	public static final int DRONE_ROTATION_MAX = 350;
 
 	//Constants Jumping Sumo
 	public static final int JUMPING_SUMO_MOVE_BRICK_DEFAULT_TIME_MILLISECONDS = 1000;
