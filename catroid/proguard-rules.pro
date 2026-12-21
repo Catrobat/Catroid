@@ -10,6 +10,12 @@
 -keepattributes Signature,InnerClasses,EnclosingMethod,RuntimeVisibleAnnotations,AnnotationDefault
 -keep @interface org.catrobat.catroid.io.XStreamFieldKeyOrder { *; }
 -keep @interface com.thoughtworks.xstream.annotations.** { *; }
+# Annotated models can also live outside the main model packages, for example
+# SetListeningLanguageBrick stores a brickspinner.LanguageObject in XML and JSON.
+-keep @org.catrobat.catroid.io.XStreamFieldKeyOrder class org.catrobat.catroid.** {
+    <init>();
+    !static !transient <fields>;
+}
 -keep class org.catrobat.catroid.content.bricks.* implements org.catrobat.catroid.content.bricks.Brick {
     <init>();
     !static !transient <fields>;
@@ -84,8 +90,8 @@
 
 # R8 full mode needs both ends of Gson's anonymous TypeToken subclasses
 # for device variables and project preferences.
--keep,allowobfuscation,allowoptimization class com.google.gson.reflect.TypeToken
--keep,allowobfuscation,allowoptimization class * extends com.google.gson.reflect.TypeToken
+-keep,allowobfuscation class com.google.gson.reflect.TypeToken
+-keep,allowobfuscation class * extends com.google.gson.reflect.TypeToken
 
 # Moshi's KotlinJsonAdapterFactory reflects on constructor parameters and properties.
 -keep class org.catrobat.catroid.retrofit.models.* { *; }
