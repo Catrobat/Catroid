@@ -285,6 +285,12 @@ android {
             signingConfig = signingConfigs.debug
         }
 
+        benchmark {
+            initWith buildTypes.release
+            applicationIdSuffix '.benchmark'
+            matchingFallbacks = ['release']
+        }
+
         signedRelease {
             initWith buildTypes.release
             signingConfig = signingConfigs.signedRelease
@@ -386,6 +392,7 @@ android {
     productFlavors.configureEach { flavor ->
         copyGoogleServicesFile(flavor.name, defaultConfig.applicationId + (flavor.applicationIdSuffix ?: ""))
     }
+    copyGoogleServicesFile('catroid/benchmark', defaultConfig.applicationId + buildTypes.benchmark.applicationIdSuffix)
 }
 
 configurations {
@@ -621,6 +628,10 @@ tasks.configureEach { packageTask ->
 }
 
 androidComponents {
+    beforeVariants(selector().withBuildType("benchmark")) { variant ->
+        variant.enable = variant.flavorName == "catroid"
+    }
+
     onVariants(selector().all()) { variant ->
         // Registers the unpacked fixtures as androidTest assets (served as
         // assets/faces/...) and wires the task dependency for every consumer.
