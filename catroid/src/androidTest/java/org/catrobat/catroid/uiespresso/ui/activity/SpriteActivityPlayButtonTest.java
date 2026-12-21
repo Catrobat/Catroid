@@ -85,21 +85,42 @@ public class SpriteActivityPlayButtonTest {
 		checkPlayWithBackStackDepth(2);
 	}
 
+	@Test
+	public void playClearsPendingReplacementAndLaunchesStage() throws Throwable {
+		activityRule.runOnUiThread(() -> {
+			FragmentManager fragmentManager = activityRule.getActivity().getSupportFragmentManager();
+			addEntry(fragmentManager);
+			fragmentManager.executePendingTransactions();
+			fragmentManager.popBackStack();
+			addEntry(fragmentManager);
+
+			clickPlayAndCheckStack(fragmentManager);
+		});
+		intended(hasComponent(StageActivity.class.getName()));
+	}
+
 	private void checkPlayWithBackStackDepth(int depth) throws Throwable {
 		activityRule.runOnUiThread(() -> {
-			SpriteActivity activity = activityRule.getActivity();
-			FragmentManager fragmentManager = activity.getSupportFragmentManager();
+			FragmentManager fragmentManager = activityRule.getActivity().getSupportFragmentManager();
 			for (int i = 0; i < depth; i++) {
-				fragmentManager.beginTransaction().add(new Fragment(), null).addToBackStack(null).commit();
+				addEntry(fragmentManager);
 			}
 			fragmentManager.executePendingTransactions();
 			assertEquals(depth, fragmentManager.getBackStackEntryCount());
 
-			activity.findViewById(R.id.button_play).performClick();
-
-			// Check before the main looper can process any deferred pops.
-			assertEquals(0, fragmentManager.getBackStackEntryCount());
+			clickPlayAndCheckStack(fragmentManager);
 		});
 		intended(hasComponent(StageActivity.class.getName()));
+	}
+
+	private void addEntry(FragmentManager fragmentManager) {
+		fragmentManager.beginTransaction().add(new Fragment(), null).addToBackStack(null).commit();
+	}
+
+	private void clickPlayAndCheckStack(FragmentManager fragmentManager) {
+		activityRule.getActivity().findViewById(R.id.button_play).performClick();
+
+		// Check before the main looper can process any deferred pops.
+		assertEquals(0, fragmentManager.getBackStackEntryCount());
 	}
 }

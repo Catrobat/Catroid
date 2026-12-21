@@ -974,11 +974,8 @@ public class SpriteActivity extends BaseActivity {
 		if (fragmentManager.isStateSaved() || fragmentManager.isDestroyed()) {
 			return;
 		}
-		// An asynchronous pop cannot change the back stack until this click handler returns.
-		if (fragmentManager.getBackStackEntryCount() > 0) {
-			int firstEntryId = fragmentManager.getBackStackEntryAt(0).getId();
-			fragmentManager.popBackStackImmediate(firstEntryId, FragmentManager.POP_BACK_STACK_INCLUSIVE);
-		}
+		// A queued pop cannot run until this click returns. Clear the whole stack, including pending additions.
+		fragmentManager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
 		StageActivity.handlePlayButton(projectManager, this);
 	}
 
