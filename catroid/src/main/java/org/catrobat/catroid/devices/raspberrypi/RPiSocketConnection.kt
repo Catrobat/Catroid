@@ -154,8 +154,11 @@ class RPiSocketConnection {
 
     private fun receiveInterrupts(host: String, port: Int) {
         try {
-            Socket(host, port).use { socket ->
+            Socket().use { socket ->
                 receiverSocket = socket
+                // disconnect() clears isConnected before it closes receiverSocket, so it cannot miss this socket.
+                if (!isConnected) return
+                socket.connect(InetSocketAddress(host, port), CONNECT_TIMEOUT_IN_MS)
                 val receiverReader = BufferedReader(InputStreamReader(socket.getInputStream()))
                 while (!Thread.interrupted()) {
                     val receivedLine = receiverReader.readLine() ?: break
@@ -165,7 +168,11 @@ class RPiSocketConnection {
             }
             Log.d(TAG, "RPiSocketReceiver closed")
         } catch (exception: IOException) {
-            Log.e(TAG, "Exception $exception")
+            if (isConnected) {
+                Log.e(TAG, "Exception $exception")
+            } else {
+                Log.d(TAG, "RPiSocketReceiver closed by disconnect()")
+            }
         }
     }
 
