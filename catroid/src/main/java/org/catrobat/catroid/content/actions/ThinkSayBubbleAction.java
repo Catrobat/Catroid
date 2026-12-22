@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -43,6 +43,20 @@ public class ThinkSayBubbleAction extends TemporalAction {
 
 	@Override
 	protected void update(float delta) {
+		String textToDisplay;
+		try {
+			textToDisplay = text == null ? "" : text.getUserFriendlyString(androidStringProvider, scope);
+		} catch (InterpretationException e) {
+			Log.d(TAG, "Failed to create Bubble Actor", e);
+			return;
+		}
+
+		ShowBubbleActor existingBubbleActor = StageActivity.stageListener.getBubbleActorForSprite(scope.getSprite());
+		if (!textToDisplay.isEmpty() && existingBubbleActor != null && existingBubbleActor.getType() == type
+				&& textToDisplay.equals(existingBubbleActor.getText())) {
+			return;
+		}
+
 		ShowBubbleActor showBubbleActor;
 		try {
 			showBubbleActor = createBubbleActor(androidStringProvider);
@@ -51,7 +65,7 @@ public class ThinkSayBubbleAction extends TemporalAction {
 			return;
 		}
 
-		if (StageActivity.stageListener.getBubbleActorForSprite(scope.getSprite()) != null) {
+		if (existingBubbleActor != null) {
 			StageActivity.stageListener.removeBubbleActorForSprite(scope.getSprite());
 		}
 		if (showBubbleActor != null) {
