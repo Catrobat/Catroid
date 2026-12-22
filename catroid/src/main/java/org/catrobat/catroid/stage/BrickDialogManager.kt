@@ -45,6 +45,7 @@ import org.catrobat.catroid.facerecognition.Recognizer
 import org.catrobat.catroid.R
 import org.catrobat.catroid.TrustedDomainManager
 import org.catrobat.catroid.common.Constants
+import org.catrobat.catroid.common.HelpUrls
 import org.catrobat.catroid.content.actions.AskAction
 import org.catrobat.catroid.content.actions.FaceNameTrainAction
 import org.catrobat.catroid.content.actions.WebAction
@@ -135,7 +136,7 @@ class BrickDialogManager(val stageActivity: StageActivity) :
 
         view.findViewById<TextView>(R.id.request_warning).apply {
             text = HtmlCompat.fromHtml(
-                stageActivity.getString(R.string.web_request_warning_message, Constants.WEB_REQUEST_WIKI_URL),
+                stageActivity.getString(R.string.web_request_warning_message, webRequestHelpUrl()),
                 HtmlCompat.FROM_HTML_MODE_LEGACY
             )
             movementMethod = LinkMovementMethod.getInstance()
@@ -165,7 +166,7 @@ class BrickDialogManager(val stageActivity: StageActivity) :
         view.findViewById<TextView>(R.id.request_url).text = domain
 
         val warningMessage = StringBuilder()
-            .append(stageActivity.getString(R.string.web_request_warning_message, Constants.WEB_REQUEST_WIKI_URL))
+            .append(stageActivity.getString(R.string.web_request_warning_message, webRequestHelpUrl()))
             .append("<br><br>")
             .append(stageActivity.getString(R.string.web_request_trust_domain_warning_message))
 
@@ -362,4 +363,7 @@ class BrickDialogManager(val stageActivity: StageActivity) :
         }
         StageLifeCycleController.stageResume(stageActivity)
     }
+
+    private fun webRequestHelpUrl(): String =
+        HelpUrls.withLocale(Constants.WEB_REQUEST_WIKI_URL, HelpUrls.getAppLocale(stageActivity))
 }

@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -113,6 +113,8 @@ class HelpUrlsTest {
         assertEquals("de", HelpUrls.toShareLocale(Locale.forLanguageTag("de")))
         assertEquals("pt-BR", HelpUrls.toShareLocale(Locale.forLanguageTag("pt-BR")))
         assertEquals("sr-Latn", HelpUrls.toShareLocale(Locale.forLanguageTag("sr-Latn")))
+        assertEquals("de-AT", HelpUrls.toShareLocale(Locale.forLanguageTag("de-AT-u-fw-mon")))
+        assertEquals("en-US", HelpUrls.toShareLocale(Locale.forLanguageTag("en-US-u-mu-celsius-x-private")))
         assertNull(HelpUrls.toShareLocale(Locale.ROOT))
         assertNull(HelpUrls.toShareLocale(null))
     }

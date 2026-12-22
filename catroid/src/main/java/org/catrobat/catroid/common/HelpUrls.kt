@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -56,16 +56,22 @@ object HelpUrls {
     /**
      * Share accepts BCP 47 tags (`de`, `pt-BR`, `zh-TW`, `sr-Latn`) and falls back to English for
      * unknown ones. The region has to be kept, otherwise e.g. `zh-TW` would degrade to English.
+     * Unicode extensions (Android 14+ regional preferences, e.g. `de-AT-u-fw-mon`) are dropped,
+     * share does not know them and would fall back to English.
      */
     @JvmStatic
     fun toShareLocale(locale: Locale?): String? {
-        val languageTag = locale?.toLanguageTag()
+        val languageTag = locale?.let { withoutExtensions(it).toLanguageTag() }
         return if (languageTag.isNullOrEmpty() || languageTag == UNDETERMINED_LANGUAGE_TAG) {
             null
         } else {
             languageTag
         }
     }
+
+    private fun withoutExtensions(locale: Locale): Locale =
+        runCatching { Locale.Builder().setLocale(locale).clearExtensions().build() }
+            .getOrDefault(locale)
 
     @JvmStatic
     fun getAppLocale(context: Context): Locale? {

@@ -49,6 +49,7 @@ import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.R
 import org.catrobat.catroid.common.Constants
 import org.catrobat.catroid.common.FlavoredConstants
+import org.catrobat.catroid.common.HelpUrls
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.databinding.ActivityUploadBinding
 import org.catrobat.catroid.databinding.DialogReplaceApiKeyBinding
@@ -85,8 +86,6 @@ private const val WEB_REQUEST_BRICK = "WebRequestBrick"
 private const val BACKGROUND_REQUEST_BRICK = "BackgroundRequestBrick"
 private const val LOOK_REQUEST_BRICK = "LookRequestBrick"
 private const val OPEN_URL_BRICK = "OpenUrlBrick"
-private const val WIKI_URL =
-    "<a href='https://share.catrobat.org/app/docs/reference/bricks/WebRequestBrick'>" + "https://share.catrobat.org/app/docs/reference/bricks/WebRequestBrick</a>"
 private const val LICENSE_TO_PLAY_URL =
     "<a href='https://share.catrobat.org/app/licenseToPlay'>" + "https://share.catrobat.org/app/licenseToPlay</a>"
 private val HEADER_REGEX = Regex("<header>.*?</header>", RegexOption.DOT_MATCHES_ALL)
@@ -409,9 +408,10 @@ open class ProjectUploadActivity : BaseActivity(),
         dialogReplaceApiKeyBinding.replaceApiKeyWarning.movementMethod =
             LinkMovementMethod.getInstance()
 
+        val wikiUrl = HelpUrls.withLocale(Constants.WEB_REQUEST_WIKI_URL, HelpUrls.getAppLocale(this))
         val warningURL = getString(
             R.string.api_replacement_dialog_warning,
-            WIKI_URL
+            "<a href='$wikiUrl'>$wikiUrl</a>"
         )
         dialogReplaceApiKeyBinding.replaceApiKeyWarning.text = Html.fromHtml(warningURL)
 
