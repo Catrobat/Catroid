@@ -75,11 +75,14 @@ jobs:
         id: sources
         # Not Catroweb's commit, because most commits there do not touch player/. Its nightly job updates catroid.commit
         # and conformance.tsv, which do not change what the export shows.
+        # "shell: bash" sets pipefail. With it and the "&&", the step fails if git cannot list the files of either
+        # repository, instead of writing a key that ignores them.
+        shell: bash
         run: |
           echo "Catroweb is at $(git rev-parse HEAD)"
           hash=$({
-            git ls-files --stage -- player ':!*.md' ':!player/catroid.commit' ':!player/conformance.tsv'
-            git -C player/build/catroid ls-files --stage -- . ':!.*' ':!*.md' ':!catroid/src/androidTest' ':!catroid/src/test'
+            git ls-files --stage -- player ':!*.md' ':!player/catroid.commit' ':!player/conformance.tsv' &&
+              git -C player/build/catroid ls-files --stage -- . ':!.*' ':!*.md' ':!catroid/src/androidTest' ':!catroid/src/test'
           } | sha256sum | cut -c 1-20)
           echo "hash=$hash" >> "$GITHUB_OUTPUT"
 
