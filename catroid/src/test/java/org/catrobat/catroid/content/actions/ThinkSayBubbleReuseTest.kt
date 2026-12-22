@@ -69,10 +69,8 @@ class ThinkSayBubbleReuseTest {
     }
 
     @Test
-    fun skipsRecreatingBubbleWhenTextAndTypeAreUnchanged() {
-        val existingBubble = mock(ShowBubbleActor::class.java)
-        `when`(existingBubble.text).thenReturn("Hello")
-        `when`(existingBubble.type).thenReturn(Constants.SAY_BRICK)
+    fun skipsRecreatingBubbleWhenAttachedVisibleTextAndTypeAreUnchanged() {
+        val existingBubble = mockMatchingBubble("Hello", Constants.SAY_BRICK, attached = true, visible = true)
         `when`(stageListener.getBubbleActorForSprite(sprite)).thenReturn(existingBubble)
 
         val action = createAction("Hello", Constants.SAY_BRICK)
@@ -83,15 +81,43 @@ class ThinkSayBubbleReuseTest {
     }
 
     @Test
+    fun recreatesBubbleWhenMatchingBubbleIsDetached() {
+        val existingBubble = mockMatchingBubble("Hello", Constants.SAY_BRICK, attached = false, visible = true)
+        `when`(stageListener.getBubbleActorForSprite(sprite)).thenReturn(existingBubble)
+
+        val newBubble = mock(ShowBubbleActor::class.java)
+        val action = spy(createAction("Hello", Constants.SAY_BRICK))
+        doReturn(newBubble).`when`(action).createBubbleActorForText("Hello")
+
+        action.act(1f)
+
+        verify(stageListener).removeBubbleActorForSprite(sprite)
+        verify(stageListener).setBubbleActorForSprite(sprite, newBubble)
+    }
+
+    @Test
+    fun recreatesBubbleWhenMatchingBubbleIsHidden() {
+        val existingBubble = mockMatchingBubble("Hello", Constants.SAY_BRICK, attached = true, visible = false)
+        `when`(stageListener.getBubbleActorForSprite(sprite)).thenReturn(existingBubble)
+
+        val newBubble = mock(ShowBubbleActor::class.java)
+        val action = spy(createAction("Hello", Constants.SAY_BRICK))
+        doReturn(newBubble).`when`(action).createBubbleActorForText("Hello")
+
+        action.act(1f)
+
+        verify(stageListener).removeBubbleActorForSprite(sprite)
+        verify(stageListener).setBubbleActorForSprite(sprite, newBubble)
+    }
+
+    @Test
     fun recreatesBubbleWhenTextChanges() {
-        val existingBubble = mock(ShowBubbleActor::class.java)
-        `when`(existingBubble.text).thenReturn("Hello")
-        `when`(existingBubble.type).thenReturn(Constants.SAY_BRICK)
+        val existingBubble = mockMatchingBubble("Hello", Constants.SAY_BRICK, attached = true, visible = true)
         `when`(stageListener.getBubbleActorForSprite(sprite)).thenReturn(existingBubble)
 
         val newBubble = mock(ShowBubbleActor::class.java)
         val action = spy(createAction("World", Constants.SAY_BRICK))
-        doReturn(newBubble).`when`(action).createBubbleActor(stringProvider)
+        doReturn(newBubble).`when`(action).createBubbleActorForText("World")
 
         action.act(1f)
 
@@ -101,19 +127,29 @@ class ThinkSayBubbleReuseTest {
 
     @Test
     fun recreatesBubbleWhenTypeChanges() {
-        val existingBubble = mock(ShowBubbleActor::class.java)
-        `when`(existingBubble.text).thenReturn("Hello")
-        `when`(existingBubble.type).thenReturn(Constants.SAY_BRICK)
+        val existingBubble = mockMatchingBubble("Hello", Constants.SAY_BRICK, attached = true, visible = true)
         `when`(stageListener.getBubbleActorForSprite(sprite)).thenReturn(existingBubble)
 
         val newBubble = mock(ShowBubbleActor::class.java)
         val action = spy(createAction("Hello", Constants.THINK_BRICK))
-        doReturn(newBubble).`when`(action).createBubbleActor(stringProvider)
+        doReturn(newBubble).`when`(action).createBubbleActorForText("Hello")
 
         action.act(1f)
 
         verify(stageListener).removeBubbleActorForSprite(sprite)
         verify(stageListener).setBubbleActorForSprite(sprite, newBubble)
+    }
+
+    private fun mockMatchingBubble(
+        text: String,
+        type: Int,
+        attached: Boolean,
+        visible: Boolean
+    ): ShowBubbleActor = mock(ShowBubbleActor::class.java).apply {
+        `when`(this.text).thenReturn(text)
+        `when`(this.type).thenReturn(type)
+        `when`(hasStage()).thenReturn(attached)
+        `when`(isVisible).thenReturn(visible)
     }
 
     private fun createAction(text: String, type: Int): ThinkSayBubbleAction =

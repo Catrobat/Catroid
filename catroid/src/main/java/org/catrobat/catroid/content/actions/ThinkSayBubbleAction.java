@@ -52,14 +52,17 @@ public class ThinkSayBubbleAction extends TemporalAction {
 		}
 
 		ShowBubbleActor existingBubbleActor = StageActivity.stageListener.getBubbleActorForSprite(scope.getSprite());
-		if (!textToDisplay.isEmpty() && existingBubbleActor != null && existingBubbleActor.getType() == type
-				&& textToDisplay.equals(existingBubbleActor.getText())) {
+		if (textToDisplay != null && !textToDisplay.isEmpty() && existingBubbleActor != null
+				&& existingBubbleActor.hasStage() && existingBubbleActor.isVisible()
+				&& existingBubbleActor.getType() == type && textToDisplay.equals(existingBubbleActor.getText())) {
 			return;
 		}
 
 		ShowBubbleActor showBubbleActor;
 		try {
-			showBubbleActor = createBubbleActor(androidStringProvider);
+			showBubbleActor = textToDisplay == null
+					? createBubbleActor(androidStringProvider)
+					: createBubbleActorForText(textToDisplay);
 		} catch (InterpretationException e) {
 			Log.d(TAG, "Failed to create Bubble Actor", e);
 			return;
@@ -76,7 +79,11 @@ public class ThinkSayBubbleAction extends TemporalAction {
 	public ShowBubbleActor createBubbleActor(AndroidStringProvider stringProvider)
 			throws InterpretationException {
 		String textToDisplay = text == null ? "" : text.getUserFriendlyString(stringProvider, scope);
-		if (textToDisplay.isEmpty()) {
+		return createBubbleActorForText(textToDisplay);
+	}
+
+	public ShowBubbleActor createBubbleActorForText(String textToDisplay) {
+		if (textToDisplay == null || textToDisplay.isEmpty()) {
 			return null;
 		}
 		return new ShowBubbleActor(textToDisplay, scope.getSprite(), type);
