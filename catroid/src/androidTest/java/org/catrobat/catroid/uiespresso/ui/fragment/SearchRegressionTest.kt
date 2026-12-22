@@ -28,6 +28,7 @@ import android.content.Intent
 import android.os.SystemClock
 import android.util.Log
 import android.view.View
+import android.view.ViewConfiguration
 import android.widget.EditText
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
@@ -39,6 +40,10 @@ import androidx.test.espresso.Espresso.openActionBarOverflowOrOptionsMenu
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.IdlingRegistry
 import androidx.test.espresso.NoMatchingViewException
+import androidx.test.espresso.UiController
+import androidx.test.espresso.ViewAction
+import androidx.test.espresso.action.MotionEvents
+import androidx.test.espresso.action.Press
 import androidx.test.espresso.action.ViewActions
 import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.action.ViewActions.longClick
@@ -74,6 +79,7 @@ import org.catrobat.catroid.ui.ProjectListActivity
 import org.catrobat.catroid.ui.SettingsActivity
 import org.catrobat.catroid.ui.SpriteActivity
 import org.catrobat.catroid.ui.controller.BackpackListManager
+import org.catrobat.catroid.ui.dragndrop.BrickListView
 import org.catrobat.catroid.ui.recyclerview.fragment.ScriptFragment
 import org.catrobat.catroid.ui.recyclerview.fragment.SpriteListFragment
 import org.catrobat.catroid.uiespresso.content.brick.utils.BrickDataInteractionWrapper.onBrickAtPosition
@@ -81,6 +87,7 @@ import org.catrobat.catroid.uiespresso.ui.fragment.actionutils.ActionUtils
 import org.catrobat.catroid.uiespresso.ui.fragment.rvutils.RecyclerViewInteractionWrapper.onRecyclerView
 import org.catrobat.catroid.uiespresso.util.rules.BaseActivityTestRule
 import org.catrobat.catroid.uiespresso.util.rules.FragmentActivityTestRule
+import org.hamcrest.Matcher
 import org.hamcrest.Matchers.allOf
 import org.hamcrest.Matchers.instanceOf
 import org.hamcrest.Matchers.not
@@ -407,9 +414,10 @@ class SearchRegressionTest {
         onView(withId(R.id.search_position_indicator)).check(matches(withText("1/1")))
         closeSoftKeyboard()
 
-        onBrickAtPosition(FINISH_STAGE_BRICK_POSITION).perform(longClick())
-
+        assertFalse(isMovingWhileHoldingBrickAt(FINISH_STAGE_BRICK_POSITION))
         onView(withId(R.id.search_bar)).check(matches(not(isDisplayed())))
+
+        assertTrue(isMovingWhileHoldingBrickAt(FINISH_STAGE_BRICK_POSITION))
     }
 
     @Test
@@ -441,6 +449,39 @@ class SearchRegressionTest {
         onView(allOf(withId(R.id.title_view), withText(rowTitle))).perform(longClick())
 
         onView(withId(R.id.search_bar)).check(matches(not(isDisplayed())))
+    }
+
+    /**
+     * Holds the brick at [position] for longer than a long press and tells whether a move had
+     * started before the finger is lifted. With longClick(), lifting the finger ends the move
+     * before a test can see it.
+     */
+    private fun isMovingWhileHoldingBrickAt(position: Int): Boolean {
+        var isMoving = false
+        onBrickAtPosition(position).perform(object : ViewAction {
+            override fun getConstraints(): Matcher<View> = isDisplayed()
+
+            override fun getDescription() = "hold the brick"
+
+            override fun perform(uiController: UiController, view: View) {
+                // Starting a move redraws the list and detaches this row, so the list is looked up first.
+                val brickList = checkNotNull(
+                    generateSequence(view.parent) { it.parent }.filterIsInstance<BrickListView>().firstOrNull()
+                ) { "The brick is not shown in a BrickListView" }
+                val location = IntArray(2)
+                view.getLocationOnScreen(location)
+                val center = floatArrayOf(location[0] + view.width / 2f, location[1] + view.height / 2f)
+                val down = MotionEvents.sendDown(uiController, center, Press.FINGER.describePrecision()).down
+                try {
+                    uiController.loopMainThreadForAtLeast(ViewConfiguration.getLongPressTimeout() * 2L)
+                    isMoving = brickList.isCurrentlyMoving
+                } finally {
+                    MotionEvents.sendUp(uiController, down)
+                    down.recycle()
+                }
+            }
+        })
+        return isMoving
     }
 
     private fun finderView(activity: Activity, id: Int): View =
