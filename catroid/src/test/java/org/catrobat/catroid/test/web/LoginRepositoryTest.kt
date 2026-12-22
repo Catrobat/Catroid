@@ -25,6 +25,7 @@ package org.catrobat.catroid.test.web
 
 import io.mockk.coEvery
 import io.mockk.coVerify
+import io.mockk.coVerifyOrder
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
@@ -34,9 +35,12 @@ import okhttp3.ResponseBody
 import org.catrobat.catroid.retrofit.AuthService
 import org.catrobat.catroid.retrofit.TokenRefresher
 import org.catrobat.catroid.retrofit.models.AuthResponse
+import org.catrobat.catroid.retrofit.models.HandoffExchangeRequest
 import org.catrobat.catroid.retrofit.models.RefreshRequest
+import org.catrobat.catroid.retrofit.models.RestoreCredentialRevokeRequest
 import org.catrobat.catroid.web.JwtTokenStore
 import org.catrobat.catroid.web.LoginRepository
+import org.catrobat.catroid.web.RestoreCredentials
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -214,6 +218,70 @@ class LoginRepositoryTest {
         loginRepository.revoke("expired", "refresh")
 
         coVerify { authService.logout("Bearer fresh", "fresh-refresh") }
+    }
+
+    @Test
+    fun `revoke drops the restore key on the server before the session`() = runBlocking {
+        coEvery { authService.revokeRestoreCredential(any(), any()) } returns Response.success(Unit)
+        coEvery { authService.logout(any(), any()) } returns Response.success(Unit)
+
+        loginRepository.revoke("access", "refresh", "cred-1")
+
+        coVerifyOrder {
+            authService.revokeRestoreCredential("Bearer access", RestoreCredentialRevokeRequest("cred-1"))
+            authService.logout("Bearer access", "refresh")
+        }
+    }
+
+    @Test
+    fun `revoke with an expired access token refreshes once for the restore key and the session`() = runBlocking {
+        coEvery { authService.revokeRestoreCredential("Bearer expired", any()) } returns
+            Response.error(401, ResponseBody.create(null, ""))
+        coEvery { authService.refreshToken(RefreshRequest("refresh")) } returns AuthResponse("fresh", "fresh-refresh")
+        coEvery { authService.revokeRestoreCredential("Bearer fresh", any()) } returns Response.success(Unit)
+        coEvery { authService.logout("Bearer fresh", "fresh-refresh") } returns Response.success(Unit)
+
+        loginRepository.revoke("expired", "refresh", "cred-1")
+
+        coVerify(exactly = 1) { authService.refreshToken(any()) }
+        coVerify { authService.revokeRestoreCredential("Bearer fresh", RestoreCredentialRevokeRequest("cred-1")) }
+        coVerify { authService.logout("Bearer fresh", "fresh-refresh") }
+    }
+
+    @Test
+    fun `a WebView login handoff starts a session of the app's own`() = runBlocking {
+        coEvery { authService.exchangeHandoffCode(HandoffExchangeRequest("code", "verifier")) } returns
+            AuthResponse("handoff-access", "handoff-refresh")
+
+        assertTrue(loginRepository.loginWithHandoffCode("code", "verifier").isSuccess)
+
+        verify { tokenStore.setTokens("handoff-access", "handoff-refresh") }
+    }
+
+    @Test
+    fun `every login enrolls a restore key`() = runBlocking {
+        val restoreCredentials = mockk<RestoreCredentials>(relaxed = true)
+        val repository = LoginRepository(authService, tokenStore, refresher, restoreCredentials)
+        coEvery { authService.login(any()) } returns AuthResponse("a", "r")
+        coEvery { authService.oauthLogin(any()) } returns AuthResponse("a", "r")
+        coEvery { authService.exchangeHandoffCode(any()) } returns AuthResponse("a", "r")
+
+        repository.login("user", "password")
+        repository.loginWithGoogle("google-id-token")
+        repository.loginWithHandoffCode("code", "verifier")
+
+        verify(exactly = 3) { restoreCredentials.enrollAfterLogin() }
+    }
+
+    @Test
+    fun `a failed login enrolls nothing`() = runBlocking {
+        val restoreCredentials = mockk<RestoreCredentials>(relaxed = true)
+        val repository = LoginRepository(authService, tokenStore, refresher, restoreCredentials)
+        coEvery { authService.login(any()) } throws httpError(401, "{}")
+
+        repository.login("user", "wrong")
+
+        verify(exactly = 0) { restoreCredentials.enrollAfterLogin() }
     }
 
     @Test

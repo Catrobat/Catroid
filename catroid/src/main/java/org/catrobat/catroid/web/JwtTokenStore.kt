@@ -43,6 +43,13 @@ class JwtTokenStore(openPrefs: () -> SharedPreferences) {
 
     private val prefs: SharedPreferences by lazy(openPrefs)
 
+    /**
+     * Runs whenever the session ends here (logout, or the server refused it), so nothing that
+     * could bring the session back outlives it.
+     */
+    @Volatile
+    var onCleared: () -> Unit = {}
+
     fun getAccessToken(): String? = prefs.getString(KEY_ACCESS_TOKEN, null)
 
     fun getRefreshToken(): String? = prefs.getString(KEY_REFRESH_TOKEN, null)
@@ -55,6 +62,16 @@ class JwtTokenStore(openPrefs: () -> SharedPreferences) {
             putString(KEY_ACCESS_TOKEN, accessToken)
             putString(KEY_REFRESH_TOKEN, refreshToken)
         }
+    }
+
+    /** Stores a restored session, unless someone signed in meanwhile: a late restore never replaces a login. */
+    @Synchronized
+    fun setTokensIfLoggedOut(accessToken: String, refreshToken: String): Boolean {
+        if (isLoggedIn()) {
+            return false
+        }
+        setTokens(accessToken, refreshToken)
+        return true
     }
 
     /**
@@ -85,6 +102,7 @@ class JwtTokenStore(openPrefs: () -> SharedPreferences) {
             remove(KEY_REFRESH_TOKEN)
             remove(KEY_USERNAME) // written by earlier builds of this migration
         }
+        onCleared()
     }
 
     fun isLoggedIn(): Boolean = getAccessToken() != null

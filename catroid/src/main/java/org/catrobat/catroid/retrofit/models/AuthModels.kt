@@ -69,3 +69,16 @@ data class ApiFieldError(
     val field: String,
     val message: String
 )
+
+data class RestoreCredentialResponse(
+    @Json(name = "credential_id") val credentialId: String
+)
+
+data class RestoreCredentialRevokeRequest(
+    @Json(name = "credential_id") val credentialId: String
+)
+
+data class HandoffExchangeRequest(
+    @Json(name = "handoff_code") val handoffCode: String,
+    @Json(name = "code_verifier") val codeVerifier: String
+)

@@ -98,6 +98,8 @@
     <application
         android:name=".CatroidApplication"
         android:allowBackup="true"
+        android:backupAgent=".backup.RestoreCredentialsBackupAgent"
+        android:fullBackupOnly="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:enableOnBackInvokedCallback="false"

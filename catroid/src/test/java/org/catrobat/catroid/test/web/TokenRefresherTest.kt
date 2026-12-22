@@ -92,6 +92,22 @@ class TokenRefresherTest {
     }
 
     @Test
+    fun `only a rejected refresh token ends the session and its restore key`() {
+        var sessionEnded = 0
+        tokenStore.onCleared = { sessionEnded++ }
+        server.enqueue(MockResponse().setResponseCode(503))
+        server.enqueue(MockResponse().setResponseCode(429))
+
+        refresher.refresh("old-access")
+        refresher.refresh("old-access")
+        assertEquals(0, sessionEnded)
+
+        server.enqueue(MockResponse().setResponseCode(401))
+        refresher.refresh("old-access")
+        assertEquals(1, sessionEnded)
+    }
+
+    @Test
     fun `keeps the session on an unexpected body`() {
         server.enqueue(MockResponse().setBody("""{"token":"only-access"}"""))
 
