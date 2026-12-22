@@ -96,6 +96,12 @@
 # Moshi's KotlinJsonAdapterFactory reflects on constructor parameters and properties.
 -keep class org.catrobat.catroid.retrofit.models.* { *; }
 -keep interface org.catrobat.catroid.retrofit.*Service { *; }
+# Retrofit reads the response type from the generic signature of each service method.
+# R8 full mode removes the type arguments of classes that no keep rule matches, and
+# Retrofit 2.9.0 doesn't ship these rules itself (later versions do).
+-keep,allowobfuscation,allowshrinking interface retrofit2.Call
+-keep,allowobfuscation,allowshrinking class retrofit2.Response
+-keep,allowobfuscation,allowshrinking class kotlin.coroutines.Continuation
 
 # Paintroid saves drawing commands with Kryo. ReflectionSerializerFactory
 # constructs the selected serializers by class, including the float[] serializer.
