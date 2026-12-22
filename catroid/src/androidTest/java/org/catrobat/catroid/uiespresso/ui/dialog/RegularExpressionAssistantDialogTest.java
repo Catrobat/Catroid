@@ -29,6 +29,7 @@ import android.content.Intent;
 import android.net.Uri;
 
 import org.catrobat.catroid.R;
+import org.catrobat.catroid.common.HelpUrls;
 import org.catrobat.catroid.content.Script;
 import org.catrobat.catroid.content.bricks.ChangeSizeByNBrick;
 import org.catrobat.catroid.ui.SpriteActivity;
@@ -40,6 +41,7 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import androidx.test.core.app.ApplicationProvider;
 import androidx.test.espresso.NoMatchingViewException;
 import androidx.test.espresso.intent.Intents;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -135,7 +137,9 @@ public class RegularExpressionAssistantDialogTest {
 
 			intended(allOf(
 					hasAction(Intent.ACTION_VIEW),
-					hasData(Uri.parse("https://catrobat.org/docs/"))));
+					hasData(Uri.parse(HelpUrls.withLocale(
+							"https://share.catrobat.org/app/docs/reference/formula/REGEX",
+							HelpUrls.getAppLocale(ApplicationProvider.getApplicationContext()))))));
 		} finally {
 			Intents.release();
 		}

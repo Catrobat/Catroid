@@ -27,17 +27,20 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 
+import org.catrobat.catroid.common.Constants;
+import org.catrobat.catroid.common.HelpUrls;
+
 import static androidx.core.content.ContextCompat.startActivity;
 
 public final class WebpageUtils {
 	private WebpageUtils() {
 	}
 
-	private static final String REGEX_WIKI = "https://catrobat.org/docs/";
+	private static final String REGEX_WIKI = Constants.SHARE_DOCS_REFERENCE_URL + "/formula/REGEX";
 
 	public static void openWikiPage(Context context) {
 		startActivity(context, new Intent(Intent.ACTION_VIEW,
-				Uri.parse(REGEX_WIKI)), null);
+				Uri.parse(HelpUrls.withLocale(REGEX_WIKI, HelpUrls.getAppLocale(context)))), null);
 	}
 
 	public static void openWebPage(Context context, String url) {
