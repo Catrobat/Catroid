@@ -104,6 +104,7 @@ class ReleaseBundleTest(unittest.TestCase):
             verify_bundle(self.bundle(rename="org.catrobat.catroid.common.RecentBricksHolder"))
 
     def test_renamed_persisted_field_fails(self):
-        for field in ("recentBricks", "backpackedScripts", "brickList", "formulaMap", "languageTag"):
+        for field in ("recentBricks", "backpackedScripts", "brickList", "formulaMap", "languageTag",
+                      "textBlockFunctionProvider"):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
                 verify_bundle(self.bundle(missing_field=field))

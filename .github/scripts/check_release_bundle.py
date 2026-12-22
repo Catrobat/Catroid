@@ -32,6 +32,8 @@ PERSISTED_FIELDS = {
     "content.Script": ("brickList",),
     "content.bricks.FormulaBrick": ("formulaMap",),
     "formulaeditor.Formula": ("formulaTree",),
+    # Transient today, but projects saved in February 2021 contain it.
+    "formulaeditor.FormulaElement": ("textBlockFunctionProvider",),
     "content.bricks.SetListeningLanguageBrick": ("languageObject",),
     "content.bricks.brickspinner.LanguageObject": ("languageName", "languageTag"),
 }
