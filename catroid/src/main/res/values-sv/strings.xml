@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Avmarkera alla</string>
     <string formatted="false" name="skip">hoppa över</string>
     <string formatted="false" name="warning">Varning</string>
-    <string formatted="false" name="error">Fel</string>
     <string formatted="false" name="loading">Läser in…</string>
-    <string formatted="false" name="please_wait">Vänta lite</string>
     <string formatted="false" name="search_hint">Sök</string>
     <string formatted="false" name="backpack_add">Lägg i ryggsäcken</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">infoga API-nyckel här</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Kontrollerar inloggningsuppgifter…</string>
-    <string formatted="false" name="loading_google_exchange_code">Utbyter Google-inloggningsuppgifter…</string>
-    <string formatted="false" name="loading_google_login">Google-inloggningen på vår server är klar…</string>
     <string formatted="false" name="logout_successful">Du är utloggad</string>
     <string formatted="false" name="degrees">grader</string>
     <string formatted="false" name="background">Bakgrund</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Nytt projekt</string>
     <string formatted="false" name="main_menu_programs">Projekt</string>
     <string formatted="false" name="main_menu_help">Hjälp</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Utforska vår gemenskap</string>
     <string formatted="false" name="main_menu_upload">Ladda upp projekt</string>
     <string formatted="false" name="main_menu_play">Spela projekt</string>
     <string formatted="false" name="main_menu_rate_app">Betygsätt oss!</string>
@@ -681,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Aktuell scen (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Logga in</string>
     <string formatted="false" name="username">Användarnamn</string>
     <string formatted="false" name="password">Lösenord</string>
     <string formatted="false" name="reset_password">Återställ lösenord</string>
-    <string formatted="false" name="new_user_registered">Nytt konto har skapats</string>
-    <string formatted="false" name="user_logged_in">Du är inloggad</string>
-    <string formatted="false" name="register_error">Ogiltig inloggning</string>
     <string formatted="false" name="register_terms">Genom att registrera dig godkänner du våra</string>
     <string formatted="false" name="register_code_terms_of_use_text">användarvillkor</string>
     <string formatted="false" name="login">Logga in</string>
     <string formatted="false" name="register">Registrera</string>
-    <string formatted="false" name="password_confirm">Bekräfta lösenord</string>
-    <string formatted="false" name="accountName">E-post</string>
-    <string formatted="false" name="signin_thanks">Tack för att du registrerade dig!</string>
-    <string formatted="false" name="signin_choose_username">Välj ditt användarnamn:</string>
-    <string formatted="false" name="signin_choose_username_empty">Ange ett användarnamn.</string>
-    <string formatted="false" name="signin_choose_username_hint">Användarnamnet ska inte vara ditt riktiga namn och inte heller en e-postadress.</string>
-    <string formatted="false" name="oauth_username_taken">Någon annan använder redan det här namnet. Välj ett annat!</string>
+    <string formatted="false" name="sign_in_or">eller</string>
     <string formatted="false" name="show_password">Visa lösenord</string>
     <string formatted="false" name="sign_in_error">Något gick fel under inloggningen.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Fel användarnamn eller lösenord.</string>
+    <string formatted="false" name="sign_in_account_suspended">Ditt konto har stängts av, så du kan inte logga in just nu.</string>
     <string formatted="false" name="error_google_plus_sign_in">Fel vid Google-inloggning. Status: %s</string>
-    <string formatted="false" name="error_session_expired">Sessionen har gått ut. Logga in igen.</string>
     <string formatted="false" name="error_register_empty_username">Tomt användarnamn</string>
-    <string formatted="false" name="error_register_username_as_email">E-postadressen kan inte användas som användarnamn</string>
     <string formatted="false" name="error_register_invalid_username">Användarnamnet får bara innehålla bokstäver (a–z), siffror (0–9), bindestreck (-), understreck (_) och punkter (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Användarnamnet får inte börja med bindestreck (-), understreck (_) eller punkt (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Ogiltigt e-postformat</string>
     <string formatted="false" name="error_register_empty_password">Lösenordsfältet är tomt</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Lösenordet måste ha minst 6 tecken</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Lösenorden matchar inte</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Fältet för att bekräfta lösenordet är tomt</string>
-    <string formatted="false" name="error_register_username_already_exists">Användarnamnet finns redan</string>
-    <string formatted="false" name="error_register_email_exists">E-postadressen finns redan</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Projektet finns redan.</string>
@@ -1253,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">Appen behöver de begärda behörigheterna för att fungera som den ska. Till exempel behöver kamerablocket åtkomst till enhetens kamera, formelelementet \"position\" behöver åtkomst till enhetens platssensor, och för att kunna importera och exportera projekt till och från det lokala minnet behöver appen läs- och skrivåtkomst till det. Du kan alltid ändra behörigheterna i enhetens inställningar.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Något gick fel när projektet skulle laddas upp.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">För många uppladdningar. Vänta några minuter och försök igen.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Bekräfta din e-postadress innan du delar ett projekt. Vi har skickat en bekräftelselänk till dig.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Ditt konto har stängts av, så du kan inte dela projekt just nu.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Dina föräldrar måste fortfarande bekräfta ditt konto innan du kan dela projekt.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Slutför din registrering innan du delar ett projekt.</string>
+    <string formatted="false" name="error_project_upload_login_required">Din session har gått ut. Logga in igen och försök ladda upp på nytt.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Projektets storlek på %1$s överskrider uppladdningsgränsen på %2$s MB. Gör projektet mindre innan du delar det.</string>
     <string formatted="false" name="error_project_download">Något gick fel när projektet skulle laddas ner.</string>
     <string formatted="false" name="error_project_already_in_queue">"Projektet %s finns redan i kön."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Det gick inte att starta nedladdningen. Det verkar vara problem med vår server."</string>
@@ -1994,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">Om du tar bort en variabel eller lista som fortfarande används kan det orsaka fel. Det här går inte att ångra!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Ditt projekt laddas upp till appens delningswebbplats, där andra kan använda och ladda ner det. Du kan också ladda ner ditt projekt som en fristående app.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Bearbetas på servern…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Uppladdningen misslyckades. Uppladdningsfunktionen är inte tillgänglig just nu. Försök igen senare.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Visa projekt</string>
+    <string name="upload_progress_percent">%1$d %%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Projektet som du försöker ladda upp finns redan i exakt samma form på communityplattformen. Ändra ditt projekt, helst genom att förbättra det, innan du laddar upp din remix.</string>

@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Zrušiť výber</string>
     <string formatted="false" name="skip">preskočiť</string>
     <string formatted="false" name="warning">Upozornenie</string>
-    <string formatted="false" name="error">Chyba</string>
     <string formatted="false" name="loading">Načítava sa…</string>
-    <string formatted="false" name="please_wait">Čakajte, prosím</string>
     <string formatted="false" name="search_hint">Hľadať</string>
     <string formatted="false" name="backpack_add">Pridať do batohu</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">sem vložte kľúč API</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Kontrolujú sa prihlasovacie údaje…</string>
-    <string formatted="false" name="loading_google_exchange_code">Vymieňajú sa prihlasovacie údaje Google…</string>
-    <string formatted="false" name="loading_google_login">Prihlásenie cez Google na našom serveri je dokončené…</string>
     <string formatted="false" name="logout_successful">Odhlásenie bolo úspešné</string>
     <string formatted="false" name="degrees">stupňov</string>
     <string formatted="false" name="background">Pozadie</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Nový projekt</string>
     <string formatted="false" name="main_menu_programs">Projekty</string>
     <string formatted="false" name="main_menu_help">Pomocník</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Preskúmajte našu komunitu</string>
     <string formatted="false" name="main_menu_upload">Nahrať projekt</string>
     <string formatted="false" name="main_menu_play">Prehrať projekt</string>
     <string formatted="false" name="main_menu_rate_app">Ohodnoťte nás!</string>
@@ -757,39 +752,23 @@
     <string formatted="false" name="play_scene_dialog_current">Aktuálna scéna (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Prihlásiť sa</string>
     <string formatted="false" name="username">Používateľské meno</string>
     <string formatted="false" name="password">Heslo</string>
     <string formatted="false" name="reset_password">Obnoviť heslo</string>
-    <string formatted="false" name="new_user_registered">Nový účet bol vytvorený</string>
-    <string formatted="false" name="user_logged_in">Prihlásenie bolo úspešné</string>
-    <string formatted="false" name="register_error">Neplatné prihlasovacie údaje</string>
     <string formatted="false" name="register_terms">Registráciou súhlasíte s našimi</string>
     <string formatted="false" name="register_code_terms_of_use_text">Podmienkami používania a služieb</string>
     <string formatted="false" name="login">Prihlásiť sa</string>
     <string formatted="false" name="register">Zaregistrovať sa</string>
-    <string formatted="false" name="password_confirm">Potvrdiť heslo</string>
-    <string formatted="false" name="accountName">E-mail</string>
-    <string formatted="false" name="signin_thanks">Ďakujeme za registráciu!</string>
-    <string formatted="false" name="signin_choose_username">Zvoľte si používateľské meno:</string>
-    <string formatted="false" name="signin_choose_username_empty">Zadajte používateľské meno.</string>
-    <string formatted="false" name="signin_choose_username_hint">Používateľské meno by nemalo byť vaše skutočné meno ani e-mailová adresa.</string>
-    <string formatted="false" name="oauth_username_taken">Toto meno už používa niekto iný. Zvoľte iné!</string>
+    <string formatted="false" name="sign_in_or">alebo</string>
     <string formatted="false" name="show_password">Zobraziť heslo</string>
     <string formatted="false" name="sign_in_error">Pri prihlasovaní sa niečo pokazilo.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Nesprávne používateľské meno alebo heslo.</string>
+    <string formatted="false" name="sign_in_account_suspended">Váš účet bol pozastavený, preto sa momentálne nemôžete prihlásiť.</string>
     <string formatted="false" name="error_google_plus_sign_in">Chyba prihlásenia cez Google. Stav: %s</string>
-    <string formatted="false" name="error_session_expired">Relácia vypršala, prihláste sa.</string>
     <string formatted="false" name="error_register_empty_username">Prázdne používateľské meno</string>
-    <string formatted="false" name="error_register_username_as_email">E-mailovú adresu nie je možné použiť ako používateľské meno</string>
     <string formatted="false" name="error_register_invalid_username">Používateľské meno môže obsahovať len písmená (a – z), číslice (0 – 9), pomlčky (-), podčiarkovníky (_) a bodky (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Používateľské meno by sa nemalo začínať pomlčkou (-), podčiarkovníkom (_) ani bodkou (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Neplatný formát e-mailu</string>
     <string formatted="false" name="error_register_empty_password">Pole hesla je prázdne</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Heslo by malo mať aspoň 6 znakov</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Heslá sa nezhodujú</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Pole na potvrdenie hesla je prázdne</string>
-    <string formatted="false" name="error_register_username_already_exists">Používateľské meno už existuje</string>
-    <string formatted="false" name="error_register_email_exists">E-mailová adresa už existuje</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Projekt už existuje.</string>
@@ -1343,6 +1322,13 @@
     <string formatted="false" name="runtime_permission_general">Na správne fungovanie potrebuje aplikácia požadované povolenia. Napríklad blok Fotoaparát potrebuje prístup k fotoaparátu zariadenia, prvok vzorca „poloha“ potrebuje prístup k senzoru polohy zariadenia a na import a export projektov z miestneho úložiska a do neho potrebuje aplikácia prístup na čítanie aj zápis. Povolenia môžete kedykoľvek zmeniť v nastaveniach zariadenia.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Pri nahrávaní projektu sa niečo pokazilo.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Príliš veľa nahrávaní. Počkajte niekoľko minút a skúste to znova.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Pred zdieľaním projektu potvrďte svoju e-mailovú adresu. Poslali sme vám potvrdzovací odkaz.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Váš účet bol pozastavený, preto momentálne nemôžete zdieľať projekty.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Pred zdieľaním projektov musia vaši rodičia ešte potvrdiť váš účet.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Pred zdieľaním projektu dokončite registráciu.</string>
+    <string formatted="false" name="error_project_upload_login_required">Vaša relácia vypršala. Prihláste sa znova a skúste nahrávanie zopakovať.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Veľkosť projektu (%1$s) prekračuje limit nahrávania %2$s MB. Pred zdieľaním zmenšite veľkosť projektu.</string>
     <string formatted="false" name="error_project_download">Pri sťahovaní projektu sa niečo pokazilo.</string>
     <string formatted="false" name="error_project_already_in_queue">"Projekt %s už je vo fronte."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Sťahovanie sa nepodarilo spustiť, zdá sa, že nastal problém s naším serverom."</string>
@@ -2084,8 +2070,10 @@
     <string formatted="false" name="deletion_alert_text">Odstránenie premennej alebo zoznamu, ktoré sa ešte používajú, môže spôsobiť chyby. Túto akciu nie je možné vrátiť späť!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Váš projekt sa nahrá na webovú stránku aplikácie na zdieľanie, kde ho ostatní môžu používať a sťahovať. Svoj projekt si tam môžete stiahnuť aj ako samostatnú aplikáciu.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Spracúva sa na serveri…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Nahranie zlyhalo. Nahrávanie momentálne nie je k dispozícii. Skúste to neskôr.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Zobraziť projekt</string>
+    <string name="upload_progress_percent">%1$d %%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Projekt, ktorý sa pokúšate nahrať, už na komunitnej platforme existuje v presne rovnakej podobe. Pred nahraním svojho remixu projekt zmeňte, najlepšie vylepšite.</string>

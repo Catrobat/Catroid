@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">سڀ اڻچونڊيا ڪريو</string>
     <string formatted="false" name="skip">ڇڏيو</string>
     <string formatted="false" name="warning">خبرداري</string>
-    <string formatted="false" name="error">غلطي</string>
     <string formatted="false" name="loading">لوڊ ٿي رهيو آهي…</string>
-    <string formatted="false" name="please_wait">مهرباني ڪري انتظار ڪريو</string>
     <string formatted="false" name="search_hint">ڳوليو</string>
     <string formatted="false" name="backpack_add">ٿيلهي ۾ وجهو</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">هتي API ڪي داخل ڪريو</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">لاگ ان ڊيٽا جي جانچ ٿي رهي آهي…</string>
-    <string formatted="false" name="loading_google_exchange_code">Google لاگ ان ڊيٽا جي مٽاسٽا ٿي رهي آهي…</string>
-    <string formatted="false" name="loading_google_login">اسان جي سرور تي Google لاگ ان مڪمل ٿي ويو آهي…</string>
     <string formatted="false" name="logout_successful">ڪاميابيءَ سان لاگ آئوٽ ٿي ويو</string>
     <string formatted="false" name="degrees">درجا</string>
     <string formatted="false" name="background">پس منظر</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">نئون پروجيڪٽ</string>
     <string formatted="false" name="main_menu_programs">پروجيڪٽ</string>
     <string formatted="false" name="main_menu_help">مدد</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">اسان جي ڪميونٽي ڏسو</string>
     <string formatted="false" name="main_menu_upload">پروجيڪٽ اپلوڊ ڪريو</string>
     <string formatted="false" name="main_menu_play">پروجيڪٽ هلايو</string>
     <string formatted="false" name="main_menu_rate_app">اسان کي ريٽ ڪريو!</string>
@@ -681,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">موجوده منظر (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">سائن ان ڪريو</string>
     <string formatted="false" name="username">يوزرنيم</string>
     <string formatted="false" name="password">پاسورڊ</string>
     <string formatted="false" name="reset_password">پاسورڊ ري سيٽ ڪريو</string>
-    <string formatted="false" name="new_user_registered">نئون اڪائونٽ ٺهي ويو</string>
-    <string formatted="false" name="user_logged_in">ڪاميابيءَ سان لاگ ان ٿي ويو</string>
-    <string formatted="false" name="register_error">لاگ ان غلط آهي</string>
     <string formatted="false" name="register_terms">رجسٽر ٿيڻ سان اوهان اسان جي هن دستاويز سان اتفاق ڪريو ٿا:</string>
     <string formatted="false" name="register_code_terms_of_use_text">استعمال ۽ خدمت جا شرط</string>
     <string formatted="false" name="login">لاگ ان</string>
     <string formatted="false" name="register">رجسٽر ڪريو</string>
-    <string formatted="false" name="password_confirm">پاسورڊ جي تصديق ڪريو</string>
-    <string formatted="false" name="accountName">اي ميل</string>
-    <string formatted="false" name="signin_thanks">سائن اپ ڪرڻ جي مهرباني!</string>
-    <string formatted="false" name="signin_choose_username">مهرباني ڪري پنهنجو يوزرنيم چونڊيو:</string>
-    <string formatted="false" name="signin_choose_username_empty">مهرباني ڪري يوزرنيم داخل ڪريو.</string>
-    <string formatted="false" name="signin_choose_username_hint">يوزرنيم اوهان جو اصل نالو نه هجڻ گهرجي، ۽ نه ئي ڪا اي ميل ايڊريس.</string>
-    <string formatted="false" name="oauth_username_taken">هي نالو اڳ ۾ ئي ڪو ٻيو استعمال ڪري رهيو آهي. مهرباني ڪري ڪو ٻيو نالو چونڊيو!</string>
+    <string formatted="false" name="sign_in_or">يا</string>
     <string formatted="false" name="show_password">پاسورڊ ڏيکاريو</string>
     <string formatted="false" name="sign_in_error">سائن ان دوران ڪجهه غلط ٿي ويو.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">غلط يوزرنيم يا پاسورڊ.</string>
+    <string formatted="false" name="sign_in_account_suspended">اوهان جو اڪائونٽ معطل ڪيو ويو آهي، تنهنڪري اوهان هن وقت سائن ان نٿا ڪري سگهو.</string>
     <string formatted="false" name="error_google_plus_sign_in">Google سائن ان ۾ غلطي. اسٽيٽس: %s</string>
-    <string formatted="false" name="error_session_expired">سيشن ختم ٿي ويو، مهرباني ڪري لاگ ان ڪريو.</string>
     <string formatted="false" name="error_register_empty_username">يوزرنيم خالي آهي</string>
-    <string formatted="false" name="error_register_username_as_email">اي ميل ايڊريس کي يوزرنيم طور استعمال نٿو ڪري سگهجي</string>
     <string formatted="false" name="error_register_invalid_username">يوزرنيم ۾ رڳو اکر (a–z)، انگ (0–9)، ڊيش (-)، انڊر اسڪور (_) ۽ نقطا (.) هجڻ گهرجن.</string>
-    <string formatted="false" name="error_register_username_start_with">يوزرنيم ڊيش (-)، انڊر اسڪور (_) يا نقطي (.) سان شروع نه ٿيڻ گهرجي.</string>
-    <string formatted="false" name="error_register_invalid_email_format">اي ميل جو فارميٽ غلط آهي</string>
     <string formatted="false" name="error_register_empty_password">پاسورڊ جو خانو خالي آهي</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">پاسورڊ گهٽ ۾ گهٽ 6 اکرن جو هجڻ گهرجي</string>
-    <string formatted="false" name="error_register_passwords_mismatch">پاسورڊ هڪجهڙا ناهن</string>
-    <string formatted="false" name="error_register_empty_confirm_password">پاسورڊ جي تصديق جو خانو خالي آهي</string>
-    <string formatted="false" name="error_register_username_already_exists">هي يوزرنيم اڳ ۾ ئي موجود آهي</string>
-    <string formatted="false" name="error_register_email_exists">هي اي ميل ايڊريس اڳ ۾ ئي موجود آهي</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">پروجيڪٽ موجود آهي.</string>
@@ -1253,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">هن ايپ کي صحيح نموني ڪم ڪرڻ لاءِ گهربل اجازتن جي ضرورت آهي. مثال طور، ڪئميرا وارو بلاڪ ڊوائيس جي ڪئميرا تائين رسائي گهري ٿو، \"هنڌ\" وارو فارمولا عنصر ڊوائيس جي جاگرافيائي هنڌ واري سينسر تائين رسائي گهري ٿو، ۽ ڊوائيس جي ميموري مان پروجيڪٽ درآمد ۽ ان ۾ برآمد ڪرڻ لاءِ ايپ کي ان کي پڙهڻ ۽ ان ۾ لکڻ جي اجازت گهرجي. اوهان ڪنهن به وقت پنهنجي ڊوائيس جي سيٽنگن ۾ اجازتون بدلائي سگهو ٿا.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">پروجيڪٽ اپلوڊ ڪندي ڪجهه غلط ٿي ويو.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">تمام گهڻا اپلوڊ. مهرباني ڪري ڪجهه منٽ انتظار ڪريو ۽ ٻيهر ڪوشش ڪريو.</string>
+    <string formatted="false" name="error_project_upload_verify_email">مهرباني ڪري پروجيڪٽ شيئر ڪرڻ کان اڳ پنهنجي اي ميل پتي جي تصديق ڪريو. اسان اوهان کي تصديق جي لنڪ موڪلي آهي.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">اوهان جو اڪائونٽ معطل ڪيو ويو آهي، تنهنڪري اوهان هن وقت پروجيڪٽ شيئر نٿا ڪري سگهو.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">پروجيڪٽ شيئر ڪرڻ کان اڳ اوهان جي والدين کي اڃا اوهان جي اڪائونٽ جي تصديق ڪرڻي آهي.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">مهرباني ڪري پروجيڪٽ شيئر ڪرڻ کان اڳ پنهنجي رجسٽريشن مڪمل ڪريو.</string>
+    <string formatted="false" name="error_project_upload_login_required">اوهان جو سيشن ختم ٿي ويو آهي. مهرباني ڪري ٻيهر لاگ ان ڪريو ۽ اپلوڊ ٻيهر ڪوشش ڪريو.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">پروجيڪٽ جي سائيز %1$s آهي، جيڪا %2$s MB جي اپلوڊ حد کان وڌيڪ آهي. مهرباني ڪري شيئر ڪرڻ کان اڳ پروجيڪٽ جي سائيز گهٽايو.</string>
     <string formatted="false" name="error_project_download">پروجيڪٽ ڊائونلوڊ ڪندي ڪجهه غلط ٿي ويو.</string>
     <string formatted="false" name="error_project_already_in_queue">"پروجيڪٽ %s اڳ ۾ ئي قطار ۾ آهي."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"اوهان جي ڊائونلوڊ شروع نه ٿي سگهي، لڳي ٿو ته اسان جي سرور ۾ ڪو مسئلو آهي."</string>
@@ -1994,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">اهڙو متغير يا فهرست ڊاهڻ سان، جيڪو اڃا استعمال ۾ هجي، غلطيون ٿي سگهن ٿيون. اوهان هي واپس نه ڪري سگهندا!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">اوهان جو پروجيڪٽ ايپ جي شيئرنگ سائيٽ تي اپلوڊ ٿئي ٿو، جتي ٻيا ان کي استعمال ۽ ڊائونلوڊ ڪري سگهن ٿا. اوهان پنهنجو پروجيڪٽ هڪ الڳ ايپ طور به ڊائونلوڊ ڪري سگهو ٿا.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">سرور تي پروسيس ٿي رهيو آهي…</string>
     <string formatted="false" name="progress_upload_dialog_failed">اپلوڊ ناڪام ٿيو. اپلوڊ جي سهولت هن وقت موجود ناهي. مهرباني ڪري پوءِ ٻيهر ڪوشش ڪريو.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">پروجيڪٽ ڏيکاريو</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">جيڪو پروجيڪٽ اوهان اپلوڊ ڪرڻ جي ڪوشش ڪري رهيا آهيو، اهو ڪميونٽي پليٽ فارم تي بلڪل ساڳئي صورت ۾ اڳ ۾ ئي موجود آهي. پنهنجو ريمڪس ڪيل پروجيڪٽ اپلوڊ ڪرڻ کان اڳ مهرباني ڪري ان ۾ تبديلي ڪريو، بهتر آهي ته ان کي وڌيڪ سٺو بڻائي.</string>

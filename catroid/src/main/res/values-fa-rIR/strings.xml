@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">لغو انتخاب همه</string>
     <string formatted="false" name="skip">رد شدن</string>
     <string formatted="false" name="warning">هشدار</string>
-    <string formatted="false" name="error">خطا</string>
     <string formatted="false" name="loading">در حال بارگذاری…</string>
-    <string formatted="false" name="please_wait">لطفاً صبر کنید</string>
     <string formatted="false" name="search_hint">جستجو</string>
     <string formatted="false" name="backpack_add">افزودن به کوله‌پشتی</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">کلید API را اینجا وارد کنید</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">در حال بررسی اطلاعات ورود…</string>
-    <string formatted="false" name="loading_google_exchange_code">در حال تبادل اطلاعات ورود Google…</string>
-    <string formatted="false" name="loading_google_login">ورود با Google در سرور ما انجام شد…</string>
     <string formatted="false" name="logout_successful">با موفقیت خارج شدید</string>
     <string formatted="false" name="degrees">درجه</string>
     <string formatted="false" name="background">پس‌زمینه</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">پروژهٔ جدید</string>
     <string formatted="false" name="main_menu_programs">پروژه‌ها</string>
     <string formatted="false" name="main_menu_help">راهنما</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">جامعهٔ ما را کاوش کنید</string>
     <string formatted="false" name="main_menu_upload">آپلود پروژه</string>
     <string formatted="false" name="main_menu_play">اجرای پروژه</string>
     <string formatted="false" name="main_menu_rate_app">به ما امتیاز دهید!</string>
@@ -681,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">سکانس فعلی (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">ورود</string>
     <string formatted="false" name="username">نام کاربری</string>
     <string formatted="false" name="password">رمز عبور</string>
     <string formatted="false" name="reset_password">بازنشانی رمز عبور</string>
-    <string formatted="false" name="new_user_registered">حساب جدید ساخته شد</string>
-    <string formatted="false" name="user_logged_in">با موفقیت وارد شدید</string>
-    <string formatted="false" name="register_error">اطلاعات ورود نامعتبر است</string>
     <string formatted="false" name="register_terms">با ثبت‌نام، این موارد را می‌پذیرید:</string>
     <string formatted="false" name="register_code_terms_of_use_text">شرایط استفاده و خدمات</string>
     <string formatted="false" name="login">ورود</string>
     <string formatted="false" name="register">ثبت‌نام</string>
-    <string formatted="false" name="password_confirm">تکرار رمز عبور</string>
-    <string formatted="false" name="accountName">ایمیل</string>
-    <string formatted="false" name="signin_thanks">از ثبت‌نام شما متشکریم!</string>
-    <string formatted="false" name="signin_choose_username">لطفاً نام کاربری خود را انتخاب کنید:</string>
-    <string formatted="false" name="signin_choose_username_empty">لطفاً یک نام کاربری وارد کنید.</string>
-    <string formatted="false" name="signin_choose_username_hint">نام کاربری نباید نام واقعی شما یا یک نشانی ایمیل باشد.</string>
-    <string formatted="false" name="oauth_username_taken">این نام را کس دیگری استفاده می‌کند. لطفاً نام دیگری انتخاب کنید!</string>
+    <string formatted="false" name="sign_in_or">یا</string>
     <string formatted="false" name="show_password">نمایش رمز عبور</string>
     <string formatted="false" name="sign_in_error">هنگام ورود مشکلی پیش آمد.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">نام کاربری یا رمز عبور اشتباه است.</string>
+    <string formatted="false" name="sign_in_account_suspended">حساب شما تعلیق شده است، بنابراین در حال حاضر نمی‌توانید وارد شوید.</string>
     <string formatted="false" name="error_google_plus_sign_in">خطا در ورود با Google. وضعیت: %s</string>
-    <string formatted="false" name="error_session_expired">نشست شما منقضی شده است. لطفاً وارد شوید.</string>
     <string formatted="false" name="error_register_empty_username">نام کاربری خالی است</string>
-    <string formatted="false" name="error_register_username_as_email">نمی‌توان از نشانی ایمیل به‌عنوان نام کاربری استفاده کرد</string>
     <string formatted="false" name="error_register_invalid_username">نام کاربری فقط می‌تواند شامل حروف (a–z)، اعداد (0–9)، خط تیره (-)، زیرخط (_) و نقطه (.) باشد.</string>
-    <string formatted="false" name="error_register_username_start_with">نام کاربری نباید با خط تیره (-)، زیرخط (_) یا نقطه (.) شروع شود.</string>
-    <string formatted="false" name="error_register_invalid_email_format">قالب ایمیل نامعتبر است</string>
     <string formatted="false" name="error_register_empty_password">کادر رمز عبور خالی است</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">رمز عبور باید دست‌کم ۶ نویسه باشد</string>
-    <string formatted="false" name="error_register_passwords_mismatch">رمزهای عبور یکسان نیستند</string>
-    <string formatted="false" name="error_register_empty_confirm_password">کادر تکرار رمز عبور خالی است</string>
-    <string formatted="false" name="error_register_username_already_exists">این نام کاربری از قبل وجود دارد</string>
-    <string formatted="false" name="error_register_email_exists">این نشانی ایمیل از قبل وجود دارد</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">پروژه وجود دارد.</string>
@@ -1253,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">این برنامه برای کار درست به مجوزهای درخواست‌شده نیاز دارد. برای نمونه، بلوک دوربین به دوربین دستگاه دسترسی لازم دارد، جزء فرمول «موقعیت» به حسگر موقعیت جغرافیایی دستگاه دسترسی لازم دارد و برنامه برای وارد کردن پروژه‌ها از حافظهٔ دستگاه و صادر کردن آن‌ها به آن، به اجازهٔ خواندن و نوشتن نیاز دارد. همیشه می‌توانید مجوزها را در تنظیمات دستگاه خود تغییر دهید.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">هنگام آپلود پروژه مشکلی پیش آمد.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">تعداد آپلودها خیلی زیاد است. لطفاً چند دقیقه صبر کنید و دوباره امتحان کنید.</string>
+    <string formatted="false" name="error_project_upload_verify_email">لطفاً پیش از اشتراک‌گذاری پروژه، نشانی ایمیل خود را تأیید کنید. پیوند تأیید را برایتان فرستادیم.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">حساب شما تعلیق شده است، بنابراین در حال حاضر نمی‌توانید پروژه‌ای به اشتراک بگذارید.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">والدین شما هنوز باید حسابتان را تأیید کنند تا بتوانید پروژه‌ها را به اشتراک بگذارید.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">لطفاً پیش از اشتراک‌گذاری پروژه، ثبت‌نام خود را کامل کنید.</string>
+    <string formatted="false" name="error_project_upload_login_required">نشست شما منقضی شده است. لطفاً دوباره وارد شوید و آپلود را دوباره امتحان کنید.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">اندازهٔ پروژه (%1$s) از سقف آپلود %2$s مگابایت بیشتر است. لطفاً پیش از اشتراک‌گذاری، حجم پروژه را کم کنید.</string>
     <string formatted="false" name="error_project_download">هنگام دانلود پروژه مشکلی پیش آمد.</string>
     <string formatted="false" name="error_project_already_in_queue">"پروژهٔ %s از قبل در صف است."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"دانلود شروع نشد؛ به نظر می‌رسد سرور ما مشکلی دارد."</string>
@@ -1994,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">حذف متغیر یا لیستی که هنوز استفاده می‌شود ممکن است باعث خطا شود. این کار برگشت‌پذیر نیست!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">پروژهٔ شما در سایت اشتراک‌گذاری برنامه آپلود می‌شود تا دیگران بتوانند از آن استفاده کنند و آن را دانلود کنند. همچنین می‌توانید پروژهٔ خود را به‌صورت یک برنامهٔ مستقل دانلود کنید.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">در حال پردازش روی سرور…</string>
     <string formatted="false" name="progress_upload_dialog_failed">آپلود انجام نشد. امکان آپلود در حال حاضر در دسترس نیست. لطفاً بعداً دوباره امتحان کنید.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">نمایش پروژه</string>
+    <string name="upload_progress_percent">%1$d٪</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">پروژه‌ای که می‌خواهید آپلود کنید دقیقاً به همین شکل در پلتفرم جامعه وجود دارد. لطفاً پیش از آپلود ریمیکس خود، پروژه را تغییر دهید؛ بهتر است آن را بهتر کنید.</string>

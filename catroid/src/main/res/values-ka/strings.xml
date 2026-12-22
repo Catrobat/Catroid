@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">მონიშვნის მოხსნა</string>
     <string formatted="false" name="skip">გამოტოვება</string>
     <string formatted="false" name="warning">გაფრთხილება</string>
-    <string formatted="false" name="error">შეცდომა</string>
     <string formatted="false" name="loading">იტვირთება…</string>
-    <string formatted="false" name="please_wait">გთხოვ, მოიცადე</string>
     <string formatted="false" name="search_hint">ძიება</string>
     <string formatted="false" name="backpack_add">ზურგჩანთაში ჩადება</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">აქ ჩასვი API გასაღები</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">შესვლის მონაცემების შემოწმება…</string>
-    <string formatted="false" name="loading_google_exchange_code">Google-ის შესვლის მონაცემების გაცვლა…</string>
-    <string formatted="false" name="loading_google_login">Google-ით შესვლა ჩვენს სერვერზე დასრულდა…</string>
     <string formatted="false" name="logout_successful">გამოსვლა წარმატებით შესრულდა</string>
     <string formatted="false" name="degrees">გრადუსი</string>
     <string formatted="false" name="background">ფონი</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">ახალი პროექტი</string>
     <string formatted="false" name="main_menu_programs">პროექტები</string>
     <string formatted="false" name="main_menu_help">დახმარება</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">გაეცანი ჩვენს საზოგადოებას</string>
     <string formatted="false" name="main_menu_upload">პროექტის ატვირთვა</string>
     <string formatted="false" name="main_menu_play">პროექტის გაშვება</string>
     <string formatted="false" name="main_menu_rate_app">შეგვაფასე!</string>
@@ -681,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">მიმდინარე ეპიზოდი (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">შესვლა</string>
     <string formatted="false" name="username">მომხმარებლის სახელი</string>
     <string formatted="false" name="password">პაროლი</string>
     <string formatted="false" name="reset_password">პაროლის აღდგენა</string>
-    <string formatted="false" name="new_user_registered">ახალი ანგარიში შეიქმნა</string>
-    <string formatted="false" name="user_logged_in">შესვლა წარმატებით შესრულდა</string>
-    <string formatted="false" name="register_error">შესვლის მონაცემები არასწორია</string>
     <string formatted="false" name="register_terms">რეგისტრაციით ეთანხმები ჩვენს</string>
     <string formatted="false" name="register_code_terms_of_use_text">გამოყენების წესებსა და პირობებს</string>
     <string formatted="false" name="login">შესვლა</string>
     <string formatted="false" name="register">რეგისტრაცია</string>
-    <string formatted="false" name="password_confirm">გაიმეორე პაროლი</string>
-    <string formatted="false" name="accountName">ელფოსტა</string>
-    <string formatted="false" name="signin_thanks">მადლობა რეგისტრაციისთვის!</string>
-    <string formatted="false" name="signin_choose_username">აირჩიე მომხმარებლის სახელი:</string>
-    <string formatted="false" name="signin_choose_username_empty">შეიყვანე მომხმარებლის სახელი.</string>
-    <string formatted="false" name="signin_choose_username_hint">მომხმარებლის სახელი არ უნდა იყოს შენი ნამდვილი სახელი ან ელფოსტის მისამართი.</string>
-    <string formatted="false" name="oauth_username_taken">ეს სახელი უკვე სხვას აქვს. აირჩიე სხვა!</string>
+    <string formatted="false" name="sign_in_or">ან</string>
     <string formatted="false" name="show_password">პაროლის ჩვენება</string>
     <string formatted="false" name="sign_in_error">შესვლისას რაღაც შეცდომა მოხდა.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">მომხმარებლის სახელი ან პაროლი არასწორია.</string>
+    <string formatted="false" name="sign_in_account_suspended">შენი ანგარიში შეჩერებულია, ამიტომ ახლა შესვლა არ შეგიძლია.</string>
     <string formatted="false" name="error_google_plus_sign_in">Google-ით შესვლის შეცდომა. სტატუსი: %s</string>
-    <string formatted="false" name="error_session_expired">სესიის ვადა ამოიწურა, შედი ხელახლა.</string>
     <string formatted="false" name="error_register_empty_username">მომხმარებლის სახელი ცარიელია</string>
-    <string formatted="false" name="error_register_username_as_email">ელფოსტის მისამართს მომხმარებლის სახელად ვერ გამოიყენებ</string>
     <string formatted="false" name="error_register_invalid_username">მომხმარებლის სახელი უნდა შეიცავდეს მხოლოდ ლათინურ ასოებს (a–z), ციფრებს (0–9), დეფისებს (-), ქვედა ტირეებს (_) და წერტილებს (.).</string>
-    <string formatted="false" name="error_register_username_start_with">მომხმარებლის სახელი არ უნდა იწყებოდეს დეფისით (-), ქვედა ტირით (_) ან წერტილით (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">ელფოსტის არასწორი ფორმატი</string>
     <string formatted="false" name="error_register_empty_password">პაროლის ველი ცარიელია</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">პაროლი მინიმუმ 6 სიმბოლოსგან უნდა შედგებოდეს</string>
-    <string formatted="false" name="error_register_passwords_mismatch">პაროლები არ ემთხვევა</string>
-    <string formatted="false" name="error_register_empty_confirm_password">პაროლის გამეორების ველი ცარიელია</string>
-    <string formatted="false" name="error_register_username_already_exists">ეს მომხმარებლის სახელი უკვე არსებობს</string>
-    <string formatted="false" name="error_register_email_exists">ეს ელფოსტის მისამართი უკვე არსებობს</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">პროექტი უკვე არსებობს.</string>
@@ -1253,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">ამ აპს სწორად მუშაობისთვის მოთხოვნილი ნებართვები სჭირდება. მაგალითად, კამერის ბლოკს მოწყობილობის კამერაზე წვდომა სჭირდება, ფორმულის ელემენტს „მდებარეობა“ – მოწყობილობის გეოლოკაციის სენსორზე წვდომა, ხოლო პროექტების ლოკალურ მეხსიერებაში ექსპორტისა და იქიდან იმპორტისთვის აპს მასზე წაკითხვისა და ჩაწერის წვდომა სჭირდება. ნებართვების შეცვლა ყოველთვის შეგიძლია მოწყობილობის პარამეტრებში.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">პროექტის ატვირთვისას რაღაც შეცდომა მოხდა.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">ძალიან ბევრი ატვირთვა. დაელოდე რამდენიმე წუთს და სცადე ხელახლა.</string>
+    <string formatted="false" name="error_project_upload_verify_email">პროექტის გაზიარებამდე დაადასტურე შენი ელფოსტის მისამართი. დადასტურების ბმული გამოგიგზავნეთ.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">შენი ანგარიში შეჩერებულია, ამიტომ ახლა პროექტების გაზიარება არ შეგიძლია.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">პროექტების გაზიარებამდე შენმა მშობლებმა ჯერ კიდევ უნდა დაადასტურონ შენი ანგარიში.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">პროექტის გაზიარებამდე დაასრულე რეგისტრაცია.</string>
+    <string formatted="false" name="error_project_upload_login_required">სესიის ვადა ამოიწურა. ხელახლა შედი და კვლავ სცადე ატვირთვა.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">პროექტის ზომა (%1$s) აღემატება ატვირთვის ლიმიტს — %2$s MB. გაზიარებამდე შეამცირე პროექტის ზომა.</string>
     <string formatted="false" name="error_project_download">პროექტის ჩამოტვირთვისას რაღაც შეცდომა მოხდა.</string>
     <string formatted="false" name="error_project_already_in_queue">"პროექტი %s უკვე რიგშია."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"ჩამოტვირთვის დაწყება ვერ მოხერხდა, როგორც ჩანს, ჩვენს სერვერზე პრობლემაა."</string>
@@ -1994,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">ცვლადის ან სიის წაშლამ, რომელიც ჯერ კიდევ გამოიყენება, შეიძლება შეცდომები გამოიწვიოს. ამის დაბრუნება შეუძლებელია!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">შენი პროექტი იტვირთება აპის გაზიარების საიტზე, სადაც სხვებს შეეძლებათ მისი გამოყენება და ჩამოტვირთვა. შეგიძლია შენი პროექტი დამოუკიდებელი აპის სახითაც ჩამოტვირთო.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">მიმდინარეობს დამუშავება სერვერზე…</string>
     <string formatted="false" name="progress_upload_dialog_failed">ატვირთვა ვერ მოხერხდა. ატვირთვის ფუნქცია ახლა მიუწვდომელია. სცადე მოგვიანებით.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">პროექტის ნახვა</string>
+    <string name="upload_progress_percent">%1$d %%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">პროექტი, რომლის ატვირთვასაც ცდილობ, საზოგადოების პლატფორმაზე უკვე არსებობს ზუსტად იგივე სახით. რემიქსის ატვირთვამდე შეცვალე პროექტი, სასურველია, გააუმჯობესე.</string>

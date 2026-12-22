@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Hiq të gjitha zgjedhjet</string>
     <string formatted="false" name="skip">kapërce</string>
     <string formatted="false" name="warning">Paralajmërim</string>
-    <string formatted="false" name="error">Gabim</string>
     <string formatted="false" name="loading">Po ngarkohet…</string>
-    <string formatted="false" name="please_wait">Të lutem prit</string>
     <string formatted="false" name="search_hint">Kërko</string>
     <string formatted="false" name="backpack_add">Shto në çantë</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">vendos çelësin API këtu</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Po kontrollohen të dhënat e hyrjes…</string>
-    <string formatted="false" name="loading_google_exchange_code">Po shkëmbehen të dhënat e hyrjes me Google…</string>
-    <string formatted="false" name="loading_google_login">Hyrja me Google në serverin tonë përfundoi…</string>
     <string formatted="false" name="logout_successful">Dalja u krye me sukses</string>
     <string formatted="false" name="degrees">gradë</string>
     <string formatted="false" name="background">Sfondi</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Projekt i ri</string>
     <string formatted="false" name="main_menu_programs">Projektet</string>
     <string formatted="false" name="main_menu_help">Ndihmë</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Eksploro komunitetin tonë</string>
     <string formatted="false" name="main_menu_upload">Ngarko projektin</string>
     <string formatted="false" name="main_menu_play">Luaj projektin</string>
     <string formatted="false" name="main_menu_rate_app">Na vlerëso!</string>
@@ -681,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Episodi aktual (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Hyr</string>
     <string formatted="false" name="username">Emri i përdoruesit</string>
     <string formatted="false" name="password">Fjalëkalimi</string>
     <string formatted="false" name="reset_password">Rivendos fjalëkalimin</string>
-    <string formatted="false" name="new_user_registered">Llogaria e re u krijua</string>
-    <string formatted="false" name="user_logged_in">Hyrja u krye me sukses</string>
-    <string formatted="false" name="register_error">Hyrja e pavlefshme</string>
     <string formatted="false" name="register_terms">Duke u regjistruar, pranon</string>
     <string formatted="false" name="register_code_terms_of_use_text">Kushtet e përdorimit dhe të shërbimit</string>
     <string formatted="false" name="login">Hyr</string>
     <string formatted="false" name="register">Regjistrohu</string>
-    <string formatted="false" name="password_confirm">Konfirmo fjalëkalimin</string>
-    <string formatted="false" name="accountName">Email</string>
-    <string formatted="false" name="signin_thanks">Faleminderit që u regjistrove!</string>
-    <string formatted="false" name="signin_choose_username">Zgjidh emrin tënd të përdoruesit:</string>
-    <string formatted="false" name="signin_choose_username_empty">Shkruaj një emër përdoruesi.</string>
-    <string formatted="false" name="signin_choose_username_hint">Emri i përdoruesit nuk duhet të jetë emri yt i vërtetë dhe as një adresë email.</string>
-    <string formatted="false" name="oauth_username_taken">Dikush tjetër e përdor tashmë këtë emër. Zgjidh një tjetër!</string>
+    <string formatted="false" name="sign_in_or">ose</string>
     <string formatted="false" name="show_password">Shfaq fjalëkalimin</string>
     <string formatted="false" name="sign_in_error">Diçka shkoi keq gjatë hyrjes.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Emër përdoruesi ose fjalëkalim i gabuar.</string>
+    <string formatted="false" name="sign_in_account_suspended">Llogaria jote është pezulluar, prandaj për momentin nuk mund të hysh.</string>
     <string formatted="false" name="error_google_plus_sign_in">Gabim gjatë hyrjes me Google. Statusi: %s</string>
-    <string formatted="false" name="error_session_expired">Sesioni skadoi, hyr përsëri.</string>
     <string formatted="false" name="error_register_empty_username">Emri i përdoruesit është bosh</string>
-    <string formatted="false" name="error_register_username_as_email">Adresa email nuk mund të përdoret si emër përdoruesi</string>
     <string formatted="false" name="error_register_invalid_username">Emri i përdoruesit duhet të përmbajë vetëm shkronja (a–z), numra (0–9), viza (-), nënvija (_) dhe pika (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Emri i përdoruesit nuk duhet të fillojë me vizë (-), nënvijë (_) ose pikë (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Format i pavlefshëm email-i</string>
     <string formatted="false" name="error_register_empty_password">Fusha e fjalëkalimit është bosh</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Fjalëkalimi duhet të ketë të paktën 6 karaktere</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Fjalëkalimet nuk përputhen</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Fusha e konfirmimit të fjalëkalimit është bosh</string>
-    <string formatted="false" name="error_register_username_already_exists">Ky emër përdoruesi ekziston tashmë</string>
-    <string formatted="false" name="error_register_email_exists">Kjo adresë email ekziston tashmë</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Projekti ekziston.</string>
@@ -1253,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">Ky aplikacion ka nevojë për lejet e kërkuara për të funksionuar si duhet. P.sh., blloku Kamera ka nevojë për qasje në kamerën e pajisjes, elementi i formulës \"vendndodhja\" ka nevojë për qasje në sensorin e gjeolokacionit të pajisjes, dhe për të importuar dhe eksportuar projekte nga dhe në memorien lokale, aplikacioni ka nevojë për qasje leximi dhe shkrimi në të. Lejet mund t\'i ndryshosh kurdoherë te cilësimet e pajisjes.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Diçka shkoi keq gjatë ngarkimit të projektit.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Shumë ngarkime. Prit disa minuta dhe provo përsëri.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Konfirmo adresën tënde të email-it para se të ndash një projekt. Të dërguam një lidhje konfirmimi.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Llogaria jote është pezulluar, prandaj për momentin nuk mund të ndash projekte.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Prindërit e tu duhet ende të konfirmojnë llogarinë tënde para se të mund të ndash projekte.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Përfundo regjistrimin para se të ndash një projekt.</string>
+    <string formatted="false" name="error_project_upload_login_required">Seanca jote ka skaduar. Hyr përsëri dhe provo sërish ngarkimin.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Madhësia e projektit (%1$s) e tejkalon kufirin e ngarkimit prej %2$s MB. Zvogëlo madhësinë e projektit para se ta ndash.</string>
     <string formatted="false" name="error_project_download">Diçka shkoi keq gjatë shkarkimit të projektit.</string>
     <string formatted="false" name="error_project_already_in_queue">"Projekti %s është tashmë në radhë."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Shkarkimi yt nuk mund të nisej, duket se ka një problem me serverin tonë."</string>
@@ -1994,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">Fshirja e një variable ose liste që është ende në përdorim mund të shkaktojë gabime. Këtë nuk mund ta zhbësh!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Projekti yt ngarkohet në faqen e ndarjes së aplikacionit, ku të tjerët mund ta përdorin dhe ta shkarkojnë. Mund ta shkarkosh projektin tënd edhe si aplikacion më vete.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Po përpunohet në server…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Ngarkimi dështoi. Funksioni i ngarkimit nuk është i disponueshëm për momentin. Provo përsëri më vonë.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Shfaq projektin</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Projekti që po përpiqesh të ngarkosh ekziston tashmë në platformën e komunitetit saktësisht në të njëjtën formë. Ndryshoje projektin, mundësisht duke e përmirësuar, përpara se ta ngarkosh si remiks.</string>

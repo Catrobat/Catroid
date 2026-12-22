@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Ewepụ nhọrọ niile</string>
     <string formatted="false" name="skip">gafere</string>
     <string formatted="false" name="warning">Ịdọ aka na ntị</string>
-    <string formatted="false" name="error">Njehie</string>
     <string formatted="false" name="loading">Na-ebu…</string>
-    <string formatted="false" name="please_wait">Biko chere</string>
     <string formatted="false" name="search_hint">Chọọ</string>
     <string formatted="false" name="backpack_add">Tinye n\'akpa azụ</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">tinye igodo API ebe a</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Na-enyocha data mbanye…</string>
-    <string formatted="false" name="loading_google_exchange_code">Na-agbanwe data mbanye Google…</string>
-    <string formatted="false" name="loading_google_login">Mbanye Google na sava anyị agwụla…</string>
     <string formatted="false" name="logout_successful">Ịpụ gara nke ọma</string>
     <string formatted="false" name="degrees">digrii</string>
     <string formatted="false" name="background">Ndabere</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Ọrụ ọhụrụ</string>
     <string formatted="false" name="main_menu_programs">Ọrụ</string>
     <string formatted="false" name="main_menu_help">Enyemaka</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Nyochaa obodo anyị</string>
     <string formatted="false" name="main_menu_upload">Bulite ọrụ</string>
     <string formatted="false" name="main_menu_play">Kpọọ ọrụ</string>
     <string formatted="false" name="main_menu_rate_app">Nye anyị akara!</string>
@@ -643,39 +638,23 @@
     <string formatted="false" name="play_scene_dialog_current">Nkebi dị ugbu a (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Banye</string>
     <string formatted="false" name="username">Aha njirimara</string>
     <string formatted="false" name="password">Okwuntughe</string>
     <string formatted="false" name="reset_password">Tọgharịa okwuntughe</string>
-    <string formatted="false" name="new_user_registered">E mepụtala akaụntụ ọhụrụ</string>
-    <string formatted="false" name="user_logged_in">Ịbanye gara nke ọma</string>
-    <string formatted="false" name="register_error">Mbanye ezighị ezi</string>
     <string formatted="false" name="register_terms">Site n\'ịdebanye aha, ị kwenyere na</string>
     <string formatted="false" name="register_code_terms_of_use_text">Usoro Ojiji na Ọrụ</string>
     <string formatted="false" name="login">Banye</string>
     <string formatted="false" name="register">Debanye aha</string>
-    <string formatted="false" name="password_confirm">Kwenye okwuntughe</string>
-    <string formatted="false" name="accountName">Email</string>
-    <string formatted="false" name="signin_thanks">Daalụ maka ịdebanye aha!</string>
-    <string formatted="false" name="signin_choose_username">Biko họrọ aha njirimara gị:</string>
-    <string formatted="false" name="signin_choose_username_empty">Biko tinye aha njirimara.</string>
-    <string formatted="false" name="signin_choose_username_hint">Aha njirimara ekwesịghị ịbụ ezigbo aha gị, ọ bụghịkwa adreesị email.</string>
-    <string formatted="false" name="oauth_username_taken">Onye ọzọ na-eji aha a. Biko họrọ nke dị iche!</string>
+    <string formatted="false" name="sign_in_or">ma ọ bụ</string>
     <string formatted="false" name="show_password">Gosi okwuntughe</string>
     <string formatted="false" name="sign_in_error">Ihe adịghị mma mere mgbe a na-abanye.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Aha njirimara ma ọ bụ okwuntughe ezighi ezi.</string>
+    <string formatted="false" name="sign_in_account_suspended">Akwụsịtụla akaụntụ gị, ya mere ị nweghị ike ịbanye ugbu a.</string>
     <string formatted="false" name="error_google_plus_sign_in">Njehie mbanye Google. Ọnọdụ: %s</string>
-    <string formatted="false" name="error_session_expired">Oge mbanye agwụla, biko banye.</string>
     <string formatted="false" name="error_register_empty_username">Aha njirimara tọgbọrọ chakoo</string>
-    <string formatted="false" name="error_register_username_as_email">Enweghị ike iji adreesị email dị ka aha njirimara</string>
     <string formatted="false" name="error_register_invalid_username">Aha njirimara kwesịrị inwe naanị mkpụrụedemede (a–z), nọmba (0–9), mkpịsị (-), ahịrị ala (_), na ntụpọ (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Aha njirimara ekwesịghị ibido na mkpịsị (-), ahịrị ala (_), ma ọ bụ ntụpọ (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Ụdị email ezighị ezi</string>
     <string formatted="false" name="error_register_empty_password">Ebe okwuntughe tọgbọrọ chakoo</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Okwuntughe kwesịrị inwe opekata mpe mkpụrụedemede 6</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Okwuntughe ndị ahụ adabaghị</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Ebe ikwenye okwuntughe tọgbọrọ chakoo</string>
-    <string formatted="false" name="error_register_username_already_exists">Aha njirimara a adịlarị</string>
-    <string formatted="false" name="error_register_email_exists">Adreesị email a adịlarị</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Ọrụ ahụ adịlarị.</string>
@@ -1208,6 +1187,13 @@
     <string formatted="false" name="runtime_permission_general">Ngwa a chọrọ ikike ndị a rịọrọ ka o wee rụọ ọrụ nke ọma. Dịka ọmụmaatụ, blọk Kamera chọrọ ohere iji kamera ngwaọrụ ahụ, ihe fọmụla \"ọnọdụ ebe\" chọrọ ohere iji sensọ ọnọdụ ebe nke ngwaọrụ ahụ, ma iji bubata ọrụ site na ebe nchekwa ngwaọrụ na ibupụ ha n\'ime ya, ngwa a chọrọ ohere ịgụ na ide n\'ime ya. Ị nwere ike ịgbanwe ikike mgbe ọ bụla site na ntọala ngwaọrụ gị.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Ihe adịghị mma mere mgbe a na-ebulite ọrụ ahụ.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Mbulite karịrị akarị. Biko chere nkeji ole na ole ma nwaa ọzọ.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Biko kwado adreesị email gị tupu ị kerịta ọrụ. Anyị zitere gị njikọ nkwado.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Akwụsịtụla akaụntụ gị, ya mere ị nweghị ike ịkerịta ọrụ ugbu a.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Ndị mụrụ gị ka ga-akwado akaụntụ gị tupu ị nwee ike ịkerịta ọrụ.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Biko mezue ndebanye aha gị tupu ị kerịta ọrụ.</string>
+    <string formatted="false" name="error_project_upload_login_required">Oge nnọkọ gị agwụla. Biko banye ọzọ ma nwaa ibulite ọzọ.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Nha ọrụ ahụ bụ %1$s, nke karịrị oke mbulite nke %2$s MB. Biko belata nha ọrụ ahụ tupu ị kerịta ya.</string>
     <string formatted="false" name="error_project_download">Ihe adịghị mma mere mgbe a na-ebudata ọrụ ahụ.</string>
     <string formatted="false" name="error_project_already_in_queue">"Ọrụ %s nọlarị n\'ahịrị."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Enweghị ike ịmalite nbudata gị, ọ dị ka e nwere nsogbu na sava anyị."</string>
@@ -1949,8 +1935,10 @@
     <string formatted="false" name="deletion_alert_text">Ihichapụ varịabụl ma ọ bụ ndepụta a ka na-eji nwere ike ibute njehie. Ị nweghị ike imeghachi nke a!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">A na-ebulite ọrụ gị na weebụsaịtị nkekọrịta nke ngwa a, ebe ndị ọzọ nwere ike iji ya ma budata ya. Ị nwekwara ike ibudata ọrụ gị dị ka ngwa nọọrọ onwe ya.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">A na-edozi ya na sava…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Mbulite agaghị nke ọma. Njirimara mbulite adịghị ugbu a. Biko nwaa ọzọ ma emechaa.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Gosi ọrụ</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Ọrụ ị na-anwa ibulite adịlarị n\'ikpo okwu obodo n\'otu ụdị ahụ kpọmkwem. Biko gbanwee ọrụ gị, ọkachasị site n\'ime ka ọ ka mma, tupu i bulite ọrụ ahụ ị gbanwere.</string>

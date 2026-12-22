@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Nyahpilih semua</string>
     <string formatted="false" name="skip">langkau</string>
     <string formatted="false" name="warning">Amaran</string>
-    <string formatted="false" name="error">Ralat</string>
     <string formatted="false" name="loading">Memuatkan…</string>
-    <string formatted="false" name="please_wait">Sila tunggu</string>
     <string formatted="false" name="search_hint">Cari</string>
     <string formatted="false" name="backpack_add">Tambah ke beg galas</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">masukkan kunci API di sini</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Menyemak data log masuk…</string>
-    <string formatted="false" name="loading_google_exchange_code">Menukar data log masuk Google…</string>
-    <string formatted="false" name="loading_google_login">Log masuk Google pada pelayan kami telah selesai…</string>
     <string formatted="false" name="logout_successful">Berjaya log keluar</string>
     <string formatted="false" name="degrees">darjah</string>
     <string formatted="false" name="background">Latar belakang</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Projek baharu</string>
     <string formatted="false" name="main_menu_programs">Projek</string>
     <string formatted="false" name="main_menu_help">Bantuan</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Terokai komuniti kami</string>
     <string formatted="false" name="main_menu_upload">Muat naik projek</string>
     <string formatted="false" name="main_menu_play">Main projek</string>
     <string formatted="false" name="main_menu_rate_app">Nilai kami!</string>
@@ -643,39 +638,23 @@
     <string formatted="false" name="play_scene_dialog_current">Babak semasa (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Log masuk</string>
     <string formatted="false" name="username">Nama pengguna</string>
     <string formatted="false" name="password">Kata laluan</string>
     <string formatted="false" name="reset_password">Tetapkan semula kata laluan</string>
-    <string formatted="false" name="new_user_registered">Akaun baharu telah dicipta</string>
-    <string formatted="false" name="user_logged_in">Berjaya log masuk</string>
-    <string formatted="false" name="register_error">Log masuk tidak sah</string>
     <string formatted="false" name="register_terms">Dengan mendaftar, anda bersetuju dengan</string>
     <string formatted="false" name="register_code_terms_of_use_text">Terma Penggunaan dan Perkhidmatan</string>
     <string formatted="false" name="login">Log masuk</string>
     <string formatted="false" name="register">Daftar</string>
-    <string formatted="false" name="password_confirm">Sahkan kata laluan</string>
-    <string formatted="false" name="accountName">E-mel</string>
-    <string formatted="false" name="signin_thanks">Terima kasih kerana mendaftar!</string>
-    <string formatted="false" name="signin_choose_username">Sila pilih nama pengguna anda:</string>
-    <string formatted="false" name="signin_choose_username_empty">Sila masukkan nama pengguna.</string>
-    <string formatted="false" name="signin_choose_username_hint">Nama pengguna tidak boleh nama sebenar anda dan tidak boleh alamat e-mel.</string>
-    <string formatted="false" name="oauth_username_taken">Nama ini sudah digunakan oleh orang lain. Sila pilih nama lain!</string>
+    <string formatted="false" name="sign_in_or">atau</string>
     <string formatted="false" name="show_password">Tunjukkan kata laluan</string>
     <string formatted="false" name="sign_in_error">Berlaku masalah semasa log masuk.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Nama pengguna atau kata laluan salah.</string>
+    <string formatted="false" name="sign_in_account_suspended">Akaun anda telah digantung, jadi anda tidak boleh log masuk buat masa ini.</string>
     <string formatted="false" name="error_google_plus_sign_in">Ralat log masuk Google. Status: %s</string>
-    <string formatted="false" name="error_session_expired">Sesi telah tamat, sila log masuk.</string>
     <string formatted="false" name="error_register_empty_username">Nama pengguna kosong</string>
-    <string formatted="false" name="error_register_username_as_email">Alamat e-mel tidak boleh digunakan sebagai nama pengguna</string>
     <string formatted="false" name="error_register_invalid_username">Nama pengguna hanya boleh mengandungi huruf (a–z), nombor (0–9), sengkang (-), garis bawah (_) dan titik (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Nama pengguna tidak boleh bermula dengan sengkang (-), garis bawah (_) atau titik (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Format e-mel tidak sah</string>
     <string formatted="false" name="error_register_empty_password">Medan kata laluan kosong</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Kata laluan mestilah sekurang-kurangnya 6 aksara</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Kata laluan tidak sepadan</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Medan pengesahan kata laluan kosong</string>
-    <string formatted="false" name="error_register_username_already_exists">Nama pengguna sudah wujud</string>
-    <string formatted="false" name="error_register_email_exists">Alamat e-mel sudah wujud</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Projek sudah wujud.</string>
@@ -1208,6 +1187,13 @@
     <string formatted="false" name="runtime_permission_general">Aplikasi ini memerlukan kebenaran yang diminta untuk berfungsi dengan betul. Contohnya, blok Kamera memerlukan akses kepada kamera peranti, elemen formula \"lokasi\" memerlukan akses kepada penderia geolokasi peranti, dan untuk mengimport serta mengeksport projek dari dan ke memori setempat, aplikasi memerlukan akses baca dan tulis kepadanya. Anda sentiasa boleh menukar kebenaran melalui tetapan peranti anda.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Berlaku masalah semasa memuat naik projek.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Terlalu banyak muat naik. Sila tunggu beberapa minit dan cuba lagi.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Sila sahkan alamat e-mel anda sebelum berkongsi projek. Kami telah menghantar pautan pengesahan kepada anda.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Akaun anda telah digantung, jadi anda tidak boleh berkongsi projek buat masa ini.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Ibu bapa anda masih perlu mengesahkan akaun anda sebelum anda boleh berkongsi projek.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Sila lengkapkan pendaftaran anda sebelum berkongsi projek.</string>
+    <string formatted="false" name="error_project_upload_login_required">Sesi anda telah tamat. Sila log masuk semula dan cuba muat naik sekali lagi.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Saiz projek %1$s melebihi had muat naik %2$s MB. Sila kecilkan saiz projek sebelum berkongsi.</string>
     <string formatted="false" name="error_project_download">Berlaku masalah semasa memuat turun projek.</string>
     <string formatted="false" name="error_project_already_in_queue">"Projek %s sudah berada dalam baris gilir."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Muat turun anda tidak dapat dimulakan, nampaknya terdapat masalah dengan pelayan kami."</string>
@@ -1949,8 +1935,10 @@
     <string formatted="false" name="deletion_alert_text">Memadamkan pemboleh ubah atau senarai yang masih digunakan boleh menyebabkan ralat. Tindakan ini tidak boleh dibuat asal!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Projek anda dimuat naik ke laman perkongsian aplikasi, tempat orang lain boleh menggunakan dan memuat turunnya. Anda juga boleh memuat turun projek anda sebagai aplikasi kendiri.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Sedang diproses di pelayan…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Muat naik gagal. Ciri muat naik tidak tersedia buat masa ini. Sila cuba lagi kemudian.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Tunjukkan projek</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Projek yang anda cuba muat naik sudah wujud pada platform komuniti dalam bentuk yang sama sepenuhnya. Sila ubah projek anda, sebaik-baiknya dengan menambah baiknya, sebelum memuat naik projek adunan semula anda.</string>
