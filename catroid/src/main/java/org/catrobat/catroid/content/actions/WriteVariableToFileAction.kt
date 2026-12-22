@@ -114,7 +114,9 @@ class WriteVariableToFileAction : Action(), IntentListener {
             retireLegacyFile(file.name)
             showSuccessMessage(file.name)
         } catch (e: IOException) {
-            tempFile?.delete()
+            if (tempFile?.delete() == false) {
+                Log.w(javaClass.simpleName, "Could not delete temporary variable file.")
+            }
             Log.e(javaClass.simpleName, "Could not write variable value to storage.", e)
         }
     }
