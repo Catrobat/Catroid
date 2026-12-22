@@ -77,9 +77,11 @@ class ReadUserDataFromDeviceActionTest {
     @After
     fun tearDown() {
         finishFirstRead.countDown()
-        startedActions.forEach { waitUntilFinished(it) }
+        val unfinishedReads = startedActions.count { !waitUntilFinished(it) }
+        // Restore global state even after a hanging read, so that later tests are not affected.
         stopKoin()
         Dispatchers.resetMain()
+        assertEquals("Reads still running after $TIMEOUT_SECONDS seconds", 0, unfinishedReads)
     }
 
     @Test
