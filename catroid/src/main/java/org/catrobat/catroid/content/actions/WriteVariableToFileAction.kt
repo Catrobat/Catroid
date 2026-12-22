@@ -98,12 +98,24 @@ class WriteVariableToFileAction : Action(), IntentListener {
 
     @VisibleForTesting
     fun writeToFile(file: File, content: String) {
+        val parentDir = file.parentFile ?: Constants.DOWNLOAD_DIRECTORY
+        var tempFile: File? = null
         try {
-            file.writeText(content)
+            tempFile = File.createTempFile("var_", Constants.TEXT_FILE_EXTENSION, parentDir)
+            tempFile.writeText(content)
+            if (!tempFile.renameTo(file)) {
+                if (file.exists() && !file.delete()) {
+                    throw IOException("Could not replace destination file ${file.name}")
+                }
+                if (!tempFile.renameTo(file)) {
+                    throw IOException("Could not rename temporary file to ${file.name}")
+                }
+            }
             retireLegacyFile(file.name)
             showSuccessMessage(file.name)
         } catch (e: IOException) {
-            Log.e(javaClass.simpleName, "Could not write variable value to storage.")
+            tempFile?.delete()
+            Log.e(javaClass.simpleName, "Could not write variable value to storage.", e)
         }
     }
 
