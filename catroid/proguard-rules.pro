@@ -7,6 +7,8 @@
 # Project XML, Backpack and recent bricks are shared across releases. XStream reads
 # simple names in fixed packages, Gson also persists fully qualified class names.
 # Both use declared fields (including those on superclasses) and generic types.
+# Transient fields keep their names too: XStream skips an element that an older version
+# saved for such a field, but fails if there is no field with that name.
 -keepattributes Signature,InnerClasses,EnclosingMethod,RuntimeVisibleAnnotations,AnnotationDefault
 -keep @interface org.catrobat.catroid.io.XStreamFieldKeyOrder { *; }
 -keep @interface com.thoughtworks.xstream.annotations.** { *; }
@@ -14,31 +16,31 @@
 # SetListeningLanguageBrick stores a brickspinner.LanguageObject in XML and JSON.
 -keep @org.catrobat.catroid.io.XStreamFieldKeyOrder class org.catrobat.catroid.** {
     <init>();
-    !static !transient <fields>;
+    !static <fields>;
 }
 -keep class org.catrobat.catroid.content.bricks.* implements org.catrobat.catroid.content.bricks.Brick {
     <init>();
-    !static !transient <fields>;
+    !static <fields>;
 }
 -keep class org.catrobat.catroid.content.* implements java.io.Serializable {
     <init>();
-    !static !transient <fields>;
+    !static <fields>;
 }
 -keep class org.catrobat.catroid.content.backwardcompatibility.* {
     <init>();
-    !static !transient <fields>;
+    !static <fields>;
 }
 -keep class org.catrobat.catroid.common.* implements java.io.Serializable {
     <init>();
-    !static !transient <fields>;
+    !static <fields>;
 }
 -keep class org.catrobat.catroid.formulaeditor.* implements java.io.Serializable {
     <init>();
-    !static !transient <fields>;
+    !static <fields>;
 }
 -keep class org.catrobat.catroid.userbrick.* {
     <init>();
-    !static !transient <fields>;
+    !static <fields>;
 }
 # Gson recovers key and value types from these generic superclass signatures.
 -keep class org.catrobat.catroid.content.bricks.ConcurrentFormulaHashMap { <init>(); }
