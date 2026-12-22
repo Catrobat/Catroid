@@ -377,6 +377,39 @@ class RestoreCredentialsTest {
     }
 
     @Test
+    fun `a clear without a session keeps a restore key that was not used yet`() = runBlocking {
+        tokenStore.clearTokens()
+
+        coVerify(exactly = 0) { credentialManager.clearCredentialState(any()) }
+        route("sign-in/options", json(REQUEST_OPTIONS))
+        route("sign-in/verify", json("""{"token":"restored","refresh_token":"restored-refresh"}"""))
+        deviceHasKey()
+        assertTrue(restoreCredentials.restore(afterDataRestore = false))
+    }
+
+    @Test
+    fun `an answer that is not JSON does not crash the app start`() = runBlocking {
+        val uncaught = mutableListOf<Throwable>()
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { _, e -> uncaught += e }
+        try {
+            // a captive portal answers 200 with its own page
+            route("sign-in/options", json("<html>Sign in to the Wi-Fi</html>"), json(REQUEST_OPTIONS))
+            route("sign-in/verify", json("""{"token":"restored","refresh_token":"restored-refresh"}"""))
+            deviceHasKey()
+
+            restoreCredentials.onAppStart().join()
+
+            assertTrue(uncaught.isEmpty())
+            assertNull(tokenStore.getAccessToken())
+            // and the next start tries again
+            assertTrue(restoreCredentials.restore(afterDataRestore = false))
+        } finally {
+            Thread.setDefaultUncaughtExceptionHandler(previous)
+        }
+    }
+
+    @Test
     fun `an account switch revokes the old key and enrolls the new account`() = runBlocking {
         tokenStore.setTokens("access-a", "refresh-a")
         serverAcceptsEnrollment("cred-a")

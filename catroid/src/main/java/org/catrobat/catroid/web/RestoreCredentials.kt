@@ -41,6 +41,7 @@ import androidx.credentials.exceptions.GetCredentialProviderConfigurationExcepti
 import androidx.credentials.exceptions.GetCredentialUnsupportedException
 import androidx.credentials.exceptions.NoCredentialException
 import androidx.credentials.exceptions.restorecredential.E2eeUnavailableException
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -75,7 +76,13 @@ class RestoreCredentials(
     private val credentialManager: CredentialManager = CredentialManager.create(context)
 ) {
     private val stateDir = File(context.noBackupFilesDir, STATE_DIR)
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    // Anything unexpected (a captive portal's HTML as options, a body Moshi can't read) only costs
+    // this attempt: an uncaught exception here would crash the app on every start.
+    private val scope = CoroutineScope(
+        SupervisorJob() + Dispatchers.IO + CoroutineExceptionHandler { _, e ->
+            Log.w(TAG, "Restore credentials step failed: ${e.javaClass.simpleName}")
+        }
+    )
     // Serializes enrollment, restore and cleanup: a logout waits for an enrollment on the way.
     private val mutex = Mutex()
     private val enrolledFile get() = File(stateDir, "enrolled")

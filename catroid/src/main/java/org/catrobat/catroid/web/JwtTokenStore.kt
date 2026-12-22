@@ -44,8 +44,9 @@ class JwtTokenStore(openPrefs: () -> SharedPreferences) {
     private val prefs: SharedPreferences by lazy(openPrefs)
 
     /**
-     * Runs whenever the session ends here (logout, or the server refused it), so nothing that
-     * could bring the session back outlives it.
+     * Runs whenever a session ends here (logout, or the server refused it), so nothing that
+     * could bring the session back outlives it. Not for a clear without a session: a guest's
+     * restore key may still be waiting for its first use.
      */
     @Volatile
     var onCleared: () -> Unit = {}
@@ -97,12 +98,15 @@ class JwtTokenStore(openPrefs: () -> SharedPreferences) {
 
     @Synchronized
     fun clearTokens() {
+        val hadSession = isLoggedIn() || getRefreshToken() != null
         prefs.edit(commit = true) {
             remove(KEY_ACCESS_TOKEN)
             remove(KEY_REFRESH_TOKEN)
             remove(KEY_USERNAME) // written by earlier builds of this migration
         }
-        onCleared()
+        if (hadSession) {
+            onCleared()
+        }
     }
 
     fun isLoggedIn(): Boolean = getAccessToken() != null
