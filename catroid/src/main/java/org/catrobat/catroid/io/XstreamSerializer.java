@@ -305,7 +305,6 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Iterator;
-import java.util.Objects;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.regex.Matcher;
@@ -326,6 +325,9 @@ public final class XstreamSerializer {
 	private static final String XML_HEADER = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\" ?>\n";
 	private static final String PROGRAM_NAME_START_TAG = "<programName>";
 	private static final String PROGRAM_NAME_END_TAG = "</programName>";
+	// Stripped before comparing saves so a language version change alone does not look like an edit.
+	private static final Pattern LANGUAGE_VERSION_PATTERN = Pattern.compile(
+			"<catrobatLanguageVersion>[^<]*</catrobatLanguageVersion>", Pattern.CASE_INSENSITIVE);
 
 	private BackwardCompatibleCatrobatLanguageXStream xstream;
 	private Lock loadSaveLock = new ReentrantLock();
@@ -919,14 +921,10 @@ public final class XstreamSerializer {
 				Log.d(TAG, "Project version is the same. Do not update " + currentCodeFile.getName());
 				return SaveResult.UNCHANGED;
 			}
-			String languageRegex = "<catrobatLanguageVersion>.*</catrobatLanguageVersion>";
-			Pattern languagePattern = Pattern.compile(languageRegex, Pattern.CASE_INSENSITIVE);
-			Matcher currentLanguageMatcher = languagePattern.matcher(currentXml);
-			Matcher previousLanguageMatcher = languagePattern.matcher(previousXml);
-			currentLanguageMatcher.find();
-			previousLanguageMatcher.find();
-			if (Objects.equals(currentLanguageMatcher.group(0),
-					previousLanguageMatcher.group(0)) && (!unnecessaryChanges(currentXml, previousXml))) {
+			String currentXmlWithoutLanguageVersion = stripLanguageVersion(currentXml);
+			String previousXmlWithoutLanguageVersion = stripLanguageVersion(previousXml);
+			if (!currentXmlWithoutLanguageVersion.equals(previousXmlWithoutLanguageVersion)
+					&& !unnecessaryChanges(currentXml, previousXml)) {
 				ProjectManager.getInstance().changedProject(project.getName());
 			}
 			return null;
@@ -934,6 +932,10 @@ public final class XstreamSerializer {
 			Log.e(TAG, "Opening project at " + currentCodeFile.getAbsolutePath() + " failed.", e);
 			return SaveResult.FAILED;
 		}
+	}
+
+	private static String stripLanguageVersion(String xml) {
+		return LANGUAGE_VERSION_PATTERN.matcher(xml).replaceFirst("");
 	}
 
 	private void cleanUpTmpCodeFile(File projectDir) throws LoadingProjectException {
