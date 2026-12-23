@@ -31,6 +31,7 @@ import org.catrobat.catroid.CatroidApplication
 import org.catrobat.catroid.content.Scope
 import org.catrobat.catroid.formulaeditor.Formula
 import org.catrobat.catroid.formulaeditor.InterpretationException
+import java.util.concurrent.atomic.AtomicReference
 
 class ShowToastAction : Action() {
     lateinit var scope: Scope
@@ -43,28 +44,38 @@ class ShowToastAction : Action() {
             ""
         }
 
-        uiHandler.post {
-            currentToast?.cancel()
-
-            val newToast = Toast.makeText(CatroidApplication.getAppContext(), text, Toast.LENGTH_SHORT)
-            newToast.show()
-            currentToast = newToast
-        }
-
+        showSoon(text)
         return true
     }
 
     companion object {
         private val uiHandler = Handler(Looper.getMainLooper())
+
+        /** The newest message that has no toast yet. The render thread sets it, the main thread takes it. */
+        private val waitingMessage = AtomicReference<String?>()
         private var currentToast: Toast? = null
 
+        /** Scripts can send many messages before the main thread shows one. Only the newest gets a toast. */
+        private fun showSoon(message: String) {
+            if (waitingMessage.getAndSet(message) == null) {
+                uiHandler.post { showWaitingMessage() }
+            }
+        }
+
+        private fun showWaitingMessage() {
+            val message = waitingMessage.getAndSet(null) ?: return
+            currentToast?.cancel()
+            currentToast = Toast.makeText(CatroidApplication.getAppContext(), message, Toast.LENGTH_SHORT)
+                .also { toast -> toast.show() }
+        }
+
         /**
-         * Hides the message that is shown and drops the messages that still wait to be shown.
+         * Hides the message that is shown and drops the message that still waits to be shown.
          * Runs on the main thread when the stage is left.
          */
         @JvmStatic
         fun cancelToasts() {
-            uiHandler.removeCallbacksAndMessages(null)
+            waitingMessage.set(null)
             currentToast?.cancel()
             currentToast = null
         }
