@@ -62,7 +62,7 @@ open class FormulaEditorComputeDialog(
 ) : AlertDialog(context), SensorEventListener, SensorCustomEventListener {
     private var formulaToCompute: Formula? = null
     private var computeTextView: TextView? = null
-    private var camerManager: CameraManager? = null
+    private var cameraManager: CameraManager? = null
     private var gamepadInput: FormulaEditorGamepadInput? = null
 
     private val objectDetectionListener: () -> Unit = {
@@ -120,8 +120,8 @@ open class FormulaEditorComputeDialog(
         }
 
         if (requiresVisualDetection(resourcesSet)) {
-            camerManager = CameraManager(context as Activity)
-            camerManager?.startDetection()
+            cameraManager = CameraManager(context as Activity)
+            cameraManager?.startDetection()
             VisualDetectionHandler.addListener(this)
             ObjectDetectorResults.addListener(objectDetectionListener)
         }
@@ -167,11 +167,11 @@ open class FormulaEditorComputeDialog(
         SensorHandler.stopSensorListeners()
         ServiceProvider.getService(CatroidService.BLUETOOTH_DEVICE_SERVICE).pause()
 
-        camerManager?.run {
+        cameraManager?.run {
             destroy()
             (previewView.parent as? ViewGroup)?.removeView(previewView)
         }
-        camerManager = null
+        cameraManager = null
 
         super.onStop()
     }
