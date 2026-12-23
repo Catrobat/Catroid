@@ -26,6 +26,14 @@ package org.catrobat.catroid.test.content.actions
 import android.content.Context
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
+import com.badlogic.gdx.backends.android.AndroidApplication
+import com.badlogic.gdx.backends.android.AndroidApplicationBase
+import com.badlogic.gdx.backends.android.AndroidApplicationConfiguration
+import com.badlogic.gdx.backends.android.AndroidGraphics
+import com.badlogic.gdx.backends.android.AndroidInput
+import com.badlogic.gdx.backends.android.keyboardheight.KeyboardHeightProvider
+import com.badlogic.gdx.backends.android.surfaceview.GLSurfaceView20
+import com.badlogic.gdx.backends.android.surfaceview.ResolutionStrategy
 import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.content.ActionFactory
 import org.catrobat.catroid.content.Project
@@ -39,10 +47,13 @@ import org.catrobat.catroid.formulaeditor.FormulaElement.ElementType
 import org.catrobat.catroid.formulaeditor.Functions
 import org.catrobat.catroid.stage.StageActivity
 import org.catrobat.catroid.stage.StageLifeCycleController
+import org.catrobat.catroid.stage.gamepad.AndroidGamepadInputAdapter
+import org.catrobat.catroid.test.utils.Reflection
 import org.catrobat.catroid.ui.runtimepermissions.RequiresPermissionTask
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -51,9 +62,11 @@ import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.`when`
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.mockStatic
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.shadows.ShadowToast
+import java.lang.ref.WeakReference
 
 @RunWith(RobolectricTestRunner::class)
 class ShowToastActionTest {
@@ -72,6 +85,8 @@ class ShowToastActionTest {
 
     @After
     fun tearDown() {
+        ShowToastAction.cancelToasts()
+        StageActivity.activeStageActivity = null
         ProjectManager.getInstance().resetProjectManager()
     }
 
@@ -128,36 +143,104 @@ class ShowToastActionTest {
     }
 
     @Test
-    fun `leaving the stage cancels the toast that is still shown`() {
+    fun `only the newest message of a burst gets a toast`() {
+        repeat(MESSAGES_IN_A_BURST) { number -> actionFor(Formula("message $number")).act(0f) }
+        idleMainLooper()
+
+        assertEquals(1, ShadowToast.shownToastCount())
+        assertEquals("message ${MESSAGES_IN_A_BURST - 1}", ShadowToast.getTextOfLatestToast())
+    }
+
+    @Test
+    fun `an action that goes back to the pool keeps neither its scope nor its message`() {
+        val action = actionFor(Formula("Hello"))
+
+        action.actor = null
+
+        assertNull(action.scope)
+        assertNull(action.message)
+    }
+
+    @Test
+    fun `pausing the stage cancels the toast that is still shown`() {
         actionFor(Formula("Hello")).act(0f)
         idleMainLooper()
         val toast = ShadowToast.getLatestToast()
 
-        leaveStage()
+        pauseStage()
 
         assertTrue(shadowOf(toast).isCancelled)
     }
 
     @Test
-    fun `a message that waits to be shown is dropped when the stage is left`() {
+    fun `a message that waits to be shown is dropped when the stage pauses`() {
         actionFor(Formula("Hello")).act(0f)
 
-        leaveStage()
+        pauseStage()
         idleMainLooper()
 
         assertEquals(0, ShadowToast.shownToastCount())
     }
 
-    /** Destroys a stage that the user left, without the devices and sensors of a running stage. */
-    private fun leaveStage() {
+    @Test
+    fun `a message of the last frame before the pause is dropped`() {
+        pauseStage(lastFrame = { actionFor(Formula("Hello")).act(0f) })
+        idleMainLooper()
+
+        assertEquals(0, ShadowToast.shownToastCount())
+    }
+
+    @Test
+    fun `a message after a pause is shown`() {
+        actionFor(Formula("before")).act(0f)
+        pauseStage()
+
+        actionFor(Formula("after")).act(0f)
+        idleMainLooper()
+
+        assertEquals(1, ShadowToast.shownToastCount())
+        assertEquals("after", ShadowToast.getTextOfLatestToast())
+    }
+
+    @Test
+    fun `destroying a replaced stage keeps the message of the newer stage`() {
+        val newerStage = mock(StageActivity::class.java)
+        StageActivity.activeStageActivity = WeakReference(newerStage)
+        actionFor(Formula("newer stage")).act(0f)
+        idleMainLooper()
+
+        destroyStage()
+
+        assertFalse(shadowOf(ShadowToast.getLatestToast()).isCancelled)
+    }
+
+    /** Pauses a stage as Android does. The render thread may still run its [lastFrame] meanwhile. */
+    private fun pauseStage(lastFrame: () -> Unit = {}) {
+        val stage = Robolectric.buildActivity(StageActivity::class.java).get()
+        setGameEngineField(stage, "graphics", GraphicsWithoutView(stage, lastFrame))
+        setGameEngineField(stage, "input", mock(AndroidInput::class.java))
+        setGameEngineField(stage, "keyboardHeightProvider", mock(KeyboardHeightProvider::class.java))
+        Reflection.setPrivateField(stage, "gamepadInputAdapter", mock(AndroidGamepadInputAdapter::class.java))
+
+        withoutDevices { stage.onPause() }
+    }
+
+    private fun setGameEngineField(stage: StageActivity, name: String, value: Any) =
+        Reflection.setPrivateField(AndroidApplication::class.java, stage, name, value)
+
+    /** Destroys a stage that the user left. */
+    private fun destroyStage() {
         val stage = mock(StageActivity::class.java)
         `when`(stage.isFinishing).thenReturn(true)
-        StageActivity.activeStageActivity = null
+        withoutDevices { StageLifeCycleController.stageDestroy(stage) }
+    }
+
+    /** Without runtime permissions, the stage leaves its devices and sensors alone. */
+    private fun withoutDevices(block: () -> Unit) =
         mockStatic(RequiresPermissionTask::class.java).use { permissions ->
             permissions.`when`<Any> { RequiresPermissionTask.checkPermission(any(), any()) }.thenReturn(false)
-            StageLifeCycleController.stageDestroy(stage)
+            block()
         }
-    }
 
     private fun actionFor(message: Formula): ShowToastAction {
         val sequence = ActionFactory.createScriptSequenceAction(StartScript()) as ScriptSequenceAction
@@ -165,4 +248,24 @@ class ShowToastActionTest {
     }
 
     private fun idleMainLooper() = shadowOf(Looper.getMainLooper()).idle()
+
+    /** The graphics of libGDX without OpenGL. libGDX pauses them before its onPause() returns. */
+    private class GraphicsWithoutView(
+        stage: StageActivity,
+        private val lastFrame: () -> Unit
+    ) : AndroidGraphics(stage, AndroidApplicationConfiguration(), null, false) {
+
+        override fun createGLSurfaceView(
+            application: AndroidApplicationBase?,
+            resolutionStrategy: ResolutionStrategy?
+        ): GLSurfaceView20? = null
+
+        override fun preserveEGLContextOnPause() = Unit
+
+        override fun onPauseGLSurfaceView() = lastFrame()
+    }
+
+    private companion object {
+        const val MESSAGES_IN_A_BURST = 100
+    }
 }
