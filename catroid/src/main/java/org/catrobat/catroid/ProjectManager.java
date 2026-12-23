@@ -122,67 +122,70 @@ public final class ProjectManager {
 	public void loadProject(File projectDir, Context context) throws ProjectException {
 
 		Project previousProject = project;
+		Project loadedProject;
 
 		try {
-			project = XstreamSerializer.getInstance().loadProject(projectDir, context);
+			loadedProject = XstreamSerializer.getInstance().loadProject(projectDir, context);
 		} catch (IOException e) {
 			Log.e(TAG, Log.getStackTraceString(e));
 			restorePreviousProject(previousProject);
 			throw new LoadingProjectException(context.getString(R.string.error_load_project));
 		}
 
-		if (project.getCatrobatLanguageVersion() > CURRENT_CATROBAT_LANGUAGE_VERSION) {
+		if (loadedProject.getCatrobatLanguageVersion() > CURRENT_CATROBAT_LANGUAGE_VERSION) {
 			restorePreviousProject(previousProject);
 			throw new OutdatedVersionProjectException(context.getString(R.string.error_outdated_version));
 		}
-		if (project.getCatrobatLanguageVersion() < 0.9 && project.getCatrobatLanguageVersion() != 0.8) {
+		if (loadedProject.getCatrobatLanguageVersion() < 0.9
+				&& loadedProject.getCatrobatLanguageVersion() != 0.8) {
 			restorePreviousProject(previousProject);
 			throw new CompatibilityProjectException(context.getString(R.string.error_project_compatibility));
 		}
 
-		if (project.getCatrobatLanguageVersion() <= 0.91) {
-			project.setScreenMode(ScreenModes.STRETCH);
+		if (loadedProject.getCatrobatLanguageVersion() <= 0.91) {
+			loadedProject.setScreenMode(ScreenModes.STRETCH);
 		}
-		if (project.getCatrobatLanguageVersion() <= 0.992) {
-			ProjectManager.updateCollisionFormulasTo993(project);
+		if (loadedProject.getCatrobatLanguageVersion() <= 0.992) {
+			ProjectManager.updateCollisionFormulasTo993(loadedProject);
 		}
-		if (project.getCatrobatLanguageVersion() <= 0.993) {
-			ProjectManager.updateSetPenColorFormulasTo994(project);
+		if (loadedProject.getCatrobatLanguageVersion() <= 0.993) {
+			ProjectManager.updateSetPenColorFormulasTo994(loadedProject);
 		}
-		if (project.getCatrobatLanguageVersion() <= 0.994) {
-			ProjectManager.updateArduinoValuesTo995(project);
+		if (loadedProject.getCatrobatLanguageVersion() <= 0.994) {
+			ProjectManager.updateArduinoValuesTo995(loadedProject);
 		}
-		if (project.getCatrobatLanguageVersion() <= 0.995) {
-			ProjectManager.updateCollisionScriptsTo996(project);
+		if (loadedProject.getCatrobatLanguageVersion() <= 0.995) {
+			ProjectManager.updateCollisionScriptsTo996(loadedProject);
 		}
-		if (project.getCatrobatLanguageVersion() <= 0.999) {
-			ProjectManager.makeShallowCopiesDeepAgain(project);
+		if (loadedProject.getCatrobatLanguageVersion() <= 0.999) {
+			ProjectManager.makeShallowCopiesDeepAgain(loadedProject);
 		}
-		if (project.getCatrobatLanguageVersion() <= 0.9993) {
-			ProjectManager.updateScriptsToTreeStructure(project);
+		if (loadedProject.getCatrobatLanguageVersion() <= 0.9993) {
+			ProjectManager.updateScriptsToTreeStructure(loadedProject);
 		}
-		if (project.getCatrobatLanguageVersion() <= 0.99992) {
-			removePermissionsFile(project);
+		if (loadedProject.getCatrobatLanguageVersion() <= 0.99992) {
+			removePermissionsFile(loadedProject);
 		}
-		if (project.getCatrobatLanguageVersion() <= 0.9999995) {
-			updateBackgroundIndexTo9999995(project);
+		if (loadedProject.getCatrobatLanguageVersion() <= 0.9999995) {
+			updateBackgroundIndexTo9999995(loadedProject);
 		}
-		if (project.getCatrobatLanguageVersion() < 999.9 && !BuildConfig.FEATURE_LIST_AS_BASIC_DATATYPE) {
-			ProjectManager.flattenAllLists(project);
+		if (loadedProject.getCatrobatLanguageVersion() < 999.9
+				&& !BuildConfig.FEATURE_LIST_AS_BASIC_DATATYPE) {
+			ProjectManager.flattenAllLists(loadedProject);
 		}
-		if (project.getCatrobatLanguageVersion() <= 1.03) {
-			ProjectManager.updateDirectionProperty(project);
+		if (loadedProject.getCatrobatLanguageVersion() <= 1.03) {
+			ProjectManager.updateDirectionProperty(loadedProject);
 		}
 
-		project.setCatrobatLanguageVersion(CURRENT_CATROBAT_LANGUAGE_VERSION);
+		loadedProject.setCatrobatLanguageVersion(CURRENT_CATROBAT_LANGUAGE_VERSION);
 
-		localizeBackgroundSprites(project, context.getString(R.string.background));
-		initializeScripts(project);
+		localizeBackgroundSprites(loadedProject, context.getString(R.string.background));
+		initializeScripts(loadedProject);
 
-		loadLegoNXTSettingsFromProject(project, context);
-		loadLegoEV3SettingsFromProject(project, context);
+		loadLegoNXTSettingsFromProject(loadedProject, context);
+		loadLegoEV3SettingsFromProject(loadedProject, context);
 
-		Brick.ResourcesSet resourcesSet = project.getRequiredResources();
+		Brick.ResourcesSet resourcesSet = loadedProject.getRequiredResources();
 
 		if (resourcesSet.contains(Brick.BLUETOOTH_PHIRO)) {
 			SettingsFragment.setPhiroSharedPreferenceEnabled(context, true);
@@ -219,11 +222,12 @@ public final class ProjectManager {
 			SettingsFragment.setAIObjectDetectionPreferenceEnabled(context, true);
 		}
 
-		currentlyEditedScene = project.getDefaultScene();
+		currentlyEditedScene = loadedProject.getDefaultScene();
 		currentlyPlayingScene = currentlyEditedScene;
 		startScene = currentlyEditedScene;
 		currentSprite = null;
-		XstreamSerializer.getInstance().recordUnchangedProjectState(project);
+		XstreamSerializer.getInstance().recordUnchangedProjectState(loadedProject);
+		project = loadedProject;
 	}
 
 	private void restorePreviousProject(Project previousProject) {
