@@ -54,7 +54,8 @@ class ShowToastBrickLayoutTest {
         val clipped = LANGUAGES_WITH_LONG_LABELS.mapNotNull { language ->
             val brick = layOutBrick(language, ENLARGED_TEXT)
             val field = brick.messageField()
-            "$language: field ends at ${field.right} of ${brick.width}".takeIf { field.right > brick.width }
+            "$language: field from ${field.left} to ${field.right} of ${brick.width}"
+                .takeIf { field.left < 0 || field.right > brick.width }
         }
 
         assertEquals(emptyList<String>(), clipped)
