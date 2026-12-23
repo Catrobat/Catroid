@@ -32,7 +32,8 @@ import org.junit.runners.JUnit4
 import java.util.EnumMap
 
 /**
- * Regression tests for MOD edge cases not covered by testModuloFunction.catrobat.
+ * JVM-specific IEEE-754 tests for MOD (sign of zero, Infinity, MAX_VALUE, sub-ULP rounding, NaN).
+ * Language-level regression cases live in testModuloEdgeCases.catrobat.
  */
 @RunWith(JUnit4::class)
 class MathFunctionProviderTest {
@@ -47,8 +48,7 @@ class MathFunctionProviderTest {
     }
 
     @Test
-    fun testPositiveExactMultipleOfNegativeDivisorReturnsZero() {
-        assertEquals(0.0, mod(6.0, -3.0), 0.0)
+    fun testPositiveExactMultipleOfNegativeDivisorReturnsPositiveZero() {
         assertEquals(0, java.lang.Double.compare(0.0, mod(6.0, -3.0)))
     }
 
@@ -57,15 +57,9 @@ class MathFunctionProviderTest {
         assertEquals(0, java.lang.Double.compare(0.0, mod(-6.0, -3.0)))
     }
 
-    @Test
-    fun testNegativeDividendAndNegativeDivisor() {
-        assertEquals(-1.0, mod(-10.0, -3.0), 0.0)
-    }
-
     @Test(timeout = 1000)
-    fun testLargeNegativeDividendWithPositiveDivisorDoesNotHang() {
-        assertEquals(0.0, mod(-1e20, 1.0), 0.0)
-        assertEquals(0, java.lang.Double.compare(0.0, mod(-1e20, 1.0)))
+    fun testMaxNegativeDoubleDividendWithPositiveDivisorDoesNotHang() {
+        assertEquals(0, java.lang.Double.compare(0.0, mod(-Double.MAX_VALUE, 1.0)))
     }
 
     @Test(timeout = 1000)
