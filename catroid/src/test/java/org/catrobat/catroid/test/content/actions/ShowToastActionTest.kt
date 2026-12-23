@@ -36,11 +36,17 @@ import com.badlogic.gdx.backends.android.surfaceview.GLSurfaceView20
 import com.badlogic.gdx.backends.android.surfaceview.ResolutionStrategy
 import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.content.ActionFactory
+import org.catrobat.catroid.content.EventWrapper
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.content.StartScript
+import org.catrobat.catroid.content.WhenStageExitedScript
 import org.catrobat.catroid.content.actions.ScriptSequenceAction
 import org.catrobat.catroid.content.actions.ShowToastAction
+import org.catrobat.catroid.content.bricks.ShowToastBrick
+import org.catrobat.catroid.content.bricks.WaitBrick
+import org.catrobat.catroid.content.eventids.EventId
+import org.catrobat.catroid.content.eventids.StageExitedEventId
 import org.catrobat.catroid.formulaeditor.Formula
 import org.catrobat.catroid.formulaeditor.FormulaElement
 import org.catrobat.catroid.formulaeditor.FormulaElement.ElementType
@@ -53,7 +59,6 @@ import org.catrobat.catroid.ui.runtimepermissions.RequiresPermissionTask
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -152,13 +157,16 @@ class ShowToastActionTest {
     }
 
     @Test
-    fun `an action that goes back to the pool keeps neither its scope nor its message`() {
-        val action = actionFor(Formula("Hello"))
+    fun `an exit script that a scene change stopped shows its own message when it runs again`() {
+        val exitScript = addExitScript(sprite, "first scene")
+        runExitScript(sprite)
+        sprite.look.removeThreadsWithScript(exitScript)
 
-        action.actor = null
+        addExitScript(Sprite("sprite of the next scene"), "next scene")
+        runExitScript(sprite)
 
-        assertNull(action.scope)
-        assertNull(action.message)
+        assertEquals(2, ShadowToast.shownToastCount())
+        assertEquals("first scene", ShadowToast.getTextOfLatestToast())
     }
 
     @Test
@@ -247,6 +255,21 @@ class ShowToastActionTest {
         return sprite.actionFactory.createShowToastAction(sprite, sequence, message) as ShowToastAction
     }
 
+    /** Adds a "When stage is exited" script that is still running after its message. */
+    private fun addExitScript(sprite: Sprite, message: String): WhenStageExitedScript =
+        WhenStageExitedScript().also { script ->
+            script.addBrick(ShowToastBrick(Formula(message)))
+            script.addBrick(WaitBrick(LONG_WAIT_MILLIS))
+            sprite.addScript(script)
+            sprite.initializeEventThreads(EventId.START)
+        }
+
+    private fun runExitScript(sprite: Sprite) {
+        sprite.look.fire(EventWrapper(StageExitedEventId, true))
+        sprite.look.act(FRAME_SECONDS)
+        idleMainLooper()
+    }
+
     private fun idleMainLooper() = shadowOf(Looper.getMainLooper()).idle()
 
     /** The graphics of libGDX without OpenGL. libGDX pauses them before its onPause() returns. */
@@ -267,5 +290,7 @@ class ShowToastActionTest {
 
     private companion object {
         const val MESSAGES_IN_A_BURST = 100
+        const val LONG_WAIT_MILLIS = 1_000_000
+        const val FRAME_SECONDS = 0.1f
     }
 }
