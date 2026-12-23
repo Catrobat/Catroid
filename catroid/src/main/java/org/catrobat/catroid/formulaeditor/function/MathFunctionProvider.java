@@ -65,7 +65,7 @@ public class MathFunctionProvider implements FunctionProvider {
 		double remainder = dividend % divisor;
 		if (remainder != 0 && (remainder < 0) != (divisor < 0)) {
 			remainder += divisor;
-			if (remainder == divisor) {
+			if (Double.isFinite(divisor) && remainder == divisor) {
 				return 0.0;
 			}
 		}
