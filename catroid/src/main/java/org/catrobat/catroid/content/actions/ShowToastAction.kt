@@ -48,13 +48,6 @@ class ShowToastAction : Action() {
         return true
     }
 
-    /** libGDX keeps a removed action for reuse. The project must not stay in memory with it. */
-    override fun reset() {
-        super.reset()
-        scope = null
-        message = null
-    }
-
     companion object {
         private val uiHandler = Handler(Looper.getMainLooper())
 

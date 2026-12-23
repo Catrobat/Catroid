@@ -1779,7 +1779,8 @@ public class ActionFactory extends Actions {
 
 	public Action createShowToastAction(Sprite sprite, ScriptSequenceAction sequence,
 			Formula message) {
-		ShowToastAction action = action(ShowToastAction.class);
+		// Not from the pool: a stopped script returns its actions, but its scene still uses them (CATROID-1736).
+		ShowToastAction action = new ShowToastAction();
 		Scope scope = new Scope(ProjectManager.getInstance().getCurrentProject(), sprite, sequence);
 		action.setScope(scope);
 		action.setMessage(message);
