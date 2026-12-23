@@ -34,18 +34,25 @@ import org.catrobat.catroid.formulaeditor.InterpretationException
 import java.util.concurrent.atomic.AtomicReference
 
 class ShowToastAction : Action() {
-    lateinit var scope: Scope
-    lateinit var message: Formula
+    var scope: Scope? = null
+    var message: Formula? = null
 
     override fun act(delta: Float): Boolean {
         val text = try {
-            message.interpretString(scope) ?: ""
+            message?.interpretString(scope).orEmpty()
         } catch (_: InterpretationException) {
             ""
         }
 
         showSoon(text)
         return true
+    }
+
+    /** libGDX keeps a removed action for reuse. The project must not stay in memory with it. */
+    override fun reset() {
+        super.reset()
+        scope = null
+        message = null
     }
 
     companion object {
