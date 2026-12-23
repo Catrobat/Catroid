@@ -20,7 +20,7 @@ jobs:
   report:
     runs-on: ubuntu-latest
     steps:
-      - uses: dorny/test-reporter@v2
+      - uses: dorny/test-reporter@v3
         with:
           artifact: /(.*)-test-results-xml/     # artifact name
           name: JUnit $1 Tests               # Name of the check run which will be created
