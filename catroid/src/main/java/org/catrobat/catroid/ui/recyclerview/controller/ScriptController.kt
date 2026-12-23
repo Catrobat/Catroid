@@ -331,6 +331,7 @@ class ScriptController {
     fun unpack(scriptName: String, scriptToUnpack: Script, destinationSprite: Sprite) {
         val script = scriptToUnpack.clone()
         copyBroadcastMessages(script.scriptBrick)
+        unpackUserVariable(projectManager.currentSprite, scriptName, script.scriptBrick)
         for (brick in script.brickList) {
             if (projectManager.currentProject.isCastProject &&
                 CastManager.unsupportedBricks.contains(brick.javaClass)
@@ -342,6 +343,7 @@ class ScriptController {
             unpackUserList(projectManager.currentSprite, scriptName, brick)
             copyBroadcastMessages(brick)
         }
+        rebindMqttScriptVariables(script, projectManager.currentProject, destinationSprite)
         destinationSprite.scriptList.add(script)
         renamedUserVariables.clear()
         renamedUserLists.clear()
@@ -493,6 +495,7 @@ class ScriptController {
         destinationSprite: Sprite
     ) {
         val script = scriptToUnpack.clone()
+        unpackUserVariable(destinationSprite, spriteName, script.scriptBrick)
         for (brick in script.brickList) {
             when {
                 projectManager.currentProject.isCastProject && CastManager.unsupportedBricks.contains(
@@ -535,9 +538,22 @@ class ScriptController {
             unpackUserVariable(destinationSprite, spriteName, brick)
             unpackUserList(destinationSprite, spriteName, brick)
         }
+        rebindMqttScriptVariables(script, destinationProject, destinationSprite)
         destinationSprite.scriptList.add(script)
         renamedUserVariables.clear()
         renamedUserLists.clear()
+    }
+
+    // The receive header binds variables on the script itself, so after unpacking (and
+    // any collision renames) it must point at the destination's variables.
+    private fun rebindMqttScriptVariables(script: Script, destinationProject: Project?, destinationSprite: Sprite) {
+        if (script !is MqttScript) return
+        val scope = Scope(destinationProject, destinationSprite, null)
+        fun resolve(variable: UserVariable?) = variable?.let {
+            UserDataWrapper.getUserVariable(renamedUserVariables[it.name] ?: it.name, scope)
+        }
+        script.payloadVariable = resolve(script.payloadVariable)
+        script.topicVariable = resolve(script.topicVariable)
     }
 
     private fun updateUserData(

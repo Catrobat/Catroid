@@ -32,13 +32,18 @@ object MqttTopicMatcher {
 
     private const val MAX_TOPIC_BYTES = 65_535
 
+    // Paho lets this through; the broker then drops the whole connection.
+    private const val NULL_CHARACTER = '\u0000'
+
     fun containsWildcard(filter: String): Boolean =
         filter.contains(SINGLE_LEVEL) || filter.contains(MULTI_LEVEL)
 
     // Paho rejects malformed filters with IllegalArgumentException, which is not an
     // MqttException and would escape the connection error handling.
     fun isValidFilter(filter: String): Boolean {
-        if (filter.isEmpty() || filter.toByteArray(Charsets.UTF_8).size > MAX_TOPIC_BYTES) {
+        if (filter.isEmpty() || filter.contains(NULL_CHARACTER) ||
+            filter.toByteArray(Charsets.UTF_8).size > MAX_TOPIC_BYTES
+        ) {
             return false
         }
         val levels = filter.split(LEVEL_SEPARATOR)
@@ -55,6 +60,7 @@ object MqttTopicMatcher {
 
     fun isValidTopicName(topic: String): Boolean =
         topic.isNotEmpty() &&
+            !topic.contains(NULL_CHARACTER) &&
             topic.toByteArray(Charsets.UTF_8).size <= MAX_TOPIC_BYTES &&
             !containsWildcard(topic)
 

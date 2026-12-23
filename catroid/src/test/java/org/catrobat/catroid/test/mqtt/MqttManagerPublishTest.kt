@@ -57,33 +57,33 @@ class MqttManagerPublishTest {
     fun testPublishSendsTopicAndPayload() {
         connected().publish(defaultConfig, "home/light", "ON")
         assertEquals("home/light", fakeClient.lastPublishTopic)
-        assertEquals("ON", String(fakeClient.lastPublishMessage!!.payload, Charsets.UTF_8))
+        assertEquals("ON", String(fakeClient.lastPublishPayload!!, Charsets.UTF_8))
     }
 
     @Test
     fun testPublishEncodesPayloadAsUtf8() {
         connected().publish(defaultConfig, "home/text", "grüße✓")
-        assertEquals("grüße✓", String(fakeClient.lastPublishMessage!!.payload, Charsets.UTF_8))
+        assertEquals("grüße✓", String(fakeClient.lastPublishPayload!!, Charsets.UTF_8))
     }
 
     @Test
     fun testPublishAllowsEmptyPayload() {
         assertTrue(connected().publish(defaultConfig, "home/light", ""))
-        assertEquals(0, fakeClient.lastPublishMessage!!.payload.size)
+        assertEquals(0, fakeClient.lastPublishPayload!!.size)
     }
 
     @Test
     fun testPublishAppliesQosAndRetainedFlag() {
         connected().publish(defaultConfig, "home/light", "ON", qos = 2, retained = true)
-        assertEquals(2, fakeClient.lastPublishMessage!!.qos)
-        assertTrue(fakeClient.lastPublishMessage!!.isRetained)
+        assertEquals(2, fakeClient.lastPublishQos)
+        assertTrue(fakeClient.lastPublishRetained)
     }
 
     @Test
     fun testPublishDefaultsToQosZeroNotRetained() {
         connected().publish(defaultConfig, "home/light", "ON")
-        assertEquals(0, fakeClient.lastPublishMessage!!.qos)
-        assertFalse(fakeClient.lastPublishMessage!!.isRetained)
+        assertEquals(0, fakeClient.lastPublishQos)
+        assertFalse(fakeClient.lastPublishRetained)
     }
 
     @Test
@@ -175,8 +175,8 @@ class MqttManagerPublishTest {
         manager.publish(defaultConfig, "home/light", "ON", qos = 2, retained = true)
         fakeClient.throwOnConnect = false
         manager.connect(defaultConfig)
-        assertEquals(2, fakeClient.lastPublishMessage!!.qos)
-        assertTrue(fakeClient.lastPublishMessage!!.isRetained)
+        assertEquals(2, fakeClient.lastPublishQos)
+        assertTrue(fakeClient.lastPublishRetained)
     }
 
     @Test
@@ -219,5 +219,49 @@ class MqttManagerPublishTest {
         assertFalse(manager.publish(defaultConfig, "home/+/light", "ON"))
         assertFalse(manager.publish(defaultConfig, "home/#", "ON"))
         assertFalse(fakeClient.publishCalled)
+    }
+
+    @Test
+    fun testPublishFromAnEndedSessionIsNotSentLater() {
+        val held = mutableListOf<Runnable>()
+        manager = MqttManager(fakeFactory, { held.add(it) }) { it.run() }
+        manager.connect(defaultConfig)
+        manager.publish(defaultConfig, "home/old", "STALE")
+        manager.disconnect()
+        manager.connect(defaultConfig)
+        held.forEach { it.run() }
+        assertFalse(fakeClient.publishCalled)
+        assertEquals(0, manager.pendingPublishCount)
+    }
+
+    @Test
+    fun testFailedPublishFromAnEndedSessionIsNotRequeued() {
+        val held = mutableListOf<Runnable>()
+        manager = MqttManager(fakeFactory, { held.add(it) }) { it.run() }
+        manager.connect(defaultConfig)
+        manager.publish(defaultConfig, "home/old", "STALE")
+        fakeClient.onPublish = { manager.disconnect() }
+        fakeClient.throwOnPublish = true
+        held.single().run()
+        fakeClient.onPublish = null
+        fakeClient.throwOnPublish = false
+        assertEquals(0, manager.pendingPublishCount)
+        manager.connect(defaultConfig)
+        assertFalse(fakeClient.publishCalled)
+    }
+
+    @Test
+    fun testPublishRejectsTopicWithNullCharacter() {
+        assertFalse(connected().publish(defaultConfig, "home/" + 0.toChar() + "light", "ON"))
+        assertEquals(0, manager.pendingPublishCount)
+    }
+
+    @Test
+    fun testPublishAfterStageEndedIsNotCarriedIntoTheNextSession() {
+        connected().disconnect()
+        assertFalse(manager.publish(defaultConfig, "home/old", "STALE"))
+        manager.connect(defaultConfig)
+        assertFalse(fakeClient.publishCalled)
+        assertEquals(0, manager.pendingPublishCount)
     }
 }

@@ -36,24 +36,27 @@ class MqttScriptRegistrar(
     // Subscribes before the stage starts: MQTT delivers nothing published before the
     // subscription existed.
     fun registerScriptsOf(project: Project) {
-        var registeredCount = 0
-        project.mqttScripts().forEach { script ->
-            val topic = script.topic
-            if (topic.isNullOrBlank()) {
+        val topics = project.activeMqttScripts().mapNotNull { script ->
+            script.topic?.takeUnless { it.isBlank() } ?: run {
                 Log.w(TAG, "Skipping MQTT script with no topic")
-                return@forEach
+                null
             }
+        }.toSet()
+        topics.forEach { topic ->
             val dispatcher = MqttEventDispatcher(topic) { eventId, message ->
-                bindMessageToVariables(script, message)
+                // Clones carry their own copies of the bound variables, so every live
+                // receiver gets the message before the event starts it.
+                project.activeMqttScripts(withClones = true)
+                    .filter { it.topic == topic }
+                    .forEach { bindMessageToVariables(it, message) }
                 project.fireToAllSprites(EventWrapper(eventId, false))
             }
             mqttManager.register(topic, dispatcher)
             if (!mqttManager.subscribe(config, topic)) {
                 Log.e(TAG, "Failed to subscribe MQTT script topic '$topic'")
             }
-            registeredCount++
         }
-        Log.d(TAG, "Registered $registeredCount MQTT script(s)")
+        Log.d(TAG, "Registered ${topics.size} MQTT topic(s)")
     }
 
     companion object {
@@ -65,10 +68,16 @@ class MqttScriptRegistrar(
             script.topicVariable?.value = message.topic
         }
 
-        private fun Project.mqttScripts(): List<MqttScript> =
-            sceneList.orEmpty()
-                .flatMap { scene -> scene.spriteList.orEmpty() }
+        private fun Project.activeMqttScripts(withClones: Boolean = false): List<MqttScript> {
+            val sprites = if (withClones) {
+                spriteListWithClones.orEmpty()
+            } else {
+                sceneList.orEmpty().flatMap { scene -> scene.spriteList.orEmpty() }
+            }
+            return sprites
                 .flatMap { sprite -> sprite.scriptList.orEmpty() }
                 .filterIsInstance<MqttScript>()
+                .filterNot { it.isCommentedOut }
+        }
     }
 }

@@ -193,9 +193,9 @@ class MqttMultiplayerTransportTest {
             storedCallback = callback
         }
 
-        override fun publish(topic: String, message: MqttMessage) {
+        override fun publish(topic: String, payload: ByteArray, qos: Int, retained: Boolean) {
             lastPublishedTopic = topic
-            lastPublishedPayload = String(message.payload, Charsets.UTF_8)
+            lastPublishedPayload = String(payload, Charsets.UTF_8)
         }
 
         override fun subscribe(topic: String, qos: Int) {

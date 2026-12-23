@@ -44,7 +44,9 @@ internal class FakeMqttClient : MqttClientInterface {
     var publishCalled = false
     var throwOnPublish = false
     var lastPublishTopic: String? = null
-    var lastPublishMessage: MqttMessage? = null
+    var lastPublishPayload: ByteArray? = null
+    var lastPublishQos = -1
+    var lastPublishRetained = false
     val publishedTopics = mutableListOf<String>()
     var subscribeCalled = false
     var throwOnSubscribe = false
@@ -63,17 +65,25 @@ internal class FakeMqttClient : MqttClientInterface {
         connected = true
     }
 
-    override fun publish(topic: String, message: MqttMessage) {
+    var onPublish: (() -> Unit)? = null
+
+    override fun publish(topic: String, payload: ByteArray, qos: Int, retained: Boolean) {
         requireValidTopicName(topic)
+        onPublish?.invoke()
         if (throwOnPublish) throw MqttException(0)
         publishCalled = true
         lastPublishTopic = topic
-        lastPublishMessage = message
+        lastPublishPayload = payload
+        lastPublishQos = qos
+        lastPublishRetained = retained
         publishedTopics.add(topic)
     }
 
+    var onSubscribe: (() -> Unit)? = null
+
     override fun subscribe(topic: String, qos: Int) {
         requireValidFilter(topic)
+        onSubscribe?.invoke()
         if (throwOnSubscribe) throw MqttException(0)
         subscribeCalled = true
         subscribedTopics.add(topic)

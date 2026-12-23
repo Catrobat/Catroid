@@ -336,4 +336,39 @@ class MqttManagerSubscriptionTest {
         manager.subscribe(defaultConfig, "home/temp", 2)
         assertEquals(2, fakeClient.lastSubscribeQos)
     }
+
+    @Test
+    fun testConnectionLossClearsActiveSubscriptions() {
+        connected().subscribe(defaultConfig, "home/temp")
+        fakeClient.dropConnection()
+        assertTrue(manager.activeSubscriptions.isEmpty())
+    }
+
+    @Test
+    fun testSubscribeAfterConnectionLossReconnectsAndSubscribesAgain() {
+        connected().subscribe(defaultConfig, "home/temp")
+        fakeClient.dropConnection()
+        fakeClient.subscribedTopics.clear()
+        assertTrue(manager.subscribe(defaultConfig, "home/temp"))
+        assertTrue(manager.isConnected)
+        assertTrue("home/temp" in fakeClient.subscribedTopics)
+    }
+
+    @Test
+    fun testSubscribeRejectsFilterWithNullCharacter() {
+        assertFalse(connected().subscribe(defaultConfig, "home/" + 0.toChar() + "temp"))
+        assertFalse(fakeClient.subscribeCalled)
+    }
+
+    @Test
+    fun testDisconnectDuringSubscribeLeavesNothingToRestore() {
+        connected()
+        fakeClient.onSubscribe = { manager.disconnect() }
+        assertFalse(manager.subscribe(defaultConfig, "old/topic"))
+        fakeClient.onSubscribe = null
+        assertTrue(manager.activeSubscriptions.isEmpty())
+        fakeClient.subscribedTopics.clear()
+        manager.connect(defaultConfig)
+        assertTrue(fakeClient.subscribedTopics.isEmpty())
+    }
 }

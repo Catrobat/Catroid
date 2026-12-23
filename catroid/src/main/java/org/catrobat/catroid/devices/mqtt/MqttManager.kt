@@ -60,6 +60,12 @@ class MqttManager(
     @Volatile
     private var sessionOpen = true
 
+    // Bumped by disconnect(). Work started in an earlier session (a queued publish, a
+    // subscribe waiting on the broker) checks it under sessionLock before touching
+    // shared state, so it cannot leak into the next project. Never held across network I/O.
+    private val sessionLock = Any()
+    private var sessionGeneration = 0
+
     private val subscriptions = ConcurrentHashMap<String, Int>()
 
     // Survives dropped connections, unlike subscriptions, so a failed reconnect
@@ -281,26 +287,35 @@ class MqttManager(
             Log.e(TAG, "Cannot publish: invalid QoS value $qos")
             return false
         }
+        if (!sessionOpen) {
+            Log.d(TAG, "Stage session ended, dropping message for '$topic'")
+            return false
+        }
         val pending = PendingPublish(topic, payload, qos, retained)
+        val generation = currentGeneration()
         val client = mqttClient
         if (!isConnected || client == null) {
             Log.w(TAG, "Broker unreachable, queueing message for '$topic'")
-            outgoingMessages.enqueue(pending)
+            inSession(generation) { outgoingMessages.enqueue(pending) }
             return true
         }
         // Off the caller's thread: a QoS 1 or 2 publish waits for the broker, and the
         // publish brick runs on the render thread.
-        publishExecutor.execute { sendOrQueue(client, pending) }
+        publishExecutor.execute { sendOrQueue(client, pending, generation) }
         return true
     }
 
-    private fun sendOrQueue(client: MqttClientInterface, pending: PendingPublish) {
+    private fun sendOrQueue(client: MqttClientInterface, pending: PendingPublish, generation: Int) {
+        if (currentGeneration() != generation) {
+            Log.d(TAG, "Stage session ended, dropping message for '${pending.topic}'")
+            return
+        }
         try {
-            client.publish(pending.topic, buildMessage(pending.payload, pending.qos, pending.retained))
+            client.publish(pending.topic, pending.payloadBytes(), pending.qos, pending.retained)
             Log.d(TAG, "Published message to '${pending.topic}'")
         } catch (e: MqttException) {
             Log.e(TAG, "Failed to publish to '${pending.topic}', queueing for retry", e)
-            outgoingMessages.enqueue(pending)
+            inSession(generation) { outgoingMessages.enqueue(pending) }
         } catch (e: IllegalArgumentException) {
             Log.e(TAG, "Broker rejected the topic '${pending.topic}', dropping message", e)
         }
@@ -311,11 +326,12 @@ class MqttManager(
             return
         }
         val client = mqttClient ?: return
+        val generation = currentGeneration()
         Log.d(TAG, "Restoring ${topics.size} subscription(s)")
         topics.forEach { (topic, qos) ->
             try {
                 client.subscribe(topic, qos)
-                subscriptions[topic] = qos
+                inSession(generation) { subscriptions[topic] = qos }
             } catch (e: MqttException) {
                 Log.e(TAG, "Failed to restore subscription '$topic'", e)
             }
@@ -327,14 +343,15 @@ class MqttManager(
             return
         }
         val client = mqttClient ?: return
+        val generation = currentGeneration()
         val pending = outgoingMessages.drain()
         Log.d(TAG, "Flushing ${pending.size} queued message(s)")
         pending.forEachIndexed { index, message ->
             try {
-                client.publish(message.topic, buildMessage(message.payload, message.qos, message.retained))
+                client.publish(message.topic, message.payloadBytes(), message.qos, message.retained)
             } catch (e: MqttException) {
                 Log.e(TAG, "Flush interrupted at '${message.topic}', requeueing remainder", e)
-                outgoingMessages.requeueAll(pending.drop(index))
+                inSession(generation) { outgoingMessages.requeueAll(pending.drop(index)) }
                 return
             }
         }
@@ -356,7 +373,7 @@ class MqttManager(
             Log.e(TAG, "Cannot subscribe: invalid QoS value $qos")
             return false
         }
-        subscriptions[topic]?.let { existingQos ->
+        subscriptions[topic]?.takeIf { isConnected }?.let { existingQos ->
             if (existingQos >= qos) {
                 Log.d(TAG, "Already subscribed to '$topic' with QoS $existingQos, ignoring duplicate")
                 return true
@@ -367,16 +384,19 @@ class MqttManager(
             Log.e(TAG, "Cannot subscribe: connection failed")
             return false
         }
+        val generation = currentGeneration()
         val client = mqttClient ?: run {
             Log.e(TAG, "Cannot subscribe: client is null")
             return false
         }
         return try {
             client.subscribe(topic, qos)
-            subscriptions[topic] = qos
-            desiredSubscriptions[topic] = qos
-            Log.d(TAG, "Subscribed to '$topic' with QoS $qos")
-            true
+            val recorded = inSession(generation) {
+                subscriptions[topic] = qos
+                desiredSubscriptions[topic] = qos
+            }
+            Log.d(TAG, "Subscribed to '$topic' with QoS $qos, recorded=$recorded")
+            recorded
         } catch (e: MqttException) {
             Log.e(TAG, "Failed to subscribe to '$topic'", e)
             false
@@ -414,22 +434,19 @@ class MqttManager(
         }
     }
 
-    internal fun buildMessage(payload: String, qos: Int, retained: Boolean) =
-        MqttMessage(payload.toByteArray(Charsets.UTF_8)).apply {
-            this.qos = qos
-            isRetained = retained
-        }
-
     fun disconnect() {
         sessionOpen = false
         autoReconnectEnabled = false
         reconnectAttempt = 0
         listeners.clear()
         wildcardFilters.clear()
-        subscriptions.clear()
-        desiredSubscriptions.clear()
+        synchronized(sessionLock) {
+            sessionGeneration++
+            subscriptions.clear()
+            desiredSubscriptions.clear()
+            outgoingMessages.clear()
+        }
         incomingMessages.clear()
-        outgoingMessages.clear()
 
         val client = clientRef.getAndSet(null) ?: return
 
@@ -443,6 +460,15 @@ class MqttManager(
             }
         }
     }
+
+    private fun currentGeneration() = synchronized(sessionLock) { sessionGeneration }
+
+    private inline fun inSession(generation: Int, block: () -> Unit): Boolean =
+        synchronized(sessionLock) {
+            (generation == sessionGeneration).also { current -> if (current) block() }
+        }
+
+    private fun PendingPublish.payloadBytes() = payload.toByteArray(Charsets.UTF_8)
 
     internal fun buildServerUri(host: String, port: Int, useTls: Boolean): String {
         val scheme = if (useTls) SSL_SCHEME else TCP_SCHEME
@@ -497,6 +523,9 @@ class MqttManager(
     private val callback = object : MqttCallback {
         override fun connectionLost(cause: Throwable?) {
             Log.e(TAG, "Connection lost: ${cause?.message}")
+            // Clean session: the broker has forgotten these. desiredSubscriptions still
+            // knows what to restore.
+            subscriptions.clear()
             scheduleReconnect()
         }
         override fun messageArrived(topic: String, message: MqttMessage) {
