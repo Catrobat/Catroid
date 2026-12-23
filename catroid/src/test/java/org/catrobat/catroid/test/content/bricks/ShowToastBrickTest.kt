@@ -107,7 +107,7 @@ class ShowToastBrickTest {
         ShowToastBrick(formula).addActionToSequence(Sprite("sprite"), sequence)
 
         val action = sequence.actions.single() as ShowToastAction
-        assertSame(formula, action.toast)
+        assertSame(formula, action.message)
     }
 
     @Test

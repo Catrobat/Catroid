@@ -34,11 +34,11 @@ import org.catrobat.catroid.formulaeditor.InterpretationException
 
 class ShowToastAction : Action() {
     lateinit var scope: Scope
-    lateinit var toast: Formula
+    lateinit var message: Formula
 
     override fun act(delta: Float): Boolean {
-        val message = try {
-            toast.interpretString(scope) ?: ""
+        val text = try {
+            message.interpretString(scope) ?: ""
         } catch (_: InterpretationException) {
             ""
         }
@@ -46,7 +46,7 @@ class ShowToastAction : Action() {
         uiHandler.post {
             currentToast?.cancel()
 
-            val newToast = Toast.makeText(CatroidApplication.getAppContext(), message, Toast.LENGTH_SHORT)
+            val newToast = Toast.makeText(CatroidApplication.getAppContext(), text, Toast.LENGTH_SHORT)
             newToast.show()
             currentToast = newToast
         }
