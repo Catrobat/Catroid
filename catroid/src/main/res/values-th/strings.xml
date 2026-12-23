@@ -917,6 +917,8 @@
     <string formatted="false" name="brick_open">เปิด</string>
     <string formatted="false" name="brick_in_browser">ในเบราว์เซอร์</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">ถูกกด</string>
+    <string formatted="false" name="brick_show_toast">แสดงข้อความ</string>
+    <string formatted="false" name="brick_show_toast_default_value">สวัสดีชาวโลก!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">เมื่อฉากเริ่มต้น</string>
     <string formatted="false" name="brick_when">เมื่อถูกแตะ</string>

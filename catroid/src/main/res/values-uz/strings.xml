@@ -957,6 +957,8 @@
     <string formatted="false" name="brick_open">Och:</string>
     <string formatted="false" name="brick_in_browser">brauzerda</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">bosilgan zahoti</string>
+    <string formatted="false" name="brick_show_toast">Xabarni koʻrsat</string>
+    <string formatted="false" name="brick_show_toast_default_value">Salom, dunyo!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Koʻrinish boshlanganda</string>
     <string formatted="false" name="brick_when">Bosilganda</string>

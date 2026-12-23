@@ -957,6 +957,8 @@
     <string formatted="false" name="brick_open">ತೆರೆಯಿರಿ:</string>
     <string formatted="false" name="brick_in_browser">ಬ್ರೌಸರ್‌ನಲ್ಲಿ</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">ಒತ್ತಿದಾಗ</string>
+    <string formatted="false" name="brick_show_toast">ಸಂದೇಶ ತೋರಿಸಿ</string>
+    <string formatted="false" name="brick_show_toast_default_value">ನಮಸ್ಕಾರ ಜಗತ್ತು!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">ದೃಶ್ಯ ಪ್ರಾರಂಭವಾದಾಗ</string>
     <string formatted="false" name="brick_when">ಟ್ಯಾಪ್ ಮಾಡಿದಾಗ</string>

@@ -957,6 +957,8 @@
     <string formatted="false" name="brick_open">გახსენი</string>
     <string formatted="false" name="brick_in_browser">ბრაუზერში</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">დააწვებიან</string>
+    <string formatted="false" name="brick_show_toast">აჩვენე შეტყობინება</string>
+    <string formatted="false" name="brick_show_toast_default_value">გამარჯობა, სამყარო!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">როცა ეპიზოდი დაიწყება</string>
     <string formatted="false" name="brick_when">როცა შეგეხებიან</string>

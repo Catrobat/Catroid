@@ -917,6 +917,8 @@
     <string formatted="false" name="brick_open">開啟</string>
     <string formatted="false" name="brick_in_browser">（在瀏覽器中）</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">被按下時</string>
+    <string formatted="false" name="brick_show_toast">顯示訊息</string>
+    <string formatted="false" name="brick_show_toast_default_value">哈囉，世界！</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">當場景開始時</string>
     <string formatted="false" name="brick_when">當被輕觸時</string>

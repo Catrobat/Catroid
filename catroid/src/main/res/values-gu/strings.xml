@@ -957,6 +957,8 @@
     <string formatted="false" name="brick_open">ખોલો</string>
     <string formatted="false" name="brick_in_browser">બ્રાઉઝરમાં</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">દબાય</string>
+    <string formatted="false" name="brick_show_toast">સંદેશ બતાવો</string>
+    <string formatted="false" name="brick_show_toast_default_value">નમસ્તે દુનિયા!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">જ્યારે દૃશ્ય શરૂ થાય</string>
     <string formatted="false" name="brick_when">જ્યારે ટૅપ કરવામાં આવે</string>

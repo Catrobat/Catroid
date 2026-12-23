@@ -917,6 +917,8 @@
     <string formatted="false" name="brick_open">Buka</string>
     <string formatted="false" name="brick_in_browser">di peramban</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">ditekan</string>
+    <string formatted="false" name="brick_show_toast">Tampilkan pesan</string>
+    <string formatted="false" name="brick_show_toast_default_value">Halo Dunia!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Ketika adegan dimulai</string>
     <string formatted="false" name="brick_when">Ketika diketuk</string>

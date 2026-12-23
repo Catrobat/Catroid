@@ -917,6 +917,8 @@
     <string formatted="false" name="brick_open">開く</string>
     <string formatted="false" name="brick_in_browser">ブラウザで</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">が押されたとき</string>
+    <string formatted="false" name="brick_show_toast">メッセージを表示</string>
+    <string formatted="false" name="brick_show_toast_default_value">こんにちは、世界！</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">シーンが始まったとき</string>
     <string formatted="false" name="brick_when">タップされたとき</string>

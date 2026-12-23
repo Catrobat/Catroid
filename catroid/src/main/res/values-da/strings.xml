@@ -957,6 +957,8 @@
     <string formatted="false" name="brick_open">Åbn</string>
     <string formatted="false" name="brick_in_browser">i browseren</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">trykkes ned</string>
+    <string formatted="false" name="brick_show_toast">Vis besked</string>
+    <string formatted="false" name="brick_show_toast_default_value">Hej verden!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Når scenen starter</string>
     <string formatted="false" name="brick_when">Når der trykkes på dig</string>

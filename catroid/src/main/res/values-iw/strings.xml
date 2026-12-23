@@ -997,6 +997,8 @@
     <string formatted="false" name="brick_open">פתח</string>
     <string formatted="false" name="brick_in_browser">בדפדפן</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">נלחץ</string>
+    <string formatted="false" name="brick_show_toast">הצג הודעה</string>
+    <string formatted="false" name="brick_show_toast_default_value">שלום עולם!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">כאשר הסצנה מתחילה</string>
     <string formatted="false" name="brick_when">כאשר מקישים עליך</string>

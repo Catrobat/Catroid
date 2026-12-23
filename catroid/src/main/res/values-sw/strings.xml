@@ -957,6 +957,8 @@
     <string formatted="false" name="brick_open">Fungua</string>
     <string formatted="false" name="brick_in_browser">kwenye kivinjari</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">kinapobonyezwa</string>
+    <string formatted="false" name="brick_show_toast">Onyesha ujumbe</string>
+    <string formatted="false" name="brick_show_toast_default_value">Habari Dunia!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Onyesho linapoanza</string>
     <string formatted="false" name="brick_when">Unapoguswa</string>

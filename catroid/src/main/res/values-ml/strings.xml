@@ -957,6 +957,8 @@
     <string formatted="false" name="brick_open">തുറക്കുക:</string>
     <string formatted="false" name="brick_in_browser">ബ്രൗസറിൽ</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">അമർത്തുമ്പോൾ</string>
+    <string formatted="false" name="brick_show_toast">സന്ദേശം കാണിക്കുക</string>
+    <string formatted="false" name="brick_show_toast_default_value">ഹലോ ലോകം!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">രംഗം തുടങ്ങുമ്പോൾ</string>
     <string formatted="false" name="brick_when">ടാപ്പ് ചെയ്യുമ്പോൾ</string>

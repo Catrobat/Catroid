@@ -957,6 +957,8 @@
     <string formatted="false" name="brick_open">Avaa</string>
     <string formatted="false" name="brick_in_browser">selaimessa</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">painetaan</string>
+    <string formatted="false" name="brick_show_toast">Näytä viesti</string>
+    <string formatted="false" name="brick_show_toast_default_value">Hei maailma!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Kun kohtaus alkaa</string>
     <string formatted="false" name="brick_when">Kun minua napautetaan</string>

@@ -957,6 +957,8 @@
     <string formatted="false" name="brick_open">Aç:</string>
     <string formatted="false" name="brick_in_browser">(tarayıcıda)</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">basıldığında</string>
+    <string formatted="false" name="brick_show_toast">Mesajı göster</string>
+    <string formatted="false" name="brick_show_toast_default_value">Merhaba Dünya!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Bölüm başladığında</string>
     <string formatted="false" name="brick_when">Dokunulduğunda</string>

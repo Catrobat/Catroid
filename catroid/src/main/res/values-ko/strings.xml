@@ -917,6 +917,8 @@
     <string formatted="false" name="brick_open">웹 페이지 열기</string>
     <string formatted="false" name="brick_in_browser">(브라우저에서)</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">이(가) 눌렸을 때</string>
+    <string formatted="false" name="brick_show_toast">메시지 보이기</string>
+    <string formatted="false" name="brick_show_toast_default_value">안녕, 세상!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">장면이 시작되었을 때</string>
     <string formatted="false" name="brick_when">터치했을 때</string>

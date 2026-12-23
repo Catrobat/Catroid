@@ -917,6 +917,8 @@
     <string formatted="false" name="brick_open">Mở</string>
     <string formatted="false" name="brick_in_browser">trong trình duyệt</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">được nhấn</string>
+    <string formatted="false" name="brick_show_toast">Hiện tin nhắn</string>
+    <string formatted="false" name="brick_show_toast_default_value">Xin chào thế giới!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Khi cảnh bắt đầu</string>
     <string formatted="false" name="brick_when">Khi được chạm</string>

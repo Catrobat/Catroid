@@ -957,6 +957,8 @@
     <string formatted="false" name="brick_open">Öffne</string>
     <string formatted="false" name="brick_in_browser">im Browser</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">gedrückt</string>
+    <string formatted="false" name="brick_show_toast">Zeige Nachricht</string>
+    <string formatted="false" name="brick_show_toast_default_value">Hallo Welt!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Wenn die Szene startet</string>
     <string formatted="false" name="brick_when">Wenn angetippt</string>

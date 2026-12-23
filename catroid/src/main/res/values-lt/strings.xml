@@ -1037,6 +1037,8 @@
     <string formatted="false" name="brick_open">Atidaryti</string>
     <string formatted="false" name="brick_in_browser">naršyklėje</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">paspaudžiamas</string>
+    <string formatted="false" name="brick_show_toast">Rodyti pranešimą</string>
+    <string formatted="false" name="brick_show_toast_default_value">Labas, pasauli!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Kai epizodas prasideda</string>
     <string formatted="false" name="brick_when">Kai tave paliečia</string>

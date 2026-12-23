@@ -957,6 +957,8 @@
     <string formatted="false" name="brick_open">Άνοιξε</string>
     <string formatted="false" name="brick_in_browser">στο πρόγραμμα περιήγησης</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">πατηθεί</string>
+    <string formatted="false" name="brick_show_toast">Δείξε μήνυμα</string>
+    <string formatted="false" name="brick_show_toast_default_value">Γεια σου, κόσμε!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Όταν ξεκινά το σκηνικό</string>
     <string formatted="false" name="brick_when">Όταν πατηθεί</string>

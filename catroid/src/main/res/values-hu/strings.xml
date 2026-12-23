@@ -957,6 +957,8 @@
     <string formatted="false" name="brick_open">Nyisd meg:</string>
     <string formatted="false" name="brick_in_browser">a böngészőben</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">gombját lenyomják</string>
+    <string formatted="false" name="brick_show_toast">Mutasd az üzenetet</string>
+    <string formatted="false" name="brick_show_toast_default_value">Helló, világ!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Amikor a jelenet elindul</string>
     <string formatted="false" name="brick_when">Amikor rám koppintanak</string>

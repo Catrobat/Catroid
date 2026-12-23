@@ -957,6 +957,8 @@
     <string formatted="false" name="brick_open">এই ঠিকানা</string>
     <string formatted="false" name="brick_in_browser">ব্রাউজারে খুলুন</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">চাপা হয়</string>
+    <string formatted="false" name="brick_show_toast">বার্তা দেখান</string>
+    <string formatted="false" name="brick_show_toast_default_value">হ্যালো বিশ্ব!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">যখন দৃশ্য শুরু হয়</string>
     <string formatted="false" name="brick_when">যখন আপনাকে আলতো চাপা হয়</string>
