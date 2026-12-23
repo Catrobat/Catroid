@@ -1291,9 +1291,9 @@
     <string formatted="false" name="brick_publish_mqtt_qos">Quality of service</string>
     <string formatted="false" name="brick_publish_mqtt_retained">Keep last message on broker</string>
     <string formatted="false" name="brick_publish_mqtt_default_message">Hello</string>
-    <string formatted="false" name="brick_publish_mqtt_default_topic">catrobat/home/light1/set</string>
+    <string formatted="false" name="brick_publish_mqtt_default_topic" translatable="false" tools:ignore="Typos">catrobat/home/light1/set</string>
     <string formatted="false" name="brick_when_mqtt_message_received">When MQTT message received on</string>
-    <string formatted="false" name="brick_when_mqtt_default_topic">catrobat/home/light1/state</string>
+    <string formatted="false" name="brick_when_mqtt_default_topic" translatable="false" tools:ignore="Typos">catrobat/home/light1/state</string>
     <string formatted="false" name="brick_when_mqtt_store_payload_in">store message in</string>
     <string formatted="false" name="brick_when_mqtt_store_topic_in">store topic in</string>
     <string formatted="false" name="brick_when_mqtt_variable_unset">not set</string>
