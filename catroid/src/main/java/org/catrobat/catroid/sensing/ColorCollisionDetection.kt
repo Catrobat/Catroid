@@ -27,7 +27,6 @@ import com.badlogic.gdx.graphics.OrthographicCamera
 import com.badlogic.gdx.graphics.g2d.SpriteBatch
 import com.badlogic.gdx.math.Matrix4
 import org.catrobat.catroid.content.Look
-import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.Scope
 import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.formulaeditor.common.Conversions.isValidHexColor
@@ -62,13 +61,11 @@ class ColorCollisionDetection(
         val lookList: MutableList<Look> = getLooksOfRelevantSprites() ?: return false
         val batch = SpriteBatch()
         val spriteBatch = SpriteBatch()
-        val projectionMatrix = scope.project?.let { createProjectionMatrix(it) }
-        matcher.stagePixmap = projectionMatrix?.let { createPicture(lookList, it, batch) }
+        val projectionMatrix = createProjectionMatrix()
+        matcher.stagePixmap = createPicture(lookList, projectionMatrix, batch)
         val wasLookVisible = look.isLookVisible
         look.isLookVisible = true
-        matcher.spritePixmap = projectionMatrix?.let {
-            createPicture(listOf(look), it, spriteBatch)
-        }
+        matcher.spritePixmap = createPicture(listOf(look), projectionMatrix, spriteBatch)
         look.isLookVisible = wasLookVisible
 
         return tryConditionMatcherRunnerMatch(matcher, batch, spriteBatch)
@@ -129,7 +126,7 @@ class ColorCollisionDetection(
                 .toMutableList()
         }
 
-    override fun createProjectionMatrix(project: Project): Matrix4 {
+    override fun createProjectionMatrix(): Matrix4 {
         val scaledWidth = boundingRectangle.width * look.scaleX
         val scaledHeight = boundingRectangle.height * look.scaleY
         val camera = OrthographicCamera(scaledWidth, scaledHeight)

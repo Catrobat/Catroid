@@ -37,7 +37,6 @@ import com.badlogic.gdx.math.Matrix4
 import com.badlogic.gdx.utils.ScreenUtils
 import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.content.Look
-import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.Scope
 import org.catrobat.catroid.stage.StageActivity
 import org.catrobat.catroid.stage.StageListener
@@ -124,5 +123,5 @@ abstract class ColorDetection(
     abstract fun setBufferParameters()
     abstract fun isParameterInvalid(parameter: Any?): Boolean
     abstract fun getLooksOfRelevantSprites(): MutableList<Look>?
-    abstract fun createProjectionMatrix(project: Project): Matrix4
+    abstract fun createProjectionMatrix(): Matrix4
 }
