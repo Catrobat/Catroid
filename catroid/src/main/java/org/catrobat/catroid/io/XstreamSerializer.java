@@ -305,6 +305,8 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Iterator;
+import java.util.Map;
+import java.util.WeakHashMap;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.regex.Matcher;
@@ -331,6 +333,18 @@ public final class XstreamSerializer {
 
 	private BackwardCompatibleCatrobatLanguageXStream xstream;
 	private Lock loadSaveLock = new ReentrantLock();
+	// Serialized state after load-time migrations, used as the baseline for edit detection.
+	private final Map<Project, ProjectXmlState> projectXmlStates = new WeakHashMap<>();
+
+	private static final class ProjectXmlState {
+		private final String diskXml;
+		private final String baselineXml;
+
+		private ProjectXmlState(String diskXml, String baselineXml) {
+			this.diskXml = diskXml;
+			this.baselineXml = baselineXml;
+		}
+	}
 
 	/**
 	 * Guards every write to a project directory. Saving and renaming a project both hold this
@@ -868,19 +882,16 @@ public final class XstreamSerializer {
 			}
 
 			loadSaveLock.lock();
-			if (BuildConfig.FLAVOR.equals("pocketCodeBeta")) {
-				project.getXmlHeader().setApplicationBuildType("debug");
-			} else {
-				project.getXmlHeader().setApplicationBuildType(BuildConfig.BUILD_TYPE);
-			}
-
 			try {
-				String currentXml = XML_HEADER.concat(xstream.toXML(project));
+				String currentXml = serializeProject(project);
 				File tmpCodeFile = new File(project.getDirectory(), TMP_CODE_XML_FILE_NAME);
 				File currentCodeFile = new File(project.getDirectory(), CODE_XML_FILE_NAME);
 
 				SaveResult existingCheck = checkExistingCodeXml(project, currentCodeFile, currentXml);
 				if (existingCheck != null) {
+					if (existingCheck == SaveResult.UNCHANGED) {
+						projectXmlStates.put(project, new ProjectXmlState(currentXml, currentXml));
+					}
 					return existingCheck;
 				}
 
@@ -901,6 +912,7 @@ public final class XstreamSerializer {
 					return SaveResult.FAILED;
 				}
 
+				projectXmlStates.put(project, new ProjectXmlState(currentXml, currentXml));
 				return SaveResult.SAVED;
 			} catch (Exception exception) {
 				Log.e(TAG, "Saving project " + project.getName() + " failed.", exception);
@@ -921,10 +933,11 @@ public final class XstreamSerializer {
 				Log.d(TAG, "Project version is the same. Do not update " + currentCodeFile.getName());
 				return SaveResult.UNCHANGED;
 			}
-			String currentXmlWithoutLanguageVersion = stripLanguageVersion(currentXml);
-			String previousXmlWithoutLanguageVersion = stripLanguageVersion(previousXml);
-			if (!currentXmlWithoutLanguageVersion.equals(previousXmlWithoutLanguageVersion)
-					&& !unnecessaryChanges(currentXml, previousXml)) {
+			ProjectXmlState state = projectXmlStates.get(project);
+			String referenceXml = state != null && previousXml.equals(state.diskXml)
+					? state.baselineXml
+					: previousXml;
+			if (hasChanges(currentXml, referenceXml)) {
 				ProjectManager.getInstance().changedProject(project.getName());
 			}
 			return null;
@@ -932,6 +945,41 @@ public final class XstreamSerializer {
 			Log.e(TAG, "Opening project at " + currentCodeFile.getAbsolutePath() + " failed.", e);
 			return SaveResult.FAILED;
 		}
+	}
+
+	/**
+	 * Remembers the project's serialized state after load-time migrations, so later saves
+	 * only mark the project as changed when the user actually edited it.
+	 */
+	public void recordUnchangedProjectState(Project project) {
+		loadSaveLock.lock();
+		try {
+			File codeFile = new File(project.getDirectory(), CODE_XML_FILE_NAME);
+			if (codeFile.exists()) {
+				String diskXml = Files.asCharSource(codeFile, Charsets.UTF_8).read();
+				projectXmlStates.put(project, new ProjectXmlState(diskXml, serializeProject(project)));
+			}
+		} catch (Exception e) {
+			Log.e(TAG, "Could not record loaded state of project " + project.getName(), e);
+		} finally {
+			loadSaveLock.unlock();
+		}
+	}
+
+	private String serializeProject(Project project) {
+		if (BuildConfig.FLAVOR.equals("pocketCodeBeta")) {
+			project.getXmlHeader().setApplicationBuildType("debug");
+		} else {
+			project.getXmlHeader().setApplicationBuildType(BuildConfig.BUILD_TYPE);
+		}
+		return XML_HEADER.concat(xstream.toXML(project));
+	}
+
+	private boolean hasChanges(String currentXml, String referenceXml) {
+		String currentXmlWithoutLanguageVersion = stripLanguageVersion(currentXml);
+		String referenceXmlWithoutLanguageVersion = stripLanguageVersion(referenceXml);
+		return !currentXmlWithoutLanguageVersion.equals(referenceXmlWithoutLanguageVersion)
+				&& !unnecessaryChanges(currentXml, referenceXml);
 	}
 
 	private static String stripLanguageVersion(String xml) {

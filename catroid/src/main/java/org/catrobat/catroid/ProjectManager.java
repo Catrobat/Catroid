@@ -223,6 +223,7 @@ public final class ProjectManager {
 		currentlyPlayingScene = currentlyEditedScene;
 		startScene = currentlyEditedScene;
 		currentSprite = null;
+		XstreamSerializer.getInstance().recordUnchangedProjectState(project);
 	}
 
 	private void restorePreviousProject(Project previousProject) {

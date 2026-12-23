@@ -24,17 +24,21 @@ package org.catrobat.catroid.io
 
 import android.app.Activity
 import org.catrobat.catroid.ProjectManager
+import org.catrobat.catroid.R
 import org.catrobat.catroid.common.Constants
 import org.catrobat.catroid.common.FlavoredConstants
 import org.catrobat.catroid.content.Project
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
@@ -92,6 +96,49 @@ class XstreamSerializerChangedProjectTest {
 
         assertSavedLanguageVersionIsCurrent(project)
         assertFalse(ProjectManager.getInstance().isChangedProject(project))
+    }
+
+    @Test
+    @Config(qualifiers = "de")
+    fun `unchanged old project stays unchanged after load-time localization`() {
+        val project = createSavedProjectWithOldLanguageVersion()
+        project.defaultScene.spriteList[0].name = "Background"
+        XstreamSerializer.getInstance().saveProject(project)
+        markAsUnchangedDownloadedProject(project)
+
+        ProjectManager.getInstance().loadProject(projectDirectory, activity)
+        val loadedProject = ProjectManager.getInstance().currentProject
+
+        val localizedBackground = activity.getString(R.string.background)
+        assertNotEquals("Background", localizedBackground)
+        assertEquals(localizedBackground, loadedProject.defaultScene.spriteList[0].name)
+        assertEquals(
+            Constants.CURRENT_CATROBAT_LANGUAGE_VERSION,
+            loadedProject.catrobatLanguageVersion,
+            0.0
+        )
+
+        XstreamSerializer.getInstance().saveProject(loadedProject)
+
+        assertSavedLanguageVersionIsCurrent(loadedProject)
+        assertFalse(ProjectManager.getInstance().isChangedProject(loadedProject))
+    }
+
+    @Test
+    @Config(qualifiers = "de")
+    fun `edit after load-time localization is marked as changed`() {
+        val project = createSavedProjectWithOldLanguageVersion()
+        project.defaultScene.spriteList[0].name = "Background"
+        XstreamSerializer.getInstance().saveProject(project)
+        markAsUnchangedDownloadedProject(project)
+
+        ProjectManager.getInstance().loadProject(projectDirectory, activity)
+        val loadedProject = ProjectManager.getInstance().currentProject
+        loadedProject.description = "edited"
+
+        XstreamSerializer.getInstance().saveProject(loadedProject)
+
+        assertTrue(ProjectManager.getInstance().isChangedProject(loadedProject))
     }
 
     private fun createSavedProjectWithOldLanguageVersion(): Project {
