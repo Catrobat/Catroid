@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -227,13 +227,6 @@ class ColorAtXYDetection(
 
     override fun createProjectionMatrix(project: Project): Matrix4 {
         val camera = OrthographicCamera(bufferWidth.toFloat(), bufferHeight.toFloat())
-        val viewPort = createViewport(
-            project,
-            bufferWidth.toFloat(),
-            bufferHeight.toFloat(),
-            camera
-        )
-        viewPort.apply()
         camera.position.set(xPosition.toFloat(), yPosition.toFloat(), 0f)
         camera.rotate(-look.rotation)
         camera.update()

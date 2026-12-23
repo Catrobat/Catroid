@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -29,19 +29,13 @@ import android.os.HandlerThread
 import android.view.PixelCopy
 import androidx.annotation.RequiresApi
 import com.badlogic.gdx.Gdx
-import com.badlogic.gdx.graphics.Camera
 import com.badlogic.gdx.graphics.GL20
 import com.badlogic.gdx.graphics.Pixmap
 import com.badlogic.gdx.graphics.g2d.SpriteBatch
 import com.badlogic.gdx.graphics.glutils.FrameBuffer
 import com.badlogic.gdx.math.Matrix4
-import com.badlogic.gdx.utils.Scaling
 import com.badlogic.gdx.utils.ScreenUtils
-import com.badlogic.gdx.utils.viewport.ExtendViewport
-import com.badlogic.gdx.utils.viewport.ScalingViewport
-import com.badlogic.gdx.utils.viewport.Viewport
 import org.catrobat.catroid.ProjectManager
-import org.catrobat.catroid.common.ScreenModes
 import org.catrobat.catroid.content.Look
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.Scope
@@ -87,19 +81,6 @@ abstract class ColorDetection(
     private fun drawSprites(lookList: List<Look>, batch: SpriteBatch) {
         val sortedLookList = lookList.sortedBy { it.zIndex }
         sortedLookList.forEach { it.draw(batch, 1f) }
-    }
-
-    protected fun createViewport(
-        project: Project,
-        virtualWidth: Float,
-        virtualHeight: Float,
-        camera: Camera
-    ): Viewport {
-        return if (project.screenMode == ScreenModes.STRETCH) {
-            ScalingViewport(Scaling.stretch, virtualWidth, virtualHeight, camera)
-        } else {
-            ExtendViewport(virtualWidth, virtualHeight, camera)
-        }
     }
 
     var receiveBitmapFromPixelCopy = fun(bitmap: Bitmap?) {

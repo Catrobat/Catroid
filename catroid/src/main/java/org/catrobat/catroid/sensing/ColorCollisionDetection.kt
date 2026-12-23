@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -133,8 +133,6 @@ class ColorCollisionDetection(
         val scaledWidth = boundingRectangle.width * look.scaleX
         val scaledHeight = boundingRectangle.height * look.scaleY
         val camera = OrthographicCamera(scaledWidth, scaledHeight)
-        val viewPort = createViewport(project, scaledWidth, scaledHeight, camera)
-        viewPort.apply()
         camera.position.set(look.x + look.width / 2, look.y + look.height / 2, 0f)
         camera.rotate(-look.rotation)
         camera.update()
