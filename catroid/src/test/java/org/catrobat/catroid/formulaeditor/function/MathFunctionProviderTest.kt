@@ -74,6 +74,11 @@ class MathFunctionProviderTest {
     }
 
     @Test
+    fun testPositiveDividendWithNegativeInfinityDivisorPreservesSignAdjustedResult() {
+        assertEquals(Double.NEGATIVE_INFINITY, mod(1.0, Double.NEGATIVE_INFINITY), 0.0)
+    }
+
+    @Test
     fun testTinyNegativeDividendWithPositiveDivisorReturnsZero() {
         assertEquals(0.0, mod(-1e-20, 1.0), 0.0)
     }
