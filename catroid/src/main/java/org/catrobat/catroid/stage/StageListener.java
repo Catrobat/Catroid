@@ -69,6 +69,7 @@ import org.catrobat.catroid.content.eventids.AnyGamepadButtonPressedEventId;
 import org.catrobat.catroid.content.eventids.EventId;
 import org.catrobat.catroid.content.eventids.GamepadButtonPressedEventId;
 import org.catrobat.catroid.content.eventids.GamepadEventId;
+import org.catrobat.catroid.devices.mqtt.MqttManager;
 import org.catrobat.catroid.embroidery.DSTPatternManager;
 import org.catrobat.catroid.embroidery.EmbroideryPatternManager;
 import org.catrobat.catroid.formulaeditor.SensorHandler;
@@ -191,8 +192,11 @@ public class StageListener implements ApplicationListener {
 		webConnectionHolder = new WebConnectionHolder();
 	}
 
+	private MqttManager mqttManager;
+
 	@Override
 	public void create() {
+		mqttManager = get(MqttManager.class);
 		deltaActionTimeDivisor = 10f;
 
 		shapeRenderer = new ShapeRenderer();
@@ -615,6 +619,9 @@ public class StageListener implements ApplicationListener {
 		if (!paused) {
 			applyPendingGamepadInput();
 			stageExitController.onFrame();
+			if (mqttManager != null) {
+				mqttManager.dispatchPendingMessages();
+			}
 
 			float deltaTime = Gdx.graphics.getDeltaTime();
 
