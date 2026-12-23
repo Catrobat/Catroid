@@ -2067,4 +2067,8 @@
     <string formatted="false" name="face_train_name_missing">Dieser Name ist nicht mehr in der Liste</string>
     <string formatted="false" name="face_train_not_saved">Die Namen konnten nicht gespeichert werden</string>
     <string formatted="false" name="face_train_name_line_break">Ein Name darf keinen Zeilenumbruch enthalten</string>
+    <string formatted="false" name="content_description_add_actor_or_object">Neue Figur oder Objekt hinzufügen</string>
+    <string formatted="false" name="content_description_play_project">Projekt wiedergeben</string>
+    <string formatted="false" name="content_description_tab_scripts">Skripte</string>
+    <string formatted="false" name="content_description_tab_sound">Audio</string>
 </resources>

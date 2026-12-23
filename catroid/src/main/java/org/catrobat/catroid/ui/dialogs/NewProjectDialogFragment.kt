@@ -79,6 +79,7 @@ class NewProjectDialogFragment : DialogFragment() {
         (requireActivity() as AppCompatActivity).supportActionBar?.setTitle(R.string.new_project_title)
 
         binding.toolbar.toolbar.setNavigationIcon(R.drawable.ic_close)
+        binding.toolbar.toolbar.setNavigationContentDescription(R.string.cancel)
         binding.toolbar.toolbar.setNavigationOnClickListener { dismiss() }
 
         if (isCastSharedPreferenceEnabled(activity)) {

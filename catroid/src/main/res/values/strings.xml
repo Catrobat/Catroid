@@ -2443,4 +2443,8 @@ needs read and write access to it. You can always change permissions through you
     <string formatted="false" name="face_train_name_missing">That name is no longer in the list</string>
     <string formatted="false" name="face_train_not_saved">The names could not be saved</string>
     <string formatted="false" name="face_train_name_line_break">A name can\'t contain a line break</string>
+    <string formatted="false" name="content_description_add_actor_or_object">Add new actor or object</string>
+    <string formatted="false" name="content_description_play_project">Play project</string>
+    <string formatted="false" name="content_description_tab_scripts">Scripts</string>
+    <string formatted="false" name="content_description_tab_sound">Sound</string>
 </resources>
