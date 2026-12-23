@@ -114,7 +114,9 @@ object FaceNameDetector : Detector {
     override fun processImage(
         mediaImage: Image,
         inputImage: InputImage,
-        onCompleteListener: DetectorsCompleteListener
+        onCompleteListener: DetectorsCompleteListener,
+        frontCamera: Boolean,
+        onError: (messageResId: Int, exception: Exception) -> Unit
     ) {
         val task = try {
             readFrame(mediaImage, inputImage.rotationDegrees)
