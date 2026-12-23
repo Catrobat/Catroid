@@ -63,6 +63,7 @@ import org.catrobat.catroid.common.ServiceProvider;
 import org.catrobat.catroid.content.Project;
 import org.catrobat.catroid.content.Scene;
 import org.catrobat.catroid.content.Sprite;
+import org.catrobat.catroid.content.actions.ShowToastAction;
 import org.catrobat.catroid.content.bricks.Brick;
 import org.catrobat.catroid.devices.raspberrypi.RaspberryPiService;
 import org.catrobat.catroid.io.StageAudioFocus;
@@ -151,6 +152,8 @@ public class StageActivity extends AndroidApplication implements PermissionHandl
 		gamepadInputAdapter.releaseAll();
 		gamepadInputAdapter.unregister(getSystemService(InputManager.class));
 		super.onPause();
+		// Toasts are shown above every screen. The render thread has stopped now, so no new one can follow.
+		ShowToastAction.cancelToasts();
 
 		if (surveyCampaign != null) {
 			surveyCampaign.endStageTime();

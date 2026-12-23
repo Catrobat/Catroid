@@ -71,7 +71,7 @@ class ShowToastAction : Action() {
 
         /**
          * Hides the message that is shown and drops the message that still waits to be shown.
-         * Runs on the main thread when the stage is left.
+         * Runs on the main thread when the stage pauses.
          */
         @JvmStatic
         fun cancelToasts() {
