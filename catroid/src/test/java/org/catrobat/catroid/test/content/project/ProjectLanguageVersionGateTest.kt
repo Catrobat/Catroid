@@ -67,7 +67,7 @@ class ProjectLanguageVersionGateTest {
             Constants.CURRENT_CATROBAT_LANGUAGE_VERSION > 1.16
         )
 
-        val savedProject = createSavedProject("CurrentVersionProject", Constants.CURRENT_CATROBAT_LANGUAGE_VERSION)
+        val savedProject = createSavedProject("CurrentVersionProject")
         val metadata = ProjectMetaDataParser(File(savedProject.directory, Constants.CODE_XML_FILE_NAME))
             .projectMetaData
 
@@ -85,10 +85,7 @@ class ProjectLanguageVersionGateTest {
 
     @Test
     fun `loading project with newer language version throws OutdatedVersionProjectException and preserves current project`() {
-        val existingProject = createSavedProject(
-            "ExistingGateProject",
-            Constants.CURRENT_CATROBAT_LANGUAGE_VERSION
-        )
+        val existingProject = createSavedProject("ExistingGateProject")
         projectManager.loadProject(existingProject.directory)
         val loadedExistingProject = projectManager.currentProject
 
@@ -130,13 +127,15 @@ class ProjectLanguageVersionGateTest {
         )
     }
 
-    private fun createSavedProject(name: String, languageVersion: Double): Project {
+    private fun createSavedProject(name: String, languageVersion: Double? = null): Project {
         val directory = File(FlavoredConstants.DEFAULT_ROOT_DIRECTORY, name)
         createdDirs += directory
         directory.mkdirs()
         val project = Project(context, name)
         project.directory = directory
-        project.setCatrobatLanguageVersion(languageVersion)
+        if (languageVersion != null) {
+            project.setCatrobatLanguageVersion(languageVersion)
+        }
         XstreamSerializer.getInstance().saveProject(project)
         return project
     }
