@@ -53,12 +53,10 @@
     <string formatted="false" name="deselect_all">მონიშვნის მოხსნა</string>
     <string formatted="false" name="skip">გამოტოვება</string>
     <string formatted="false" name="warning">გაფრთხილება</string>
-    <string formatted="false" name="error">შეცდომა</string>
     <string formatted="false" name="loading">იტვირთება…</string>
-    <string formatted="false" name="please_wait">გთხოვ, მოიცადე</string>
     <string formatted="false" name="search_hint">ძიება</string>
     <string formatted="false" name="backpack_add">ზურგჩანთაში ჩადება</string>
-    <string formatted="false" name="share_website_text">share.catrob.at</string>
+    <string formatted="false" name="share_website_text">share.catrobat.org</string>
     <!-- Security warning dialog -->
     <string formatted="false" name="security_warning_dialog_msg">შენ მიერ ჩამოტვირთული პროექტი ფონურ რეჟიმში გისმენს და მონაცემებს ინტერნეტშიც აგზავნის. ეს შეიძლება უვნებელი იყოს და პროექტის მუშაობისთვის იყოს საჭირო. მაინც დარწმუნდი, რომ ის, რასაც პროექტის მუშაობისას ამბობ, უსაფრთხოა. ეჭვის შემთხვევაში წაშალე ჩამოტვირთული პროექტი. თუ დარწმუნებული ხარ, რომ პროექტი მავნეა, შეგიძლია მის შესახებ შეატყობინო მის გვერდზე Catrobat-ის საზოგადოების პლატფორმაზე.</string>
     <!-- Replace Api dialog -->
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">აქ ჩასვი API გასაღები</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">შესვლის მონაცემების შემოწმება…</string>
-    <string formatted="false" name="loading_google_exchange_code">Google-ის შესვლის მონაცემების გაცვლა…</string>
-    <string formatted="false" name="loading_google_login">Google-ით შესვლა ჩვენს სერვერზე დასრულდა…</string>
     <string formatted="false" name="logout_successful">გამოსვლა წარმატებით შესრულდა</string>
     <string formatted="false" name="degrees">გრადუსი</string>
     <string formatted="false" name="background">ფონი</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">ახალი პროექტი</string>
     <string formatted="false" name="main_menu_programs">პროექტები</string>
     <string formatted="false" name="main_menu_help">დახმარება</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">გაეცანი ჩვენს საზოგადოებას</string>
     <string formatted="false" name="main_menu_upload">პროექტის ატვირთვა</string>
     <string formatted="false" name="main_menu_play">პროექტის გაშვება</string>
     <string formatted="false" name="main_menu_rate_app">შეგვაფასე!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">მეტყველების სინთეზი</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">მეტყველების სინთეზის ბლოკებისა და სენსორების ჩართვა</string>
     <string formatted="false" name="preference_title_ai_face_detection">სახის აღმოჩენა</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">სახის სახელის აღმოჩენა</string>
     <string formatted="false" name="preference_description_ai_face_detection">სახის აღმოჩენის ბლოკებისა და სენსორების ჩართვა</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">სახის სახელის აღმოჩენის ბლოკებისა და სენსორების ჩართვა</string>
     <string formatted="false" name="preference_title_ai_pose_detection">პოზის აღმოჩენა</string>
     <string formatted="false" name="preference_description_ai_pose_detection">პოზის აღმოჩენის ბლოკებისა და სენსორების ჩართვა</string>
     <string formatted="false" name="preference_title_ai_text_recognition">ტექსტის ამოცნობა</string>
@@ -679,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">მიმდინარე ეპიზოდი (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">შესვლა</string>
     <string formatted="false" name="username">მომხმარებლის სახელი</string>
     <string formatted="false" name="password">პაროლი</string>
     <string formatted="false" name="reset_password">პაროლის აღდგენა</string>
-    <string formatted="false" name="new_user_registered">ახალი ანგარიში შეიქმნა</string>
-    <string formatted="false" name="user_logged_in">შესვლა წარმატებით შესრულდა</string>
-    <string formatted="false" name="register_error">შესვლის მონაცემები არასწორია</string>
     <string formatted="false" name="register_terms">რეგისტრაციით ეთანხმები ჩვენს</string>
     <string formatted="false" name="register_code_terms_of_use_text">გამოყენების წესებსა და პირობებს</string>
     <string formatted="false" name="login">შესვლა</string>
     <string formatted="false" name="register">რეგისტრაცია</string>
-    <string formatted="false" name="password_confirm">გაიმეორე პაროლი</string>
-    <string formatted="false" name="accountName">ელფოსტა</string>
-    <string formatted="false" name="signin_thanks">მადლობა რეგისტრაციისთვის!</string>
-    <string formatted="false" name="signin_choose_username">აირჩიე მომხმარებლის სახელი:</string>
-    <string formatted="false" name="signin_choose_username_empty">შეიყვანე მომხმარებლის სახელი.</string>
-    <string formatted="false" name="signin_choose_username_hint">მომხმარებლის სახელი არ უნდა იყოს შენი ნამდვილი სახელი ან ელფოსტის მისამართი.</string>
-    <string formatted="false" name="oauth_username_taken">ეს სახელი უკვე სხვას აქვს. აირჩიე სხვა!</string>
+    <string formatted="false" name="sign_in_or">ან</string>
     <string formatted="false" name="show_password">პაროლის ჩვენება</string>
     <string formatted="false" name="sign_in_error">შესვლისას რაღაც შეცდომა მოხდა.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">მომხმარებლის სახელი ან პაროლი არასწორია.</string>
+    <string formatted="false" name="sign_in_account_suspended">შენი ანგარიში შეჩერებულია, ამიტომ ახლა შესვლა არ შეგიძლია.</string>
     <string formatted="false" name="error_google_plus_sign_in">Google-ით შესვლის შეცდომა. სტატუსი: %s</string>
-    <string formatted="false" name="error_session_expired">სესიის ვადა ამოიწურა, შედი ხელახლა.</string>
     <string formatted="false" name="error_register_empty_username">მომხმარებლის სახელი ცარიელია</string>
-    <string formatted="false" name="error_register_username_as_email">ელფოსტის მისამართს მომხმარებლის სახელად ვერ გამოიყენებ</string>
     <string formatted="false" name="error_register_invalid_username">მომხმარებლის სახელი უნდა შეიცავდეს მხოლოდ ლათინურ ასოებს (a–z), ციფრებს (0–9), დეფისებს (-), ქვედა ტირეებს (_) და წერტილებს (.).</string>
-    <string formatted="false" name="error_register_username_start_with">მომხმარებლის სახელი არ უნდა იწყებოდეს დეფისით (-), ქვედა ტირით (_) ან წერტილით (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">ელფოსტის არასწორი ფორმატი</string>
     <string formatted="false" name="error_register_empty_password">პაროლის ველი ცარიელია</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">პაროლი მინიმუმ 6 სიმბოლოსგან უნდა შედგებოდეს</string>
-    <string formatted="false" name="error_register_passwords_mismatch">პაროლები არ ემთხვევა</string>
-    <string formatted="false" name="error_register_empty_confirm_password">პაროლის გამეორების ველი ცარიელია</string>
-    <string formatted="false" name="error_register_username_already_exists">ეს მომხმარებლის სახელი უკვე არსებობს</string>
-    <string formatted="false" name="error_register_email_exists">ეს ელფოსტის მისამართი უკვე არსებობს</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">პროექტი უკვე არსებობს.</string>
@@ -735,6 +716,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 ტექსტის მეტყველებად გარდამქმნელი ძრავა\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 უკანა კამერა\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 სახის აღმოჩენა\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 სახის სახელის აღმოჩენა\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 ობიექტების ამოცნობა\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 პოზის აღმოჩენა\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 ტექსტის აღმოჩენა\n</string>
@@ -886,6 +868,7 @@
     <string formatted="false" name="brick_delete_look">წაშალე იერსახე</string>
     <string formatted="false" name="brick_delete_background">წაშალე ფონი</string>
     <string formatted="false" name="brick_flash">ფანარი:</string>
+    <string formatted="false" name="brick_face_name">სახის ნიმუშების დამატება და გაწვრთნა</string>
     <string formatted="false" name="brick_flash_on">ჩართე</string>
     <string formatted="false" name="brick_flash_off">გამორთე</string>
     <string formatted="false" name="brick_vibration">ივიბრირე</string>
@@ -973,6 +956,9 @@
     <string formatted="false" name="brick_reset_timer">გაანულე ტაიმერი</string>
     <string formatted="false" name="brick_open">გახსენი</string>
     <string formatted="false" name="brick_in_browser">ბრაუზერში</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">დააწვებიან</string>
+    <string formatted="false" name="brick_show_toast">აჩვენე შეტყობინება</string>
+    <string formatted="false" name="brick_show_toast_default_value">გამარჯობა, სამყარო!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">როცა ეპიზოდი დაიწყება</string>
     <string formatted="false" name="brick_when">როცა შეგეხებიან</string>
@@ -1025,11 +1011,25 @@
     <string formatted="false" name="brick_touch_from_x">"საწყისი x:"</string>
     <string formatted="false" name="brick_finish_stage">დაასრულე სცენა</string>
     <string formatted="false" name="brick_finish_tests">დაასრულე ტესტები</string>
+    <string formatted="false" name="brick_when_stage_exited">როცა სცენიდან გავლენ</string>
     <string formatted="false" name="brick_assert_lists">შეამოწმე სიები</string>
     <string formatted="false" name="brick_assert_actual">ფაქტობრივი:</string>
     <string formatted="false" name="brick_assert_expected">მოსალოდნელი:</string>
     <string formatted="false" name="brick_parameterized_assert">შეამოწმე</string>
     <string formatted="false" name="brick_parameterized_equals">ტოლია მოსალოდნელი ელემენტისა სიიდან:</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">გეიმპადის ღილაკის სიმულაცია</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">გეიმპადის ჯოისტიკის სიმულაცია</string>
+    <string formatted="false" name="gamepad_stick_left">მარცხენა</string>
+    <string formatted="false" name="gamepad_stick_right">მარჯვენა</string>
+    <string formatted="false" name="gamepad_button_state_pressed">დაჭერილი</string>
+    <string formatted="false" name="gamepad_button_state_released">აშვებული</string>
+    <string formatted="false" name="gamepad_button_up">ზემოთ</string>
+    <string formatted="false" name="gamepad_button_down">ქვემოთ</string>
+    <string formatted="false" name="gamepad_button_left">მარცხნივ</string>
+    <string formatted="false" name="gamepad_button_right">მარჯვნივ</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">ნებისმიერი</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">ყოველი ელემენტისთვის სიიდან:</item>
         <item quantity="other">ელემენტების ყოველი ჯგუფისთვის სიებიდან:</item>
@@ -1082,7 +1082,7 @@
     <string formatted="false" name="brick_replace_item_in_userlist_item_at_index">პოზიციაზე:</string>
     <string formatted="false" name="brick_replace_item_in_userlist_with_value">ამით:</string>
     <string formatted="false" name="brick_web_request">გაგზავნე ვებმოთხოვნა მისამართზე:</string>
-    <string formatted="false" name="brick_web_request_default_value">https://catrob.at/joke</string>
+    <string formatted="false" name="brick_web_request_default_value">https://share.catrobat.org/brick-defaults/joke.txt</string>
     <string formatted="false" name="brick_web_request_result">და პასუხი შეინახე აქ:</string>
     <string formatted="false" name="web_request_warning_title">დავუშვა ინტერნეტზე წვდომა?</string>
     <string formatted="false" name="web_request_warning_message">წვდომის დაშვებამდე ძალიან ფრთხილად იყავი, რადგან ბმულმა შეიძლება შენი პირადი ინფორმაცია, მაგალითად, შენი ზუსტი მდებარეობა ან შენ მიერ შეყვანილი ნებისმიერი ტექსტი, ბოროტგანზრახულ ადამიანებს ან ყველას გაუმხილოს. დამატებითი ინფორმაცია იმის შესახებ, თუ რატომ შეიძლება იყოს ეს უკიდურესად საშიში, იხილე ჩვენს &lt;a href=%1s&gt;ვიკიში&lt;/a&gt;.</string>
@@ -1232,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">ამ აპს სწორად მუშაობისთვის მოთხოვნილი ნებართვები სჭირდება. მაგალითად, კამერის ბლოკს მოწყობილობის კამერაზე წვდომა სჭირდება, ფორმულის ელემენტს „მდებარეობა“ – მოწყობილობის გეოლოკაციის სენსორზე წვდომა, ხოლო პროექტების ლოკალურ მეხსიერებაში ექსპორტისა და იქიდან იმპორტისთვის აპს მასზე წაკითხვისა და ჩაწერის წვდომა სჭირდება. ნებართვების შეცვლა ყოველთვის შეგიძლია მოწყობილობის პარამეტრებში.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">პროექტის ატვირთვისას რაღაც შეცდომა მოხდა.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">ძალიან ბევრი ატვირთვა. დაელოდე რამდენიმე წუთს და სცადე ხელახლა.</string>
+    <string formatted="false" name="error_project_upload_verify_email">პროექტის გაზიარებამდე დაადასტურე შენი ელფოსტის მისამართი. დადასტურების ბმული გამოგიგზავნეთ.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">შენი ანგარიში შეჩერებულია, ამიტომ ახლა პროექტების გაზიარება არ შეგიძლია.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">პროექტების გაზიარებამდე შენმა მშობლებმა ჯერ კიდევ უნდა დაადასტურონ შენი ანგარიში.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">პროექტის გაზიარებამდე დაასრულე რეგისტრაცია.</string>
+    <string formatted="false" name="error_project_upload_login_required">სესიის ვადა ამოიწურა. ხელახლა შედი და კვლავ სცადე ატვირთვა.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">პროექტის ზომა (%1$s) აღემატება ატვირთვის ლიმიტს — %2$s MB. გაზიარებამდე შეამცირე პროექტის ზომა.</string>
     <string formatted="false" name="error_project_download">პროექტის ჩამოტვირთვისას რაღაც შეცდომა მოხდა.</string>
     <string formatted="false" name="error_project_already_in_queue">"პროექტი %s უკვე რიგშია."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"ჩამოტვირთვის დაწყება ვერ მოხერხდა, როგორც ჩანს, ჩვენს სერვერზე პრობლემაა."</string>
@@ -1246,7 +1253,6 @@
     <string formatted="false" name="error_upload_default_project">შეუცვლელ სანიმუშო პროექტს ვერ ატვირთავ. შეცვალე რამე და სცადე ხელახლა.</string>
     <string formatted="false" name="error_adding_brick">ამ ბლოკის დამატებისას რაღაც შეცდომა მოხდა.</string>
     <string formatted="false" name="error_copying_brick">ამ ბლოკის კოპირებისას რაღაც შეცდომა მოხდა.</string>
-    <string formatted="false" name="error_rename_incompatible_project">შეუთავსებელი პროექტისთვის სახელის გადარქმევა შეუძლებელია.</string>
     <string formatted="false" name="error_embroidery_file_export">ქარგვის ფაილის გაზიარებისას რაღაც შეცდომა მოხდა.</string>
     <string formatted="false" name="error_embroidery_file_write">ქარგვის ფაილის ჩაწერისას რაღაც შეცდომა მოხდა.</string>
     <string formatted="false" name="error_embroidery_data_not_found">ქარგვის მონაცემები არ არსებობს.</string>
@@ -1698,6 +1704,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">გეიმპადის „ქვემოთ“ დაჭერილია</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">გეიმპადის „მარცხნივ“ დაჭერილია</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">გეიმპადის „მარჯვნივ“ დაჭერილია</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">გეიმპადის ღილაკი A▾ დაჭერილია</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">გეიმპადის ღილაკი B▾ დაჭერილია</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">გეიმპადის ღილაკი X▾ დაჭერილია</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">გეიმპადის ღილაკი Y▾ დაჭერილია</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">გეიმპადის ღილაკი „ზემოთ“▾ დაჭერილია</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">გეიმპადის ღილაკი „ქვემოთ“▾ დაჭერილია</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">გეიმპადის ღილაკი „მარცხნივ“▾ დაჭერილია</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">გეიმპადის ღილაკი „მარჯვნივ“▾ დაჭერილია</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">გეიმპადის ღილაკი Start▾ დაჭერილია</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">გეიმპადის ღილაკი Select▾ დაჭერილია</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">გეიმპადის ღილაკი L1▾ დაჭერილია</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">გეიმპადის ღილაკი L2▾ დაჭერილია</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">გეიმპადის ღილაკი R1▾ დაჭერილია</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">გეიმპადის ღილაკი R2▾ დაჭერილია</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">გეიმპადის ღილაკი „ნებისმიერი“▾ დაჭერილია</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">გეიმპადის მარცხენა ჯოისტიკი x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">გეიმპადის მარცხენა ჯოისტიკი y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">გეიმპადის მარჯვენა ჯოისტიკი x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">გეიმპადის მარჯვენა ჯოისტიკი y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">გეიმპადის გაფართოება</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">ფიზიკური გეიმპადის გამოყენების დაშვება</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">ბლოკებისა და სენსორების ჩართვა</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">A/B და X/Y-ის გაცვლა</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">გეიმპადებისთვის, რომლებიც A-სა და B-ს, X-სა და Y-ს პირიქით აწვდიან</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">ღილაკების განლაგების ამოცნობა</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">A-ს ერთი დაჭერით გაიგე, საჭიროა თუ არა A/B-ისა და X/Y-ის გაცვლა</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">დააჭირე გეიმპადზე A-თი მონიშნულ ღილაკს, ან ქვედა ღილაკს, თუ ღილაკებზე სიმბოლოებია.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A მიეწოდება როგორც A, ამიტომ A/B და X/Y არ იცვლება</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A მიეწოდება როგორც B, ამიტომ A/B და X/Y იცვლება</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">აპი KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">ზოგიერთი გეიმპადის დაყენება შესაძლებელია ShenZhen ZhiXu Technology Co., Ltd.-ის აპით KeyLinker, მაგალითად ღილაკების ხელახლა მისანიჭებლად ან ჯოისტიკების ცენტრისა და რეაგირების მრუდის მოსარგებად.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">სცენის სიგანე</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">სცენის სიმაღლე</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">phiro-ს წინა მარცხენა სენსორი</string>
@@ -1740,6 +1777,7 @@
     <string formatted="false" name="formula_editor_object_look">იერსახის თვისებები</string>
     <string formatted="false" name="formula_editor_object_movement">მოძრაობის თვისებები</string>
     <string formatted="false" name="formula_editor_device_face_detection">სახის აღმოჩენა</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">სახის სახელის აღმოჩენა</string>
     <string formatted="false" name="formula_editor_device_pose_detection">პოზის აღმოჩენა</string>
     <string formatted="false" name="formula_editor_device_text_recognition">ტექსტის ამოცნობა</string>
     <string formatted="false" name="formula_editor_device_object_recognition">ობიექტების ამოცნობა</string>
@@ -1753,6 +1791,7 @@
     <string formatted="false" name="formula_editor_device_drone">დრონი</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">გეიმპადი</string>
     <string formatted="false" name="formula_editor_string">აბგ</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1784,6 +1823,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">მიმდინარე ელემენტები</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">სიად გადაქცევა</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">პირველი სახე ჩანს</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">აღმოჩენილი სახის სახელი ზღვრით</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">პირველი სახის ზომა</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">პირველი სახის x პოზიცია</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">პირველი სახის y პოზიცია</string>
@@ -1939,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">ცვლადის ან სიის წაშლამ, რომელიც ჯერ კიდევ გამოიყენება, შეიძლება შეცდომები გამოიწვიოს. ამის დაბრუნება შეუძლებელია!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">შენი პროექტი იტვირთება აპის გაზიარების საიტზე, სადაც სხვებს შეეძლებათ მისი გამოყენება და ჩამოტვირთვა. შეგიძლია შენი პროექტი დამოუკიდებელი აპის სახითაც ჩამოტვირთო.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">მიმდინარეობს დამუშავება სერვერზე…</string>
     <string formatted="false" name="progress_upload_dialog_failed">ატვირთვა ვერ მოხერხდა. ატვირთვის ფუნქცია ახლა მიუწვდომელია. სცადე მოგვიანებით.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">პროექტის ნახვა</string>
+    <string name="upload_progress_percent">%1$d %%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">პროექტი, რომლის ატვირთვასაც ცდილობ, საზოგადოების პლატფორმაზე უკვე არსებობს ზუსტად იგივე სახით. რემიქსის ატვირთვამდე შეცვალე პროექტი, სასურველია, გააუმჯობესე.</string>
@@ -2003,4 +2046,28 @@
     <string formatted="false" name="shortcut_permission_required_message">ამ მოწყობილობაზე მთავარ ეკრანზე მალსახმობის დასამატებლად საჭიროა მალსახმობების ნებართვა. მიეცი ნებართვა პარამეტრებში.</string>
     <string formatted="false" name="miui_open_settings">პარამეტრების გახსნა</string>
     <string formatted="false" name="shortcut_already_pinned">ეს პროექტი უკვე დამაგრებულია შენს მთავარ ეკრანზე</string>
+    <string formatted="false" name="face_train_title">სახეების სახელები</string>
+    <string formatted="false" name="face_train_choose_name">შეეხეთ სახელს ფოტოების დასამატებლად</string>
+    <string formatted="false" name="face_train_retrain">სახის ამოცნობა განახლდა. შეეხეთ თითოეულ სახელს და ხელახლა დაამატეთ მისი ფოტოები</string>
+    <string formatted="false" name="face_train_add_new_name">ახალი სახელის დამატება</string>
+    <string formatted="false" name="face_train_no_names">სახელები ჯერ არ არის.</string>
+    <string formatted="false" name="face_train_name_hint">შეიყვანეთ სახელი</string>
+    <string formatted="false" name="face_train_name_subtitle">ჩაწერეთ სახელი, შემდეგ აირჩიეთ ფოტოები, რომლებზეც მხოლოდ ეს ადამიანია</string>
+    <string formatted="false" name="face_train_delete">სახელის წაშლა</string>
+    <string formatted="false" name="face_train_delete_choose_title">რომელი სახელი წაიშალოს?</string>
+    <string formatted="false" name="face_train_delete_title">წაიშალოს \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">მიმდინარეობს გაწვრთნა</string>
+    <string formatted="false" name="face_train_progress_photo">ფოტო %1$d / %2$d</string>
+    <string formatted="false" name="face_train_success">წარმატებით გაიწვრთნა</string>
+    <string formatted="false" name="face_train_no_face">არჩეულ ფოტოებზე სახე ვერ მოიძებნა</string>
+    <string formatted="false" name="face_train_several_people">აირჩიეთ ფოტოები, რომლებზეც მხოლოდ ეს ადამიანია</string>
+    <string formatted="false" name="face_train_success_some_skipped">წარმატებით გაიწვრთნა. რამდენიმე ადამიანის ფოტოები გამოტოვებულია</string>
+    <string formatted="false" name="face_train_error">გაწვრთნა ვერ მოხერხდა: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">ფოტოები არ არის არჩეული</string>
+    <string formatted="false" name="face_train_no_photo_picker">ფოტოების ასარჩევი აპი ვერ მოიძებნა</string>
+    <string formatted="false" name="face_train_name_rejected">ამ სახელის გამოყენება შეუძლებელია</string>
+    <string formatted="false" name="face_train_not_available">სახის ამოცნობა ვერ დაიწყო</string>
+    <string formatted="false" name="face_train_name_missing">ეს სახელი სიაში აღარ არის</string>
+    <string formatted="false" name="face_train_not_saved">სახელები ვერ შეინახა</string>
+    <string formatted="false" name="face_train_name_line_break">სახელი ვერ შეიცავს ახალ ხაზს</string>
 </resources>

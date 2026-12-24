@@ -53,12 +53,10 @@
     <string formatted="false" name="deselect_all">Batalkan semua pilihan</string>
     <string formatted="false" name="skip">Lewati</string>
     <string formatted="false" name="warning">Peringatan</string>
-    <string formatted="false" name="error">Kesalahan</string>
     <string formatted="false" name="loading">Memuat…</string>
-    <string formatted="false" name="please_wait">Mohon tunggu</string>
     <string formatted="false" name="search_hint">Cari</string>
     <string formatted="false" name="backpack_add">Tambahkan ke ransel</string>
-    <string formatted="false" name="share_website_text">share.catrob.at</string>
+    <string formatted="false" name="share_website_text">share.catrobat.org</string>
     <!-- Security warning dialog -->
     <string formatted="false" name="security_warning_dialog_msg">Proyek yang Anda unduh mendengarkan suara Anda di latar belakang dan juga mengirim data ke internet. Hal ini mungkin tidak berbahaya dan memang diperlukan agar proyek berfungsi sebagaimana mestinya. Namun, pastikan apa yang Anda ucapkan selama proyek berjalan aman. Jika ragu, hapus proyek yang diunduh. Anda juga dapat melaporkan proyek di halamannya pada platform komunitas Catrobat jika Anda yakin proyek itu berbahaya.</string>
     <!-- Replace Api dialog -->
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">masukkan kunci API di sini</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Memeriksa data masuk…</string>
-    <string formatted="false" name="loading_google_exchange_code">Menukar data masuk Google…</string>
-    <string formatted="false" name="loading_google_login">Proses masuk Google di server kami selesai…</string>
     <string formatted="false" name="logout_successful">Berhasil keluar</string>
     <string formatted="false" name="degrees">derajat</string>
     <string formatted="false" name="background">Latar belakang</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Proyek baru</string>
     <string formatted="false" name="main_menu_programs">Proyek</string>
     <string formatted="false" name="main_menu_help">Bantuan</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Jelajahi komunitas kami</string>
     <string formatted="false" name="main_menu_upload">Unggah proyek</string>
     <string formatted="false" name="main_menu_play">Mainkan proyek</string>
     <string formatted="false" name="main_menu_rate_app">Nilai kami!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Sintesis ucapan</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Aktifkan blok dan sensor sintesis ucapan</string>
     <string formatted="false" name="preference_title_ai_face_detection">Deteksi wajah</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Deteksi nama wajah</string>
     <string formatted="false" name="preference_description_ai_face_detection">Aktifkan blok dan sensor deteksi wajah</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Aktifkan blok dan sensor deteksi nama wajah</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Deteksi pose</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Aktifkan blok dan sensor deteksi pose</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Pengenalan teks</string>
@@ -641,39 +638,23 @@
     <string formatted="false" name="play_scene_dialog_current">Adegan saat ini (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Masuk</string>
     <string formatted="false" name="username">Nama pengguna</string>
     <string formatted="false" name="password">Kata sandi</string>
     <string formatted="false" name="reset_password">Setel ulang kata sandi</string>
-    <string formatted="false" name="new_user_registered">Akun baru telah dibuat</string>
-    <string formatted="false" name="user_logged_in">Berhasil masuk</string>
-    <string formatted="false" name="register_error">Data masuk tidak valid</string>
     <string formatted="false" name="register_terms">Dengan mendaftar, Anda menyetujui</string>
     <string formatted="false" name="register_code_terms_of_use_text">Ketentuan Penggunaan dan Layanan</string>
     <string formatted="false" name="login">Masuk</string>
     <string formatted="false" name="register">Daftar</string>
-    <string formatted="false" name="password_confirm">Konfirmasi kata sandi</string>
-    <string formatted="false" name="accountName">Email</string>
-    <string formatted="false" name="signin_thanks">Terima kasih telah mendaftar!</string>
-    <string formatted="false" name="signin_choose_username">Silakan pilih nama pengguna Anda:</string>
-    <string formatted="false" name="signin_choose_username_empty">Silakan masukkan nama pengguna.</string>
-    <string formatted="false" name="signin_choose_username_hint">Nama pengguna tidak boleh nama asli Anda dan juga bukan alamat email.</string>
-    <string formatted="false" name="oauth_username_taken">Nama ini sudah digunakan orang lain. Silakan pilih nama lain!</string>
+    <string formatted="false" name="sign_in_or">atau</string>
     <string formatted="false" name="show_password">Tampilkan kata sandi</string>
     <string formatted="false" name="sign_in_error">Terjadi kesalahan saat masuk.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Nama pengguna atau kata sandi salah.</string>
+    <string formatted="false" name="sign_in_account_suspended">Akun Anda ditangguhkan, sehingga Anda tidak dapat masuk saat ini.</string>
     <string formatted="false" name="error_google_plus_sign_in">Kesalahan masuk Google. Status: %s</string>
-    <string formatted="false" name="error_session_expired">Sesi kedaluwarsa, silakan masuk.</string>
     <string formatted="false" name="error_register_empty_username">Nama pengguna kosong</string>
-    <string formatted="false" name="error_register_username_as_email">Alamat email tidak dapat digunakan sebagai nama pengguna</string>
     <string formatted="false" name="error_register_invalid_username">Nama pengguna hanya boleh berisi huruf (a–z), angka (0–9), tanda hubung (-), garis bawah (_), dan titik (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Nama pengguna tidak boleh diawali dengan tanda hubung (-), garis bawah (_), atau titik (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Format email tidak valid</string>
     <string formatted="false" name="error_register_empty_password">Kolom kata sandi kosong</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Kata sandi minimal 6 karakter</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Kata sandi tidak cocok</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Kolom konfirmasi kata sandi kosong</string>
-    <string formatted="false" name="error_register_username_already_exists">Nama pengguna sudah ada</string>
-    <string formatted="false" name="error_register_email_exists">Alamat email sudah ada</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Proyek sudah ada.</string>
@@ -697,6 +678,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Mesin Text-to-Speech\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Kamera belakang\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Deteksi wajah\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Deteksi nama wajah\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Pengenalan objek\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Deteksi pose\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Deteksi teks\n</string>
@@ -846,6 +828,7 @@
     <string formatted="false" name="brick_delete_look">Hapus tampilan</string>
     <string formatted="false" name="brick_delete_background">Hapus latar belakang</string>
     <string formatted="false" name="brick_flash">Atur senter</string>
+    <string formatted="false" name="brick_face_name">Tambahkan sampel wajah dan latih</string>
     <string formatted="false" name="brick_flash_on">menyala</string>
     <string formatted="false" name="brick_flash_off">mati</string>
     <string formatted="false" name="brick_vibration">Bergetar selama</string>
@@ -933,6 +916,9 @@
     <string formatted="false" name="brick_reset_timer">Atur ulang pewaktu</string>
     <string formatted="false" name="brick_open">Buka</string>
     <string formatted="false" name="brick_in_browser">di peramban</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">ditekan</string>
+    <string formatted="false" name="brick_show_toast">Tampilkan pesan</string>
+    <string formatted="false" name="brick_show_toast_default_value">Halo Dunia!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Ketika adegan dimulai</string>
     <string formatted="false" name="brick_when">Ketika diketuk</string>
@@ -984,11 +970,25 @@
     <string formatted="false" name="brick_touch_from_x">"dari x:"</string>
     <string formatted="false" name="brick_finish_stage">Selesaikan panggung</string>
     <string formatted="false" name="brick_finish_tests">Selesaikan pengujian</string>
+    <string formatted="false" name="brick_when_stage_exited">Ketika keluar dari panggung</string>
     <string formatted="false" name="brick_assert_lists">Pastikan daftar</string>
     <string formatted="false" name="brick_assert_actual">Sebenarnya:</string>
     <string formatted="false" name="brick_assert_expected">Diharapkan:</string>
     <string formatted="false" name="brick_parameterized_assert">pastikan</string>
     <string formatted="false" name="brick_parameterized_equals">sama dengan item yang diharapkan dari</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Simulasikan tombol gamepad</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Simulasikan stik gamepad</string>
+    <string formatted="false" name="gamepad_stick_left">Kiri</string>
+    <string formatted="false" name="gamepad_stick_right">Kanan</string>
+    <string formatted="false" name="gamepad_button_state_pressed">ditekan</string>
+    <string formatted="false" name="gamepad_button_state_released">dilepas</string>
+    <string formatted="false" name="gamepad_button_up">Atas</string>
+    <string formatted="false" name="gamepad_button_down">Bawah</string>
+    <string formatted="false" name="gamepad_button_left">Kiri</string>
+    <string formatted="false" name="gamepad_button_right">Kanan</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Apa saja</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="other">Untuk setiap tupel item dari</item>
     </plurals>
@@ -1037,7 +1037,7 @@
     <string formatted="false" name="brick_replace_item_in_userlist_item_at_index">pada posisi</string>
     <string formatted="false" name="brick_replace_item_in_userlist_with_value">dengan</string>
     <string formatted="false" name="brick_web_request">Kirim permintaan web ke</string>
-    <string formatted="false" name="brick_web_request_default_value">https://catrob.at/joke</string>
+    <string formatted="false" name="brick_web_request_default_value">https://share.catrobat.org/brick-defaults/joke.txt</string>
     <string formatted="false" name="brick_web_request_result">dan simpan jawaban di</string>
     <string formatted="false" name="web_request_warning_title">Izinkan akses web?</string>
     <string formatted="false" name="web_request_warning_message">Berhati-hatilah sebelum mengizinkan akses, karena tautan tersebut dapat membuka informasi pribadi Anda, seperti lokasi geografis Anda yang tepat atau teks apa pun yang telah Anda masukkan, kepada orang lain yang berniat jahat atau kepada publik. Lihat &lt;a href=%1s&gt;wiki&lt;/a&gt; kami untuk informasi lebih lanjut mengapa hal ini bisa sangat berbahaya.</string>
@@ -1187,6 +1187,13 @@
     <string formatted="false" name="runtime_permission_general">Aplikasi ini membutuhkan izin yang diminta agar dapat berfungsi dengan baik. Misalnya, blok Kamera memerlukan akses ke kamera perangkat, elemen rumus \"lokasi\" memerlukan akses ke sensor geolokasi perangkat, dan untuk mengimpor dan mengekspor proyek dari dan ke memori lokal, aplikasi membutuhkan akses baca dan tulis ke memori tersebut. Anda selalu dapat mengubah izin melalui pengaturan perangkat Anda.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Terjadi kesalahan saat mengunggah proyek.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Terlalu banyak unggahan. Silakan tunggu beberapa menit, lalu coba lagi.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Konfirmasi alamat email Anda sebelum membagikan proyek. Kami telah mengirimkan tautan konfirmasi kepada Anda.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Akun Anda ditangguhkan, sehingga Anda tidak dapat membagikan proyek saat ini.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Orang tua Anda masih perlu mengonfirmasi akun Anda sebelum Anda dapat membagikan proyek.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Selesaikan pendaftaran Anda sebelum membagikan proyek.</string>
+    <string formatted="false" name="error_project_upload_login_required">Sesi Anda telah berakhir. Silakan masuk lagi dan coba unggah ulang.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Ukuran proyek %1$s melebihi batas unggah %2$s MB. Kurangi ukuran proyek sebelum membagikannya.</string>
     <string formatted="false" name="error_project_download">Terjadi kesalahan saat mengunduh proyek.</string>
     <string formatted="false" name="error_project_already_in_queue">"Proyek %s sudah dalam antrean."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Unduhan Anda tidak dapat dimulai, sepertinya ada masalah dengan server kami."</string>
@@ -1201,7 +1208,6 @@
     <string formatted="false" name="error_upload_default_project">Anda tidak dapat mengunggah proyek contoh yang belum diubah. Silakan ubah sesuatu dan coba lagi.</string>
     <string formatted="false" name="error_adding_brick">Terjadi kesalahan saat menambahkan blok ini.</string>
     <string formatted="false" name="error_copying_brick">Terjadi kesalahan saat menyalin blok ini.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Proyek yang tidak kompatibel tidak dapat diganti namanya.</string>
     <string formatted="false" name="error_embroidery_file_export">Terjadi kesalahan saat membagikan file bordir.</string>
     <string formatted="false" name="error_embroidery_file_write">Terjadi kesalahan saat menulis file bordir.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Data bordir tidak ada.</string>
@@ -1653,6 +1659,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">tombol bawah gamepad ditekan</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">tombol kiri gamepad ditekan</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">tombol kanan gamepad ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">tombol gamepad A▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">tombol gamepad B▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">tombol gamepad X▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">tombol gamepad Y▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">tombol gamepad atas▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">tombol gamepad bawah▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">tombol gamepad kiri▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">tombol gamepad kanan▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">tombol gamepad start▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">tombol gamepad select▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">tombol gamepad L1▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">tombol gamepad L2▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">tombol gamepad R1▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">tombol gamepad R2▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">tombol gamepad apa saja▾ ditekan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">stik kiri gamepad x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">stik kiri gamepad y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">stik kanan gamepad x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">stik kanan gamepad y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Ekstensi gamepad</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Izinkan penggunaan gamepad fisik</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Aktifkan blok dan sensor</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Tukar A/B dan X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Untuk gamepad yang melaporkan A dan B, serta X dan Y, secara terbalik</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Deteksi tata letak tombol</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Cari tahu dengan sekali tekan A apakah A/B dan X/Y perlu ditukar</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Tekan tombol berlabel A pada gamepad, atau tombol bawah jika tombolnya memiliki simbol.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A dilaporkan sebagai A, jadi A/B dan X/Y tidak ditukar</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A dilaporkan sebagai B, jadi A/B dan X/Y ditukar</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Aplikasi KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Beberapa gamepad dapat diatur dengan aplikasi KeyLinker dari ShenZhen ZhiXu Technology Co., Ltd., misalnya untuk memetakan ulang tombol atau menyesuaikan titik tengah dan kurva respons stik.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">lebar panggung</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">tinggi panggung</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">sensor depan kiri phiro</string>
@@ -1695,6 +1732,7 @@
     <string formatted="false" name="formula_editor_object_look">Properti tampilan</string>
     <string formatted="false" name="formula_editor_object_movement">Properti gerak</string>
     <string formatted="false" name="formula_editor_device_face_detection">Deteksi wajah</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Deteksi nama wajah</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Deteksi pose</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Pengenalan teks</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Pengenalan objek</string>
@@ -1708,6 +1746,7 @@
     <string formatted="false" name="formula_editor_device_drone">Drone</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Gamepad</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1739,6 +1778,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">item saat ini</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Jadikan daftar</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">wajah pertama terlihat</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">nama wajah terdeteksi dengan ambang batas</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">ukuran wajah pertama</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">posisi x wajah pertama</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">posisi y wajah pertama</string>
@@ -1894,8 +1935,10 @@
     <string formatted="false" name="deletion_alert_text">Menghapus variabel atau daftar yang masih digunakan dapat menyebabkan kesalahan. Tindakan ini tidak dapat diurungkan!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Proyek Anda diunggah ke situs berbagi aplikasi, tempat orang lain dapat menggunakan dan mengunduhnya. Anda juga dapat mengunduh proyek Anda sebagai aplikasi mandiri.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Memproses di server…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Gagal mengunggah. Fitur unggah saat ini tidak tersedia. Silakan coba lagi nanti.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Tampilkan proyek</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Proyek yang ingin Anda unggah sudah ada di platform komunitas dalam bentuk yang persis sama. Silakan ubah proyek Anda, sebaiknya dengan menyempurnakannya, sebelum mengunggah proyek remix Anda.</string>
@@ -1958,4 +2001,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Perangkat ini memerlukan izin pintasan sebelum pintasan dapat ditambahkan ke layar utama. Silakan berikan izin tersebut di pengaturan.</string>
     <string formatted="false" name="miui_open_settings">Buka pengaturan</string>
     <string formatted="false" name="shortcut_already_pinned">Proyek ini sudah disematkan ke layar utama Anda</string>
+    <string formatted="false" name="face_train_title">Nama wajah</string>
+    <string formatted="false" name="face_train_choose_name">Ketuk nama untuk menambahkan foto</string>
+    <string formatted="false" name="face_train_retrain">Pengenalan wajah telah diperbarui. Ketuk setiap nama dan tambahkan lagi fotonya</string>
+    <string formatted="false" name="face_train_add_new_name">Tambahkan nama baru</string>
+    <string formatted="false" name="face_train_no_names">Belum ada nama.</string>
+    <string formatted="false" name="face_train_name_hint">Masukkan nama</string>
+    <string formatted="false" name="face_train_name_subtitle">Ketik nama, lalu pilih foto yang hanya menampilkan orang tersebut</string>
+    <string formatted="false" name="face_train_delete">Hapus nama</string>
+    <string formatted="false" name="face_train_delete_choose_title">Hapus nama yang mana?</string>
+    <string formatted="false" name="face_train_delete_title">Hapus \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Melatih</string>
+    <string formatted="false" name="face_train_progress_photo">Foto %1$d dari %2$d</string>
+    <string formatted="false" name="face_train_success">Berhasil dilatih</string>
+    <string formatted="false" name="face_train_no_face">Tidak ada wajah yang ditemukan di foto yang dipilih</string>
+    <string formatted="false" name="face_train_several_people">Pilih foto yang hanya menampilkan orang ini</string>
+    <string formatted="false" name="face_train_success_some_skipped">Berhasil dilatih. Foto dengan beberapa orang dilewati</string>
+    <string formatted="false" name="face_train_error">Pelatihan gagal: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Tidak ada foto yang dipilih</string>
+    <string formatted="false" name="face_train_no_photo_picker">Tidak ditemukan aplikasi untuk memilih foto</string>
+    <string formatted="false" name="face_train_name_rejected">Nama ini tidak dapat digunakan</string>
+    <string formatted="false" name="face_train_not_available">Pengenalan wajah tidak dapat dimulai</string>
+    <string formatted="false" name="face_train_name_missing">Nama itu sudah tidak ada dalam daftar</string>
+    <string formatted="false" name="face_train_not_saved">Nama tidak dapat disimpan</string>
+    <string formatted="false" name="face_train_name_line_break">Nama tidak boleh berisi jeda baris</string>
 </resources>

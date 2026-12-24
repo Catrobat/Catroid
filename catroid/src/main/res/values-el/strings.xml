@@ -53,12 +53,10 @@
     <string formatted="false" name="deselect_all">Αποεπιλογή όλων</string>
     <string formatted="false" name="skip">παράλειψη</string>
     <string formatted="false" name="warning">Προσοχή</string>
-    <string formatted="false" name="error">Σφάλμα</string>
     <string formatted="false" name="loading">Φόρτωση…</string>
-    <string formatted="false" name="please_wait">Περίμενε λίγο</string>
     <string formatted="false" name="search_hint">Αναζήτηση</string>
     <string formatted="false" name="backpack_add">Προσθήκη στο σακίδιο</string>
-    <string formatted="false" name="share_website_text">share.catrob.at</string>
+    <string formatted="false" name="share_website_text">share.catrobat.org</string>
     <!-- Security warning dialog -->
     <string formatted="false" name="security_warning_dialog_msg">Το έργο που κατέβασες ακούει τη φωνή σου στο παρασκήνιο και στέλνει επίσης δεδομένα στο διαδίκτυο. Αυτό μπορεί να είναι ακίνδυνο και απαραίτητο για τη λειτουργία του. Ωστόσο, φρόντισε όσα λες ενώ εκτελείται το έργο να είναι ασφαλή. Αν έχεις αμφιβολίες, διάγραψε το έργο που κατέβασες. Αν είσαι σίγουρος ότι είναι επιβλαβές, μπορείς επίσης να το αναφέρεις στη σελίδα του στην πλατφόρμα της κοινότητας Catrobat.</string>
     <!-- Replace Api dialog -->
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">βάλε εδώ το κλειδί API</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Έλεγχος στοιχείων σύνδεσης…</string>
-    <string formatted="false" name="loading_google_exchange_code">Ανταλλαγή στοιχείων σύνδεσης Google…</string>
-    <string formatted="false" name="loading_google_login">Η σύνδεση Google στον διακομιστή μας ολοκληρώθηκε…</string>
     <string formatted="false" name="logout_successful">Επιτυχής αποσύνδεση</string>
     <string formatted="false" name="degrees">μοίρες</string>
     <string formatted="false" name="background">Φόντο</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Νέο έργο</string>
     <string formatted="false" name="main_menu_programs">Έργα</string>
     <string formatted="false" name="main_menu_help">Βοήθεια</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Εξερεύνησε την κοινότητά μας</string>
     <string formatted="false" name="main_menu_upload">Ανέβασμα έργου</string>
     <string formatted="false" name="main_menu_play">Παίξε το έργο</string>
     <string formatted="false" name="main_menu_rate_app">Βαθμολόγησέ μας!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Σύνθεση ομιλίας</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Ενεργοποίηση μπλοκ και αισθητήρων σύνθεσης ομιλίας</string>
     <string formatted="false" name="preference_title_ai_face_detection">Ανίχνευση προσώπου</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Ανίχνευση ονόματος προσώπου</string>
     <string formatted="false" name="preference_description_ai_face_detection">Ενεργοποίηση μπλοκ και αισθητήρων ανίχνευσης προσώπου</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Ενεργοποίηση μπλοκ και αισθητήρων ανίχνευσης ονόματος προσώπου</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Ανίχνευση στάσης σώματος</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Ενεργοποίηση μπλοκ και αισθητήρων ανίχνευσης στάσης σώματος</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Αναγνώριση κειμένου</string>
@@ -679,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Τρέχον σκηνικό (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Σύνδεση</string>
     <string formatted="false" name="username">Όνομα χρήστη</string>
     <string formatted="false" name="password">Κωδικός πρόσβασης</string>
     <string formatted="false" name="reset_password">Επαναφορά κωδικού πρόσβασης</string>
-    <string formatted="false" name="new_user_registered">Ο νέος λογαριασμός δημιουργήθηκε</string>
-    <string formatted="false" name="user_logged_in">Επιτυχής σύνδεση</string>
-    <string formatted="false" name="register_error">Μη έγκυρα στοιχεία σύνδεσης</string>
     <string formatted="false" name="register_terms">Με την εγγραφή σου αποδέχεσαι τους εξής όρους:</string>
     <string formatted="false" name="register_code_terms_of_use_text">Όροι χρήσης και παροχής υπηρεσιών</string>
     <string formatted="false" name="login">Σύνδεση</string>
     <string formatted="false" name="register">Εγγραφή</string>
-    <string formatted="false" name="password_confirm">Επιβεβαίωση κωδικού πρόσβασης</string>
-    <string formatted="false" name="accountName">E-mail</string>
-    <string formatted="false" name="signin_thanks">Ευχαριστούμε για την εγγραφή σου!</string>
-    <string formatted="false" name="signin_choose_username">Διάλεξε όνομα χρήστη:</string>
-    <string formatted="false" name="signin_choose_username_empty">Γράψε ένα όνομα χρήστη.</string>
-    <string formatted="false" name="signin_choose_username_hint">Το όνομα χρήστη δεν πρέπει να είναι το πραγματικό σου όνομα ούτε μια διεύθυνση e-mail.</string>
-    <string formatted="false" name="oauth_username_taken">Αυτό το όνομα το χρησιμοποιεί ήδη κάποιος άλλος. Διάλεξε ένα διαφορετικό!</string>
+    <string formatted="false" name="sign_in_or">ή</string>
     <string formatted="false" name="show_password">Εμφάνιση κωδικού πρόσβασης</string>
     <string formatted="false" name="sign_in_error">Κάτι πήγε στραβά κατά τη σύνδεση.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Λάθος όνομα χρήστη ή κωδικός πρόσβασης.</string>
+    <string formatted="false" name="sign_in_account_suspended">Ο λογαριασμός σου έχει ανασταλεί, οπότε δεν μπορείς να συνδεθείς αυτή τη στιγμή.</string>
     <string formatted="false" name="error_google_plus_sign_in">Σφάλμα σύνδεσης Google. Κατάσταση: %s</string>
-    <string formatted="false" name="error_session_expired">Η συνεδρία έληξε. Συνδέσου ξανά.</string>
     <string formatted="false" name="error_register_empty_username">Κενό όνομα χρήστη</string>
-    <string formatted="false" name="error_register_username_as_email">Η διεύθυνση e-mail δεν μπορεί να χρησιμοποιηθεί ως όνομα χρήστη</string>
     <string formatted="false" name="error_register_invalid_username">Το όνομα χρήστη πρέπει να περιέχει μόνο λατινικά γράμματα (a–z), αριθμούς (0–9), παύλες (-), κάτω παύλες (_) και τελείες (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Το όνομα χρήστη δεν πρέπει να ξεκινά με παύλα (-), κάτω παύλα (_) ή τελεία (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Μη έγκυρη μορφή e-mail</string>
     <string formatted="false" name="error_register_empty_password">Το πεδίο κωδικού πρόσβασης είναι κενό</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Ο κωδικός πρόσβασης πρέπει να έχει τουλάχιστον 6 χαρακτήρες</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Οι κωδικοί πρόσβασης δεν ταιριάζουν</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Το πεδίο επιβεβαίωσης κωδικού πρόσβασης είναι κενό</string>
-    <string formatted="false" name="error_register_username_already_exists">Το όνομα χρήστη υπάρχει ήδη</string>
-    <string formatted="false" name="error_register_email_exists">Η διεύθυνση e-mail υπάρχει ήδη</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Το έργο υπάρχει.</string>
@@ -735,6 +716,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Μηχανή μετατροπής κειμένου σε ομιλία\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Πίσω κάμερα\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Ανίχνευση προσώπου\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Ανίχνευση ονόματος προσώπου\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Αναγνώριση αντικειμένων\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Ανίχνευση στάσης σώματος\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Ανίχνευση κειμένου\n</string>
@@ -886,6 +868,7 @@
     <string formatted="false" name="brick_delete_look">Διάγραψε την όψη</string>
     <string formatted="false" name="brick_delete_background">Διάγραψε το φόντο</string>
     <string formatted="false" name="brick_flash">Θέσε τον φακό</string>
+    <string formatted="false" name="brick_face_name">Προσθήκη δειγμάτων προσώπου και εκπαίδευση</string>
     <string formatted="false" name="brick_flash_on">σε λειτουργία</string>
     <string formatted="false" name="brick_flash_off">εκτός λειτουργίας</string>
     <string formatted="false" name="brick_vibration">Κάνε δόνηση για</string>
@@ -973,6 +956,9 @@
     <string formatted="false" name="brick_reset_timer">Μηδένισε το χρονόμετρο</string>
     <string formatted="false" name="brick_open">Άνοιξε</string>
     <string formatted="false" name="brick_in_browser">στο πρόγραμμα περιήγησης</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">πατηθεί</string>
+    <string formatted="false" name="brick_show_toast">Δείξε μήνυμα</string>
+    <string formatted="false" name="brick_show_toast_default_value">Γεια σου, κόσμε!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Όταν ξεκινά το σκηνικό</string>
     <string formatted="false" name="brick_when">Όταν πατηθεί</string>
@@ -1025,11 +1011,25 @@
     <string formatted="false" name="brick_touch_from_x">"από x:"</string>
     <string formatted="false" name="brick_finish_stage">Τερμάτισε τη σκηνή</string>
     <string formatted="false" name="brick_finish_tests">Ολοκλήρωσε τις δοκιμές</string>
+    <string formatted="false" name="brick_when_stage_exited">Όταν γίνει έξοδος από τη σκηνή</string>
     <string formatted="false" name="brick_assert_lists">Επιβεβαίωσε τις λίστες</string>
     <string formatted="false" name="brick_assert_actual">Πραγματικό:</string>
     <string formatted="false" name="brick_assert_expected">Αναμενόμενο:</string>
     <string formatted="false" name="brick_parameterized_assert">επιβεβαίωσε ότι</string>
     <string formatted="false" name="brick_parameterized_equals">ισούται με το αναμενόμενο στοιχείο από</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Προσομοίωσε κουμπί χειριστηρίου</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Προσομοίωσε μοχλό χειριστηρίου</string>
+    <string formatted="false" name="gamepad_stick_left">Αριστερός</string>
+    <string formatted="false" name="gamepad_stick_right">Δεξιός</string>
+    <string formatted="false" name="gamepad_button_state_pressed">πατημένο</string>
+    <string formatted="false" name="gamepad_button_state_released">αφημένο</string>
+    <string formatted="false" name="gamepad_button_up">Πάνω</string>
+    <string formatted="false" name="gamepad_button_down">Κάτω</string>
+    <string formatted="false" name="gamepad_button_left">Αριστερά</string>
+    <string formatted="false" name="gamepad_button_right">Δεξιά</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Οποιοδήποτε</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Για κάθε στοιχείο από</item>
         <item quantity="other">Για κάθε πλειάδα στοιχείων από</item>
@@ -1082,7 +1082,7 @@
     <string formatted="false" name="brick_replace_item_in_userlist_item_at_index">στη θέση</string>
     <string formatted="false" name="brick_replace_item_in_userlist_with_value">με</string>
     <string formatted="false" name="brick_web_request">Στείλε αίτημα ιστού στο</string>
-    <string formatted="false" name="brick_web_request_default_value">https://catrob.at/joke</string>
+    <string formatted="false" name="brick_web_request_default_value">https://share.catrobat.org/brick-defaults/joke.txt</string>
     <string formatted="false" name="brick_web_request_result">και αποθήκευσε την απάντηση σε</string>
     <string formatted="false" name="web_request_warning_title">Να επιτραπεί η πρόσβαση στο διαδίκτυο;</string>
     <string formatted="false" name="web_request_warning_message">Να είσαι πολύ προσεκτικός πριν επιτρέψεις την πρόσβαση, γιατί ο σύνδεσμος μπορεί να αποκαλύψει προσωπικές σου πληροφορίες, όπως την ακριβή γεωγραφική σου θέση ή οποιοδήποτε κείμενο έχεις γράψει, σε κακόβουλους άλλους ή στο κοινό. Δες το &lt;a href=%1s&gt;wiki&lt;/a&gt; μας για περισσότερες πληροφορίες σχετικά με το γιατί αυτό μπορεί να είναι εξαιρετικά επικίνδυνο.</string>
@@ -1232,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">Αυτή η εφαρμογή χρειάζεται τις άδειες που ζητούνται για να λειτουργεί σωστά. Για παράδειγμα, το μπλοκ κάμερας χρειάζεται πρόσβαση στην κάμερα της συσκευής, το στοιχείο τύπου «τοποθεσία» χρειάζεται πρόσβαση στον αισθητήρα γεωεντοπισμού της συσκευής και, για να εισάγει και να εξάγει έργα από και προς την τοπική μνήμη, η εφαρμογή χρειάζεται πρόσβαση ανάγνωσης και εγγραφής σε αυτήν. Μπορείς πάντα να αλλάξεις τις άδειες από τις ρυθμίσεις της συσκευής σου.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Κάτι πήγε στραβά κατά το ανέβασμα του έργου.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Πάρα πολλά ανεβάσματα. Περίμενε λίγα λεπτά και δοκίμασε ξανά.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Επιβεβαίωσε τη διεύθυνση e-mail σου πριν κοινοποιήσεις ένα έργο. Σου στείλαμε έναν σύνδεσμο επιβεβαίωσης.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Ο λογαριασμός σου έχει ανασταλεί, οπότε δεν μπορείς να κοινοποιήσεις έργα αυτή τη στιγμή.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Οι γονείς σου πρέπει ακόμα να επιβεβαιώσουν τον λογαριασμό σου για να μπορείς να κοινοποιείς έργα.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Ολοκλήρωσε την εγγραφή σου πριν κοινοποιήσεις ένα έργο.</string>
+    <string formatted="false" name="error_project_upload_login_required">Η συνεδρία σου έληξε. Συνδέσου ξανά και δοκίμασε πάλι το ανέβασμα.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Το μέγεθος του έργου (%1$s) ξεπερνά το όριο ανεβάσματος των %2$s MB. Μείωσε το μέγεθος του έργου πριν το κοινοποιήσεις.</string>
     <string formatted="false" name="error_project_download">Κάτι πήγε στραβά κατά τη λήψη του έργου.</string>
     <string formatted="false" name="error_project_already_in_queue">"Το έργο %s είναι ήδη στην ουρά."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Δεν ήταν δυνατό να ξεκινήσει η λήψη. Φαίνεται ότι υπάρχει πρόβλημα με τον διακομιστή μας."</string>
@@ -1246,7 +1253,6 @@
     <string formatted="false" name="error_upload_default_project">Δεν μπορείς να ανεβάσεις ένα παράδειγμα έργου χωρίς αλλαγές. Άλλαξε κάτι και δοκίμασε ξανά.</string>
     <string formatted="false" name="error_adding_brick">Κάτι πήγε στραβά κατά την προσθήκη αυτού του μπλοκ.</string>
     <string formatted="false" name="error_copying_brick">Κάτι πήγε στραβά κατά την αντιγραφή αυτού του μπλοκ.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Δεν είναι δυνατή η μετονομασία ενός μη συμβατού έργου.</string>
     <string formatted="false" name="error_embroidery_file_export">Κάτι πήγε στραβά κατά την κοινοποίηση του αρχείου κεντήματος.</string>
     <string formatted="false" name="error_embroidery_file_write">Κάτι πήγε στραβά κατά την εγγραφή του αρχείου κεντήματος.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Λείπει το κέντημα.</string>
@@ -1698,6 +1704,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">κουμπί κάτω χειριστηρίου πατημένο</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">κουμπί αριστερά χειριστηρίου πατημένο</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">κουμπί δεξιά χειριστηρίου πατημένο</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">κουμπί A▾ φυσικού χειριστηρίου πατημένο</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">κουμπί B▾ φυσικού χειριστηρίου πατημένο</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">κουμπί X▾ φυσικού χειριστηρίου πατημένο</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">κουμπί Y▾ φυσικού χειριστηρίου πατημένο</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">κουμπί πάνω▾ φυσικού χειριστηρίου πατημένο</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">κουμπί κάτω▾ φυσικού χειριστηρίου πατημένο</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">κουμπί αριστερά▾ φυσικού χειριστηρίου πατημένο</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">κουμπί δεξιά▾ φυσικού χειριστηρίου πατημένο</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">κουμπί Start▾ φυσικού χειριστηρίου πατημένο</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">κουμπί Select▾ φυσικού χειριστηρίου πατημένο</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">κουμπί L1▾ φυσικού χειριστηρίου πατημένο</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">κουμπί L2▾ φυσικού χειριστηρίου πατημένο</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">κουμπί R1▾ φυσικού χειριστηρίου πατημένο</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">κουμπί R2▾ φυσικού χειριστηρίου πατημένο</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">κουμπί οποιοδήποτε▾ φυσικού χειριστηρίου πατημένο</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">αριστερός μοχλός χειριστηρίου x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">αριστερός μοχλός χειριστηρίου y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">δεξιός μοχλός χειριστηρίου x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">δεξιός μοχλός χειριστηρίου y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Επέκταση χειριστηρίου</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Επιτρέπει τη χρήση φυσικού χειριστηρίου</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Ενεργοποίηση μπλοκ και αισθητήρων</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Εναλλαγή A/B και X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Για χειριστήρια που αναφέρουν ανάποδα τα A και B, καθώς και τα X και Y</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Εντοπισμός διάταξης κουμπιών</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Μάθε με ένα πάτημα του A αν πρέπει να εναλλαχθούν τα A/B και X/Y</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Πάτησε το κουμπί με την ένδειξη A στο χειριστήριο ή το κάτω κουμπί, αν τα κουμπιά σου έχουν σύμβολα.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">Το A αναφέρεται ως A, οπότε τα A/B και X/Y δεν εναλλάσσονται</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">Το A αναφέρεται ως B, οπότε τα A/B και X/Y εναλλάσσονται</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Εφαρμογή KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Ορισμένα χειριστήρια ρυθμίζονται με την εφαρμογή KeyLinker της ShenZhen ZhiXu Technology Co., Ltd., για παράδειγμα για αντιστοίχιση κουμπιών ή για ρύθμιση του κέντρου και της καμπύλης απόκρισης των μοχλών.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">πλάτος σκηνής</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">ύψος σκηνής</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">μπροστινός αριστερός αισθητήρας phiro</string>
@@ -1740,6 +1777,7 @@
     <string formatted="false" name="formula_editor_object_look">Ιδιότητες όψης</string>
     <string formatted="false" name="formula_editor_object_movement">Ιδιότητες κίνησης</string>
     <string formatted="false" name="formula_editor_device_face_detection">Ανίχνευση προσώπου</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Ανίχνευση ονόματος προσώπου</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Ανίχνευση στάσης σώματος</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Αναγνώριση κειμένου</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Αναγνώριση αντικειμένων</string>
@@ -1753,6 +1791,7 @@
     <string formatted="false" name="formula_editor_device_drone">Drone</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Χειριστήριο</string>
     <string formatted="false" name="formula_editor_string">Αβγ</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1784,6 +1823,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">τρέχοντα στοιχεία</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Να γίνει λίστα</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">το πρώτο πρόσωπο είναι ορατό</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">όνομα προσώπου που ανιχνεύθηκε με κατώφλι</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">μέγεθος πρώτου προσώπου</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">θέση x πρώτου προσώπου</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">θέση y πρώτου προσώπου</string>
@@ -1939,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">Η διαγραφή μιας μεταβλητής ή λίστας που χρησιμοποιείται ακόμα μπορεί να προκαλέσει σφάλματα. Αυτό δεν μπορεί να αναιρεθεί!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Το έργο σου ανεβαίνει στον ιστότοπο κοινοποίησης της εφαρμογής, όπου άλλοι μπορούν να το χρησιμοποιήσουν και να το κατεβάσουν. Μπορείς επίσης να κατεβάσεις το έργο σου ως αυτόνομη εφαρμογή.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Γίνεται επεξεργασία στον διακομιστή…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Το ανέβασμα απέτυχε. Η λειτουργία ανεβάσματος δεν είναι διαθέσιμη αυτή τη στιγμή. Δοκίμασε ξανά αργότερα.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Εμφάνιση έργου</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Το έργο που προσπαθείς να ανεβάσεις υπάρχει ήδη ακριβώς ίδιο στην πλατφόρμα της κοινότητας. Άλλαξε το έργο σου, ιδανικά βελτιώνοντάς το, πριν ανεβάσεις τη δική σου εκδοχή (remix).</string>
@@ -2003,4 +2046,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Αυτή η συσκευή απαιτεί άδεια για συντομεύσεις πριν από την προσθήκη συντόμευσης στην αρχική οθόνη. Δώσε την άδεια στις ρυθμίσεις.</string>
     <string formatted="false" name="miui_open_settings">Άνοιγμα ρυθμίσεων</string>
     <string formatted="false" name="shortcut_already_pinned">Αυτό το έργο είναι ήδη καρφιτσωμένο στην αρχική σου οθόνη</string>
+    <string formatted="false" name="face_train_title">Ονόματα προσώπων</string>
+    <string formatted="false" name="face_train_choose_name">Πατήστε ένα όνομα για να προσθέσετε φωτογραφίες</string>
+    <string formatted="false" name="face_train_retrain">Η αναγνώριση προσώπων ενημερώθηκε. Πατήστε κάθε όνομα και προσθέστε ξανά τις φωτογραφίες του</string>
+    <string formatted="false" name="face_train_add_new_name">Προσθήκη νέου ονόματος</string>
+    <string formatted="false" name="face_train_no_names">Δεν υπάρχουν ακόμη ονόματα.</string>
+    <string formatted="false" name="face_train_name_hint">Εισαγάγετε ένα όνομα</string>
+    <string formatted="false" name="face_train_name_subtitle">Πληκτρολογήστε το όνομα και μετά επιλέξτε φωτογραφίες που δείχνουν μόνο αυτό το άτομο</string>
+    <string formatted="false" name="face_train_delete">Διαγραφή ονόματος</string>
+    <string formatted="false" name="face_train_delete_choose_title">Ποιο όνομα να διαγραφεί;</string>
+    <string formatted="false" name="face_train_delete_title">Διαγραφή του \"%1$s\";</string>
+    <string formatted="false" name="face_train_progress_title">Εκπαίδευση</string>
+    <string formatted="false" name="face_train_progress_photo">Φωτογραφία %1$d από %2$d</string>
+    <string formatted="false" name="face_train_success">Η εκπαίδευση ολοκληρώθηκε με επιτυχία</string>
+    <string formatted="false" name="face_train_no_face">Δεν βρέθηκε πρόσωπο στις επιλεγμένες φωτογραφίες</string>
+    <string formatted="false" name="face_train_several_people">Επιλέξτε φωτογραφίες που δείχνουν μόνο αυτό το άτομο</string>
+    <string formatted="false" name="face_train_success_some_skipped">Η εκπαίδευση ολοκληρώθηκε με επιτυχία. Οι φωτογραφίες με πολλά άτομα παραλείφθηκαν</string>
+    <string formatted="false" name="face_train_error">Η εκπαίδευση απέτυχε: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Δεν επιλέχθηκαν φωτογραφίες</string>
+    <string formatted="false" name="face_train_no_photo_picker">Δεν βρέθηκε εφαρμογή για επιλογή φωτογραφιών</string>
+    <string formatted="false" name="face_train_name_rejected">Αυτό το όνομα δεν μπορεί να χρησιμοποιηθεί</string>
+    <string formatted="false" name="face_train_not_available">Δεν ήταν δυνατή η έναρξη της αναγνώρισης προσώπων</string>
+    <string formatted="false" name="face_train_name_missing">Αυτό το όνομα δεν υπάρχει πλέον στη λίστα</string>
+    <string formatted="false" name="face_train_not_saved">Δεν ήταν δυνατή η αποθήκευση των ονομάτων</string>
+    <string formatted="false" name="face_train_name_line_break">Ένα όνομα δεν μπορεί να περιέχει αλλαγή γραμμής</string>
 </resources>

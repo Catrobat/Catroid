@@ -53,12 +53,10 @@
     <string formatted="false" name="deselect_all">Má yan ọ̀kankan</string>
     <string formatted="false" name="skip">fò ó</string>
     <string formatted="false" name="warning">Ìkìlọ̀</string>
-    <string formatted="false" name="error">Àṣìṣe</string>
     <string formatted="false" name="loading">Ó ń ṣí…</string>
-    <string formatted="false" name="please_wait">Jọ̀wọ́ dúró</string>
     <string formatted="false" name="search_hint">Wá</string>
     <string formatted="false" name="backpack_add">Fi sínú àpò ẹ̀yìn</string>
-    <string formatted="false" name="share_website_text">share.catrob.at</string>
+    <string formatted="false" name="share_website_text">share.catrobat.org</string>
     <!-- Security warning dialog -->
     <string formatted="false" name="security_warning_dialog_msg">Iṣẹ́ àkànṣe tí o gbà sílẹ̀ ń tẹ́tí sí ohùn rẹ ní abẹ́lẹ̀, ó sì ń fi dátà ránṣẹ́ sí íńtánẹ́ẹ̀tì. Èyí lè má léwu, ó sì lè jẹ́ dandan fún iṣẹ́ rẹ̀. Síbẹ̀, jọ̀wọ́ rí i dájú pé ohun tí ò ń sọ nígbà tí iṣẹ́ àkànṣe náà ń ṣiṣẹ́ kò léwu. Tí o bá ṣiyèméjì, jọ̀wọ́ pa iṣẹ́ àkànṣe tí o gbà sílẹ̀ náà rẹ́. O tún lè fi ẹjọ́ iṣẹ́ àkànṣe náà sùn lójú ìwé rẹ̀ lórí pèpéle àwùjọ Catrobat tí o bá dá ọ lójú pé ó léwu.</string>
     <!-- Replace Api dialog -->
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">fi kọ́kọ́rọ́ API síbí</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Ó ń ṣàyẹ̀wò dátà ìwọlé…</string>
-    <string formatted="false" name="loading_google_exchange_code">Ó ń pàṣípààrọ̀ dátà ìwọlé Google…</string>
-    <string formatted="false" name="loading_google_login">Ìwọlé Google lórí sáfà wa ti parí…</string>
     <string formatted="false" name="logout_successful">O ti jáde ní àṣeyọrí</string>
     <string formatted="false" name="degrees">dígírì</string>
     <string formatted="false" name="background">Àwòrán ẹ̀yìn</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Iṣẹ́ àkànṣe tuntun</string>
     <string formatted="false" name="main_menu_programs">Àwọn iṣẹ́ àkànṣe</string>
     <string formatted="false" name="main_menu_help">Ìrànlọ́wọ́</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Ṣàwárí àwùjọ wa</string>
     <string formatted="false" name="main_menu_upload">Gbé iṣẹ́ àkànṣe sókè</string>
     <string formatted="false" name="main_menu_play">Ṣeré iṣẹ́ àkànṣe</string>
     <string formatted="false" name="main_menu_rate_app">Fún wa ní máàkì!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Ìṣẹ̀dá ọ̀rọ̀ sísọ</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Mú àwọn búlọ́ọ̀kù àti sẹ́ńsọ̀ ìṣẹ̀dá ọ̀rọ̀ sísọ ṣiṣẹ́</string>
     <string formatted="false" name="preference_title_ai_face_detection">Ìdámọ̀ ojú</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Ìdámọ̀ orúkọ ojú</string>
     <string formatted="false" name="preference_description_ai_face_detection">Mú àwọn búlọ́ọ̀kù àti sẹ́ńsọ̀ ìdámọ̀ ojú ṣiṣẹ́</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Mú àwọn búlọ́ọ̀kù àti sẹ́ńsọ̀ ìdámọ̀ orúkọ ojú ṣiṣẹ́</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Ìdámọ̀ ìdúró ara</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Mú àwọn búlọ́ọ̀kù àti sẹ́ńsọ̀ ìdámọ̀ ìdúró ara ṣiṣẹ́</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Ìdámọ̀ ọ̀rọ̀ kíkọ</string>
@@ -641,39 +638,23 @@
     <string formatted="false" name="play_scene_dialog_current">Ìran lọ́wọ́lọ́wọ́ (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Wọlé</string>
     <string formatted="false" name="username">Orúkọ oníṣe</string>
     <string formatted="false" name="password">Ọ̀rọ̀ aṣínà</string>
     <string formatted="false" name="reset_password">Tún ọ̀rọ̀ aṣínà ṣe</string>
-    <string formatted="false" name="new_user_registered">A ti ṣẹ̀dá àkọọ́lẹ̀ tuntun</string>
-    <string formatted="false" name="user_logged_in">O ti wọlé ní àṣeyọrí</string>
-    <string formatted="false" name="register_error">Ìwọlé kò wúlò</string>
     <string formatted="false" name="register_terms">Nípa fífi orúkọ sílẹ̀, o gbà</string>
     <string formatted="false" name="register_code_terms_of_use_text">Àwọn òfin ìlò</string>
     <string formatted="false" name="login">Wọlé</string>
     <string formatted="false" name="register">Forúkọ sílẹ̀</string>
-    <string formatted="false" name="password_confirm">Jẹ́rìísí ọ̀rọ̀ aṣínà</string>
-    <string formatted="false" name="accountName">Ímeèlì</string>
-    <string formatted="false" name="signin_thanks">O ṣé fún fífi orúkọ sílẹ̀!</string>
-    <string formatted="false" name="signin_choose_username">Jọ̀wọ́ yan orúkọ oníṣe rẹ:</string>
-    <string formatted="false" name="signin_choose_username_empty">Jọ̀wọ́ kọ orúkọ oníṣe kan.</string>
-    <string formatted="false" name="signin_choose_username_hint">Orúkọ oníṣe kò gbọdọ̀ jẹ́ orúkọ rẹ gidi, kò sì gbọdọ̀ jẹ́ àdírẹ́sì ímeèlì.</string>
-    <string formatted="false" name="oauth_username_taken">Ẹlòmíràn ti ń lo orúkọ yìí. Jọ̀wọ́ yan òmíràn!</string>
+    <string formatted="false" name="sign_in_or">tàbí</string>
     <string formatted="false" name="show_password">Fi ọ̀rọ̀ aṣínà hàn</string>
     <string formatted="false" name="sign_in_error">Nǹkan kan ṣẹlẹ̀ nígbà ìwọlé.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Orúkọ oníṣe tàbí ọ̀rọ̀ aṣínà kò tọ̀nà.</string>
+    <string formatted="false" name="sign_in_account_suspended">A ti dá àkáǹtì rẹ dúró, nítorí náà o kò lè wọlé báyìí.</string>
     <string formatted="false" name="error_google_plus_sign_in">Àṣìṣe ìwọlé Google. Ipò: %s</string>
-    <string formatted="false" name="error_session_expired">Àkókò ìwọlé ti parí, jọ̀wọ́ wọlé.</string>
     <string formatted="false" name="error_register_empty_username">Orúkọ oníṣe ṣófo</string>
-    <string formatted="false" name="error_register_username_as_email">A kò lè lo àdírẹ́sì ímeèlì gẹ́gẹ́ bí orúkọ oníṣe</string>
     <string formatted="false" name="error_register_invalid_username">Orúkọ oníṣe gbọdọ̀ ní lẹ́tà (a–z), nọ́ńbà (0–9), ìlà kékeré (-), ìlà ìsàlẹ̀ (_) àti àmì ìdúró (.) nìkan.</string>
-    <string formatted="false" name="error_register_username_start_with">Orúkọ oníṣe kò gbọdọ̀ bẹ̀rẹ̀ pẹ̀lú ìlà kékeré (-), ìlà ìsàlẹ̀ (_) tàbí àmì ìdúró (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Ìrísí ímeèlì kò tọ́</string>
     <string formatted="false" name="error_register_empty_password">Àpótí ọ̀rọ̀ aṣínà ṣófo</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Ọ̀rọ̀ aṣínà gbọdọ̀ ní ó kéré tán àmì 6</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Àwọn ọ̀rọ̀ aṣínà kò bára mu</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Àpótí ìjẹ́rìísí ọ̀rọ̀ aṣínà ṣófo</string>
-    <string formatted="false" name="error_register_username_already_exists">Orúkọ oníṣe yìí ti wà tẹ́lẹ̀</string>
-    <string formatted="false" name="error_register_email_exists">Àdírẹ́sì ímeèlì yìí ti wà tẹ́lẹ̀</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Iṣẹ́ àkànṣe náà ti wà.</string>
@@ -697,6 +678,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Ẹ̀rọ Ọ̀rọ̀-sí-Ohùn\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Kámẹ́rà ẹ̀yìn\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Ìdámọ̀ ojú\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Ìdámọ̀ orúkọ ojú\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Ìdámọ̀ ohun\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Ìdámọ̀ ìdúró ara\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Ìdámọ̀ ọ̀rọ̀ kíkọ\n</string>
@@ -846,6 +828,7 @@
     <string formatted="false" name="brick_delete_look">Pa ìrísí rẹ́</string>
     <string formatted="false" name="brick_delete_background">Pa àwòrán ẹ̀yìn rẹ́</string>
     <string formatted="false" name="brick_flash">Yí iná fìlàṣì sí</string>
+    <string formatted="false" name="brick_face_name">Ṣàfikún àwọn àpẹẹrẹ ojú kí o sì kọ́ ọ</string>
     <string formatted="false" name="brick_flash_on">títàn</string>
     <string formatted="false" name="brick_flash_off">pípa</string>
     <string formatted="false" name="brick_vibration">Mì tìtì fún</string>
@@ -933,6 +916,9 @@
     <string formatted="false" name="brick_reset_timer">Tún aago ìdíwọ̀n bẹ̀rẹ̀ láti òdo</string>
     <string formatted="false" name="brick_open">Ṣí</string>
     <string formatted="false" name="brick_in_browser">nínú aṣàwákiri</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">bá wà ní títẹ̀ mọ́lẹ̀</string>
+    <string formatted="false" name="brick_show_toast">Fi ìránṣẹ́ hàn</string>
+    <string formatted="false" name="brick_show_toast_default_value">Báwo, ayé!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Nígbà tí ìran bá bẹ̀rẹ̀</string>
     <string formatted="false" name="brick_when">Nígbà tí a bá tẹ ọ́</string>
@@ -984,11 +970,25 @@
     <string formatted="false" name="brick_touch_from_x">"láti x:"</string>
     <string formatted="false" name="brick_finish_stage">Parí ìtàgé</string>
     <string formatted="false" name="brick_finish_tests">Parí àwọn ìdánwò</string>
+    <string formatted="false" name="brick_when_stage_exited">Nígbà tí a bá jáde kúrò ní ìtàgé</string>
     <string formatted="false" name="brick_assert_lists">Jẹ́rìísí àwọn àkójọ</string>
     <string formatted="false" name="brick_assert_actual">Gidi:</string>
     <string formatted="false" name="brick_assert_expected">Tí a retí:</string>
     <string formatted="false" name="brick_parameterized_assert">jẹ́rìísí</string>
     <string formatted="false" name="brick_parameterized_equals">dọ́gba pẹ̀lú ohun tí a retí nínú</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Ṣe àfarawé bọ́tìnnì gamepad</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Ṣe àfarawé ọ̀pá gamepad</string>
+    <string formatted="false" name="gamepad_stick_left">Òsì</string>
+    <string formatted="false" name="gamepad_stick_right">Ọ̀tún</string>
+    <string formatted="false" name="gamepad_button_state_pressed">títẹ̀</string>
+    <string formatted="false" name="gamepad_button_state_released">títúsílẹ̀</string>
+    <string formatted="false" name="gamepad_button_up">Òkè</string>
+    <string formatted="false" name="gamepad_button_down">Ìsàlẹ̀</string>
+    <string formatted="false" name="gamepad_button_left">Òsì</string>
+    <string formatted="false" name="gamepad_button_right">Ọ̀tún</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Èyíkéyìí</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="other">Fún àkójọpọ̀ ohun kọ̀ọ̀kan láti inú</item>
     </plurals>
@@ -1037,7 +1037,7 @@
     <string formatted="false" name="brick_replace_item_in_userlist_item_at_index">ní ipò</string>
     <string formatted="false" name="brick_replace_item_in_userlist_with_value">pẹ̀lú</string>
     <string formatted="false" name="brick_web_request">Fi ìbéèrè wẹ́ẹ̀bù ránṣẹ́ sí</string>
-    <string formatted="false" name="brick_web_request_default_value">https://catrob.at/joke</string>
+    <string formatted="false" name="brick_web_request_default_value">https://share.catrobat.org/brick-defaults/joke.txt</string>
     <string formatted="false" name="brick_web_request_result">kí o sì fi ìdáhùn pamọ́ sí</string>
     <string formatted="false" name="web_request_warning_title">Ṣé kí a gba ìráyèsí íńtánẹ́ẹ̀tì láàyè?</string>
     <string formatted="false" name="web_request_warning_message">Ṣọ́ra gidigidi kí o tó gba ìráyèsí láàyè, nítorí pé ìtọ́ka náà lè ṣí àwọn ìsọfúnni àdáni rẹ payá, bíi ibi tí o wà gẹ́lẹ́ tàbí ọ̀rọ̀ èyíkéyìí tí o ti kọ, fún àwọn ènìyàn búburú tàbí fún gbogbo ayé. Wo &lt;a href=%1s&gt;wiki&lt;/a&gt; wa fún àlàyé síwájú sí i nípa ìdí tí èyí fi lè léwu gidigidi.</string>
@@ -1187,6 +1187,13 @@
     <string formatted="false" name="runtime_permission_general">Áàpù yìí nílò àwọn àṣẹ tí ó béèrè kí ó lè ṣiṣẹ́ dáadáa. Fún àpẹẹrẹ, búlọ́ọ̀kù Kámẹ́rà nílò ìráyèsí sí kámẹ́rà ẹ̀rọ, ohun àgbekalẹ̀ \"ibùdó\" nílò ìráyèsí sí sẹ́ńsọ̀ ibùdó ẹ̀rọ, àti láti mú iṣẹ́ àkànṣe wọlé àti láti kó o jáde sí ibi ìpamọ́ ẹ̀rọ, áàpù nílò àṣẹ láti kà á àti láti kọ sí i. O lè yí àwọn àṣẹ padà nígbàkúùgbà nínú ètò ẹ̀rọ rẹ.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Nǹkan kan ṣẹlẹ̀ nígbà tí a ń gbé iṣẹ́ àkànṣe náà sókè.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Gbígbé sókè ti pọ̀ jù. Jọ̀wọ́ dúró fún ìṣẹ́jú díẹ̀ kí o sì gbìyànjú lẹ́ẹ̀kan sí i.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Jọ̀wọ́ fìdí àdírẹ́sì ímeèlì rẹ múlẹ̀ kí o tó pín iṣẹ́ àkànṣe. A ti fi ìjápọ̀ ìfìdímúlẹ̀ ránṣẹ́ sí ọ.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">A ti dá àkáǹtì rẹ dúró, nítorí náà o kò lè pín àwọn iṣẹ́ àkànṣe báyìí.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Àwọn òbí rẹ ṣì ní láti fìdí àkáǹtì rẹ múlẹ̀ kí o tó lè pín àwọn iṣẹ́ àkànṣe.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Jọ̀wọ́ parí ìforúkọsílẹ̀ rẹ kí o tó pín iṣẹ́ àkànṣe.</string>
+    <string formatted="false" name="error_project_upload_login_required">Àkókò ìwọlé rẹ ti parí. Jọ̀wọ́ wọlé lẹ́ẹ̀kan sí i kí o sì tún gbìyànjú gbígbé sókè.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Ìwọ̀n iṣẹ́ àkànṣe náà jẹ́ %1$s, ó ju ààlà gbígbé sókè %2$s MB lọ. Jọ̀wọ́ dín ìwọ̀n iṣẹ́ àkànṣe náà kù kí o tó pín in.</string>
     <string formatted="false" name="error_project_download">Nǹkan kan ṣẹlẹ̀ nígbà tí a ń gba iṣẹ́ àkànṣe náà sílẹ̀.</string>
     <string formatted="false" name="error_project_already_in_queue">"Iṣẹ́ àkànṣe %s ti wà nínú ìlà ìdúró."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"A kò lè bẹ̀rẹ̀ gbígbà sílẹ̀ rẹ, ó dà bí ẹni pé ìṣòro wà pẹ̀lú sáfà wa."</string>
@@ -1201,7 +1208,6 @@
     <string formatted="false" name="error_upload_default_project">O kò lè gbé iṣẹ́ àkànṣe àpẹẹrẹ tí o kò yí padà sókè. Jọ̀wọ́ yí nǹkan kan padà kí o sì gbìyànjú lẹ́ẹ̀kan sí i.</string>
     <string formatted="false" name="error_adding_brick">Nǹkan kan ṣẹlẹ̀ nígbà tí a ń fi búlọ́ọ̀kù yìí kún un.</string>
     <string formatted="false" name="error_copying_brick">Nǹkan kan ṣẹlẹ̀ nígbà tí a ń ṣe ẹ̀dà búlọ́ọ̀kù yìí.</string>
-    <string formatted="false" name="error_rename_incompatible_project">O kò lè yí orúkọ iṣẹ́ àkànṣe tí kò bá áàpù mu padà.</string>
     <string formatted="false" name="error_embroidery_file_export">Nǹkan kan ṣẹlẹ̀ nígbà tí a ń pín fáìlì iṣẹ́ ọnà abẹ́rẹ́.</string>
     <string formatted="false" name="error_embroidery_file_write">Nǹkan kan ṣẹlẹ̀ nígbà tí a ń kọ fáìlì iṣẹ́ ọnà abẹ́rẹ́.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Iṣẹ́ ọnà abẹ́rẹ́ kò sí.</string>
@@ -1653,6 +1659,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">a tẹ ìsàlẹ̀ gamepad</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">a tẹ òsì gamepad</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">a tẹ ọ̀tún gamepad</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">a tẹ bọ́tìnnì gamepad A▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">a tẹ bọ́tìnnì gamepad B▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">a tẹ bọ́tìnnì gamepad X▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">a tẹ bọ́tìnnì gamepad Y▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">a tẹ bọ́tìnnì gamepad òkè▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">a tẹ bọ́tìnnì gamepad ìsàlẹ̀▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">a tẹ bọ́tìnnì gamepad òsì▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">a tẹ bọ́tìnnì gamepad ọ̀tún▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">a tẹ bọ́tìnnì gamepad start▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">a tẹ bọ́tìnnì gamepad select▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">a tẹ bọ́tìnnì gamepad L1▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">a tẹ bọ́tìnnì gamepad L2▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">a tẹ bọ́tìnnì gamepad R1▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">a tẹ bọ́tìnnì gamepad R2▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">a tẹ bọ́tìnnì gamepad èyíkéyìí▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">ọ̀pá òsì gamepad x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">ọ̀pá òsì gamepad y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">ọ̀pá ọ̀tún gamepad x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">ọ̀pá ọ̀tún gamepad y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Àfikún gamepad</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Gba láàyè láti lo gamepad gidi</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Mú àwọn búlọ́ọ̀kù àti sẹ́ńsọ̀ ṣiṣẹ́</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Pààrọ̀ A/B àti X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Fún àwọn gamepad tí ó ń ròyìn A àti B, àti X àti Y, ní ìdàkejì</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Ṣàwárí ètò àwọn bọ́tìnnì</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Tẹ A lẹ́ẹ̀kan láti mọ̀ bóyá kí o pààrọ̀ A/B àti X/Y</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Tẹ bọ́tìnnì tí a kọ A sí lórí gamepad rẹ, tàbí bọ́tìnnì ìsàlẹ̀ tí àwọn bọ́tìnnì rẹ bá ní àmì.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A ń ròyìn bí A, nítorí náà a kò pààrọ̀ A/B àti X/Y</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A ń ròyìn bí B, nítorí náà a pààrọ̀ A/B àti X/Y</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Ìṣàfilọ́lẹ̀ KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">A lè ṣètò àwọn gamepad kan pẹ̀lú ìṣàfilọ́lẹ̀ KeyLinker láti ọwọ́ ShenZhen ZhiXu Technology Co., Ltd., fún àpẹẹrẹ láti tún bọ́tìnnì yàn tàbí láti ṣàtúnṣe àárín àti ìlà ìdáhùn àwọn ọ̀pá.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">ìbú ìtàgé</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">gíga ìtàgé</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">sẹ́ńsọ̀ iwájú òsì phiro</string>
@@ -1695,6 +1732,7 @@
     <string formatted="false" name="formula_editor_object_look">Àwọn ànímọ́ ìrísí</string>
     <string formatted="false" name="formula_editor_object_movement">Àwọn ànímọ́ ìrìn</string>
     <string formatted="false" name="formula_editor_device_face_detection">Ìdámọ̀ ojú</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Ìdámọ̀ orúkọ ojú</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Ìdámọ̀ ìdúró ara</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Ìdámọ̀ ọ̀rọ̀ kíkọ</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Ìdámọ̀ ohun</string>
@@ -1708,6 +1746,7 @@
     <string formatted="false" name="formula_editor_device_drone">Dírónù</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Gamepad</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1739,6 +1778,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">àwọn ohun lọ́wọ́lọ́wọ́</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Sọ ọ́ di àkójọ</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">ojú àkọ́kọ́ hàn</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">orúkọ ojú tí a dámọ̀ pẹ̀lú ààlà</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">ìwọ̀n ojú àkọ́kọ́</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">ipò x ojú àkọ́kọ́</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">ipò y ojú àkọ́kọ́</string>
@@ -1894,8 +1935,10 @@
     <string formatted="false" name="deletion_alert_text">Pípa àyípadà tàbí àkójọ tí a ṣì ń lò rẹ́ lè fa àṣìṣe. O kò lè dá èyí padà!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">A ń gbé iṣẹ́ àkànṣe rẹ sókè sí ojú-òpó ìpínpín áàpù, níbi tí àwọn ẹlòmíràn ti lè lò ó kí wọ́n sì gbà á sílẹ̀. O tún lè gba iṣẹ́ àkànṣe rẹ sílẹ̀ gẹ́gẹ́ bí áàpù tó dá dúró.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">À ń ṣiṣẹ́ lórí rẹ̀ lórí sáfà…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Gbígbé sókè kùnà. Ẹ̀yà gbígbé sókè kò sí lọ́wọ́lọ́wọ́. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i nígbà míràn.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Fi iṣẹ́ àkànṣe hàn</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Iṣẹ́ àkànṣe tí o ń gbìyànjú láti gbé sókè ti wà lórí pèpéle àwùjọ ní ọ̀nà kan náà gẹ́lẹ́. Jọ̀wọ́ yí iṣẹ́ àkànṣe rẹ padà, pàápàá nípa mímú un dára sí i, kí o tó gbé àtúndá rẹ sókè.</string>
@@ -1958,4 +2001,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Ẹ̀rọ yìí nílò àṣẹ ọ̀nà àbùjá kí o tó lè fi ọ̀nà àbùjá kún ìbojú ilé. Jọ̀wọ́ fún un ní àṣẹ náà nínú ètò.</string>
     <string formatted="false" name="miui_open_settings">Ṣí ètò</string>
     <string formatted="false" name="shortcut_already_pinned">A ti lẹ iṣẹ́ àkànṣe yìí mọ́ ìbojú ilé rẹ tẹ́lẹ̀</string>
+    <string formatted="false" name="face_train_title">Àwọn orúkọ ojú</string>
+    <string formatted="false" name="face_train_choose_name">Tẹ orúkọ kan láti ṣàfikún fọ́tò</string>
+    <string formatted="false" name="face_train_retrain">A ti ṣe àtúnṣe ìdámọ̀ ojú. Tẹ orúkọ kọ̀ọ̀kan kí o sì tún ṣàfikún àwọn fọ́tò rẹ̀</string>
+    <string formatted="false" name="face_train_add_new_name">Ṣàfikún orúkọ tuntun</string>
+    <string formatted="false" name="face_train_no_names">Kò sí orúkọ síbẹ̀.</string>
+    <string formatted="false" name="face_train_name_hint">Tẹ orúkọ kan sí i</string>
+    <string formatted="false" name="face_train_name_subtitle">Kọ orúkọ náà, lẹ́yìn náà yan àwọn fọ́tò tí ó fi ẹni yẹn nìkan hàn</string>
+    <string formatted="false" name="face_train_delete">Pa orúkọ kan rẹ́</string>
+    <string formatted="false" name="face_train_delete_choose_title">Orúkọ wo ni kí a pa rẹ́?</string>
+    <string formatted="false" name="face_train_delete_title">Pa \"%1$s\" rẹ́?</string>
+    <string formatted="false" name="face_train_progress_title">Ó ń kọ́ni</string>
+    <string formatted="false" name="face_train_progress_photo">Fọ́tò %1$d nínú %2$d</string>
+    <string formatted="false" name="face_train_success">A ti kọ́ ọ ní àṣeyọrí</string>
+    <string formatted="false" name="face_train_no_face">A kò rí ojú kankan nínú àwọn fọ́tò tí a yàn</string>
+    <string formatted="false" name="face_train_several_people">Yan àwọn fọ́tò tí ó fi ẹni yìí nìkan hàn</string>
+    <string formatted="false" name="face_train_success_some_skipped">A ti kọ́ ọ ní àṣeyọrí. A fo àwọn fọ́tò tí ó ní ènìyàn púpọ̀</string>
+    <string formatted="false" name="face_train_error">Ìkọ́ni kùnà: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">A kò yan fọ́tò kankan</string>
+    <string formatted="false" name="face_train_no_photo_picker">A kò rí áàpù láti yan fọ́tò</string>
+    <string formatted="false" name="face_train_name_rejected">A kò lè lo orúkọ yìí</string>
+    <string formatted="false" name="face_train_not_available">Ìdámọ̀ ojú kò lè bẹ̀rẹ̀</string>
+    <string formatted="false" name="face_train_name_missing">Orúkọ yẹn kò sí nínú àkójọ mọ́</string>
+    <string formatted="false" name="face_train_not_saved">A kò lè fi àwọn orúkọ náà pamọ́</string>
+    <string formatted="false" name="face_train_name_line_break">Orúkọ kò lè ní ìfọ́ ìlà</string>
 </resources>

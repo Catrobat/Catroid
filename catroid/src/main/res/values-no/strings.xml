@@ -53,12 +53,10 @@
     <string formatted="false" name="deselect_all">Fjern alle markeringer</string>
     <string formatted="false" name="skip">hopp over</string>
     <string formatted="false" name="warning">Advarsel</string>
-    <string formatted="false" name="error">Feil</string>
     <string formatted="false" name="loading">Laster inn…</string>
-    <string formatted="false" name="please_wait">Vent litt</string>
     <string formatted="false" name="search_hint">Søk</string>
     <string formatted="false" name="backpack_add">Legg i ryggsekken</string>
-    <string formatted="false" name="share_website_text">share.catrob.at</string>
+    <string formatted="false" name="share_website_text">share.catrobat.org</string>
     <!-- Security warning dialog -->
     <string formatted="false" name="security_warning_dialog_msg">Prosjektet du har lastet ned, lytter til stemmen din i bakgrunnen og sender også data til internett. Det kan være ufarlig og nødvendig for at prosjektet skal fungere som tenkt. Pass likevel på at det du sier mens prosjektet kjører, er trygt. Er du i tvil, bør du slette det nedlastede prosjektet. Hvis du er sikker på at prosjektet er skadelig, kan du også rapportere det på prosjektsiden på Catrobat-fellesskapsplattformen.</string>
     <!-- Replace Api dialog -->
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">sett inn API-nøkkel her</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Kontrollerer innloggingsdata…</string>
-    <string formatted="false" name="loading_google_exchange_code">Utveksler Google-innloggingsdata…</string>
-    <string formatted="false" name="loading_google_login">Google-innloggingen på serveren vår er fullført…</string>
     <string formatted="false" name="logout_successful">Du er logget ut</string>
     <string formatted="false" name="degrees">grader</string>
     <string formatted="false" name="background">Bakgrunn</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Nytt prosjekt</string>
     <string formatted="false" name="main_menu_programs">Prosjekter</string>
     <string formatted="false" name="main_menu_help">Hjelp</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Utforsk fellesskapet vårt</string>
     <string formatted="false" name="main_menu_upload">Last opp prosjekt</string>
     <string formatted="false" name="main_menu_play">Kjør prosjekt</string>
     <string formatted="false" name="main_menu_rate_app">Vurder oss!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Talesyntese</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Aktiver klosser og sensorer for talesyntese</string>
     <string formatted="false" name="preference_title_ai_face_detection">Ansiktsdeteksjon</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Ansiktsnavndeteksjon</string>
     <string formatted="false" name="preference_description_ai_face_detection">Aktiver klosser og sensorer for ansiktsdeteksjon</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Aktiver klosser og sensorer for ansiktsnavndeteksjon</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Positurdeteksjon</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Aktiver klosser og sensorer for positurdeteksjon</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Tekstgjenkjenning</string>
@@ -679,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Gjeldende scene (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Logg inn</string>
     <string formatted="false" name="username">Brukernavn</string>
     <string formatted="false" name="password">Passord</string>
     <string formatted="false" name="reset_password">Tilbakestill passord</string>
-    <string formatted="false" name="new_user_registered">Ny konto opprettet</string>
-    <string formatted="false" name="user_logged_in">Du er logget inn</string>
-    <string formatted="false" name="register_error">Ugyldig innlogging</string>
     <string formatted="false" name="register_terms">Ved å registrere deg godtar du våre</string>
     <string formatted="false" name="register_code_terms_of_use_text">bruks- og tjenestevilkår</string>
     <string formatted="false" name="login">Logg inn</string>
     <string formatted="false" name="register">Registrer deg</string>
-    <string formatted="false" name="password_confirm">Bekreft passord</string>
-    <string formatted="false" name="accountName">E-post</string>
-    <string formatted="false" name="signin_thanks">Takk for at du registrerte deg!</string>
-    <string formatted="false" name="signin_choose_username">Velg et brukernavn:</string>
-    <string formatted="false" name="signin_choose_username_empty">Skriv inn et brukernavn.</string>
-    <string formatted="false" name="signin_choose_username_hint">Brukernavnet bør verken være det virkelige navnet ditt eller en e-postadresse.</string>
-    <string formatted="false" name="oauth_username_taken">Noen andre bruker allerede dette navnet. Velg et annet!</string>
+    <string formatted="false" name="sign_in_or">eller</string>
     <string formatted="false" name="show_password">Vis passord</string>
     <string formatted="false" name="sign_in_error">Noe gikk galt under innloggingen.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Feil brukernavn eller passord.</string>
+    <string formatted="false" name="sign_in_account_suspended">Kontoen din er suspendert, så du kan ikke logge inn akkurat nå.</string>
     <string formatted="false" name="error_google_plus_sign_in">Feil ved Google-innlogging. Status: %s</string>
-    <string formatted="false" name="error_session_expired">Økten er utløpt. Logg inn på nytt.</string>
     <string formatted="false" name="error_register_empty_username">Brukernavnet er tomt</string>
-    <string formatted="false" name="error_register_username_as_email">En e-postadresse kan ikke brukes som brukernavn</string>
     <string formatted="false" name="error_register_invalid_username">Brukernavnet kan bare inneholde bokstaver (a–z), tall (0–9), bindestreker (-), understreker (_) og punktum (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Brukernavnet kan ikke begynne med bindestrek (-), understrek (_) eller punktum (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Ugyldig e-postformat</string>
     <string formatted="false" name="error_register_empty_password">Passordfeltet er tomt</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Passordet må ha minst 6 tegn</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Passordene samsvarer ikke</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Feltet for å bekrefte passordet er tomt</string>
-    <string formatted="false" name="error_register_username_already_exists">Brukernavnet finnes allerede</string>
-    <string formatted="false" name="error_register_email_exists">E-postadressen finnes allerede</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Prosjektet finnes.</string>
@@ -735,6 +716,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Tekst-til-tale-motor\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Bakre kamera\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Ansiktsdeteksjon\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Ansiktsnavndeteksjon\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Objektgjenkjenning\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Positurdeteksjon\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Tekstgjenkjenning\n</string>
@@ -886,6 +868,7 @@
     <string formatted="false" name="brick_delete_look">Slett drakten</string>
     <string formatted="false" name="brick_delete_background">Slett bakgrunnen</string>
     <string formatted="false" name="brick_flash">Slå lommelykten</string>
+    <string formatted="false" name="brick_face_name">Legg til ansiktsprøver og tren</string>
     <string formatted="false" name="brick_flash_on">på</string>
     <string formatted="false" name="brick_flash_off">av</string>
     <string formatted="false" name="brick_vibration">Vibrer i</string>
@@ -973,6 +956,9 @@
     <string formatted="false" name="brick_reset_timer">Nullstill tidtakeren</string>
     <string formatted="false" name="brick_open">Åpne</string>
     <string formatted="false" name="brick_in_browser">i nettleseren</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">trykkes ned</string>
+    <string formatted="false" name="brick_show_toast">Vis melding</string>
+    <string formatted="false" name="brick_show_toast_default_value">Hei verden!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Når scenen starter</string>
     <string formatted="false" name="brick_when">Når du blir trykket på</string>
@@ -1025,11 +1011,25 @@
     <string formatted="false" name="brick_touch_from_x">"fra x:"</string>
     <string formatted="false" name="brick_finish_stage">Lukk spilleflaten</string>
     <string formatted="false" name="brick_finish_tests">Avslutt testene</string>
+    <string formatted="false" name="brick_when_stage_exited">Når spilleflaten lukkes</string>
     <string formatted="false" name="brick_assert_lists">Kontroller lister</string>
     <string formatted="false" name="brick_assert_actual">Faktisk:</string>
     <string formatted="false" name="brick_assert_expected">Forventet:</string>
     <string formatted="false" name="brick_parameterized_assert">kontroller at</string>
     <string formatted="false" name="brick_parameterized_equals">er lik forventet element i</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Simuler spillkontrollknapp</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Simuler spillkontrollspak</string>
+    <string formatted="false" name="gamepad_stick_left">Venstre</string>
+    <string formatted="false" name="gamepad_stick_right">Høyre</string>
+    <string formatted="false" name="gamepad_button_state_pressed">trykket ned</string>
+    <string formatted="false" name="gamepad_button_state_released">sluppet</string>
+    <string formatted="false" name="gamepad_button_up">Opp</string>
+    <string formatted="false" name="gamepad_button_down">Ned</string>
+    <string formatted="false" name="gamepad_button_left">Venstre</string>
+    <string formatted="false" name="gamepad_button_right">Høyre</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Hvilken som helst</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">For hvert element i</item>
         <item quantity="other">For hver tuppel av elementer i</item>
@@ -1082,7 +1082,7 @@
     <string formatted="false" name="brick_replace_item_in_userlist_item_at_index">på posisjon</string>
     <string formatted="false" name="brick_replace_item_in_userlist_with_value">med</string>
     <string formatted="false" name="brick_web_request">Send nettforespørsel til</string>
-    <string formatted="false" name="brick_web_request_default_value">https://catrob.at/joke</string>
+    <string formatted="false" name="brick_web_request_default_value">https://share.catrobat.org/brick-defaults/joke.txt</string>
     <string formatted="false" name="brick_web_request_result">og lagre svaret i</string>
     <string formatted="false" name="web_request_warning_title">Vil du tillate nettilgang?</string>
     <string formatted="false" name="web_request_warning_message">Vær svært forsiktig før du tillater tilgang, for lenken kan avsløre personlige opplysninger om deg, for eksempel den nøyaktige posisjonen din eller tekst du har skrevet inn, til ondsinnede personer eller til offentligheten. Se &lt;a href=%1s&gt;wikien&lt;/a&gt; vår for mer informasjon om hvorfor dette kan være svært farlig.</string>
@@ -1232,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">Denne appen trenger de forespurte tillatelsene for å fungere riktig. For eksempel trenger kameraklossen tilgang til kameraet på enheten, formelelementet \"posisjon\" trenger tilgang til posisjonssensoren på enheten, og for å importere og eksportere prosjekter fra og til det lokale minnet trenger appen lese- og skrivetilgang til det. Du kan når som helst endre tillatelsene i innstillingene på enheten.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Noe gikk galt under opplastingen av prosjektet.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">For mange opplastinger. Vent noen minutter og prøv igjen.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Bekreft e-postadressen din før du deler et prosjekt. Vi har sendt deg en bekreftelseslenke.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Kontoen din er suspendert, så du kan ikke dele prosjekter akkurat nå.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Foreldrene dine må fortsatt bekrefte kontoen din før du kan dele prosjekter.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Fullfør registreringen før du deler et prosjekt.</string>
+    <string formatted="false" name="error_project_upload_login_required">Økten din er utløpt. Logg inn på nytt og prøv opplastingen igjen.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Prosjektstørrelsen på %1$s overskrider opplastingsgrensen på %2$s MB. Gjør prosjektet mindre før du deler det.</string>
     <string formatted="false" name="error_project_download">Noe gikk galt under nedlastingen av prosjektet.</string>
     <string formatted="false" name="error_project_already_in_queue">"Prosjektet %s er allerede i køen."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Nedlastingen kunne ikke startes. Det ser ut til å være et problem med serveren vår."</string>
@@ -1246,7 +1253,6 @@
     <string formatted="false" name="error_upload_default_project">Du kan ikke laste opp et uendret eksempelprosjekt. Endre noe, og prøv igjen.</string>
     <string formatted="false" name="error_adding_brick">Noe gikk galt da denne klossen skulle legges til.</string>
     <string formatted="false" name="error_copying_brick">Noe gikk galt under kopieringen av denne klossen.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Det er ikke mulig å gi et inkompatibelt prosjekt nytt navn.</string>
     <string formatted="false" name="error_embroidery_file_export">Noe gikk galt under delingen av broderifilen.</string>
     <string formatted="false" name="error_embroidery_file_write">Noe gikk galt under skrivingen av broderifilen.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Broderiet mangler.</string>
@@ -1698,6 +1704,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">spillkontroll ned trykket</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">spillkontroll venstre trykket</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">spillkontroll høyre trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">spillkontrollknapp A▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">spillkontrollknapp B▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">spillkontrollknapp X▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">spillkontrollknapp Y▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">spillkontrollknapp opp▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">spillkontrollknapp ned▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">spillkontrollknapp venstre▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">spillkontrollknapp høyre▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">spillkontrollknapp start▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">spillkontrollknapp select▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">spillkontrollknapp L1▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">spillkontrollknapp L2▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">spillkontrollknapp R1▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">spillkontrollknapp R2▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">spillkontrollknapp hvilken som helst▾ trykket</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">venstre spillkontrollspak x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">venstre spillkontrollspak y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">høyre spillkontrollspak x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">høyre spillkontrollspak y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Utvidelse for spillkontroll</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Tillat bruk av en fysisk spillkontroll</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Aktiver klosser og sensorer</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Bytt A/B og X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">For spillkontroller som melder A og B, og X og Y, omvendt</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Gjenkjenn knappeoppsett</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Finn ut med ett trykk på A om A/B og X/Y skal byttes</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Trykk på knappen merket A på spillkontrollen, eller på den nederste knappen hvis knappene dine har symboler.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A meldes som A, så A/B og X/Y byttes ikke</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A meldes som B, så A/B og X/Y byttes</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker-appen</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Noen spillkontroller kan stilles inn med KeyLinker-appen fra ShenZhen ZhiXu Technology Co., Ltd., for eksempel for å tilordne knapper på nytt eller justere midtpunktet og responskurven til spakene.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">spilleflatens bredde</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">spilleflatens høyde</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">phiro sensor foran venstre</string>
@@ -1740,6 +1777,7 @@
     <string formatted="false" name="formula_editor_object_look">Draktegenskaper</string>
     <string formatted="false" name="formula_editor_object_movement">Bevegelsesegenskaper</string>
     <string formatted="false" name="formula_editor_device_face_detection">Ansiktsdeteksjon</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Ansiktsnavndeteksjon</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Positurdeteksjon</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Tekstgjenkjenning</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Objektgjenkjenning</string>
@@ -1753,6 +1791,7 @@
     <string formatted="false" name="formula_editor_device_drone">Drone</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Spillkontroll</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1784,6 +1823,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">gjeldende elementer</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Gjør det til en liste</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">første ansikt er synlig</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">oppdaget ansiktsnavn med terskel</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">størrelse på første ansikt</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">første ansikt x-posisjon</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">første ansikt y-posisjon</string>
@@ -1939,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">Hvis du sletter en variabel eller liste som fortsatt er i bruk, kan det føre til feil. Du kan ikke angre dette!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Prosjektet ditt lastes opp til delingssiden for appen, der andre kan bruke og laste det ned. Du kan også laste ned prosjektet ditt som en frittstående app.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Behandles på serveren…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Opplastingen mislyktes. Opplastingsfunksjonen er ikke tilgjengelig akkurat nå. Prøv igjen senere.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Vis prosjektet</string>
+    <string name="upload_progress_percent">%1$d %%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Prosjektet du prøver å laste opp, finnes allerede i nøyaktig samme form på fellesskapsplattformen. Endre prosjektet ditt, helst ved å forbedre det, før du laster opp remikset.</string>
@@ -2003,4 +2046,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Denne enheten krever at du gir tillatelse til snarveier før du kan legge til en snarvei på startskjermen. Gi tillatelsen i innstillingene.</string>
     <string formatted="false" name="miui_open_settings">Åpne innstillinger</string>
     <string formatted="false" name="shortcut_already_pinned">Dette prosjektet er allerede festet til startskjermen</string>
+    <string formatted="false" name="face_train_title">Ansiktsnavn</string>
+    <string formatted="false" name="face_train_choose_name">Trykk på et navn for å legge til bilder</string>
+    <string formatted="false" name="face_train_retrain">Ansiktsgjenkjenningen er oppdatert. Trykk på hvert navn og legg til bildene på nytt</string>
+    <string formatted="false" name="face_train_add_new_name">Legg til nytt navn</string>
+    <string formatted="false" name="face_train_no_names">Ingen navn ennå.</string>
+    <string formatted="false" name="face_train_name_hint">Skriv inn et navn</string>
+    <string formatted="false" name="face_train_name_subtitle">Skriv navnet, og velg deretter bilder som bare viser den personen</string>
+    <string formatted="false" name="face_train_delete">Slett et navn</string>
+    <string formatted="false" name="face_train_delete_choose_title">Hvilket navn skal slettes?</string>
+    <string formatted="false" name="face_train_delete_title">Slette \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Trening</string>
+    <string formatted="false" name="face_train_progress_photo">Bilde %1$d av %2$d</string>
+    <string formatted="false" name="face_train_success">Treningen var vellykket</string>
+    <string formatted="false" name="face_train_no_face">Fant ikke noe ansikt i de valgte bildene</string>
+    <string formatted="false" name="face_train_several_people">Velg bilder som bare viser denne personen</string>
+    <string formatted="false" name="face_train_success_some_skipped">Treningen var vellykket. Bilder med flere personer ble hoppet over</string>
+    <string formatted="false" name="face_train_error">Treningen mislyktes: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Ingen bilder valgt</string>
+    <string formatted="false" name="face_train_no_photo_picker">Fant ingen app for å velge bilder</string>
+    <string formatted="false" name="face_train_name_rejected">Dette navnet kan ikke brukes</string>
+    <string formatted="false" name="face_train_not_available">Ansiktsgjenkjenningen kunne ikke starte</string>
+    <string formatted="false" name="face_train_name_missing">Det navnet er ikke lenger i listen</string>
+    <string formatted="false" name="face_train_not_saved">Navnene kunne ikke lagres</string>
+    <string formatted="false" name="face_train_name_line_break">Et navn kan ikke inneholde et linjeskift</string>
 </resources>

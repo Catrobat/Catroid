@@ -53,12 +53,10 @@
     <string formatted="false" name="deselect_all">Poista valinnat</string>
     <string formatted="false" name="skip">ohita</string>
     <string formatted="false" name="warning">Varoitus</string>
-    <string formatted="false" name="error">Virhe</string>
     <string formatted="false" name="loading">Ladataan…</string>
-    <string formatted="false" name="please_wait">Odota hetki</string>
     <string formatted="false" name="search_hint">Hae</string>
     <string formatted="false" name="backpack_add">Lisää reppuun</string>
-    <string formatted="false" name="share_website_text">share.catrob.at</string>
+    <string formatted="false" name="share_website_text">share.catrobat.org</string>
     <!-- Security warning dialog -->
     <string formatted="false" name="security_warning_dialog_msg">Lataamasi projekti kuuntelee ääntäsi taustalla ja lähettää tietoja myös internetiin. Tämä voi olla vaaratonta ja tarpeellista projektin toiminnan kannalta. Varmista kuitenkin, että se, mitä sanot projektin ollessa käynnissä, on turvallista. Jos olet epävarma, poista ladattu projekti. Jos olet varma, että projekti on haitallinen, voit myös ilmoittaa siitä projektin sivulla Catrobat-yhteisöalustalla.</string>
     <!-- Replace Api dialog -->
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">lisää API-avain tähän</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Tarkistetaan kirjautumistietoja…</string>
-    <string formatted="false" name="loading_google_exchange_code">Vaihdetaan Google-kirjautumistietoja…</string>
-    <string formatted="false" name="loading_google_login">Google-kirjautuminen palvelimellemme on valmis…</string>
     <string formatted="false" name="logout_successful">Uloskirjautuminen onnistui</string>
     <string formatted="false" name="degrees">astetta</string>
     <string formatted="false" name="background">Tausta</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Uusi projekti</string>
     <string formatted="false" name="main_menu_programs">Projektit</string>
     <string formatted="false" name="main_menu_help">Ohje</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Tutustu yhteisöömme</string>
     <string formatted="false" name="main_menu_upload">Lähetä projekti</string>
     <string formatted="false" name="main_menu_play">Toista projekti</string>
     <string formatted="false" name="main_menu_rate_app">Arvioi meidät!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Puhesynteesi</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Ota puhesynteesipalikat ja -anturit käyttöön</string>
     <string formatted="false" name="preference_title_ai_face_detection">Kasvojentunnistus</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Kasvojen nimen tunnistus</string>
     <string formatted="false" name="preference_description_ai_face_detection">Ota kasvojentunnistuspalikat ja -anturit käyttöön</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Ota kasvojen nimen tunnistuksen palikat ja anturit käyttöön</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Asennontunnistus</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Ota asennontunnistuspalikat ja -anturit käyttöön</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Tekstintunnistus</string>
@@ -679,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Nykyinen kohtaus (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Kirjaudu sisään</string>
     <string formatted="false" name="username">Käyttäjänimi</string>
     <string formatted="false" name="password">Salasana</string>
     <string formatted="false" name="reset_password">Nollaa salasana</string>
-    <string formatted="false" name="new_user_registered">Uusi tili luotu</string>
-    <string formatted="false" name="user_logged_in">Kirjautuminen onnistui</string>
-    <string formatted="false" name="register_error">Virheelliset kirjautumistiedot</string>
     <string formatted="false" name="register_terms">Rekisteröitymällä hyväksyt seuraavat:</string>
     <string formatted="false" name="register_code_terms_of_use_text">Käyttöehdot</string>
     <string formatted="false" name="login">Kirjaudu sisään</string>
     <string formatted="false" name="register">Rekisteröidy</string>
-    <string formatted="false" name="password_confirm">Vahvista salasana</string>
-    <string formatted="false" name="accountName">Sähköposti</string>
-    <string formatted="false" name="signin_thanks">Kiitos rekisteröitymisestä!</string>
-    <string formatted="false" name="signin_choose_username">Valitse käyttäjänimesi:</string>
-    <string formatted="false" name="signin_choose_username_empty">Kirjoita käyttäjänimi.</string>
-    <string formatted="false" name="signin_choose_username_hint">Käyttäjänimi ei saa olla oikea nimesi eikä sähköpostiosoite.</string>
-    <string formatted="false" name="oauth_username_taken">Joku muu käyttää jo tätä nimeä. Valitse toinen nimi!</string>
+    <string formatted="false" name="sign_in_or">tai</string>
     <string formatted="false" name="show_password">Näytä salasana</string>
     <string formatted="false" name="sign_in_error">Kirjautumisessa tapahtui virhe.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Väärä käyttäjänimi tai salasana.</string>
+    <string formatted="false" name="sign_in_account_suspended">Tilisi on jäädytetty, joten et voi kirjautua sisään tällä hetkellä.</string>
     <string formatted="false" name="error_google_plus_sign_in">Google-kirjautumisvirhe. Tila: %s</string>
-    <string formatted="false" name="error_session_expired">Istunto on vanhentunut. Kirjaudu sisään.</string>
     <string formatted="false" name="error_register_empty_username">Käyttäjänimi puuttuu</string>
-    <string formatted="false" name="error_register_username_as_email">Sähköpostiosoitetta ei voi käyttää käyttäjänimenä</string>
     <string formatted="false" name="error_register_invalid_username">Käyttäjänimessä saa olla vain kirjaimia (a–z), numeroita (0–9), yhdysmerkkejä (-), alaviivoja (_) ja pisteitä (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Käyttäjänimi ei saa alkaa yhdysmerkillä (-), alaviivalla (_) tai pisteellä (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Virheellinen sähköpostiosoite</string>
     <string formatted="false" name="error_register_empty_password">Salasanakenttä on tyhjä</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Salasanassa on oltava vähintään 6 merkkiä</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Salasanat eivät täsmää</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Salasanan vahvistuskenttä on tyhjä</string>
-    <string formatted="false" name="error_register_username_already_exists">Käyttäjänimi on jo olemassa</string>
-    <string formatted="false" name="error_register_email_exists">Sähköpostiosoite on jo käytössä</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Projekti on jo olemassa.</string>
@@ -735,6 +716,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Puhesynteesimoottori\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Takakamera\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Kasvojentunnistus\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Kasvojen nimen tunnistus\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Esineentunnistus\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Asennontunnistus\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Tekstintunnistus\n</string>
@@ -886,6 +868,7 @@
     <string formatted="false" name="brick_delete_look">Poista asuste</string>
     <string formatted="false" name="brick_delete_background">Poista tausta</string>
     <string formatted="false" name="brick_flash">Kytke taskulamppu</string>
+    <string formatted="false" name="brick_face_name">Lisää kasvonäytteitä ja kouluta</string>
     <string formatted="false" name="brick_flash_on">päälle</string>
     <string formatted="false" name="brick_flash_off">pois</string>
     <string formatted="false" name="brick_vibration">Värise</string>
@@ -973,6 +956,9 @@
     <string formatted="false" name="brick_reset_timer">Nollaa ajastin</string>
     <string formatted="false" name="brick_open">Avaa</string>
     <string formatted="false" name="brick_in_browser">selaimessa</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">painetaan</string>
+    <string formatted="false" name="brick_show_toast">Näytä viesti</string>
+    <string formatted="false" name="brick_show_toast_default_value">Hei maailma!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Kun kohtaus alkaa</string>
     <string formatted="false" name="brick_when">Kun minua napautetaan</string>
@@ -1025,11 +1011,25 @@
     <string formatted="false" name="brick_touch_from_x">"kohdasta x:"</string>
     <string formatted="false" name="brick_finish_stage">Sulje esiintymislava</string>
     <string formatted="false" name="brick_finish_tests">Lopeta testit</string>
+    <string formatted="false" name="brick_when_stage_exited">Kun esiintymislavalta poistutaan</string>
     <string formatted="false" name="brick_assert_lists">Varmista listat</string>
     <string formatted="false" name="brick_assert_actual">Todellinen:</string>
     <string formatted="false" name="brick_assert_expected">Odotettu:</string>
     <string formatted="false" name="brick_parameterized_assert">varmista, että</string>
     <string formatted="false" name="brick_parameterized_equals">vastaa odotettua alkiota listasta</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Simuloi peliohjaimen painiketta</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Simuloi peliohjaimen sauvaa</string>
+    <string formatted="false" name="gamepad_stick_left">Vasen</string>
+    <string formatted="false" name="gamepad_stick_right">Oikea</string>
+    <string formatted="false" name="gamepad_button_state_pressed">painettu</string>
+    <string formatted="false" name="gamepad_button_state_released">vapautettu</string>
+    <string formatted="false" name="gamepad_button_up">Ylös</string>
+    <string formatted="false" name="gamepad_button_down">Alas</string>
+    <string formatted="false" name="gamepad_button_left">Vasen</string>
+    <string formatted="false" name="gamepad_button_right">Oikea</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Mikä tahansa</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Jokaiselle alkiolle listasta</item>
         <item quantity="other">Jokaiselle alkioiden monikolle listasta</item>
@@ -1082,7 +1082,7 @@
     <string formatted="false" name="brick_replace_item_in_userlist_item_at_index">kohdan</string>
     <string formatted="false" name="brick_replace_item_in_userlist_with_value">alkio arvolla</string>
     <string formatted="false" name="brick_web_request">Lähetä verkkopyyntö osoitteeseen</string>
-    <string formatted="false" name="brick_web_request_default_value">https://catrob.at/joke</string>
+    <string formatted="false" name="brick_web_request_default_value">https://share.catrobat.org/brick-defaults/joke.txt</string>
     <string formatted="false" name="brick_web_request_result">ja tallenna vastaus muuttujaan</string>
     <string formatted="false" name="web_request_warning_title">Sallitaanko verkkoyhteys?</string>
     <string formatted="false" name="web_request_warning_message">Ole hyvin varovainen ennen kuin sallit yhteyden, sillä linkki voi paljastaa henkilötietojasi, kuten tarkan sijaintisi tai kirjoittamasi tekstit, pahantahtoisille ihmisille tai kaikille. Lue &lt;a href=%1s&gt;wikistämme&lt;/a&gt; lisää siitä, miksi tämä voi olla erittäin vaarallista.</string>
@@ -1232,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">Sovellus tarvitsee pyydetyt käyttöoikeudet toimiakseen oikein. Esimerkiksi kamerapalikka tarvitsee pääsyn laitteen kameraan, kaavan \"sijainti\"-elementti tarvitsee pääsyn laitteen sijaintianturiin, ja projektien tuomiseen ja viemiseen laitteen muistista ja muistiin sovellus tarvitsee luku- ja kirjoitusoikeuden. Voit aina muuttaa käyttöoikeuksia laitteesi asetuksista.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Projektin lähettämisessä tapahtui virhe.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Liian monta lähetystä. Odota muutama minuutti ja yritä uudelleen.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Vahvista sähköpostiosoitteesi ennen kuin jaat projektin. Lähetimme sinulle vahvistuslinkin.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Tilisi on jäädytetty, joten et voi jakaa projekteja tällä hetkellä.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Vanhempiesi täytyy vielä vahvistaa tilisi, ennen kuin voit jakaa projekteja.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Viimeistele rekisteröitymisesi ennen kuin jaat projektin.</string>
+    <string formatted="false" name="error_project_upload_login_required">Istuntosi on vanhentunut. Kirjaudu uudelleen sisään ja yritä lähettämistä uudelleen.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Projektin koko %1$s ylittää %2$s Mt:n lähetysrajan. Pienennä projektia ennen jakamista.</string>
     <string formatted="false" name="error_project_download">Projektin lataamisessa tapahtui virhe.</string>
     <string formatted="false" name="error_project_already_in_queue">"Projekti %s on jo jonossa."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Latausta ei voitu aloittaa. Palvelimessamme näyttää olevan ongelma."</string>
@@ -1246,7 +1253,6 @@
     <string formatted="false" name="error_upload_default_project">Et voi lähettää muuttamatonta esimerkkiprojektia. Muuta jotain ja yritä uudelleen.</string>
     <string formatted="false" name="error_adding_brick">Tämän palikan lisäämisessä tapahtui virhe.</string>
     <string formatted="false" name="error_copying_brick">Tämän palikan kopioinnissa tapahtui virhe.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Yhteensopimatonta projektia ei voi nimetä uudelleen.</string>
     <string formatted="false" name="error_embroidery_file_export">Brodeeraustiedoston jakamisessa tapahtui virhe.</string>
     <string formatted="false" name="error_embroidery_file_write">Brodeeraustiedoston kirjoittamisessa tapahtui virhe.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Brodeeraus puuttuu.</string>
@@ -1698,6 +1704,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">peliohjaimen alas painettu</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">peliohjaimen vasen painettu</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">peliohjaimen oikea painettu</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">peliohjaimen painike A▾ painettu</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">peliohjaimen painike B▾ painettu</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">peliohjaimen painike X▾ painettu</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">peliohjaimen painike Y▾ painettu</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">peliohjaimen painike ylös▾ painettu</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">peliohjaimen painike alas▾ painettu</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">peliohjaimen painike vasen▾ painettu</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">peliohjaimen painike oikea▾ painettu</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">peliohjaimen painike start▾ painettu</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">peliohjaimen painike select▾ painettu</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">peliohjaimen painike L1▾ painettu</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">peliohjaimen painike L2▾ painettu</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">peliohjaimen painike R1▾ painettu</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">peliohjaimen painike R2▾ painettu</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">peliohjaimen painike mikä tahansa▾ painettu</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">peliohjaimen vasen sauva x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">peliohjaimen vasen sauva y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">peliohjaimen oikea sauva x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">peliohjaimen oikea sauva y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Peliohjainlaajennus</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Salli fyysisen peliohjaimen käyttö</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Ota palikat ja anturit käyttöön</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Vaihda A/B ja X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Peliohjaimille, jotka ilmoittavat A:n ja B:n sekä X:n ja Y:n toisin päin</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Tunnista painikkeiden asettelu</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Selvitä yhdellä A:n painalluksella, pitääkö A/B ja X/Y vaihtaa</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Paina peliohjaimesta painiketta, jossa on merkintä A, tai alinta painiketta, jos painikkeissa on symbolit.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A ilmoitetaan A:na, joten A/B:tä ja X/Y:tä ei vaihdeta</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A ilmoitetaan B:nä, joten A/B ja X/Y vaihdetaan</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker-sovellus</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Joitakin peliohjaimia voi säätää ShenZhen ZhiXu Technology Co., Ltd:n KeyLinker-sovelluksella, esimerkiksi painikkeiden uudelleenmääritykseen tai sauvojen keskikohdan ja vastekäyrän säätämiseen.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">esiintymislavan leveys</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">esiintymislavan korkeus</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">phiron vasen etuanturi</string>
@@ -1740,6 +1777,7 @@
     <string formatted="false" name="formula_editor_object_look">Asusteen ominaisuudet</string>
     <string formatted="false" name="formula_editor_object_movement">Liikkeen ominaisuudet</string>
     <string formatted="false" name="formula_editor_device_face_detection">Kasvojentunnistus</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Kasvojen nimen tunnistus</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Asennontunnistus</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Tekstintunnistus</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Esineentunnistus</string>
@@ -1753,6 +1791,7 @@
     <string formatted="false" name="formula_editor_device_drone">Drooni</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Peliohjain</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1784,6 +1823,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">nykyiset alkiot</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Tee siitä lista</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">ensimmäiset kasvot näkyvissä</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">tunnistettu kasvojen nimi kynnysarvolla</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">ensimmäisten kasvojen koko</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">ensimmäisten kasvojen x-sijainti</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">ensimmäisten kasvojen y-sijainti</string>
@@ -1939,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">Käytössä olevan muuttujan tai listan poistaminen voi aiheuttaa virheitä. Tätä ei voi kumota!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Projektisi lähetetään sovelluksen jakosivustolle, jossa muut voivat käyttää ja ladata sitä. Voit myös ladata projektisi erillisenä sovelluksena.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Käsitellään palvelimella…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Lähetys epäonnistui. Lähetystoiminto ei ole tällä hetkellä käytettävissä. Yritä myöhemmin uudelleen.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Näytä projekti</string>
+    <string name="upload_progress_percent">%1$d %%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Projekti, jota yrität lähettää, on jo yhteisöalustalla täsmälleen samanlaisena. Muuta projektiasi, mieluiten parantamalla sitä, ennen kuin lähetät remiksisi.</string>
@@ -2003,4 +2046,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Tämä laite vaatii pikakuvakeluvan ennen kuin pikakuvakkeen voi lisätä aloitusnäyttöön. Myönnä lupa asetuksissa.</string>
     <string formatted="false" name="miui_open_settings">Avaa asetukset</string>
     <string formatted="false" name="shortcut_already_pinned">Tämä projekti on jo kiinnitetty aloitusnäyttöösi</string>
+    <string formatted="false" name="face_train_title">Kasvojen nimet</string>
+    <string formatted="false" name="face_train_choose_name">Lisää kuvia napauttamalla nimeä</string>
+    <string formatted="false" name="face_train_retrain">Kasvojentunnistus on päivitetty. Napauta jokaista nimeä ja lisää sen kuvat uudelleen</string>
+    <string formatted="false" name="face_train_add_new_name">Lisää uusi nimi</string>
+    <string formatted="false" name="face_train_no_names">Ei vielä nimiä.</string>
+    <string formatted="false" name="face_train_name_hint">Anna nimi</string>
+    <string formatted="false" name="face_train_name_subtitle">Kirjoita nimi ja valitse sitten kuvia, joissa on vain kyseinen henkilö</string>
+    <string formatted="false" name="face_train_delete">Poista nimi</string>
+    <string formatted="false" name="face_train_delete_choose_title">Mikä nimi poistetaan?</string>
+    <string formatted="false" name="face_train_delete_title">Poistetaanko \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Koulutus</string>
+    <string formatted="false" name="face_train_progress_photo">Kuva %1$d/%2$d</string>
+    <string formatted="false" name="face_train_success">Koulutus onnistui</string>
+    <string formatted="false" name="face_train_no_face">Valituista kuvista ei löytynyt kasvoja</string>
+    <string formatted="false" name="face_train_several_people">Valitse kuvia, joissa on vain tämä henkilö</string>
+    <string formatted="false" name="face_train_success_some_skipped">Koulutus onnistui. Kuvat, joissa on useita henkilöitä, ohitettiin</string>
+    <string formatted="false" name="face_train_error">Koulutus epäonnistui: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Kuvia ei ole valittu</string>
+    <string formatted="false" name="face_train_no_photo_picker">Kuvien valintaan ei löytynyt sovellusta</string>
+    <string formatted="false" name="face_train_name_rejected">Tätä nimeä ei voi käyttää</string>
+    <string formatted="false" name="face_train_not_available">Kasvojentunnistusta ei voitu käynnistää</string>
+    <string formatted="false" name="face_train_name_missing">Nimi ei ole enää luettelossa</string>
+    <string formatted="false" name="face_train_not_saved">Nimiä ei voitu tallentaa</string>
+    <string formatted="false" name="face_train_name_line_break">Nimessä ei voi olla rivinvaihtoa</string>
 </resources>

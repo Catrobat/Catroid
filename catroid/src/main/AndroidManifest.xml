@@ -38,7 +38,10 @@
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32"
+        tools:replace="android:maxSdkVersion" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -94,7 +97,10 @@
 
     <application
         android:name=".CatroidApplication"
-        android:allowBackup="false"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:enableOnBackInvokedCallback="false"
         android:icon="${appIcon}"
         android:label="${appName}"
         android:theme="@style/Catroid"
@@ -103,6 +109,10 @@
         tools:ignore="UnusedAttribute"
         tools:replace="android:label,android:allowBackup,android:name,android:theme"
         android:usesCleartextTraffic="true">
+
+        <property
+            android:name="android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY"
+            android:value="true" />
 
         <activity
             android:name=".ui.SettingsActivity"
@@ -125,6 +135,7 @@
                 <data android:scheme="${intentFilterScheme}"
                     android:host="${intentFilterHost}"
                     android:pathPattern="${intentFilterPathPattern}"/>
+                <data android:host="share.catrob.at" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.nfc.action.NDEF_DISCOVERED" />

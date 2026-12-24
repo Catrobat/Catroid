@@ -53,12 +53,10 @@
     <string formatted="false" name="deselect_all">Ondoa uteuzi wote</string>
     <string formatted="false" name="skip">ruka</string>
     <string formatted="false" name="warning">Onyo</string>
-    <string formatted="false" name="error">Hitilafu</string>
     <string formatted="false" name="loading">Inapakia…</string>
-    <string formatted="false" name="please_wait">Tafadhali subiri</string>
     <string formatted="false" name="search_hint">Tafuta</string>
     <string formatted="false" name="backpack_add">Ongeza kwenye mkoba</string>
-    <string formatted="false" name="share_website_text">share.catrob.at</string>
+    <string formatted="false" name="share_website_text">share.catrobat.org</string>
     <!-- Security warning dialog -->
     <string formatted="false" name="security_warning_dialog_msg">Mradi uliopakua unasikiliza sauti yako chinichini na pia hutuma data kwenye intaneti. Huenda hili halina madhara na ni muhimu kwa jinsi mradi unavyotakiwa kufanya kazi. Hata hivyo, tafadhali hakikisha kwamba unachosema wakati mradi unaendeshwa ni salama. Ukiwa na shaka, tafadhali futa mradi uliopakua. Ukiwa na uhakika kwamba una madhara, unaweza pia kuripoti mradi huo kwenye ukurasa wake katika jukwaa la jumuiya ya Catrobat.</string>
     <!-- Replace Api dialog -->
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">weka funguo ya API hapa</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Inakagua data ya kuingia…</string>
-    <string formatted="false" name="loading_google_exchange_code">Inabadilishana data ya kuingia ya Google…</string>
-    <string formatted="false" name="loading_google_login">Kuingia kwa Google kwenye seva yetu kumekamilika…</string>
     <string formatted="false" name="logout_successful">Umetoka kwa mafanikio</string>
     <string formatted="false" name="degrees">nyuzi</string>
     <string formatted="false" name="background">Mandharinyuma</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Mradi mpya</string>
     <string formatted="false" name="main_menu_programs">Miradi</string>
     <string formatted="false" name="main_menu_help">Msaada</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Gundua jumuiya yetu</string>
     <string formatted="false" name="main_menu_upload">Pakia mradi</string>
     <string formatted="false" name="main_menu_play">Cheza mradi</string>
     <string formatted="false" name="main_menu_rate_app">Tupe alama!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Usanisi wa usemi</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Washa vipande na vihisi vya usanisi wa usemi</string>
     <string formatted="false" name="preference_title_ai_face_detection">Utambuzi wa nyuso</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Utambuzi wa jina la uso</string>
     <string formatted="false" name="preference_description_ai_face_detection">Washa vipande na vihisi vya utambuzi wa nyuso</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Washa vipande na vihisi vya utambuzi wa jina la uso</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Utambuzi wa mkao</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Washa vipande na vihisi vya utambuzi wa mkao</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Utambuzi wa maandishi</string>
@@ -679,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Onyesho la sasa (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Ingia</string>
     <string formatted="false" name="username">Jina la mtumiaji</string>
     <string formatted="false" name="password">Nenosiri</string>
     <string formatted="false" name="reset_password">Weka upya nenosiri</string>
-    <string formatted="false" name="new_user_registered">Akaunti mpya imeundwa</string>
-    <string formatted="false" name="user_logged_in">Umeingia kwa mafanikio</string>
-    <string formatted="false" name="register_error">Data ya kuingia si sahihi</string>
     <string formatted="false" name="register_terms">Kwa kujisajili unakubali</string>
     <string formatted="false" name="register_code_terms_of_use_text">Masharti ya Matumizi na Huduma</string>
     <string formatted="false" name="login">Ingia</string>
     <string formatted="false" name="register">Jisajili</string>
-    <string formatted="false" name="password_confirm">Thibitisha nenosiri</string>
-    <string formatted="false" name="accountName">Barua pepe</string>
-    <string formatted="false" name="signin_thanks">Asante kwa kujisajili!</string>
-    <string formatted="false" name="signin_choose_username">Tafadhali chagua jina lako la mtumiaji:</string>
-    <string formatted="false" name="signin_choose_username_empty">Tafadhali andika jina la mtumiaji.</string>
-    <string formatted="false" name="signin_choose_username_hint">Jina la mtumiaji lisiwe jina lako halisi wala anwani ya barua pepe.</string>
-    <string formatted="false" name="oauth_username_taken">Mtu mwingine tayari anatumia jina hili. Tafadhali chagua jingine!</string>
+    <string formatted="false" name="sign_in_or">au</string>
     <string formatted="false" name="show_password">Onyesha nenosiri</string>
     <string formatted="false" name="sign_in_error">Kuna kitu kimeharibika wakati wa kuingia.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Jina la mtumiaji au nenosiri si sahihi.</string>
+    <string formatted="false" name="sign_in_account_suspended">Akaunti yako imesimamishwa, kwa hivyo huwezi kuingia kwa sasa.</string>
     <string formatted="false" name="error_google_plus_sign_in">Hitilafu ya kuingia kwa Google. Hali: %s</string>
-    <string formatted="false" name="error_session_expired">Muda wa kipindi umeisha, tafadhali ingia.</string>
     <string formatted="false" name="error_register_empty_username">Jina la mtumiaji ni tupu</string>
-    <string formatted="false" name="error_register_username_as_email">Anwani ya barua pepe haiwezi kutumika kama jina la mtumiaji</string>
     <string formatted="false" name="error_register_invalid_username">Jina la mtumiaji linapaswa kuwa na herufi (a–z), nambari (0–9), vistari (-), mistari ya chini (_) na nukta (.) tu.</string>
-    <string formatted="false" name="error_register_username_start_with">Jina la mtumiaji halipaswi kuanza na kistari (-), mstari wa chini (_) au nukta (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Muundo wa barua pepe si sahihi</string>
     <string formatted="false" name="error_register_empty_password">Sehemu ya nenosiri ni tupu</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Nenosiri linapaswa kuwa na angalau herufi 6</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Manenosiri hayalingani</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Sehemu ya kuthibitisha nenosiri ni tupu</string>
-    <string formatted="false" name="error_register_username_already_exists">Jina la mtumiaji tayari lipo</string>
-    <string formatted="false" name="error_register_email_exists">Anwani ya barua pepe tayari ipo</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Mradi upo.</string>
@@ -735,6 +716,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Injini ya kubadilisha maandishi kuwa sauti\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Kamera ya nyuma\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Utambuzi wa nyuso\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Utambuzi wa jina la uso\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Utambuzi wa vitu\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Utambuzi wa mkao\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Utambuzi wa maandishi\n</string>
@@ -886,6 +868,7 @@
     <string formatted="false" name="brick_delete_look">Futa mwonekano</string>
     <string formatted="false" name="brick_delete_background">Futa mandharinyuma</string>
     <string formatted="false" name="brick_flash">Weka tochi</string>
+    <string formatted="false" name="brick_face_name">Ongeza sampuli za uso na ufunze</string>
     <string formatted="false" name="brick_flash_on">iwake</string>
     <string formatted="false" name="brick_flash_off">izime</string>
     <string formatted="false" name="brick_vibration">Tetema kwa</string>
@@ -973,6 +956,9 @@
     <string formatted="false" name="brick_reset_timer">Weka upya kipima muda</string>
     <string formatted="false" name="brick_open">Fungua</string>
     <string formatted="false" name="brick_in_browser">kwenye kivinjari</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">kinapobonyezwa</string>
+    <string formatted="false" name="brick_show_toast">Onyesha ujumbe</string>
+    <string formatted="false" name="brick_show_toast_default_value">Habari Dunia!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Onyesho linapoanza</string>
     <string formatted="false" name="brick_when">Unapoguswa</string>
@@ -1025,11 +1011,25 @@
     <string formatted="false" name="brick_touch_from_x">"kutoka x:"</string>
     <string formatted="false" name="brick_finish_stage">Maliza jukwaa</string>
     <string formatted="false" name="brick_finish_tests">Maliza majaribio</string>
+    <string formatted="false" name="brick_when_stage_exited">Unapotoka kwenye jukwaa</string>
     <string formatted="false" name="brick_assert_lists">Thibitisha orodha</string>
     <string formatted="false" name="brick_assert_actual">Halisi:</string>
     <string formatted="false" name="brick_assert_expected">Inayotarajiwa:</string>
     <string formatted="false" name="brick_parameterized_assert">thibitisha kwamba</string>
     <string formatted="false" name="brick_parameterized_equals">ni sawa na kipengee kinachotarajiwa cha</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Iga kitufe cha gamepad</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Iga kijiti cha gamepad</string>
+    <string formatted="false" name="gamepad_stick_left">Kushoto</string>
+    <string formatted="false" name="gamepad_stick_right">Kulia</string>
+    <string formatted="false" name="gamepad_button_state_pressed">kimebonyezwa</string>
+    <string formatted="false" name="gamepad_button_state_released">kimeachiliwa</string>
+    <string formatted="false" name="gamepad_button_up">Juu</string>
+    <string formatted="false" name="gamepad_button_down">Chini</string>
+    <string formatted="false" name="gamepad_button_left">Kushoto</string>
+    <string formatted="false" name="gamepad_button_right">Kulia</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Chochote</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Kwa kila kipengee cha</item>
         <item quantity="other">Kwa kila kundi la vipengee vya</item>
@@ -1082,7 +1082,7 @@
     <string formatted="false" name="brick_replace_item_in_userlist_item_at_index">katika nafasi</string>
     <string formatted="false" name="brick_replace_item_in_userlist_with_value">kwa</string>
     <string formatted="false" name="brick_web_request">Tuma ombi la mtandao kwa</string>
-    <string formatted="false" name="brick_web_request_default_value">https://catrob.at/joke</string>
+    <string formatted="false" name="brick_web_request_default_value">https://share.catrobat.org/brick-defaults/joke.txt</string>
     <string formatted="false" name="brick_web_request_result">na uhifadhi jibu katika</string>
     <string formatted="false" name="web_request_warning_title">Ruhusu ufikiaji wa mtandao?</string>
     <string formatted="false" name="web_request_warning_message">Kuwa makini sana kabla ya kuruhusu ufikiaji, kwa sababu kiungo kinaweza kufichua taarifa zako binafsi, kama vile mahali ulipo hasa au maandishi yoyote uliyoandika, kwa watu wenye nia mbaya au kwa umma. Angalia &lt;a href=%1s&gt;wiki&lt;/a&gt; yetu kwa maelezo zaidi kuhusu kwa nini hili linaweza kuwa hatari sana.</string>
@@ -1232,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">Programu hii inahitaji ruhusa zilizoombwa ili ifanye kazi ipasavyo. Kwa mfano, kipande cha Kamera kinahitaji ufikiaji wa kamera ya kifaa, kipengele cha fomula \"mahali\" kinahitaji ufikiaji wa kihisi cha mahali cha kifaa, na ili kuleta na kuhamisha miradi kutoka na kwenda kwenye kumbukumbu ya kifaa, programu inahitaji ruhusa ya kuisoma na kuiandikia. Unaweza kubadilisha ruhusa wakati wowote katika mipangilio ya kifaa chako.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Kuna kitu kimeharibika wakati wa kupakia mradi.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Upakiaji umezidi. Tafadhali subiri dakika chache kisha ujaribu tena.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Tafadhali thibitisha anwani yako ya barua pepe kabla ya kushiriki mradi. Tumekutumia kiungo cha uthibitisho.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Akaunti yako imesimamishwa, kwa hivyo huwezi kushiriki miradi kwa sasa.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Wazazi wako bado wanahitaji kuthibitisha akaunti yako kabla hujaweza kushiriki miradi.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Tafadhali kamilisha usajili wako kabla ya kushiriki mradi.</string>
+    <string formatted="false" name="error_project_upload_login_required">Muda wa kipindi chako umeisha. Tafadhali ingia tena kisha ujaribu kupakia tena.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Ukubwa wa mradi wa %1$s unazidi kikomo cha kupakia cha MB %2$s. Tafadhali punguza ukubwa wa mradi kabla ya kuushiriki.</string>
     <string formatted="false" name="error_project_download">Kuna kitu kimeharibika wakati wa kupakua mradi.</string>
     <string formatted="false" name="error_project_already_in_queue">"Mradi %s tayari uko kwenye foleni."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Upakuaji wako haukuweza kuanzishwa, inaonekana kuna tatizo kwenye seva yetu."</string>
@@ -1246,7 +1253,6 @@
     <string formatted="false" name="error_upload_default_project">Huwezi kupakia mradi wa mfano ambao haujabadilishwa. Tafadhali badilisha kitu kisha ujaribu tena.</string>
     <string formatted="false" name="error_adding_brick">Kuna kitu kimeharibika wakati wa kuongeza kipande hiki.</string>
     <string formatted="false" name="error_copying_brick">Kuna kitu kimeharibika wakati wa kunakili kipande hiki.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Haiwezekani kubadilisha jina la mradi usiooana.</string>
     <string formatted="false" name="error_embroidery_file_export">Kuna kitu kimeharibika wakati wa kushiriki faili ya udarizi.</string>
     <string formatted="false" name="error_embroidery_file_write">Kuna kitu kimeharibika wakati wa kuandika faili ya udarizi.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Udarizi haupo.</string>
@@ -1698,6 +1704,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">kitufe cha chini cha gamepad kimebonyezwa</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">kitufe cha kushoto cha gamepad kimebonyezwa</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">kitufe cha kulia cha gamepad kimebonyezwa</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">kitufe cha gamepad A▾ kimebonyezwa</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">kitufe cha gamepad B▾ kimebonyezwa</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">kitufe cha gamepad X▾ kimebonyezwa</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">kitufe cha gamepad Y▾ kimebonyezwa</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">kitufe cha gamepad juu▾ kimebonyezwa</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">kitufe cha gamepad chini▾ kimebonyezwa</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">kitufe cha gamepad kushoto▾ kimebonyezwa</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">kitufe cha gamepad kulia▾ kimebonyezwa</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">kitufe cha gamepad start▾ kimebonyezwa</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">kitufe cha gamepad select▾ kimebonyezwa</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">kitufe cha gamepad L1▾ kimebonyezwa</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">kitufe cha gamepad L2▾ kimebonyezwa</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">kitufe cha gamepad R1▾ kimebonyezwa</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">kitufe cha gamepad R2▾ kimebonyezwa</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">kitufe cha gamepad chochote▾ kimebonyezwa</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">kijiti cha kushoto cha gamepad x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">kijiti cha kushoto cha gamepad y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">kijiti cha kulia cha gamepad x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">kijiti cha kulia cha gamepad y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Kiendelezi cha gamepad</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Ruhusu matumizi ya gamepad halisi</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Washa vipande na vihisi</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Badilisha A/B na X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Kwa gamepad zinazoripoti A na B, na X na Y, kinyume</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Tambua mpangilio wa vitufe</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Gundua kwa kubonyeza A mara moja kama A/B na X/Y zibadilishwe</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Bonyeza kitufe chenye alama A kwenye gamepad yako, au kitufe cha chini ikiwa vitufe vyako vina alama za picha.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A inaripotiwa kama A, kwa hiyo A/B na X/Y hazibadilishwi</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A inaripotiwa kama B, kwa hiyo A/B na X/Y zinabadilishwa</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Programu ya KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Baadhi ya gamepad zinaweza kuwekwa kwa programu ya KeyLinker ya ShenZhen ZhiXu Technology Co., Ltd., kwa mfano kupanga upya vitufe au kurekebisha katikati na mkunjo wa mwitikio wa vijiti.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">upana wa jukwaa</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">urefu wa jukwaa</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">kihisi cha mbele kushoto cha phiro</string>
@@ -1740,6 +1777,7 @@
     <string formatted="false" name="formula_editor_object_look">Sifa za mwonekano</string>
     <string formatted="false" name="formula_editor_object_movement">Sifa za mwendo</string>
     <string formatted="false" name="formula_editor_device_face_detection">Utambuzi wa nyuso</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Utambuzi wa jina la uso</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Utambuzi wa mkao</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Utambuzi wa maandishi</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Utambuzi wa vitu</string>
@@ -1753,6 +1791,7 @@
     <string formatted="false" name="formula_editor_device_drone">Droni</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Gamepad</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1784,6 +1823,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">vipengee vya sasa</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Ifanye kuwa orodha</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">uso wa kwanza unaonekana</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">jina la uso lililotambuliwa kwa kizingiti</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">ukubwa wa uso wa kwanza</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">nafasi x ya uso wa kwanza</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">nafasi y ya uso wa kwanza</string>
@@ -1939,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">Kufuta kigeu au orodha ambayo bado inatumika kunaweza kusababisha hitilafu. Huwezi kutengua hili!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Mradi wako unapakiwa kwenye tovuti ya kushiriki ya programu, ambapo wengine wanaweza kuutumia na kuupakua. Unaweza pia kupakua mradi wako kama programu inayojitegemea.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Inachakatwa kwenye seva…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Kupakia kumeshindikana. Kipengele cha kupakia hakipatikani kwa sasa. Tafadhali jaribu tena baadaye.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Onyesha mradi</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Mradi unaojaribu kupakia tayari upo kwenye jukwaa la jumuiya katika hali ileile kabisa. Tafadhali badilisha mradi wako, ikiwezekana kwa kuuboresha, kabla ya kupakia mchanganyiko wako.</string>
@@ -2003,4 +2046,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Kifaa hiki kinahitaji ruhusa ya njia za mkato kabla ya kuongeza njia ya mkato kwenye skrini ya mwanzo. Tafadhali toa ruhusa hiyo katika mipangilio.</string>
     <string formatted="false" name="miui_open_settings">Fungua Mipangilio</string>
     <string formatted="false" name="shortcut_already_pinned">Mradi huu tayari umebandikwa kwenye skrini yako ya mwanzo</string>
+    <string formatted="false" name="face_train_title">Majina ya nyuso</string>
+    <string formatted="false" name="face_train_choose_name">Gusa jina ili kuongeza picha</string>
+    <string formatted="false" name="face_train_retrain">Utambuzi wa uso umesasishwa. Gusa kila jina na uongeze picha zake tena</string>
+    <string formatted="false" name="face_train_add_new_name">Ongeza jina jipya</string>
+    <string formatted="false" name="face_train_no_names">Bado hakuna majina.</string>
+    <string formatted="false" name="face_train_name_hint">Weka jina</string>
+    <string formatted="false" name="face_train_name_subtitle">Andika jina, kisha uchague picha zinazoonyesha mtu huyo pekee</string>
+    <string formatted="false" name="face_train_delete">Futa jina</string>
+    <string formatted="false" name="face_train_delete_choose_title">Ufute jina gani?</string>
+    <string formatted="false" name="face_train_delete_title">Ufute \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Inafunza</string>
+    <string formatted="false" name="face_train_progress_photo">Picha %1$d kati ya %2$d</string>
+    <string formatted="false" name="face_train_success">Imefunzwa kwa mafanikio</string>
+    <string formatted="false" name="face_train_no_face">Hakuna uso uliopatikana kwenye picha zilizochaguliwa</string>
+    <string formatted="false" name="face_train_several_people">Chagua picha zinazoonyesha mtu huyu pekee</string>
+    <string formatted="false" name="face_train_success_some_skipped">Imefunzwa kwa mafanikio. Picha zenye watu kadhaa zimerukwa</string>
+    <string formatted="false" name="face_train_error">Mafunzo yameshindikana: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Hakuna picha zilizochaguliwa</string>
+    <string formatted="false" name="face_train_no_photo_picker">Hakuna programu iliyopatikana ya kuchagua picha</string>
+    <string formatted="false" name="face_train_name_rejected">Jina hili haliwezi kutumika</string>
+    <string formatted="false" name="face_train_not_available">Utambuzi wa uso haukuweza kuanza</string>
+    <string formatted="false" name="face_train_name_missing">Jina hilo halipo tena kwenye orodha</string>
+    <string formatted="false" name="face_train_not_saved">Majina hayakuweza kuhifadhiwa</string>
+    <string formatted="false" name="face_train_name_line_break">Jina haliwezi kuwa na kikatizo cha mstari</string>
 </resources>

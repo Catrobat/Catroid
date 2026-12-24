@@ -53,12 +53,10 @@
     <string formatted="false" name="deselect_all">Ewepụ nhọrọ niile</string>
     <string formatted="false" name="skip">gafere</string>
     <string formatted="false" name="warning">Ịdọ aka na ntị</string>
-    <string formatted="false" name="error">Njehie</string>
     <string formatted="false" name="loading">Na-ebu…</string>
-    <string formatted="false" name="please_wait">Biko chere</string>
     <string formatted="false" name="search_hint">Chọọ</string>
     <string formatted="false" name="backpack_add">Tinye n\'akpa azụ</string>
-    <string formatted="false" name="share_website_text">share.catrob.at</string>
+    <string formatted="false" name="share_website_text">share.catrobat.org</string>
     <!-- Security warning dialog -->
     <string formatted="false" name="security_warning_dialog_msg">Ọrụ ị budatara na-ege olu gị n\'azụ ma na-ezigakwa data n\'ịntanetị. Nke a nwere ike ịbụ ihe na-adịghị njọ, nke dị mkpa maka ihe ọ na-eme. Otú ọ dị, biko hụ na ihe ị na-ekwu mgbe ọrụ ahụ na-agba dị mma. Ọ bụrụ na obi abụọ dị gị, biko hichapụ ọrụ ị budatara. Ị nwekwara ike ịkọ banyere ọrụ ahụ na peeji ya n\'ikpo okwu obodo Catrobat ma ọ bụrụ na o doro gị anya na ọ na-emerụ ahụ.</string>
     <!-- Replace Api dialog -->
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">tinye igodo API ebe a</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Na-enyocha data mbanye…</string>
-    <string formatted="false" name="loading_google_exchange_code">Na-agbanwe data mbanye Google…</string>
-    <string formatted="false" name="loading_google_login">Mbanye Google na sava anyị agwụla…</string>
     <string formatted="false" name="logout_successful">Ịpụ gara nke ọma</string>
     <string formatted="false" name="degrees">digrii</string>
     <string formatted="false" name="background">Ndabere</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Ọrụ ọhụrụ</string>
     <string formatted="false" name="main_menu_programs">Ọrụ</string>
     <string formatted="false" name="main_menu_help">Enyemaka</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Nyochaa obodo anyị</string>
     <string formatted="false" name="main_menu_upload">Bulite ọrụ</string>
     <string formatted="false" name="main_menu_play">Kpọọ ọrụ</string>
     <string formatted="false" name="main_menu_rate_app">Nye anyị akara!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Ịmepụta okwu</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Gbanye blọk na sensọ ịmepụta okwu</string>
     <string formatted="false" name="preference_title_ai_face_detection">Ịchọpụta ihu</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Ịchọpụta aha ihu</string>
     <string formatted="false" name="preference_description_ai_face_detection">Gbanye blọk na sensọ ịchọpụta ihu</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Gbanye blọk na sensọ ịchọpụta aha ihu</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Ịchọpụta ọnọdụ ahụ</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Gbanye blọk na sensọ ịchọpụta ọnọdụ ahụ</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Ịmata ederede</string>
@@ -641,39 +638,23 @@
     <string formatted="false" name="play_scene_dialog_current">Nkebi dị ugbu a (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Banye</string>
     <string formatted="false" name="username">Aha njirimara</string>
     <string formatted="false" name="password">Okwuntughe</string>
     <string formatted="false" name="reset_password">Tọgharịa okwuntughe</string>
-    <string formatted="false" name="new_user_registered">E mepụtala akaụntụ ọhụrụ</string>
-    <string formatted="false" name="user_logged_in">Ịbanye gara nke ọma</string>
-    <string formatted="false" name="register_error">Mbanye ezighị ezi</string>
     <string formatted="false" name="register_terms">Site n\'ịdebanye aha, ị kwenyere na</string>
     <string formatted="false" name="register_code_terms_of_use_text">Usoro Ojiji na Ọrụ</string>
     <string formatted="false" name="login">Banye</string>
     <string formatted="false" name="register">Debanye aha</string>
-    <string formatted="false" name="password_confirm">Kwenye okwuntughe</string>
-    <string formatted="false" name="accountName">Email</string>
-    <string formatted="false" name="signin_thanks">Daalụ maka ịdebanye aha!</string>
-    <string formatted="false" name="signin_choose_username">Biko họrọ aha njirimara gị:</string>
-    <string formatted="false" name="signin_choose_username_empty">Biko tinye aha njirimara.</string>
-    <string formatted="false" name="signin_choose_username_hint">Aha njirimara ekwesịghị ịbụ ezigbo aha gị, ọ bụghịkwa adreesị email.</string>
-    <string formatted="false" name="oauth_username_taken">Onye ọzọ na-eji aha a. Biko họrọ nke dị iche!</string>
+    <string formatted="false" name="sign_in_or">ma ọ bụ</string>
     <string formatted="false" name="show_password">Gosi okwuntughe</string>
     <string formatted="false" name="sign_in_error">Ihe adịghị mma mere mgbe a na-abanye.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Aha njirimara ma ọ bụ okwuntughe ezighi ezi.</string>
+    <string formatted="false" name="sign_in_account_suspended">Akwụsịtụla akaụntụ gị, ya mere ị nweghị ike ịbanye ugbu a.</string>
     <string formatted="false" name="error_google_plus_sign_in">Njehie mbanye Google. Ọnọdụ: %s</string>
-    <string formatted="false" name="error_session_expired">Oge mbanye agwụla, biko banye.</string>
     <string formatted="false" name="error_register_empty_username">Aha njirimara tọgbọrọ chakoo</string>
-    <string formatted="false" name="error_register_username_as_email">Enweghị ike iji adreesị email dị ka aha njirimara</string>
     <string formatted="false" name="error_register_invalid_username">Aha njirimara kwesịrị inwe naanị mkpụrụedemede (a–z), nọmba (0–9), mkpịsị (-), ahịrị ala (_), na ntụpọ (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Aha njirimara ekwesịghị ibido na mkpịsị (-), ahịrị ala (_), ma ọ bụ ntụpọ (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Ụdị email ezighị ezi</string>
     <string formatted="false" name="error_register_empty_password">Ebe okwuntughe tọgbọrọ chakoo</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Okwuntughe kwesịrị inwe opekata mpe mkpụrụedemede 6</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Okwuntughe ndị ahụ adabaghị</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Ebe ikwenye okwuntughe tọgbọrọ chakoo</string>
-    <string formatted="false" name="error_register_username_already_exists">Aha njirimara a adịlarị</string>
-    <string formatted="false" name="error_register_email_exists">Adreesị email a adịlarị</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Ọrụ ahụ adịlarị.</string>
@@ -697,6 +678,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Engine ntụgharị ederede gaa n\'okwu\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Kamera azụ\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Ịchọpụta ihu\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Ịchọpụta aha ihu\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Ịmata ihe\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Ịchọpụta ọnọdụ ahụ\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Ịchọpụta ederede\n</string>
@@ -846,6 +828,7 @@
     <string formatted="false" name="brick_delete_look">Hichapụ ọdịdị</string>
     <string formatted="false" name="brick_delete_background">Hichapụ ndabere</string>
     <string formatted="false" name="brick_flash">Ọkụ flash:</string>
+    <string formatted="false" name="brick_face_name">Tinye ihe atụ ihu ma zụọ</string>
     <string formatted="false" name="brick_flash_on">gbanye</string>
     <string formatted="false" name="brick_flash_off">gbanyụọ</string>
     <string formatted="false" name="brick_vibration">Maa jijiji maka</string>
@@ -933,6 +916,9 @@
     <string formatted="false" name="brick_reset_timer">Tọgharịa ngụ oge</string>
     <string formatted="false" name="brick_open">Meghee</string>
     <string formatted="false" name="brick_in_browser">na brawụza</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">ahụ</string>
+    <string formatted="false" name="brick_show_toast">Gosi ozi</string>
+    <string formatted="false" name="brick_show_toast_default_value">Ndewo, ụwa!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Mgbe nkebi malitere</string>
     <string formatted="false" name="brick_when">Mgbe a pịrị ya</string>
@@ -984,11 +970,25 @@
     <string formatted="false" name="brick_touch_from_x">"site na x:"</string>
     <string formatted="false" name="brick_finish_stage">Kwụsị ogbo</string>
     <string formatted="false" name="brick_finish_tests">Kwụsị nnwale</string>
+    <string formatted="false" name="brick_when_stage_exited">Mgbe a pụrụ n\'ogbo</string>
     <string formatted="false" name="brick_assert_lists">Kwado ndepụta</string>
     <string formatted="false" name="brick_assert_actual">Nke dị adị:</string>
     <string formatted="false" name="brick_assert_expected">Nke a tụrụ anya:</string>
     <string formatted="false" name="brick_parameterized_assert">kwado</string>
     <string formatted="false" name="brick_parameterized_equals">hà na ihe a tụrụ anya nke</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Ṅomie bọtịnụ gamepad</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Ṅomie osisi gamepad</string>
+    <string formatted="false" name="gamepad_stick_left">Aka ekpe</string>
+    <string formatted="false" name="gamepad_stick_right">Aka nri</string>
+    <string formatted="false" name="gamepad_button_state_pressed">a pịrị</string>
+    <string formatted="false" name="gamepad_button_state_released">a hapụrụ</string>
+    <string formatted="false" name="gamepad_button_up">Elu</string>
+    <string formatted="false" name="gamepad_button_down">Ala</string>
+    <string formatted="false" name="gamepad_button_left">Aka ekpe</string>
+    <string formatted="false" name="gamepad_button_right">Aka nri</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Ọ bụla</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="other">Maka otu ihe ọ bụla nke</item>
     </plurals>
@@ -1037,7 +1037,7 @@
     <string formatted="false" name="brick_replace_item_in_userlist_item_at_index">n\'ọnọdụ</string>
     <string formatted="false" name="brick_replace_item_in_userlist_with_value">jiri</string>
     <string formatted="false" name="brick_web_request">Zipụ arịrịọ weebụ na</string>
-    <string formatted="false" name="brick_web_request_default_value">https://catrob.at/joke</string>
+    <string formatted="false" name="brick_web_request_default_value">https://share.catrobat.org/brick-defaults/joke.txt</string>
     <string formatted="false" name="brick_web_request_result">ma chekwaa azịza na</string>
     <string formatted="false" name="web_request_warning_title">Kwe ka e nweta ịntanetị?</string>
     <string formatted="false" name="web_request_warning_message">Kpachara anya nke ukwuu tupu i nye ohere, n\'ihi na njikọ ahụ nwere ike ikpughe ozi gbasara onwe gị, dị ka ebe ị nọ kpọmkwem ma ọ bụ ederede ọ bụla i tinyere, nye ndị ọjọọ ma ọ bụ ọha mmadụ. Lee &lt;a href=%1s&gt;wiki&lt;/a&gt; anyị maka ozi ndị ọzọ gbasara ihe kpatara nke a ji dị ize ndụ nke ukwuu.</string>
@@ -1187,6 +1187,13 @@
     <string formatted="false" name="runtime_permission_general">Ngwa a chọrọ ikike ndị a rịọrọ ka o wee rụọ ọrụ nke ọma. Dịka ọmụmaatụ, blọk Kamera chọrọ ohere iji kamera ngwaọrụ ahụ, ihe fọmụla \"ọnọdụ ebe\" chọrọ ohere iji sensọ ọnọdụ ebe nke ngwaọrụ ahụ, ma iji bubata ọrụ site na ebe nchekwa ngwaọrụ na ibupụ ha n\'ime ya, ngwa a chọrọ ohere ịgụ na ide n\'ime ya. Ị nwere ike ịgbanwe ikike mgbe ọ bụla site na ntọala ngwaọrụ gị.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Ihe adịghị mma mere mgbe a na-ebulite ọrụ ahụ.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Mbulite karịrị akarị. Biko chere nkeji ole na ole ma nwaa ọzọ.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Biko kwado adreesị email gị tupu ị kerịta ọrụ. Anyị zitere gị njikọ nkwado.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Akwụsịtụla akaụntụ gị, ya mere ị nweghị ike ịkerịta ọrụ ugbu a.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Ndị mụrụ gị ka ga-akwado akaụntụ gị tupu ị nwee ike ịkerịta ọrụ.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Biko mezue ndebanye aha gị tupu ị kerịta ọrụ.</string>
+    <string formatted="false" name="error_project_upload_login_required">Oge nnọkọ gị agwụla. Biko banye ọzọ ma nwaa ibulite ọzọ.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Nha ọrụ ahụ bụ %1$s, nke karịrị oke mbulite nke %2$s MB. Biko belata nha ọrụ ahụ tupu ị kerịta ya.</string>
     <string formatted="false" name="error_project_download">Ihe adịghị mma mere mgbe a na-ebudata ọrụ ahụ.</string>
     <string formatted="false" name="error_project_already_in_queue">"Ọrụ %s nọlarị n\'ahịrị."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Enweghị ike ịmalite nbudata gị, ọ dị ka e nwere nsogbu na sava anyị."</string>
@@ -1201,7 +1208,6 @@
     <string formatted="false" name="error_upload_default_project">Ị nweghị ike ibulite ọrụ ihe atụ a na-agbanweghị. Biko gbanwee ihe ma nwaa ọzọ.</string>
     <string formatted="false" name="error_adding_brick">Ihe adịghị mma mere mgbe a na-agbakwunye blọk a.</string>
     <string formatted="false" name="error_copying_brick">Ihe adịghị mma mere mgbe a na-edetuo blọk a.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Ọ gaghị ekwe omume ịgbanwe aha ọrụ na-adabaghị.</string>
     <string formatted="false" name="error_embroidery_file_export">Ihe adịghị mma mere mgbe a na-ekerịta faịlụ ịkpa akwa.</string>
     <string formatted="false" name="error_embroidery_file_write">Ihe adịghị mma mere mgbe a na-ede faịlụ ịkpa akwa.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Data ịkpa akwa adịghị.</string>
@@ -1653,6 +1659,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">a pịrị ala na gamepad</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">a pịrị aka ekpe na gamepad</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">a pịrị aka nri na gamepad</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">a pịrị bọtịnụ gamepad A▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">a pịrị bọtịnụ gamepad B▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">a pịrị bọtịnụ gamepad X▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">a pịrị bọtịnụ gamepad Y▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">a pịrị bọtịnụ gamepad elu▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">a pịrị bọtịnụ gamepad ala▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">a pịrị bọtịnụ gamepad aka ekpe▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">a pịrị bọtịnụ gamepad aka nri▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">a pịrị bọtịnụ gamepad start▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">a pịrị bọtịnụ gamepad select▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">a pịrị bọtịnụ gamepad L1▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">a pịrị bọtịnụ gamepad L2▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">a pịrị bọtịnụ gamepad R1▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">a pịrị bọtịnụ gamepad R2▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">a pịrị bọtịnụ gamepad ọ bụla▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">osisi aka ekpe gamepad x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">osisi aka ekpe gamepad y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">osisi aka nri gamepad x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">osisi aka nri gamepad y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Mgbatị gamepad</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Kwe ka e jiri gamepad ngwaike</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Gbanye blọk na sensọ</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Gbanwee A/B na X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Maka gamepad ndị na-akọ A na B, na X na Y, n\'ụzọ ọzọ</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Chọpụta nhazi bọtịnụ</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Pịa A otu ugboro iji mata ma a ga-agbanwe A/B na X/Y</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Pịa bọtịnụ e dere A na gamepad gị, ma ọ bụ bọtịnụ dị n\'okpuru ma ọ bụrụ na bọtịnụ gị nwere akara.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A na-akọ dị ka A, ya mere a naghị agbanwe A/B na X/Y</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A na-akọ dị ka B, ya mere a na-agbanwe A/B na X/Y</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Ngwa KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Enwere ike iji ngwa KeyLinker nke ShenZhen ZhiXu Technology Co., Ltd. hazie ụfọdụ gamepad, dịka ọmụmaatụ iji kenye bọtịnụ ọzọ ma ọ bụ dozie etiti na usoro nzaghachi nke osisi.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">obosara ogbo</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">ogologo ogbo</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">sensọ ihu aka ekpe phiro</string>
@@ -1695,6 +1732,7 @@
     <string formatted="false" name="formula_editor_object_look">Njirimara ọdịdị</string>
     <string formatted="false" name="formula_editor_object_movement">Njirimara mmegharị</string>
     <string formatted="false" name="formula_editor_device_face_detection">Ịchọpụta ihu</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Ịchọpụta aha ihu</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Ịchọpụta ọnọdụ ahụ</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Ịmata ederede</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Ịmata ihe</string>
@@ -1708,6 +1746,7 @@
     <string formatted="false" name="formula_editor_device_drone">Drone</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Gamepad</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1739,6 +1778,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">ihe dị ugbu a</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Mee ya ndepụta</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">a na-ahụ ihu mbụ</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">aha ihu achọpụtara nwere oke</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">nha ihu mbụ</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">ọnọdụ x ihu mbụ</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">ọnọdụ y ihu mbụ</string>
@@ -1894,8 +1935,10 @@
     <string formatted="false" name="deletion_alert_text">Ihichapụ varịabụl ma ọ bụ ndepụta a ka na-eji nwere ike ibute njehie. Ị nweghị ike imeghachi nke a!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">A na-ebulite ọrụ gị na weebụsaịtị nkekọrịta nke ngwa a, ebe ndị ọzọ nwere ike iji ya ma budata ya. Ị nwekwara ike ibudata ọrụ gị dị ka ngwa nọọrọ onwe ya.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">A na-edozi ya na sava…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Mbulite agaghị nke ọma. Njirimara mbulite adịghị ugbu a. Biko nwaa ọzọ ma emechaa.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Gosi ọrụ</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Ọrụ ị na-anwa ibulite adịlarị n\'ikpo okwu obodo n\'otu ụdị ahụ kpọmkwem. Biko gbanwee ọrụ gị, ọkachasị site n\'ime ka ọ ka mma, tupu i bulite ọrụ ahụ ị gbanwere.</string>
@@ -1958,4 +2001,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Ngwaọrụ a chọrọ ka e nye ikike ụzọ mkpirisi tupu itinye ụzọ mkpirisi na ihuenyo mbụ. Biko nye ikike ahụ na ntọala.</string>
     <string formatted="false" name="miui_open_settings">Meghee ntọala</string>
     <string formatted="false" name="shortcut_already_pinned">A pịnụlarị ọrụ a na ihuenyo mbụ gị</string>
+    <string formatted="false" name="face_train_title">Aha ihu</string>
+    <string formatted="false" name="face_train_choose_name">Pịa aha iji tinye foto</string>
+    <string formatted="false" name="face_train_retrain">Emelitela nchọpụta ihu. Pịa aha ọ bụla ma tinyeghachi foto ya</string>
+    <string formatted="false" name="face_train_add_new_name">Tinye aha ọhụrụ</string>
+    <string formatted="false" name="face_train_no_names">Enweghị aha ọ bụla ugbu a.</string>
+    <string formatted="false" name="face_train_name_hint">Tinye aha</string>
+    <string formatted="false" name="face_train_name_subtitle">Dee aha ahụ, wee họrọ foto na-egosi naanị onye ahụ</string>
+    <string formatted="false" name="face_train_delete">Hichapụ aha</string>
+    <string formatted="false" name="face_train_delete_choose_title">Kedu aha a ga-ehichapụ?</string>
+    <string formatted="false" name="face_train_delete_title">Hichapụ \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">A na-azụ</string>
+    <string formatted="false" name="face_train_progress_photo">Foto %1$d n\'ime %2$d</string>
+    <string formatted="false" name="face_train_success">Azụrụ nke ọma</string>
+    <string formatted="false" name="face_train_no_face">Ahụghị ihu na foto ndị a họọrọ</string>
+    <string formatted="false" name="face_train_several_people">Họrọ foto na-egosi naanị onye a</string>
+    <string formatted="false" name="face_train_success_some_skipped">Azụrụ nke ọma. Ahapụrụ foto nwere ọtụtụ mmadụ</string>
+    <string formatted="false" name="face_train_error">Ọzụzụ dara: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Ahọrọghị foto ọ bụla</string>
+    <string formatted="false" name="face_train_no_photo_picker">Ahụghị ngwa iji họrọ foto</string>
+    <string formatted="false" name="face_train_name_rejected">Enweghị ike iji aha a</string>
+    <string formatted="false" name="face_train_not_available">Nchọpụta ihu enweghị ike ịmalite</string>
+    <string formatted="false" name="face_train_name_missing">Aha ahụ adịghịzi na ndepụta</string>
+    <string formatted="false" name="face_train_not_saved">Enweghị ike ịchekwa aha ndị ahụ</string>
+    <string formatted="false" name="face_train_name_line_break">Aha enweghị ike inwe nkewa ahịrị</string>
 </resources>

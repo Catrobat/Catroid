@@ -53,12 +53,10 @@
     <string formatted="false" name="deselect_all">Ontkies alles</string>
     <string formatted="false" name="skip">slaan oor</string>
     <string formatted="false" name="warning">Waarskuwing</string>
-    <string formatted="false" name="error">Fout</string>
     <string formatted="false" name="loading">Laai tans…</string>
-    <string formatted="false" name="please_wait">Wag asseblief</string>
     <string formatted="false" name="search_hint">Soek</string>
     <string formatted="false" name="backpack_add">Voeg by rugsak</string>
-    <string formatted="false" name="share_website_text">share.catrob.at</string>
+    <string formatted="false" name="share_website_text">share.catrobat.org</string>
     <!-- Security warning dialog -->
     <string formatted="false" name="security_warning_dialog_msg">Die projek wat jy afgelaai het, luister in die agtergrond na jou stem en stuur ook data na die internet. Dit kan onskadelik wees en nodig om te werk soos bedoel. Maak egter seker dat wat jy sê terwyl die projek loop, veilig is. As jy twyfel, vee asseblief die afgelaaide projek uit. As jy seker is dat dit skadelik is, kan jy die projek ook op sy bladsy op die Catrobat-gemeenskapsplatform rapporteer.</string>
     <!-- Replace Api dialog -->
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">plaas API-sleutel hier</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Kontroleer tans aanmelddata…</string>
-    <string formatted="false" name="loading_google_exchange_code">Ruil tans Google-aanmelddata uit…</string>
-    <string formatted="false" name="loading_google_login">Google-aanmelding op ons bediener is voltooi…</string>
     <string formatted="false" name="logout_successful">Suksesvol afgemeld</string>
     <string formatted="false" name="degrees">grade</string>
     <string formatted="false" name="background">Agtergrond</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Nuwe projek</string>
     <string formatted="false" name="main_menu_programs">Projekte</string>
     <string formatted="false" name="main_menu_help">Hulp</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Verken ons gemeenskap</string>
     <string formatted="false" name="main_menu_upload">Laai projek op</string>
     <string formatted="false" name="main_menu_play">Speel projek</string>
     <string formatted="false" name="main_menu_rate_app">Gradeer ons!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Spraaksintese</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Aktiveer blokke en sensors vir spraaksintese</string>
     <string formatted="false" name="preference_title_ai_face_detection">Gesigsbespeuring</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Gesignaambespeuring</string>
     <string formatted="false" name="preference_description_ai_face_detection">Aktiveer blokke en sensors vir gesigsbespeuring</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Aktiveer blokke en sensors vir gesignaambespeuring</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Houdingbespeuring</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Aktiveer blokke en sensors vir houdingbespeuring</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Teksherkenning</string>
@@ -679,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Huidige toneel (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Meld aan</string>
     <string formatted="false" name="username">Gebruikernaam</string>
     <string formatted="false" name="password">Wagwoord</string>
     <string formatted="false" name="reset_password">Stel wagwoord terug</string>
-    <string formatted="false" name="new_user_registered">Nuwe rekening geskep</string>
-    <string formatted="false" name="user_logged_in">Suksesvol aangemeld</string>
-    <string formatted="false" name="register_error">Ongeldige aanmelding</string>
     <string formatted="false" name="register_terms">Deur te registreer, stem jy in tot ons</string>
     <string formatted="false" name="register_code_terms_of_use_text">Gebruiksvoorwaardes</string>
     <string formatted="false" name="login">Meld aan</string>
     <string formatted="false" name="register">Registreer</string>
-    <string formatted="false" name="password_confirm">Bevestig wagwoord</string>
-    <string formatted="false" name="accountName">E-pos</string>
-    <string formatted="false" name="signin_thanks">Dankie dat jy aangesluit het!</string>
-    <string formatted="false" name="signin_choose_username">Kies asseblief jou gebruikernaam:</string>
-    <string formatted="false" name="signin_choose_username_empty">Voer asseblief ’n gebruikernaam in.</string>
-    <string formatted="false" name="signin_choose_username_hint">Die gebruikernaam moet nie jou regte naam of ’n e-posadres wees nie.</string>
-    <string formatted="false" name="oauth_username_taken">Iemand anders gebruik reeds hierdie naam. Kies asseblief ’n ander een!</string>
+    <string formatted="false" name="sign_in_or">of</string>
     <string formatted="false" name="show_password">Wys wagwoord</string>
     <string formatted="false" name="sign_in_error">Iets het verkeerd geloop tydens aanmelding.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Verkeerde gebruikernaam of wagwoord.</string>
+    <string formatted="false" name="sign_in_account_suspended">Jou rekening is opgeskort, so jy kan nie op die oomblik aanmeld nie.</string>
     <string formatted="false" name="error_google_plus_sign_in">Google-aanmeldfout. Status: %s</string>
-    <string formatted="false" name="error_session_expired">Sessie het verval, meld asseblief aan.</string>
     <string formatted="false" name="error_register_empty_username">Leë gebruikernaam</string>
-    <string formatted="false" name="error_register_username_as_email">’n E-posadres kan nie as gebruikernaam gebruik word nie</string>
     <string formatted="false" name="error_register_invalid_username">Die gebruikernaam mag net letters (a–z), syfers (0–9), koppeltekens (-), onderstrepe (_) en punte (.) bevat.</string>
-    <string formatted="false" name="error_register_username_start_with">Die gebruikernaam mag nie met koppeltekens (-), onderstrepe (_) of punte (.) begin nie.</string>
-    <string formatted="false" name="error_register_invalid_email_format">Ongeldige e-posformaat</string>
     <string formatted="false" name="error_register_empty_password">Wagwoordveld is leeg</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Die wagwoord moet minstens 6 karakters lank wees</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Wagwoorde stem nie ooreen nie</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Veld vir wagwoordbevestiging is leeg</string>
-    <string formatted="false" name="error_register_username_already_exists">Gebruikernaam bestaan reeds</string>
-    <string formatted="false" name="error_register_email_exists">E-posadres bestaan reeds</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Projek bestaan.</string>
@@ -735,6 +716,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Teks-na-spraak-enjin\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Agterkamera\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Gesigsbespeuring\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Gesignaambespeuring\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Voorwerpherkenning\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Houdingbespeuring\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Teksbespeuring\n</string>
@@ -886,6 +868,7 @@
     <string formatted="false" name="brick_delete_look">Vee kostuum uit</string>
     <string formatted="false" name="brick_delete_background">Vee agtergrond uit</string>
     <string formatted="false" name="brick_flash">Skakel flitslig</string>
+    <string formatted="false" name="brick_face_name">Voeg gesigmonsters by en lei op</string>
     <string formatted="false" name="brick_flash_on">aan</string>
     <string formatted="false" name="brick_flash_off">af</string>
     <string formatted="false" name="brick_vibration">Vibreer vir</string>
@@ -973,6 +956,9 @@
     <string formatted="false" name="brick_reset_timer">Stel tydhouer terug</string>
     <string formatted="false" name="brick_open">Maak</string>
     <string formatted="false" name="brick_in_browser">in blaaier oop</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">gedruk word</string>
+    <string formatted="false" name="brick_show_toast">Wys boodskap</string>
+    <string formatted="false" name="brick_show_toast_default_value">Hallo Wêreld!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Wanneer toneel begin</string>
     <string formatted="false" name="brick_when">Wanneer getik</string>
@@ -1025,11 +1011,25 @@
     <string formatted="false" name="brick_touch_from_x">"van x:"</string>
     <string formatted="false" name="brick_finish_stage">Beëindig verhoog</string>
     <string formatted="false" name="brick_finish_tests">Beëindig toetse</string>
+    <string formatted="false" name="brick_when_stage_exited">Wanneer verhoog verlaat word</string>
     <string formatted="false" name="brick_assert_lists">Verseker lyste</string>
     <string formatted="false" name="brick_assert_actual">Werklik:</string>
     <string formatted="false" name="brick_assert_expected">Verwag:</string>
     <string formatted="false" name="brick_parameterized_assert">verseker</string>
     <string formatted="false" name="brick_parameterized_equals">is gelyk aan verwagte item van</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Simuleer spelbeheerderknoppie</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Simuleer spelbeheerderstok</string>
+    <string formatted="false" name="gamepad_stick_left">Links</string>
+    <string formatted="false" name="gamepad_stick_right">Regs</string>
+    <string formatted="false" name="gamepad_button_state_pressed">gedruk</string>
+    <string formatted="false" name="gamepad_button_state_released">losgelaat</string>
+    <string formatted="false" name="gamepad_button_up">Op</string>
+    <string formatted="false" name="gamepad_button_down">Af</string>
+    <string formatted="false" name="gamepad_button_left">Links</string>
+    <string formatted="false" name="gamepad_button_right">Regs</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Enige</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Vir elke item van</item>
         <item quantity="other">Vir elke tupel van items van</item>
@@ -1082,7 +1082,7 @@
     <string formatted="false" name="brick_replace_item_in_userlist_item_at_index">op posisie</string>
     <string formatted="false" name="brick_replace_item_in_userlist_with_value">met</string>
     <string formatted="false" name="brick_web_request">Stuur webversoek na</string>
-    <string formatted="false" name="brick_web_request_default_value">https://catrob.at/joke</string>
+    <string formatted="false" name="brick_web_request_default_value">https://share.catrobat.org/brick-defaults/joke.txt</string>
     <string formatted="false" name="brick_web_request_result">en stoor antwoord in</string>
     <string formatted="false" name="web_request_warning_title">Laat webtoegang toe?</string>
     <string formatted="false" name="web_request_warning_message">Wees baie versigtig voordat jy toegang toelaat, want die skakel kan jou persoonlike inligting, soos jou presiese geografiese ligging of enige teks wat jy ingetik het, aan kwaadwillige mense of aan die publiek blootstel. Kyk na ons &lt;a href=%1s&gt;wiki&lt;/a&gt; vir meer inligting oor waarom dit uiters gevaarlik kan wees.</string>
@@ -1232,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">Hierdie app het die gevraagde toestemmings nodig om reg te werk. Byvoorbeeld: die Kamera-blok het toegang tot die toestel se kamera nodig, die formule-element \"ligging\" het toegang tot die toestel se geoliggingsensor nodig, en om projekte na en van die plaaslike geheue in en uit te voer, het die app lees- en skryftoegang daartoe nodig. Jy kan toestemmings altyd in jou toestel se instellings verander.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Iets het verkeerd geloop tydens die oplaai van die projek.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Te veel oplaaie. Wag asseblief ’n paar minute en probeer weer.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Bevestig asseblief jou e-posadres voordat jy ’n projek deel. Ons het vir jou ’n bevestigingskakel gestuur.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Jou rekening is opgeskort, so jy kan nie op die oomblik projekte deel nie.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Jou ouers moet jou rekening nog bevestig voordat jy projekte kan deel.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Voltooi asseblief jou registrasie voordat jy ’n projek deel.</string>
+    <string formatted="false" name="error_project_upload_login_required">Jou sessie het verval. Meld asseblief weer aan en probeer weer oplaai.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Die projekgrootte van %1$s oorskry die oplaaigrens van %2$s MB. Maak asseblief die projek kleiner voordat jy dit deel.</string>
     <string formatted="false" name="error_project_download">Iets het verkeerd geloop tydens die aflaai van die projek.</string>
     <string formatted="false" name="error_project_already_in_queue">"Projek %s is reeds in die tou."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Jou aflaai kon nie begin word nie, dit lyk of daar ’n probleem met ons bediener is."</string>
@@ -1246,7 +1253,6 @@
     <string formatted="false" name="error_upload_default_project">Jy kan nie ’n onveranderde voorbeeldprojek oplaai nie. Verander asseblief iets en probeer weer.</string>
     <string formatted="false" name="error_adding_brick">Iets het verkeerd geloop tydens die byvoeg van hierdie blok.</string>
     <string formatted="false" name="error_copying_brick">Iets het verkeerd geloop tydens die kopieer van hierdie blok.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Dit is nie moontlik om ’n onversoenbare projek te hernoem nie.</string>
     <string formatted="false" name="error_embroidery_file_export">Iets het verkeerd geloop tydens die deel van die borduurlêer.</string>
     <string formatted="false" name="error_embroidery_file_write">Iets het verkeerd geloop tydens die skryf van die borduurlêer.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Borduurwerk ontbreek.</string>
@@ -1698,6 +1704,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">spelbeheerder af gedruk</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">spelbeheerder links gedruk</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">spelbeheerder regs gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">spelbeheerderknoppie A▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">spelbeheerderknoppie B▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">spelbeheerderknoppie X▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">spelbeheerderknoppie Y▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">spelbeheerderknoppie op▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">spelbeheerderknoppie af▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">spelbeheerderknoppie links▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">spelbeheerderknoppie regs▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">spelbeheerderknoppie start▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">spelbeheerderknoppie select▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">spelbeheerderknoppie L1▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">spelbeheerderknoppie L2▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">spelbeheerderknoppie R1▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">spelbeheerderknoppie R2▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">spelbeheerderknoppie enige▾ gedruk</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">spelbeheerder linkerstok x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">spelbeheerder linkerstok y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">spelbeheerder regterstok x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">spelbeheerder regterstok y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Uitbreiding spelbeheerder</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Laat die gebruik van \'n fisiese spelbeheerder toe</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Aktiveer blokke en sensors</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Ruil A/B en X/Y om</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Vir beheerders wat A en B, en X en Y, andersom rapporteer</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Bespeur knoppie-uitleg</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Vind met een druk op A uit of A/B en X/Y omgeruil moet word</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Druk die knoppie gemerk A op jou spelbeheerder, of die onderste knoppie as jou knoppies simbole het.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A word as A gerapporteer, dus word A/B en X/Y nie omgeruil nie</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A word as B gerapporteer, dus word A/B en X/Y omgeruil</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker-app</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Sommige beheerders kan met die KeyLinker-app van ShenZhen ZhiXu Technology Co., Ltd. ingestel word, byvoorbeeld om knoppies anders toe te ken of om die middelpunt en die reaksiekurwe van die stokke aan te pas.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">verhoogwydte</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">verhooghoogte</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">phiro voorste linkersensor</string>
@@ -1740,6 +1777,7 @@
     <string formatted="false" name="formula_editor_object_look">Kostuumeienskappe</string>
     <string formatted="false" name="formula_editor_object_movement">Bewegingseienskappe</string>
     <string formatted="false" name="formula_editor_device_face_detection">Gesigsbespeuring</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Gesignaambespeuring</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Houdingbespeuring</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Teksherkenning</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Voorwerpherkenning</string>
@@ -1753,6 +1791,7 @@
     <string formatted="false" name="formula_editor_device_drone">Hommeltuig</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Spelbeheerder</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1784,6 +1823,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">huidige items</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Maak dit ’n lys</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">eerste gesig is sigbaar</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">bespeurde gesignaam met drempel</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">grootte van eerste gesig</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">x-posisie van eerste gesig</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">y-posisie van eerste gesig</string>
@@ -1939,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">As jy ’n veranderlike of lys uitvee wat nog gebruik word, kan dit foute veroorsaak. Jy kan dit nie ontdoen nie!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Jou projek word opgelaai na die app se deelwebwerf, waar ander dit kan gebruik en aflaai. Jy kan jou projek ook as ’n selfstandige app aflaai.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Word op die bediener verwerk…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Oplaai het misluk. Die oplaaifunksie is tans nie beskikbaar nie. Probeer asseblief later weer.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Wys projek</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Die projek wat jy probeer oplaai, bestaan reeds presies so op die gemeenskapsplatform. Verander asseblief jou projek, verkieslik deur dit te verbeter, voordat jy jou hermengde projek oplaai.</string>
@@ -2003,4 +2046,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Hierdie toestel vereis dat toestemming vir kortpaaie verleen word voordat ’n kortpad op die tuisskerm gevoeg kan word. Verleen asseblief die toestemming in die instellings.</string>
     <string formatted="false" name="miui_open_settings">Maak instellings oop</string>
     <string formatted="false" name="shortcut_already_pinned">Hierdie projek is reeds op jou tuisskerm vasgespeld</string>
+    <string formatted="false" name="face_train_title">Gesigname</string>
+    <string formatted="false" name="face_train_choose_name">Tik op \'n naam om foto\'s by te voeg</string>
+    <string formatted="false" name="face_train_retrain">Gesigherkenning is opgedateer. Tik op elke naam en voeg sy foto\'s weer by</string>
+    <string formatted="false" name="face_train_add_new_name">Voeg nuwe naam by</string>
+    <string formatted="false" name="face_train_no_names">Nog geen name nie.</string>
+    <string formatted="false" name="face_train_name_hint">Voer \'n naam in</string>
+    <string formatted="false" name="face_train_name_subtitle">Tik die naam en kies dan foto\'s wat net daardie persoon wys</string>
+    <string formatted="false" name="face_train_delete">Vee \'n naam uit</string>
+    <string formatted="false" name="face_train_delete_choose_title">Watter naam moet uitgevee word?</string>
+    <string formatted="false" name="face_train_delete_title">Vee \"%1$s\" uit?</string>
+    <string formatted="false" name="face_train_progress_title">Opleiding</string>
+    <string formatted="false" name="face_train_progress_photo">Foto %1$d van %2$d</string>
+    <string formatted="false" name="face_train_success">Suksesvol opgelei</string>
+    <string formatted="false" name="face_train_no_face">Geen gesig in die gekose foto\'s gevind nie</string>
+    <string formatted="false" name="face_train_several_people">Kies foto\'s wat net hierdie persoon wys</string>
+    <string formatted="false" name="face_train_success_some_skipped">Suksesvol opgelei. Foto\'s met verskeie mense is oorgeslaan</string>
+    <string formatted="false" name="face_train_error">Opleiding het misluk: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Geen foto\'s gekies nie</string>
+    <string formatted="false" name="face_train_no_photo_picker">Geen toep gevind om foto\'s te kies nie</string>
+    <string formatted="false" name="face_train_name_rejected">Hierdie naam kan nie gebruik word nie</string>
+    <string formatted="false" name="face_train_not_available">Gesigherkenning kon nie begin nie</string>
+    <string formatted="false" name="face_train_name_missing">Daardie naam is nie meer in die lys nie</string>
+    <string formatted="false" name="face_train_not_saved">Die name kon nie gestoor word nie</string>
+    <string formatted="false" name="face_train_name_line_break">\'n Naam kan nie \'n reëlbreuk bevat nie</string>
 </resources>

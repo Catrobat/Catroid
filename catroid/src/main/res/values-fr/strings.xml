@@ -53,12 +53,10 @@
     <string formatted="false" name="deselect_all">Désélectionner tout</string>
     <string formatted="false" name="skip">Passer</string>
     <string formatted="false" name="warning">Attention</string>
-    <string formatted="false" name="error">Erreur</string>
     <string formatted="false" name="loading">Chargement…</string>
-    <string formatted="false" name="please_wait">Patiente un instant</string>
     <string formatted="false" name="search_hint">Rechercher</string>
     <string formatted="false" name="backpack_add">Ajouter au sac à dos</string>
-    <string formatted="false" name="share_website_text">share.catrob.at</string>
+    <string formatted="false" name="share_website_text">share.catrobat.org</string>
     <!-- Security warning dialog -->
     <string formatted="false" name="security_warning_dialog_msg">Le projet que tu as téléchargé écoute ta voix en arrière-plan et envoie aussi des données sur Internet. Cela peut être sans danger et nécessaire à son fonctionnement. Fais cependant attention à ce que tu dis pendant que le projet est en cours d\'exécution. En cas de doute, supprime le projet téléchargé. Si tu es sûr qu\'il est malveillant, tu peux aussi le signaler sur sa page de la plateforme communautaire Catrobat.</string>
     <!-- Replace Api dialog -->
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">insérer la clé d\'API ici</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Vérification des données de connexion…</string>
-    <string formatted="false" name="loading_google_exchange_code">Échange de données de connexion Google…</string>
-    <string formatted="false" name="loading_google_login">Connexion Google sur notre serveur terminée…</string>
     <string formatted="false" name="logout_successful">Déconnexion réussie</string>
     <string formatted="false" name="degrees">degrés</string>
     <string formatted="false" name="background">Arrière-plan</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Nouveau projet</string>
     <string formatted="false" name="main_menu_programs">Projets</string>
     <string formatted="false" name="main_menu_help">Aide</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Découvre notre communauté</string>
     <string formatted="false" name="main_menu_upload">Mettre le projet en ligne</string>
     <string formatted="false" name="main_menu_play">Lancer le projet</string>
     <string formatted="false" name="main_menu_rate_app">Donne-nous une note !</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Synthèse vocale</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Activer les briques et les capteurs de synthèse vocale</string>
     <string formatted="false" name="preference_title_ai_face_detection">Détection des visages</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Détection du nom des visages</string>
     <string formatted="false" name="preference_description_ai_face_detection">Activer les briques et les capteurs de détection des visages</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Activer les briques et les capteurs de détection du nom des visages</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Détection de la posture</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Activer les briques et les capteurs de détection de la posture</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Reconnaissance de texte</string>
@@ -679,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Scène actuelle (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Se connecter</string>
     <string formatted="false" name="username">Nom d\'utilisateur</string>
     <string formatted="false" name="password">Mot de passe</string>
     <string formatted="false" name="reset_password">Réinitialiser le mot de passe</string>
-    <string formatted="false" name="new_user_registered">Nouveau compte créé</string>
-    <string formatted="false" name="user_logged_in">Connexion réussie</string>
-    <string formatted="false" name="register_error">Connexion invalide</string>
     <string formatted="false" name="register_terms">En t\'inscrivant, tu acceptes nos</string>
     <string formatted="false" name="register_code_terms_of_use_text">Conditions d\'utilisation et de service</string>
     <string formatted="false" name="login">Connexion</string>
     <string formatted="false" name="register">S\'inscrire</string>
-    <string formatted="false" name="password_confirm">Confirmer le mot de passe</string>
-    <string formatted="false" name="accountName">E-mail</string>
-    <string formatted="false" name="signin_thanks">Merci pour ton inscription !</string>
-    <string formatted="false" name="signin_choose_username">Choisis ton nom d\'utilisateur :</string>
-    <string formatted="false" name="signin_choose_username_empty">Saisis un nom d\'utilisateur.</string>
-    <string formatted="false" name="signin_choose_username_hint">Le nom d\'utilisateur ne doit être ni ton vrai nom ni une adresse e-mail.</string>
-    <string formatted="false" name="oauth_username_taken">Quelqu\'un utilise déjà ce nom. Choisis-en un autre !</string>
+    <string formatted="false" name="sign_in_or">ou</string>
     <string formatted="false" name="show_password">Afficher le mot de passe</string>
     <string formatted="false" name="sign_in_error">Une erreur s\'est produite lors de la connexion.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Nom d\'utilisateur ou mot de passe incorrect.</string>
+    <string formatted="false" name="sign_in_account_suspended">Ton compte a été suspendu, tu ne peux donc pas te connecter pour le moment.</string>
     <string formatted="false" name="error_google_plus_sign_in">Erreur de connexion Google. Statut : %s</string>
-    <string formatted="false" name="error_session_expired">La session a expiré. Reconnecte-toi.</string>
     <string formatted="false" name="error_register_empty_username">Nom d\'utilisateur vide</string>
-    <string formatted="false" name="error_register_username_as_email">L\'adresse e-mail ne peut pas être utilisée comme nom d\'utilisateur</string>
     <string formatted="false" name="error_register_invalid_username">Le nom d\'utilisateur ne doit contenir que des lettres (a–z), des chiffres (0–9), des tirets (-), des tirets bas (_) et des points (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Le nom d\'utilisateur ne doit pas commencer par un tiret (-), un tiret bas (_) ou un point (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Format d\'adresse e-mail non valide</string>
     <string formatted="false" name="error_register_empty_password">Le champ mot de passe est vide</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Le mot de passe doit comporter au moins 6 caractères</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Les mots de passe ne correspondent pas</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Le champ de confirmation du mot de passe est vide</string>
-    <string formatted="false" name="error_register_username_already_exists">Ce nom d\'utilisateur existe déjà</string>
-    <string formatted="false" name="error_register_email_exists">Cette adresse e-mail existe déjà</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Le projet existe déjà.</string>
@@ -735,6 +716,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Moteur de synthèse vocale\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Caméra arrière\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Détection des visages\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Détection du nom des visages\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Reconnaissance d\'objets\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Détection de la posture\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Détection de texte\n</string>
@@ -886,6 +868,7 @@
     <string formatted="false" name="brick_delete_look">Supprimer l\'apparence</string>
     <string formatted="false" name="brick_delete_background">Supprimer l\'arrière-plan</string>
     <string formatted="false" name="brick_flash">Régler la lampe torche sur</string>
+    <string formatted="false" name="brick_face_name">Ajouter des exemples de visages et entraîner</string>
     <string formatted="false" name="brick_flash_on">allumée</string>
     <string formatted="false" name="brick_flash_off">éteinte</string>
     <string formatted="false" name="brick_vibration">Vibrer pendant</string>
@@ -973,6 +956,9 @@
     <string formatted="false" name="brick_reset_timer">Réinitialiser le chronomètre</string>
     <string formatted="false" name="brick_open">Ouvrir</string>
     <string formatted="false" name="brick_in_browser">dans le navigateur</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">est enfoncé</string>
+    <string formatted="false" name="brick_show_toast">Afficher le message</string>
+    <string formatted="false" name="brick_show_toast_default_value">Bonjour le monde !</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Quand la scène démarre</string>
     <string formatted="false" name="brick_when">Quand on me touche</string>
@@ -1025,11 +1011,25 @@
     <string formatted="false" name="brick_touch_from_x">"de x :"</string>
     <string formatted="false" name="brick_finish_stage">Quitter le plateau</string>
     <string formatted="false" name="brick_finish_tests">Terminer les tests</string>
+    <string formatted="false" name="brick_when_stage_exited">Quand on quitte le plateau</string>
     <string formatted="false" name="brick_assert_lists">Vérifier les listes</string>
     <string formatted="false" name="brick_assert_actual">Obtenu :</string>
     <string formatted="false" name="brick_assert_expected">Attendu :</string>
     <string formatted="false" name="brick_parameterized_assert">vérifier que</string>
     <string formatted="false" name="brick_parameterized_equals">est égal à l\'élément attendu de</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Simuler le bouton de la manette</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Simuler le joystick de la manette</string>
+    <string formatted="false" name="gamepad_stick_left">Gauche</string>
+    <string formatted="false" name="gamepad_stick_right">Droit</string>
+    <string formatted="false" name="gamepad_button_state_pressed">appuyé</string>
+    <string formatted="false" name="gamepad_button_state_released">relâché</string>
+    <string formatted="false" name="gamepad_button_up">Haut</string>
+    <string formatted="false" name="gamepad_button_down">Bas</string>
+    <string formatted="false" name="gamepad_button_left">Gauche</string>
+    <string formatted="false" name="gamepad_button_right">Droite</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">N\'importe lequel</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Pour chaque élément de</item>
         <item quantity="other">Pour chaque tuple d\'éléments de</item>
@@ -1082,7 +1082,7 @@
     <string formatted="false" name="brick_replace_item_in_userlist_item_at_index">à la position</string>
     <string formatted="false" name="brick_replace_item_in_userlist_with_value">par</string>
     <string formatted="false" name="brick_web_request">Envoyer une requête Web à</string>
-    <string formatted="false" name="brick_web_request_default_value">https://catrob.at/joke</string>
+    <string formatted="false" name="brick_web_request_default_value">https://share.catrobat.org/brick-defaults/joke.txt</string>
     <string formatted="false" name="brick_web_request_result">et enregistrer la réponse dans</string>
     <string formatted="false" name="web_request_warning_title">Autoriser l\'accès Web ?</string>
     <string formatted="false" name="web_request_warning_message">Sois très prudent avant d\'autoriser l\'accès, car le lien peut révéler tes informations personnelles, comme ta position géographique précise ou tout texte que tu as saisi, à des personnes malveillantes ou au public. Consulte notre &lt;a href=%1s&gt;wiki&lt;/a&gt; pour savoir pourquoi cela peut être extrêmement dangereux.</string>
@@ -1232,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">Cette application a besoin des autorisations demandées pour fonctionner correctement. Par exemple, la brique Caméra doit accéder à l\'appareil photo, l\'élément de formule « position » doit accéder au capteur de géolocalisation de l\'appareil et, pour importer et exporter des projets depuis et vers la mémoire locale, l\'application doit pouvoir y lire et y écrire. Tu peux à tout moment modifier les autorisations dans les paramètres de ton appareil.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Une erreur s\'est produite lors de la mise en ligne du projet.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Trop de mises en ligne. Patiente quelques minutes, puis réessaie.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Confirme ton adresse e-mail avant de partager un projet. Nous t\'avons envoyé un lien de confirmation.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Ton compte a été suspendu, tu ne peux donc pas partager de projets pour le moment.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Tes parents doivent encore confirmer ton compte avant que tu puisses partager des projets.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Termine ton inscription avant de partager un projet.</string>
+    <string formatted="false" name="error_project_upload_login_required">Ta session a expiré. Reconnecte-toi, puis réessaie la mise en ligne.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">La taille du projet (%1$s) dépasse la limite de mise en ligne de %2$s Mo. Réduis la taille du projet avant de le partager.</string>
     <string formatted="false" name="error_project_download">Une erreur s\'est produite lors du téléchargement du projet.</string>
     <string formatted="false" name="error_project_already_in_queue">"Le projet %s est déjà dans la file d\'attente."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Impossible de lancer ton téléchargement. Il semble y avoir un problème avec notre serveur."</string>
@@ -1246,7 +1253,6 @@
     <string formatted="false" name="error_upload_default_project">Tu ne peux pas mettre en ligne un projet d\'exemple non modifié. Modifie quelque chose et réessaie.</string>
     <string formatted="false" name="error_adding_brick">Une erreur s\'est produite lors de l\'ajout de cette brique.</string>
     <string formatted="false" name="error_copying_brick">Une erreur s\'est produite lors de la copie de cette brique.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Impossible de renommer un projet incompatible.</string>
     <string formatted="false" name="error_embroidery_file_export">Une erreur s\'est produite lors du partage du fichier de broderie.</string>
     <string formatted="false" name="error_embroidery_file_write">Une erreur s\'est produite lors de l\'écriture du fichier de broderie.</string>
     <string formatted="false" name="error_embroidery_data_not_found">La broderie est manquante.</string>
@@ -1698,6 +1704,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">bas de la manette appuyé</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">gauche de la manette appuyé</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">droite de la manette appuyé</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">bouton A▾ de la manette physique appuyé</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">bouton B▾ de la manette physique appuyé</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">bouton X▾ de la manette physique appuyé</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">bouton Y▾ de la manette physique appuyé</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">bouton haut▾ de la manette physique appuyé</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">bouton bas▾ de la manette physique appuyé</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">bouton gauche▾ de la manette physique appuyé</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">bouton droite▾ de la manette physique appuyé</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">bouton start▾ de la manette physique appuyé</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">bouton select▾ de la manette physique appuyé</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">bouton L1▾ de la manette physique appuyé</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">bouton L2▾ de la manette physique appuyé</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">bouton R1▾ de la manette physique appuyé</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">bouton R2▾ de la manette physique appuyé</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">bouton n\'importe lequel▾ de la manette physique appuyé</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">joystick gauche de la manette x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">joystick gauche de la manette y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">joystick droit de la manette x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">joystick droit de la manette y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Extension manette</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Autoriser l\'utilisation d\'une manette physique</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Activer les briques et les capteurs</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Inverser A/B et X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Pour les manettes qui signalent A et B, ainsi que X et Y, à l\'inverse</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Détecter la disposition des boutons</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Découvre d\'un appui sur A s\'il faut inverser A/B et X/Y</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Appuie sur le bouton marqué A de ta manette, ou sur le bouton du bas si tes boutons portent des symboles.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A est signalé comme A, donc A/B et X/Y ne sont pas inversés</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A est signalé comme B, donc A/B et X/Y sont inversés</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Application KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Certaines manettes peuvent être réglées avec l\'application KeyLinker de ShenZhen ZhiXu Technology Co., Ltd., par exemple pour réattribuer les boutons ou ajuster le centre et la courbe de réponse des joysticks.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">largeur du plateau</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">hauteur du plateau</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">capteur avant gauche phiro</string>
@@ -1740,6 +1777,7 @@
     <string formatted="false" name="formula_editor_object_look">Propriétés de l\'apparence</string>
     <string formatted="false" name="formula_editor_object_movement">Propriétés de mouvement</string>
     <string formatted="false" name="formula_editor_device_face_detection">Détection des visages</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Détection du nom des visages</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Détection de la posture</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Reconnaissance de texte</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Reconnaissance d\'objets</string>
@@ -1753,6 +1791,7 @@
     <string formatted="false" name="formula_editor_device_drone">Drone</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Manette</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1784,6 +1823,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">éléments actuels</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">En faire une liste</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">premier visage visible</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">nom du visage détecté avec seuil</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">taille du premier visage</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">position x du premier visage</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">position y du premier visage</string>
@@ -1939,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">Supprimer une variable ou une liste encore utilisée peut provoquer des erreurs. Cette action est irréversible !</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Ton projet est mis en ligne sur le site de partage de l\'application, où d\'autres personnes peuvent l\'utiliser et le télécharger. Tu peux aussi télécharger ton projet sous forme d\'application autonome.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Traitement sur le serveur…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Échec de la mise en ligne. La fonction de mise en ligne est actuellement indisponible. Réessaie plus tard.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Afficher le projet</string>
+    <string name="upload_progress_percent">%1$d %%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Le projet que tu essaies de mettre en ligne existe déjà sous exactement la même forme sur la plateforme communautaire. Modifie ton projet, idéalement en l\'améliorant, avant de mettre en ligne ton remix.</string>
@@ -2003,4 +2046,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Sur cet appareil, l\'autorisation de créer des raccourcis doit être accordée avant d\'ajouter un raccourci à l\'écran d\'accueil. Accorde cette autorisation dans les paramètres.</string>
     <string formatted="false" name="miui_open_settings">Ouvrir les paramètres</string>
     <string formatted="false" name="shortcut_already_pinned">Ce projet est déjà épinglé à ton écran d\'accueil</string>
+    <string formatted="false" name="face_train_title">Noms des visages</string>
+    <string formatted="false" name="face_train_choose_name">Appuie sur un nom pour ajouter des photos</string>
+    <string formatted="false" name="face_train_retrain">La reconnaissance faciale a été mise à jour. Appuie sur chaque nom et ajoute de nouveau ses photos</string>
+    <string formatted="false" name="face_train_add_new_name">Ajouter un nouveau nom</string>
+    <string formatted="false" name="face_train_no_names">Aucun nom pour l\'instant.</string>
+    <string formatted="false" name="face_train_name_hint">Saisis un nom</string>
+    <string formatted="false" name="face_train_name_subtitle">Saisis le nom, puis choisis des photos qui montrent uniquement cette personne</string>
+    <string formatted="false" name="face_train_delete">Supprimer un nom</string>
+    <string formatted="false" name="face_train_delete_choose_title">Quel nom supprimer ?</string>
+    <string formatted="false" name="face_train_delete_title">Supprimer \"%1$s\" ?</string>
+    <string formatted="false" name="face_train_progress_title">Entraînement</string>
+    <string formatted="false" name="face_train_progress_photo">Photo %1$d sur %2$d</string>
+    <string formatted="false" name="face_train_success">Entraînement réussi</string>
+    <string formatted="false" name="face_train_no_face">Aucun visage trouvé sur les photos sélectionnées</string>
+    <string formatted="false" name="face_train_several_people">Choisis des photos qui montrent uniquement cette personne</string>
+    <string formatted="false" name="face_train_success_some_skipped">Entraînement réussi. Les photos avec plusieurs personnes ont été ignorées</string>
+    <string formatted="false" name="face_train_error">Échec de l\'entraînement : %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Aucune photo sélectionnée</string>
+    <string formatted="false" name="face_train_no_photo_picker">Aucune application trouvée pour choisir des photos</string>
+    <string formatted="false" name="face_train_name_rejected">Ce nom ne peut pas être utilisé</string>
+    <string formatted="false" name="face_train_not_available">Impossible de démarrer la reconnaissance faciale</string>
+    <string formatted="false" name="face_train_name_missing">Ce nom n\'est plus dans la liste</string>
+    <string formatted="false" name="face_train_not_saved">Impossible d\'enregistrer les noms</string>
+    <string formatted="false" name="face_train_name_line_break">Un nom ne peut pas contenir de saut de ligne</string>
 </resources>

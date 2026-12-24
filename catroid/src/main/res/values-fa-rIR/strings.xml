@@ -53,12 +53,10 @@
     <string formatted="false" name="deselect_all">لغو انتخاب همه</string>
     <string formatted="false" name="skip">رد شدن</string>
     <string formatted="false" name="warning">هشدار</string>
-    <string formatted="false" name="error">خطا</string>
     <string formatted="false" name="loading">در حال بارگذاری…</string>
-    <string formatted="false" name="please_wait">لطفاً صبر کنید</string>
     <string formatted="false" name="search_hint">جستجو</string>
     <string formatted="false" name="backpack_add">افزودن به کوله‌پشتی</string>
-    <string formatted="false" name="share_website_text">share.catrob.at</string>
+    <string formatted="false" name="share_website_text">share.catrobat.org</string>
     <!-- Security warning dialog -->
     <string formatted="false" name="security_warning_dialog_msg">پروژه‌ای که دانلود کرده‌اید در پس‌زمینه به صدای شما گوش می‌دهد و داده‌هایی را نیز به اینترنت می‌فرستد. این کار ممکن است بی‌خطر و برای عملکرد مورد نظر پروژه لازم باشد. با این حال، لطفاً مطمئن شوید که آنچه هنگام اجرای پروژه می‌گویید مشکلی ایجاد نمی‌کند. اگر شک دارید، پروژهٔ دانلودشده را حذف کنید. اگر مطمئن هستید که این پروژه آسیب‌رسان است، می‌توانید آن را در صفحهٔ خودش در پلتفرم جامعهٔ Catrobat گزارش دهید.</string>
     <!-- Replace Api dialog -->
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">کلید API را اینجا وارد کنید</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">در حال بررسی اطلاعات ورود…</string>
-    <string formatted="false" name="loading_google_exchange_code">در حال تبادل اطلاعات ورود Google…</string>
-    <string formatted="false" name="loading_google_login">ورود با Google در سرور ما انجام شد…</string>
     <string formatted="false" name="logout_successful">با موفقیت خارج شدید</string>
     <string formatted="false" name="degrees">درجه</string>
     <string formatted="false" name="background">پس‌زمینه</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">پروژهٔ جدید</string>
     <string formatted="false" name="main_menu_programs">پروژه‌ها</string>
     <string formatted="false" name="main_menu_help">راهنما</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">جامعهٔ ما را کاوش کنید</string>
     <string formatted="false" name="main_menu_upload">آپلود پروژه</string>
     <string formatted="false" name="main_menu_play">اجرای پروژه</string>
     <string formatted="false" name="main_menu_rate_app">به ما امتیاز دهید!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">تبدیل متن به گفتار</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">فعال کردن بلوک‌ها و حسگرهای تبدیل متن به گفتار</string>
     <string formatted="false" name="preference_title_ai_face_detection">تشخیص چهره</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">تشخیص نام چهره</string>
     <string formatted="false" name="preference_description_ai_face_detection">فعال کردن بلوک‌ها و حسگرهای تشخیص چهره</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">فعال کردن بلوک‌ها و حسگرهای تشخیص نام چهره</string>
     <string formatted="false" name="preference_title_ai_pose_detection">تشخیص حالت بدن</string>
     <string formatted="false" name="preference_description_ai_pose_detection">فعال کردن بلوک‌ها و حسگرهای تشخیص حالت بدن</string>
     <string formatted="false" name="preference_title_ai_text_recognition">تشخیص متن</string>
@@ -679,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">سکانس فعلی (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">ورود</string>
     <string formatted="false" name="username">نام کاربری</string>
     <string formatted="false" name="password">رمز عبور</string>
     <string formatted="false" name="reset_password">بازنشانی رمز عبور</string>
-    <string formatted="false" name="new_user_registered">حساب جدید ساخته شد</string>
-    <string formatted="false" name="user_logged_in">با موفقیت وارد شدید</string>
-    <string formatted="false" name="register_error">اطلاعات ورود نامعتبر است</string>
     <string formatted="false" name="register_terms">با ثبت‌نام، این موارد را می‌پذیرید:</string>
     <string formatted="false" name="register_code_terms_of_use_text">شرایط استفاده و خدمات</string>
     <string formatted="false" name="login">ورود</string>
     <string formatted="false" name="register">ثبت‌نام</string>
-    <string formatted="false" name="password_confirm">تکرار رمز عبور</string>
-    <string formatted="false" name="accountName">ایمیل</string>
-    <string formatted="false" name="signin_thanks">از ثبت‌نام شما متشکریم!</string>
-    <string formatted="false" name="signin_choose_username">لطفاً نام کاربری خود را انتخاب کنید:</string>
-    <string formatted="false" name="signin_choose_username_empty">لطفاً یک نام کاربری وارد کنید.</string>
-    <string formatted="false" name="signin_choose_username_hint">نام کاربری نباید نام واقعی شما یا یک نشانی ایمیل باشد.</string>
-    <string formatted="false" name="oauth_username_taken">این نام را کس دیگری استفاده می‌کند. لطفاً نام دیگری انتخاب کنید!</string>
+    <string formatted="false" name="sign_in_or">یا</string>
     <string formatted="false" name="show_password">نمایش رمز عبور</string>
     <string formatted="false" name="sign_in_error">هنگام ورود مشکلی پیش آمد.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">نام کاربری یا رمز عبور اشتباه است.</string>
+    <string formatted="false" name="sign_in_account_suspended">حساب شما تعلیق شده است، بنابراین در حال حاضر نمی‌توانید وارد شوید.</string>
     <string formatted="false" name="error_google_plus_sign_in">خطا در ورود با Google. وضعیت: %s</string>
-    <string formatted="false" name="error_session_expired">نشست شما منقضی شده است. لطفاً وارد شوید.</string>
     <string formatted="false" name="error_register_empty_username">نام کاربری خالی است</string>
-    <string formatted="false" name="error_register_username_as_email">نمی‌توان از نشانی ایمیل به‌عنوان نام کاربری استفاده کرد</string>
     <string formatted="false" name="error_register_invalid_username">نام کاربری فقط می‌تواند شامل حروف (a–z)، اعداد (0–9)، خط تیره (-)، زیرخط (_) و نقطه (.) باشد.</string>
-    <string formatted="false" name="error_register_username_start_with">نام کاربری نباید با خط تیره (-)، زیرخط (_) یا نقطه (.) شروع شود.</string>
-    <string formatted="false" name="error_register_invalid_email_format">قالب ایمیل نامعتبر است</string>
     <string formatted="false" name="error_register_empty_password">کادر رمز عبور خالی است</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">رمز عبور باید دست‌کم ۶ نویسه باشد</string>
-    <string formatted="false" name="error_register_passwords_mismatch">رمزهای عبور یکسان نیستند</string>
-    <string formatted="false" name="error_register_empty_confirm_password">کادر تکرار رمز عبور خالی است</string>
-    <string formatted="false" name="error_register_username_already_exists">این نام کاربری از قبل وجود دارد</string>
-    <string formatted="false" name="error_register_email_exists">این نشانی ایمیل از قبل وجود دارد</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">پروژه وجود دارد.</string>
@@ -735,6 +716,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 موتور تبدیل متن به گفتار\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 دوربین پشتی\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 تشخیص چهره\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 تشخیص نام چهره\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 تشخیص اشیا\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 تشخیص حالت بدن\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 تشخیص متن\n</string>
@@ -886,6 +868,7 @@
     <string formatted="false" name="brick_delete_look">ظاهر را حذف کن</string>
     <string formatted="false" name="brick_delete_background">پس‌زمینه را حذف کن</string>
     <string formatted="false" name="brick_flash">چراغ‌قوه را بگذار روی</string>
+    <string formatted="false" name="brick_face_name">افزودن نمونه‌های چهره و آموزش</string>
     <string formatted="false" name="brick_flash_on">روشن</string>
     <string formatted="false" name="brick_flash_off">خاموش</string>
     <string formatted="false" name="brick_vibration">بلرز به مدت</string>
@@ -973,6 +956,9 @@
     <string formatted="false" name="brick_reset_timer">زمان‌سنج را صفر کن</string>
     <string formatted="false" name="brick_open">باز کن</string>
     <string formatted="false" name="brick_in_browser">در مرورگر</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">فشرده شد</string>
+    <string formatted="false" name="brick_show_toast">نمایش پیام</string>
+    <string formatted="false" name="brick_show_toast_default_value">سلام دنیا!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">وقتی سکانس شروع شد</string>
     <string formatted="false" name="brick_when">وقتی روی من ضربه زده شد</string>
@@ -1025,11 +1011,25 @@
     <string formatted="false" name="brick_touch_from_x">"از x:"</string>
     <string formatted="false" name="brick_finish_stage">اجرای صحنه را تمام کن</string>
     <string formatted="false" name="brick_finish_tests">آزمون‌ها را تمام کن</string>
+    <string formatted="false" name="brick_when_stage_exited">وقتی از صحنه خارج شد</string>
     <string formatted="false" name="brick_assert_lists">بررسی لیست‌ها</string>
     <string formatted="false" name="brick_assert_actual">واقعی:</string>
     <string formatted="false" name="brick_assert_expected">مورد انتظار:</string>
     <string formatted="false" name="brick_parameterized_assert">بررسی کن که</string>
     <string formatted="false" name="brick_parameterized_equals">برابر است با مورد مورد انتظار از</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">شبیه‌سازی دکمهٔ دسته‌بازی</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">شبیه‌سازی اهرم دسته‌بازی</string>
+    <string formatted="false" name="gamepad_stick_left">چپ</string>
+    <string formatted="false" name="gamepad_stick_right">راست</string>
+    <string formatted="false" name="gamepad_button_state_pressed">فشرده</string>
+    <string formatted="false" name="gamepad_button_state_released">رها شده</string>
+    <string formatted="false" name="gamepad_button_up">بالا</string>
+    <string formatted="false" name="gamepad_button_down">پایین</string>
+    <string formatted="false" name="gamepad_button_left">چپ</string>
+    <string formatted="false" name="gamepad_button_right">راست</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">هرکدام</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">برای هر مورد از</item>
         <item quantity="other">برای هر چندتایی از موردهای</item>
@@ -1082,7 +1082,7 @@
     <string formatted="false" name="brick_replace_item_in_userlist_item_at_index">در جایگاه</string>
     <string formatted="false" name="brick_replace_item_in_userlist_with_value">با</string>
     <string formatted="false" name="brick_web_request">درخواست وب بفرست به</string>
-    <string formatted="false" name="brick_web_request_default_value">https://catrob.at/joke</string>
+    <string formatted="false" name="brick_web_request_default_value">https://share.catrobat.org/brick-defaults/joke.txt</string>
     <string formatted="false" name="brick_web_request_result">و پاسخ را ذخیره کن در</string>
     <string formatted="false" name="web_request_warning_title">اجازهٔ دسترسی به وب داده شود؟</string>
     <string formatted="false" name="web_request_warning_message">پیش از دادن اجازهٔ دسترسی بسیار مراقب باشید، چون این پیوند ممکن است اطلاعات شخصی شما، مانند موقعیت جغرافیایی دقیق یا هر متنی را که وارد کرده‌اید، در اختیار افراد بدخواه یا همه قرار دهد. برای اینکه بدانید چرا این کار می‌تواند بسیار خطرناک باشد، &lt;a href=%1s&gt;ویکی&lt;/a&gt; ما را ببینید.</string>
@@ -1232,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">این برنامه برای کار درست به مجوزهای درخواست‌شده نیاز دارد. برای نمونه، بلوک دوربین به دوربین دستگاه دسترسی لازم دارد، جزء فرمول «موقعیت» به حسگر موقعیت جغرافیایی دستگاه دسترسی لازم دارد و برنامه برای وارد کردن پروژه‌ها از حافظهٔ دستگاه و صادر کردن آن‌ها به آن، به اجازهٔ خواندن و نوشتن نیاز دارد. همیشه می‌توانید مجوزها را در تنظیمات دستگاه خود تغییر دهید.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">هنگام آپلود پروژه مشکلی پیش آمد.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">تعداد آپلودها خیلی زیاد است. لطفاً چند دقیقه صبر کنید و دوباره امتحان کنید.</string>
+    <string formatted="false" name="error_project_upload_verify_email">لطفاً پیش از اشتراک‌گذاری پروژه، نشانی ایمیل خود را تأیید کنید. پیوند تأیید را برایتان فرستادیم.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">حساب شما تعلیق شده است، بنابراین در حال حاضر نمی‌توانید پروژه‌ای به اشتراک بگذارید.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">والدین شما هنوز باید حسابتان را تأیید کنند تا بتوانید پروژه‌ها را به اشتراک بگذارید.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">لطفاً پیش از اشتراک‌گذاری پروژه، ثبت‌نام خود را کامل کنید.</string>
+    <string formatted="false" name="error_project_upload_login_required">نشست شما منقضی شده است. لطفاً دوباره وارد شوید و آپلود را دوباره امتحان کنید.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">اندازهٔ پروژه (%1$s) از سقف آپلود %2$s مگابایت بیشتر است. لطفاً پیش از اشتراک‌گذاری، حجم پروژه را کم کنید.</string>
     <string formatted="false" name="error_project_download">هنگام دانلود پروژه مشکلی پیش آمد.</string>
     <string formatted="false" name="error_project_already_in_queue">"پروژهٔ %s از قبل در صف است."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"دانلود شروع نشد؛ به نظر می‌رسد سرور ما مشکلی دارد."</string>
@@ -1246,7 +1253,6 @@
     <string formatted="false" name="error_upload_default_project">نمی‌توانید پروژهٔ نمونه را بدون تغییر آپلود کنید. لطفاً چیزی را در آن تغییر دهید و دوباره امتحان کنید.</string>
     <string formatted="false" name="error_adding_brick">هنگام افزودن این بلوک مشکلی پیش آمد.</string>
     <string formatted="false" name="error_copying_brick">هنگام کپی کردن این بلوک مشکلی پیش آمد.</string>
-    <string formatted="false" name="error_rename_incompatible_project">تغییر نام پروژهٔ ناسازگار ممکن نیست.</string>
     <string formatted="false" name="error_embroidery_file_export">هنگام اشتراک‌گذاری فایل گلدوزی مشکلی پیش آمد.</string>
     <string formatted="false" name="error_embroidery_file_write">هنگام نوشتن فایل گلدوزی مشکلی پیش آمد.</string>
     <string formatted="false" name="error_embroidery_data_not_found">طرح گلدوزی وجود ندارد.</string>
@@ -1698,6 +1704,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">دکمهٔ پایین دسته‌بازی فشرده شده</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">دکمهٔ چپ دسته‌بازی فشرده شده</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">دکمهٔ راست دسته‌بازی فشرده شده</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">دکمهٔ دسته‌بازی A▾ فشرده شده</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">دکمهٔ دسته‌بازی B▾ فشرده شده</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">دکمهٔ دسته‌بازی X▾ فشرده شده</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">دکمهٔ دسته‌بازی Y▾ فشرده شده</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">دکمهٔ دسته‌بازی بالا▾ فشرده شده</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">دکمهٔ دسته‌بازی پایین▾ فشرده شده</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">دکمهٔ دسته‌بازی چپ▾ فشرده شده</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">دکمهٔ دسته‌بازی راست▾ فشرده شده</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">دکمهٔ دسته‌بازی Start▾ فشرده شده</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">دکمهٔ دسته‌بازی Select▾ فشرده شده</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">دکمهٔ دسته‌بازی L1▾ فشرده شده</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">دکمهٔ دسته‌بازی L2▾ فشرده شده</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">دکمهٔ دسته‌بازی R1▾ فشرده شده</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">دکمهٔ دسته‌بازی R2▾ فشرده شده</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">دکمهٔ دسته‌بازی هرکدام▾ فشرده شده</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">اهرم چپ دسته‌بازی x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">اهرم چپ دسته‌بازی y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">اهرم راست دسته‌بازی x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">اهرم راست دسته‌بازی y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">افزونهٔ دسته‌بازی</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">اجازهٔ استفاده از دسته‌بازی فیزیکی</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">فعال کردن بلوک‌ها و حسگرها</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">جابه‌جایی A/B و X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">برای دسته‌بازی‌هایی که A و B، و X و Y را برعکس گزارش می‌کنند</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">تشخیص چیدمان دکمه‌ها</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">با یک بار فشردن A بفهمید که آیا A/B و X/Y باید جابه‌جا شوند</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">دکمه‌ای را که روی دسته‌بازی با A مشخص شده فشار دهید، یا اگر دکمه‌ها نماد دارند، دکمهٔ پایینی را.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A به‌صورت A گزارش می‌شود، پس A/B و X/Y جابه‌جا نمی‌شوند</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A به‌صورت B گزارش می‌شود، پس A/B و X/Y جابه‌جا می‌شوند</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">برنامهٔ KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">برخی دسته‌بازی‌ها را می‌توان با برنامهٔ KeyLinker از ShenZhen ZhiXu Technology Co., Ltd. تنظیم کرد، مثلاً برای تغییر نگاشت دکمه‌ها یا تنظیم مرکز و منحنی پاسخ اهرم‌ها.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">پهنای صحنه</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">ارتفاع صحنه</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">حسگر جلو چپ Phiro</string>
@@ -1740,6 +1777,7 @@
     <string formatted="false" name="formula_editor_object_look">ویژگی‌های ظاهر</string>
     <string formatted="false" name="formula_editor_object_movement">ویژگی‌های حرکت</string>
     <string formatted="false" name="formula_editor_device_face_detection">تشخیص چهره</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">تشخیص نام چهره</string>
     <string formatted="false" name="formula_editor_device_pose_detection">تشخیص حالت بدن</string>
     <string formatted="false" name="formula_editor_device_text_recognition">تشخیص متن</string>
     <string formatted="false" name="formula_editor_device_object_recognition">تشخیص اشیا</string>
@@ -1753,6 +1791,7 @@
     <string formatted="false" name="formula_editor_device_drone">پهپاد</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">دسته‌بازی</string>
     <string formatted="false" name="formula_editor_string">متن</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1784,6 +1823,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">موردهای فعلی</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">به‌صورت لیست</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">چهرهٔ اول دیده می‌شود</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">نام چهرهٔ شناسایی‌شده با آستانه</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">اندازهٔ چهرهٔ اول</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">موقعیت x چهرهٔ اول</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">موقعیت y چهرهٔ اول</string>
@@ -1939,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">حذف متغیر یا لیستی که هنوز استفاده می‌شود ممکن است باعث خطا شود. این کار برگشت‌پذیر نیست!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">پروژهٔ شما در سایت اشتراک‌گذاری برنامه آپلود می‌شود تا دیگران بتوانند از آن استفاده کنند و آن را دانلود کنند. همچنین می‌توانید پروژهٔ خود را به‌صورت یک برنامهٔ مستقل دانلود کنید.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">در حال پردازش روی سرور…</string>
     <string formatted="false" name="progress_upload_dialog_failed">آپلود انجام نشد. امکان آپلود در حال حاضر در دسترس نیست. لطفاً بعداً دوباره امتحان کنید.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">نمایش پروژه</string>
+    <string name="upload_progress_percent">%1$d٪</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">پروژه‌ای که می‌خواهید آپلود کنید دقیقاً به همین شکل در پلتفرم جامعه وجود دارد. لطفاً پیش از آپلود ریمیکس خود، پروژه را تغییر دهید؛ بهتر است آن را بهتر کنید.</string>
@@ -2003,4 +2046,28 @@
     <string formatted="false" name="shortcut_permission_required_message">این دستگاه پیش از افزودن میان‌بر به صفحهٔ اصلی به مجوز میان‌بر نیاز دارد. لطفاً این مجوز را در تنظیمات بدهید.</string>
     <string formatted="false" name="miui_open_settings">باز کردن تنظیمات</string>
     <string formatted="false" name="shortcut_already_pinned">این پروژه از قبل به صفحهٔ اصلی شما سنجاق شده است</string>
+    <string formatted="false" name="face_train_title">نام‌های چهره</string>
+    <string formatted="false" name="face_train_choose_name">برای افزودن عکس روی یک نام ضربه بزنید</string>
+    <string formatted="false" name="face_train_retrain">تشخیص چهره به‌روزرسانی شد. روی هر نام ضربه بزنید و عکس‌های آن را دوباره اضافه کنید</string>
+    <string formatted="false" name="face_train_add_new_name">افزودن نام جدید</string>
+    <string formatted="false" name="face_train_no_names">هنوز نامی وجود ندارد.</string>
+    <string formatted="false" name="face_train_name_hint">یک نام وارد کنید</string>
+    <string formatted="false" name="face_train_name_subtitle">نام را بنویسید، سپس عکس‌هایی را انتخاب کنید که فقط همان شخص را نشان می‌دهند</string>
+    <string formatted="false" name="face_train_delete">حذف یک نام</string>
+    <string formatted="false" name="face_train_delete_choose_title">کدام نام حذف شود؟</string>
+    <string formatted="false" name="face_train_delete_title">\"%1$s\" حذف شود؟</string>
+    <string formatted="false" name="face_train_progress_title">در حال آموزش</string>
+    <string formatted="false" name="face_train_progress_photo">عکس %1$d از %2$d</string>
+    <string formatted="false" name="face_train_success">آموزش با موفقیت انجام شد</string>
+    <string formatted="false" name="face_train_no_face">در عکس‌های انتخاب‌شده چهره‌ای پیدا نشد</string>
+    <string formatted="false" name="face_train_several_people">عکس‌هایی را انتخاب کنید که فقط این شخص را نشان می‌دهند</string>
+    <string formatted="false" name="face_train_success_some_skipped">آموزش با موفقیت انجام شد. عکس‌های دارای چند نفر نادیده گرفته شدند</string>
+    <string formatted="false" name="face_train_error">آموزش ناموفق بود: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">هیچ عکسی انتخاب نشده است</string>
+    <string formatted="false" name="face_train_no_photo_picker">برنامه‌ای برای انتخاب عکس پیدا نشد</string>
+    <string formatted="false" name="face_train_name_rejected">از این نام نمی‌توان استفاده کرد</string>
+    <string formatted="false" name="face_train_not_available">تشخیص چهره شروع نشد</string>
+    <string formatted="false" name="face_train_name_missing">آن نام دیگر در فهرست نیست</string>
+    <string formatted="false" name="face_train_not_saved">نام‌ها ذخیره نشدند</string>
+    <string formatted="false" name="face_train_name_line_break">نام نمی‌تواند شکست خط داشته باشد</string>
 </resources>

@@ -53,12 +53,10 @@
     <string formatted="false" name="deselect_all">すべての選択を解除</string>
     <string formatted="false" name="skip">スキップ</string>
     <string formatted="false" name="warning">警告</string>
-    <string formatted="false" name="error">エラー</string>
     <string formatted="false" name="loading">読み込み中…</string>
-    <string formatted="false" name="please_wait">しばらくお待ちください</string>
     <string formatted="false" name="search_hint">検索</string>
     <string formatted="false" name="backpack_add">バックパックに追加</string>
-    <string formatted="false" name="share_website_text">share.catrob.at</string>
+    <string formatted="false" name="share_website_text">share.catrobat.org</string>
     <!-- Security warning dialog -->
     <string formatted="false" name="security_warning_dialog_msg">ダウンロードしたプロジェクトは、バックグラウンドであなたの声を聞き、インターネットにデータを送信します。これは問題のない動作で、プロジェクトに必要なものかもしれません。ただし、プロジェクトの実行中に話す内容が知られても安全であることを確認してください。疑わしい場合は、ダウンロードしたプロジェクトを削除してください。有害であることが確かな場合は、Catrobat コミュニティプラットフォームのプロジェクトページで報告することもできます。</string>
     <!-- Replace Api dialog -->
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">ここに API キーを入力</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">ログインデータを確認中…</string>
-    <string formatted="false" name="loading_google_exchange_code">Google のログインデータを交換しています…</string>
-    <string formatted="false" name="loading_google_login">サーバーでの Google ログインが完了しました…</string>
     <string formatted="false" name="logout_successful">ログアウトしました</string>
     <string formatted="false" name="degrees">度</string>
     <string formatted="false" name="background">背景</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">新規プロジェクト</string>
     <string formatted="false" name="main_menu_programs">プロジェクト</string>
     <string formatted="false" name="main_menu_help">ヘルプ</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">コミュニティを探索</string>
     <string formatted="false" name="main_menu_upload">プロジェクトをアップロード</string>
     <string formatted="false" name="main_menu_play">プロジェクトをプレイ</string>
     <string formatted="false" name="main_menu_rate_app">アプリを評価してください！</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">音声合成</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">音声合成のブロックとセンサーを有効にする</string>
     <string formatted="false" name="preference_title_ai_face_detection">顔検出</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">顔の名前の検出</string>
     <string formatted="false" name="preference_description_ai_face_detection">顔検出のブロックとセンサーを有効にする</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">顔の名前の検出のブロックとセンサーを有効にする</string>
     <string formatted="false" name="preference_title_ai_pose_detection">ポーズ検出</string>
     <string formatted="false" name="preference_description_ai_pose_detection">ポーズ検出のブロックとセンサーを有効にする</string>
     <string formatted="false" name="preference_title_ai_text_recognition">文字認識</string>
@@ -641,39 +638,23 @@
     <string formatted="false" name="play_scene_dialog_current">現在のシーン (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">ログイン</string>
     <string formatted="false" name="username">ユーザー名</string>
     <string formatted="false" name="password">パスワード</string>
     <string formatted="false" name="reset_password">パスワードをリセット</string>
-    <string formatted="false" name="new_user_registered">新しいアカウントを作成しました</string>
-    <string formatted="false" name="user_logged_in">ログインしました</string>
-    <string formatted="false" name="register_error">ログイン情報が正しくありません</string>
     <string formatted="false" name="register_terms">登録すると、次に同意したことになります:</string>
     <string formatted="false" name="register_code_terms_of_use_text">利用規約</string>
     <string formatted="false" name="login">ログイン</string>
     <string formatted="false" name="register">登録</string>
-    <string formatted="false" name="password_confirm">パスワードの確認</string>
-    <string formatted="false" name="accountName">メールアドレス</string>
-    <string formatted="false" name="signin_thanks">ご登録ありがとうございます！</string>
-    <string formatted="false" name="signin_choose_username">ユーザー名を決めてください:</string>
-    <string formatted="false" name="signin_choose_username_empty">ユーザー名を入力してください。</string>
-    <string formatted="false" name="signin_choose_username_hint">ユーザー名には本名やメールアドレスを使わないでください。</string>
-    <string formatted="false" name="oauth_username_taken">この名前は既にほかの人が使っています。別の名前を選んでください！</string>
+    <string formatted="false" name="sign_in_or">または</string>
     <string formatted="false" name="show_password">パスワードを表示</string>
     <string formatted="false" name="sign_in_error">ログイン中に問題が発生しました。</string>
+    <string formatted="false" name="sign_in_wrong_credentials">ユーザー名またはパスワードが正しくありません。</string>
+    <string formatted="false" name="sign_in_account_suspended">アカウントが停止されているため、現在ログインできません。</string>
     <string formatted="false" name="error_google_plus_sign_in">Google ログインエラー。ステータス: %s</string>
-    <string formatted="false" name="error_session_expired">セッションの期限が切れました。ログインしてください。</string>
     <string formatted="false" name="error_register_empty_username">ユーザー名が空です</string>
-    <string formatted="false" name="error_register_username_as_email">メールアドレスはユーザー名として使用できません</string>
     <string formatted="false" name="error_register_invalid_username">ユーザー名に使えるのは、英字（a–z）、数字（0–9）、ダッシュ（-）、アンダースコア（_）、ピリオド（.）だけです。</string>
-    <string formatted="false" name="error_register_username_start_with">ユーザー名をダッシュ（-）、アンダースコア（_）、ピリオド（.）で始めることはできません。</string>
-    <string formatted="false" name="error_register_invalid_email_format">メールアドレスの形式が正しくありません</string>
     <string formatted="false" name="error_register_empty_password">パスワードが入力されていません</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">パスワードは 6 文字以上にしてください</string>
-    <string formatted="false" name="error_register_passwords_mismatch">パスワードが一致しません</string>
-    <string formatted="false" name="error_register_empty_confirm_password">確認用のパスワードが入力されていません</string>
-    <string formatted="false" name="error_register_username_already_exists">このユーザー名は既に使われています</string>
-    <string formatted="false" name="error_register_email_exists">このメールアドレスは既に使われています</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">プロジェクトが存在します。</string>
@@ -697,6 +678,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 音声合成エンジン\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 背面カメラ\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 顔検出\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 顔の名前の検出\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 物体認識\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 ポーズ検出\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 文字検出\n</string>
@@ -846,6 +828,7 @@
     <string formatted="false" name="brick_delete_look">コスチュームを削除</string>
     <string formatted="false" name="brick_delete_background">背景を削除</string>
     <string formatted="false" name="brick_flash">ライトを切り替える</string>
+    <string formatted="false" name="brick_face_name">顔のサンプルを追加して学習</string>
     <string formatted="false" name="brick_flash_on">オン</string>
     <string formatted="false" name="brick_flash_off">オフ</string>
     <string formatted="false" name="brick_vibration">振動させる</string>
@@ -933,6 +916,9 @@
     <string formatted="false" name="brick_reset_timer">タイマーをリセット</string>
     <string formatted="false" name="brick_open">開く</string>
     <string formatted="false" name="brick_in_browser">ブラウザで</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">が押されたとき</string>
+    <string formatted="false" name="brick_show_toast">メッセージを表示</string>
+    <string formatted="false" name="brick_show_toast_default_value">こんにちは、世界！</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">シーンが始まったとき</string>
     <string formatted="false" name="brick_when">タップされたとき</string>
@@ -984,11 +970,25 @@
     <string formatted="false" name="brick_touch_from_x">"開始 x:"</string>
     <string formatted="false" name="brick_finish_stage">ステージを終了する</string>
     <string formatted="false" name="brick_finish_tests">テストを終了する</string>
+    <string formatted="false" name="brick_when_stage_exited">ステージが終了したとき</string>
     <string formatted="false" name="brick_assert_lists">リストをアサート</string>
     <string formatted="false" name="brick_assert_actual">実際の値:</string>
     <string formatted="false" name="brick_assert_expected">期待値:</string>
     <string formatted="false" name="brick_parameterized_assert">アサート</string>
     <string formatted="false" name="brick_parameterized_equals">が次のリストの期待値と等しい</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">ゲームパッドのボタンをシミュレートする</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">ゲームパッドのスティックをシミュレートする</string>
+    <string formatted="false" name="gamepad_stick_left">左</string>
+    <string formatted="false" name="gamepad_stick_right">右</string>
+    <string formatted="false" name="gamepad_button_state_pressed">押された</string>
+    <string formatted="false" name="gamepad_button_state_released">離された</string>
+    <string formatted="false" name="gamepad_button_up">上</string>
+    <string formatted="false" name="gamepad_button_down">下</string>
+    <string formatted="false" name="gamepad_button_left">左</string>
+    <string formatted="false" name="gamepad_button_right">右</string>
+    <string formatted="false" name="gamepad_button_start">スタート</string>
+    <string formatted="false" name="gamepad_button_select">セレクト</string>
+    <string formatted="false" name="gamepad_button_any">任意</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="other">次のリストの項目ごとに</item>
     </plurals>
@@ -1037,7 +1037,7 @@
     <string formatted="false" name="brick_replace_item_in_userlist_item_at_index">位置</string>
     <string formatted="false" name="brick_replace_item_in_userlist_with_value">新しい値</string>
     <string formatted="false" name="brick_web_request">ウェブリクエストを送信</string>
-    <string formatted="false" name="brick_web_request_default_value">https://catrob.at/joke</string>
+    <string formatted="false" name="brick_web_request_default_value">https://share.catrobat.org/brick-defaults/joke.txt</string>
     <string formatted="false" name="brick_web_request_result">答えの保存先</string>
     <string formatted="false" name="web_request_warning_title">ウェブアクセスを許可しますか？</string>
     <string formatted="false" name="web_request_warning_message">アクセスを許可する前によく注意してください。リンクによって、正確な位置情報や入力したテキストなどの個人情報が、悪意のある人や一般の人に知られてしまうおそれがあります。これがなぜとても危険なのかについては、&lt;a href=%1s&gt;wiki&lt;/a&gt; をご覧ください。</string>
@@ -1187,6 +1187,13 @@
     <string formatted="false" name="runtime_permission_general">このアプリが正しく動作するには、求めている権限が必要です。たとえば、カメラのブロックにはデバイスのカメラへのアクセスが、数式の「位置」要素にはデバイスの位置情報センサーへのアクセスが必要です。また、ローカルのストレージとの間でプロジェクトをインポート・エクスポートするには、ストレージの読み取りと書き込みのアクセスが必要です。権限はデバイスの設定からいつでも変更できます。</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">プロジェクトのアップロード中に問題が発生しました。</string>
+    <string formatted="false" name="error_project_upload_rate_limit">アップロードの回数が多すぎます。数分待ってからもう一度お試しください。</string>
+    <string formatted="false" name="error_project_upload_verify_email">プロジェクトを共有する前に、メールアドレスを確認してください。確認用のリンクをお送りしました。</string>
+    <string formatted="false" name="error_project_upload_account_suspended">アカウントが停止されているため、現在プロジェクトを共有できません。</string>
+    <string formatted="false" name="error_project_upload_parental_consent">プロジェクトを共有するには、保護者の方によるアカウントの確認がまだ必要です。</string>
+    <string formatted="false" name="error_project_upload_complete_registration">プロジェクトを共有する前に、登録を完了してください。</string>
+    <string formatted="false" name="error_project_upload_login_required">セッションの有効期限が切れました。もう一度ログインして、アップロードをやり直してください。</string>
+    <string formatted="false" name="error_project_too_large_for_upload">プロジェクトのサイズ（%1$s）がアップロードの上限（%2$s MB）を超えています。共有する前にプロジェクトのサイズを小さくしてください。</string>
     <string formatted="false" name="error_project_download">プロジェクトのダウンロード中に問題が発生しました。</string>
     <string formatted="false" name="error_project_already_in_queue">"プロジェクト %s は既にキューに入っています。"</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"ダウンロードを開始できませんでした。サーバーに問題があるようです。"</string>
@@ -1201,7 +1208,6 @@
     <string formatted="false" name="error_upload_default_project">変更していないサンプルプロジェクトはアップロードできません。何かを変更してから、もう一度お試しください。</string>
     <string formatted="false" name="error_adding_brick">このブロックの追加中に問題が発生しました。</string>
     <string formatted="false" name="error_copying_brick">このブロックのコピー中に問題が発生しました。</string>
-    <string formatted="false" name="error_rename_incompatible_project">互換性のないプロジェクトの名前を変更することはできません。</string>
     <string formatted="false" name="error_embroidery_file_export">刺繍ファイルの共有中に問題が発生しました。</string>
     <string formatted="false" name="error_embroidery_file_write">刺繍ファイルの書き込み中に問題が発生しました。</string>
     <string formatted="false" name="error_embroidery_data_not_found">刺繍がありません。</string>
@@ -1653,6 +1659,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">ゲームパッド下が押された</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">ゲームパッド左が押された</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">ゲームパッド右が押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">ゲームパッドのボタン A▾が押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">ゲームパッドのボタン B▾が押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">ゲームパッドのボタン X▾が押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">ゲームパッドのボタン Y▾が押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">ゲームパッドの上▾ボタンが押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">ゲームパッドの下▾ボタンが押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">ゲームパッドの左▾ボタンが押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">ゲームパッドの右▾ボタンが押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">ゲームパッドのスタート▾ボタンが押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">ゲームパッドのセレクト▾ボタンが押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">ゲームパッドのボタン L1▾が押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">ゲームパッドのボタン L2▾が押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">ゲームパッドのボタン R1▾が押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">ゲームパッドのボタン R2▾が押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">ゲームパッドの任意▾ボタンが押された</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">ゲームパッドの左スティック x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">ゲームパッドの左スティック y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">ゲームパッドの右スティック x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">ゲームパッドの右スティック y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">ゲームパッド拡張機能</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">物理ゲームパッドを使用できるようにする</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">ブロックとセンサーを有効にする</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">A/B と X/Y を入れ替える</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">A と B、X と Y を逆に報告するゲームパッド用</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">ボタン配置を検出</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">A を1回押して、A/B と X/Y を入れ替えるかどうかを確認します</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">ゲームパッドの A と書かれたボタンを押してください。ボタンに記号が付いている場合は下のボタンを押してください。</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A は A として報告されるため、A/B と X/Y は入れ替えません</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A は B として報告されるため、A/B と X/Y を入れ替えます</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker アプリ</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">一部のゲームパッドは ShenZhen ZhiXu Technology Co., Ltd. の KeyLinker アプリで設定でき、たとえばボタンの割り当てを変えたり、スティックの中心や反応カーブを調整したりできます。</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">ステージの幅</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">ステージの高さ</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">Phiro 左前センサー</string>
@@ -1695,6 +1732,7 @@
     <string formatted="false" name="formula_editor_object_look">見た目のプロパティ</string>
     <string formatted="false" name="formula_editor_object_movement">動きのプロパティ</string>
     <string formatted="false" name="formula_editor_device_face_detection">顔検出</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">顔の名前の検出</string>
     <string formatted="false" name="formula_editor_device_pose_detection">ポーズ検出</string>
     <string formatted="false" name="formula_editor_device_text_recognition">文字認識</string>
     <string formatted="false" name="formula_editor_device_object_recognition">物体認識</string>
@@ -1708,6 +1746,7 @@
     <string formatted="false" name="formula_editor_device_drone">ドローン</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">ゲームパッド</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1739,6 +1778,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">現在の項目</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">リストにする</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">1 つ目の顔が見える</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">しきい値付きの検出された顔の名前</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">1 つ目の顔の大きさ</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">1 つ目の顔の x 座標</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">1 つ目の顔の y 座標</string>
@@ -1894,8 +1935,10 @@
     <string formatted="false" name="deletion_alert_text">使用中の変数やリストを削除すると、エラーが発生することがあります。この操作は元に戻せません！</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">プロジェクトはアプリの共有サイトにアップロードされ、ほかの人が使ったりダウンロードしたりできるようになります。プロジェクトを単体のアプリとしてダウンロードすることもできます。</string>
+    <string formatted="false" name="progress_upload_dialog_processing">サーバーで処理しています…</string>
     <string formatted="false" name="progress_upload_dialog_failed">アップロードに失敗しました。アップロード機能は現在利用できません。後でもう一度お試しください。</string>
     <string formatted="false" name="progress_upload_dialog_show_program">プロジェクトを表示</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">アップロードしようとしているプロジェクトは、まったく同じ形で既にコミュニティプラットフォームにあります。リミックスしたプロジェクトをアップロードする前に、プロジェクトを変更してください。できれば、よりよくしてからアップロードしましょう。</string>
@@ -1958,4 +2001,28 @@
     <string formatted="false" name="shortcut_permission_required_message">このデバイスでは、ホーム画面にショートカットを追加する前に、ショートカットの権限を許可する必要があります。設定で権限を許可してください。</string>
     <string formatted="false" name="miui_open_settings">設定を開く</string>
     <string formatted="false" name="shortcut_already_pinned">このプロジェクトは既にホーム画面に固定されています</string>
+    <string formatted="false" name="face_train_title">顔の名前</string>
+    <string formatted="false" name="face_train_choose_name">名前をタップして写真を追加</string>
+    <string formatted="false" name="face_train_retrain">顔認識が更新されました。各名前をタップして写真を追加し直してください</string>
+    <string formatted="false" name="face_train_add_new_name">新しい名前を追加</string>
+    <string formatted="false" name="face_train_no_names">名前はまだありません。</string>
+    <string formatted="false" name="face_train_name_hint">名前を入力</string>
+    <string formatted="false" name="face_train_name_subtitle">名前を入力してから、その人だけが写っている写真を選んでください</string>
+    <string formatted="false" name="face_train_delete">名前を削除</string>
+    <string formatted="false" name="face_train_delete_choose_title">どの名前を削除しますか?</string>
+    <string formatted="false" name="face_train_delete_title">\"%1$s\" を削除しますか?</string>
+    <string formatted="false" name="face_train_progress_title">学習中</string>
+    <string formatted="false" name="face_train_progress_photo">写真 %1$d / %2$d</string>
+    <string formatted="false" name="face_train_success">学習に成功しました</string>
+    <string formatted="false" name="face_train_no_face">選択した写真に顔が見つかりませんでした</string>
+    <string formatted="false" name="face_train_several_people">この人だけが写っている写真を選んでください</string>
+    <string formatted="false" name="face_train_success_some_skipped">学習に成功しました。複数の人が写っている写真はスキップしました</string>
+    <string formatted="false" name="face_train_error">学習に失敗しました: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">写真が選択されていません</string>
+    <string formatted="false" name="face_train_no_photo_picker">写真を選択するアプリが見つかりません</string>
+    <string formatted="false" name="face_train_name_rejected">この名前は使用できません</string>
+    <string formatted="false" name="face_train_not_available">顔認識を開始できませんでした</string>
+    <string formatted="false" name="face_train_name_missing">その名前はリストにありません</string>
+    <string formatted="false" name="face_train_not_saved">名前を保存できませんでした</string>
+    <string formatted="false" name="face_train_name_line_break">名前に改行は使用できません</string>
 </resources>

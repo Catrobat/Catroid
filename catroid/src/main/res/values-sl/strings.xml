@@ -53,12 +53,10 @@
     <string formatted="false" name="deselect_all">Prekliči izbiro vseh</string>
     <string formatted="false" name="skip">preskoči</string>
     <string formatted="false" name="warning">Opozorilo</string>
-    <string formatted="false" name="error">Napaka</string>
     <string formatted="false" name="loading">Nalaganje …</string>
-    <string formatted="false" name="please_wait">Počakajte</string>
     <string formatted="false" name="search_hint">Iskanje</string>
     <string formatted="false" name="backpack_add">Dodaj v nahrbtnik</string>
-    <string formatted="false" name="share_website_text">share.catrob.at</string>
+    <string formatted="false" name="share_website_text">share.catrobat.org</string>
     <!-- Security warning dialog -->
     <string formatted="false" name="security_warning_dialog_msg">Projekt, ki ste ga prenesli, v ozadju posluša vaš glas in pošilja podatke na internet. To je lahko neškodljivo in potrebno za njegovo delovanje. Kljub temu bodite pozorni, da je vse, kar govorite med izvajanjem projekta, varno. Če ste v dvomih, izbrišite preneseni projekt. Če ste prepričani, da je projekt škodljiv, ga lahko prijavite tudi na njegovi strani na platformi skupnosti Catrobat.</string>
     <!-- Replace Api dialog -->
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">tukaj vstavite ključ API</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Preverjanje podatkov za prijavo …</string>
-    <string formatted="false" name="loading_google_exchange_code">Izmenjava podatkov za prijavo Google …</string>
-    <string formatted="false" name="loading_google_login">Prijava z Googlom na našem strežniku je končana …</string>
     <string formatted="false" name="logout_successful">Odjava je uspela</string>
     <string formatted="false" name="degrees">stopinj</string>
     <string formatted="false" name="background">Ozadje</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Nov projekt</string>
     <string formatted="false" name="main_menu_programs">Projekti</string>
     <string formatted="false" name="main_menu_help">Pomoč</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Raziščite našo skupnost</string>
     <string formatted="false" name="main_menu_upload">Naloži projekt</string>
     <string formatted="false" name="main_menu_play">Predvajaj projekt</string>
     <string formatted="false" name="main_menu_rate_app">Ocenite nas!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Sinteza govora</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Omogoči kocke in senzorje za sintezo govora</string>
     <string formatted="false" name="preference_title_ai_face_detection">Zaznavanje obraza</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Zaznavanje imena po obrazu</string>
     <string formatted="false" name="preference_description_ai_face_detection">Omogoči kocke in senzorje za zaznavanje obraza</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Omogoči kocke in senzorje za zaznavanje imena po obrazu</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Zaznavanje drže</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Omogoči kocke in senzorje za zaznavanje drže</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Prepoznavanje besedila</string>
@@ -755,39 +752,23 @@
     <string formatted="false" name="play_scene_dialog_current">Trenutna scena (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Prijava</string>
     <string formatted="false" name="username">Uporabniško ime</string>
     <string formatted="false" name="password">Geslo</string>
     <string formatted="false" name="reset_password">Ponastavi geslo</string>
-    <string formatted="false" name="new_user_registered">Nov račun je ustvarjen</string>
-    <string formatted="false" name="user_logged_in">Prijava je uspela</string>
-    <string formatted="false" name="register_error">Neveljavna prijava</string>
     <string formatted="false" name="register_terms">Z registracijo se strinjate z našimi</string>
     <string formatted="false" name="register_code_terms_of_use_text">pogoji uporabe in storitve</string>
     <string formatted="false" name="login">Prijava</string>
     <string formatted="false" name="register">Registracija</string>
-    <string formatted="false" name="password_confirm">Potrdite geslo</string>
-    <string formatted="false" name="accountName">E-pošta</string>
-    <string formatted="false" name="signin_thanks">Hvala za registracijo!</string>
-    <string formatted="false" name="signin_choose_username">Izberite uporabniško ime:</string>
-    <string formatted="false" name="signin_choose_username_empty">Vnesite uporabniško ime.</string>
-    <string formatted="false" name="signin_choose_username_hint">Uporabniško ime naj ne bo vaše pravo ime niti e-poštni naslov.</string>
-    <string formatted="false" name="oauth_username_taken">To ime že uporablja nekdo drug. Izberite drugo!</string>
+    <string formatted="false" name="sign_in_or">ali</string>
     <string formatted="false" name="show_password">Pokaži geslo</string>
     <string formatted="false" name="sign_in_error">Pri prijavi je prišlo do napake.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Napačno uporabniško ime ali geslo.</string>
+    <string formatted="false" name="sign_in_account_suspended">Vaš račun je bil začasno onemogočen, zato se trenutno ne morete prijaviti.</string>
     <string formatted="false" name="error_google_plus_sign_in">Napaka pri prijavi z Googlom. Stanje: %s</string>
-    <string formatted="false" name="error_session_expired">Seja je potekla. Prijavite se.</string>
     <string formatted="false" name="error_register_empty_username">Uporabniško ime je prazno</string>
-    <string formatted="false" name="error_register_username_as_email">E-poštnega naslova ni mogoče uporabiti kot uporabniško ime</string>
     <string formatted="false" name="error_register_invalid_username">Uporabniško ime sme vsebovati samo črke (a–z), številke (0–9), vezaje (-), podčrtaje (_) in pike (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Uporabniško ime se ne sme začeti z vezajem (-), podčrtajem (_) ali piko (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Neveljavna oblika e-poštnega naslova</string>
     <string formatted="false" name="error_register_empty_password">Polje za geslo je prazno</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Geslo mora imeti vsaj 6 znakov</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Gesli se ne ujemata</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Polje za potrditev gesla je prazno</string>
-    <string formatted="false" name="error_register_username_already_exists">Uporabniško ime že obstaja</string>
-    <string formatted="false" name="error_register_email_exists">E-poštni naslov že obstaja</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Projekt že obstaja.</string>
@@ -811,6 +792,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Mehanizem za pretvorbo besedila v govor\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Zadnja kamera\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Zaznavanje obraza\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Zaznavanje imena po obrazu\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Prepoznavanje predmetov\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Zaznavanje drže\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Zaznavanje besedila\n</string>
@@ -966,6 +948,7 @@
     <string formatted="false" name="brick_delete_look">Izbriši videz</string>
     <string formatted="false" name="brick_delete_background">Izbriši ozadje</string>
     <string formatted="false" name="brick_flash">Bliskavico</string>
+    <string formatted="false" name="brick_face_name">Dodaj vzorce obrazov in uči</string>
     <string formatted="false" name="brick_flash_on">vklopi</string>
     <string formatted="false" name="brick_flash_off">izklopi</string>
     <string formatted="false" name="brick_vibration">Vibriraj</string>
@@ -1053,6 +1036,9 @@
     <string formatted="false" name="brick_reset_timer">Ponastavi štoparico</string>
     <string formatted="false" name="brick_open">Odpri</string>
     <string formatted="false" name="brick_in_browser">v brskalniku</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">pritisnjen</string>
+    <string formatted="false" name="brick_show_toast">Pokaži sporočilo</string>
+    <string formatted="false" name="brick_show_toast_default_value">Pozdravljen, svet!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Ko se scena začne</string>
     <string formatted="false" name="brick_when">Ko me kdo tapne</string>
@@ -1107,11 +1093,25 @@
     <string formatted="false" name="brick_touch_from_x">"od x:"</string>
     <string formatted="false" name="brick_finish_stage">Zapri oder</string>
     <string formatted="false" name="brick_finish_tests">Končaj teste</string>
+    <string formatted="false" name="brick_when_stage_exited">Ko se oder zapre</string>
     <string formatted="false" name="brick_assert_lists">Preveri sezname</string>
     <string formatted="false" name="brick_assert_actual">Dejansko:</string>
     <string formatted="false" name="brick_assert_expected">Pričakovano:</string>
     <string formatted="false" name="brick_parameterized_assert">preveri, ali</string>
     <string formatted="false" name="brick_parameterized_equals">je enako pričakovanemu elementu seznama</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Simuliraj gumb igralnega ploščka</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Simuliraj palico igralnega ploščka</string>
+    <string formatted="false" name="gamepad_stick_left">Leva</string>
+    <string formatted="false" name="gamepad_stick_right">Desna</string>
+    <string formatted="false" name="gamepad_button_state_pressed">pritisnjen</string>
+    <string formatted="false" name="gamepad_button_state_released">spuščen</string>
+    <string formatted="false" name="gamepad_button_up">Gor</string>
+    <string formatted="false" name="gamepad_button_down">Dol</string>
+    <string formatted="false" name="gamepad_button_left">Levo</string>
+    <string formatted="false" name="gamepad_button_right">Desno</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Katerikoli</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Za vsak element seznama</item>
         <item quantity="two">Za vsako skupino elementov seznamov</item>
@@ -1172,7 +1172,7 @@
     <string formatted="false" name="brick_replace_item_in_userlist_item_at_index">na mestu</string>
     <string formatted="false" name="brick_replace_item_in_userlist_with_value">z</string>
     <string formatted="false" name="brick_web_request">Pošlji spletno zahtevo na</string>
-    <string formatted="false" name="brick_web_request_default_value">https://catrob.at/joke</string>
+    <string formatted="false" name="brick_web_request_default_value">https://share.catrobat.org/brick-defaults/joke.txt</string>
     <string formatted="false" name="brick_web_request_result">in shrani odgovor v</string>
     <string formatted="false" name="web_request_warning_title">Dovolite dostop do spleta?</string>
     <string formatted="false" name="web_request_warning_message">Preden dovolite dostop, bodite zelo previdni, saj lahko povezava vaše osebne podatke, na primer vaš natančen geografski položaj ali kakršno koli besedilo, ki ste ga vnesli, razkrije zlonamernim ljudem ali javnosti. Na našem &lt;a href=%1s&gt;wikiju&lt;/a&gt; si preberite, zakaj je to lahko zelo nevarno.</string>
@@ -1322,6 +1322,13 @@
     <string formatted="false" name="runtime_permission_general">Aplikacija za pravilno delovanje potrebuje zahtevana dovoljenja. Kocka Kamera na primer potrebuje dostop do kamere naprave, element formule »položaj« potrebuje dostop do senzorja za geolokacijo naprave, za uvoz in izvoz projektov v lokalni pomnilnik in iz njega pa aplikacija potrebuje dostop za branje in pisanje. Dovoljenja lahko kadar koli spremenite v nastavitvah naprave.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Pri nalaganju projekta je prišlo do napake.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Preveč nalaganj. Počakajte nekaj minut in poskusite znova.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Pred deljenjem projekta potrdite svoj e-poštni naslov. Poslali smo vam povezavo za potrditev.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Vaš račun je bil začasno onemogočen, zato trenutno ne morete deliti projektov.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Preden boste lahko delili projekte, morajo vaši starši še potrditi vaš račun.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Pred deljenjem projekta dokončajte registracijo.</string>
+    <string formatted="false" name="error_project_upload_login_required">Vaša seja je potekla. Znova se prijavite in poskusite nalaganje ponoviti.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Velikost projekta (%1$s) presega omejitev nalaganja %2$s MB. Pred deljenjem zmanjšajte velikost projekta.</string>
     <string formatted="false" name="error_project_download">Pri prenosu projekta je prišlo do napake.</string>
     <string formatted="false" name="error_project_already_in_queue">"Projekt %s je že v čakalni vrsti."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Prenosa ni bilo mogoče začeti, očitno je prišlo do težave z našim strežnikom."</string>
@@ -1336,7 +1343,6 @@
     <string formatted="false" name="error_upload_default_project">Nespremenjenega vzorčnega projekta ne morete naložiti. Nekaj spremenite in poskusite znova.</string>
     <string formatted="false" name="error_adding_brick">Pri dodajanju te kocke je prišlo do napake.</string>
     <string formatted="false" name="error_copying_brick">Pri kopiranju te kocke je prišlo do napake.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Nezdružljivega projekta ni mogoče preimenovati.</string>
     <string formatted="false" name="error_embroidery_file_export">Pri deljenju datoteke vezenja je prišlo do napake.</string>
     <string formatted="false" name="error_embroidery_file_write">Pri pisanju datoteke vezenja je prišlo do napake.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Vezenje manjka.</string>
@@ -1788,6 +1794,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">gumb dol igralnega ploščka pritisnjen</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">gumb levo igralnega ploščka pritisnjen</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">gumb desno igralnega ploščka pritisnjen</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">gumb A▾ fizičnega igralnega ploščka pritisnjen</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">gumb B▾ fizičnega igralnega ploščka pritisnjen</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">gumb X▾ fizičnega igralnega ploščka pritisnjen</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">gumb Y▾ fizičnega igralnega ploščka pritisnjen</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">gumb gor▾ fizičnega igralnega ploščka pritisnjen</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">gumb dol▾ fizičnega igralnega ploščka pritisnjen</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">gumb levo▾ fizičnega igralnega ploščka pritisnjen</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">gumb desno▾ fizičnega igralnega ploščka pritisnjen</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">gumb Start▾ fizičnega igralnega ploščka pritisnjen</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">gumb Select▾ fizičnega igralnega ploščka pritisnjen</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">gumb L1▾ fizičnega igralnega ploščka pritisnjen</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">gumb L2▾ fizičnega igralnega ploščka pritisnjen</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">gumb R1▾ fizičnega igralnega ploščka pritisnjen</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">gumb R2▾ fizičnega igralnega ploščka pritisnjen</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">gumb katerikoli▾ fizičnega igralnega ploščka pritisnjen</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">leva palica igralnega ploščka x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">leva palica igralnega ploščka y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">desna palica igralnega ploščka x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">desna palica igralnega ploščka y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Razširitev igralni plošček</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Dovoli uporabo fizičnega igralnega ploščka</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Omogoči kocke in senzorje</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Zamenjaj A/B in X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Za igralne ploščke, ki A in B ter X in Y sporočajo obratno</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Zaznaj razporeditev gumbov</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Z enim pritiskom na A ugotovite, ali je treba zamenjati A/B in X/Y</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Pritisnite gumb z oznako A na igralnem ploščku ali spodnji gumb, če imajo gumbi simbole.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A se sporoča kot A, zato A/B in X/Y nista zamenjana</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A se sporoča kot B, zato sta A/B in X/Y zamenjana</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Aplikacija KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Nekatere igralne ploščke lahko nastavite z aplikacijo KeyLinker podjetja ShenZhen ZhiXu Technology Co., Ltd., na primer za ponovno dodelitev gumbov ali prilagoditev središča in krivulje odziva palic.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">širina odra</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">višina odra</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">phiro sprednji levi senzor</string>
@@ -1830,6 +1867,7 @@
     <string formatted="false" name="formula_editor_object_look">Lastnosti videza</string>
     <string formatted="false" name="formula_editor_object_movement">Lastnosti gibanja</string>
     <string formatted="false" name="formula_editor_device_face_detection">Zaznavanje obraza</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Zaznavanje imena po obrazu</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Zaznavanje drže</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Prepoznavanje besedila</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Prepoznavanje predmetov</string>
@@ -1843,6 +1881,7 @@
     <string formatted="false" name="formula_editor_device_drone">Dron</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Igralni plošček</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1874,6 +1913,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">trenutni elementi</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Naj bo seznam</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">prvi obraz je viden</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">zaznano ime obraza s pragom</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">velikost prvega obraza</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">položaj x prvega obraza</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">položaj y prvega obraza</string>
@@ -2029,8 +2070,10 @@
     <string formatted="false" name="deletion_alert_text">Brisanje spremenljivke ali seznama, ki je še v uporabi, lahko povzroči napake. Tega ni mogoče razveljaviti!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Projekt se naloži na spletno mesto aplikacije za deljenje, kjer ga lahko drugi uporabljajo in prenesejo. Projekt lahko prenesete tudi kot samostojno aplikacijo.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Obdelava na strežniku…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Nalaganje ni uspelo. Funkcija nalaganja trenutno ni na voljo. Poskusite znova pozneje.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Pokaži projekt</string>
+    <string name="upload_progress_percent">%1$d %%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Projekt, ki ga želite naložiti, v popolnoma enaki obliki že obstaja na platformi skupnosti. Preden naložite svojo predelavo, projekt spremenite, najbolje tako, da ga izboljšate.</string>
@@ -2093,4 +2136,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Ta naprava zahteva dovoljenje za bližnjice, preden lahko dodate bližnjico na začetni zaslon. Dovoljenje odobrite v nastavitvah.</string>
     <string formatted="false" name="miui_open_settings">Odpri nastavitve</string>
     <string formatted="false" name="shortcut_already_pinned">Ta projekt je že pripet na začetni zaslon</string>
+    <string formatted="false" name="face_train_title">Imena obrazov</string>
+    <string formatted="false" name="face_train_choose_name">Tapni ime, da dodaš fotografije</string>
+    <string formatted="false" name="face_train_retrain">Prepoznavanje obrazov je posodobljeno. Tapni vsako ime in znova dodaj njegove fotografije</string>
+    <string formatted="false" name="face_train_add_new_name">Dodaj novo ime</string>
+    <string formatted="false" name="face_train_no_names">Imen še ni.</string>
+    <string formatted="false" name="face_train_name_hint">Vnesi ime</string>
+    <string formatted="false" name="face_train_name_subtitle">Vpiši ime, nato izberi fotografije, na katerih je samo ta oseba</string>
+    <string formatted="false" name="face_train_delete">Izbriši ime</string>
+    <string formatted="false" name="face_train_delete_choose_title">Katero ime izbrisati?</string>
+    <string formatted="false" name="face_train_delete_title">Izbrišem \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Učenje</string>
+    <string formatted="false" name="face_train_progress_photo">Fotografija %1$d od %2$d</string>
+    <string formatted="false" name="face_train_success">Učenje je uspelo</string>
+    <string formatted="false" name="face_train_no_face">Na izbranih fotografijah ni bilo najdenega obraza</string>
+    <string formatted="false" name="face_train_several_people">Izberi fotografije, na katerih je samo ta oseba</string>
+    <string formatted="false" name="face_train_success_some_skipped">Učenje je uspelo. Fotografije z več osebami so bile preskočene</string>
+    <string formatted="false" name="face_train_error">Učenje ni uspelo: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Ni izbranih fotografij</string>
+    <string formatted="false" name="face_train_no_photo_picker">Ni najdene aplikacije za izbiro fotografij</string>
+    <string formatted="false" name="face_train_name_rejected">Tega imena ni mogoče uporabiti</string>
+    <string formatted="false" name="face_train_not_available">Prepoznavanja obrazov ni bilo mogoče zagnati</string>
+    <string formatted="false" name="face_train_name_missing">Tega imena ni več na seznamu</string>
+    <string formatted="false" name="face_train_not_saved">Imen ni bilo mogoče shraniti</string>
+    <string formatted="false" name="face_train_name_line_break">Ime ne sme vsebovati preloma vrstice</string>
 </resources>

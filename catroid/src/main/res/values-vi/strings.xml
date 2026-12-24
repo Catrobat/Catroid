@@ -53,12 +53,10 @@
     <string formatted="false" name="deselect_all">Bỏ chọn tất cả</string>
     <string formatted="false" name="skip">bỏ qua</string>
     <string formatted="false" name="warning">Cảnh báo</string>
-    <string formatted="false" name="error">Lỗi</string>
     <string formatted="false" name="loading">Đang tải…</string>
-    <string formatted="false" name="please_wait">Vui lòng đợi</string>
     <string formatted="false" name="search_hint">Tìm kiếm</string>
     <string formatted="false" name="backpack_add">Thêm vào ba lô</string>
-    <string formatted="false" name="share_website_text">share.catrob.at</string>
+    <string formatted="false" name="share_website_text">share.catrobat.org</string>
     <!-- Security warning dialog -->
     <string formatted="false" name="security_warning_dialog_msg">Dự án bạn vừa tải xuống sẽ nghe giọng nói của bạn khi chạy ngầm và còn gửi dữ liệu lên internet. Điều này có thể vô hại và cần thiết để dự án hoạt động đúng như dự định. Tuy nhiên, hãy chắc chắn rằng những gì bạn nói trong lúc dự án đang chạy là an toàn. Nếu còn nghi ngờ, hãy xóa dự án đã tải xuống. Nếu bạn chắc chắn rằng dự án có hại, bạn cũng có thể báo cáo dự án trên trang của nó tại nền tảng cộng đồng Catrobat.</string>
     <!-- Replace Api dialog -->
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">chèn khóa API vào đây</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Đang kiểm tra dữ liệu đăng nhập…</string>
-    <string formatted="false" name="loading_google_exchange_code">Đang trao đổi dữ liệu đăng nhập Google…</string>
-    <string formatted="false" name="loading_google_login">Đăng nhập Google trên máy chủ của chúng tôi đã hoàn tất…</string>
     <string formatted="false" name="logout_successful">Đăng xuất thành công</string>
     <string formatted="false" name="degrees">độ</string>
     <string formatted="false" name="background">Phông nền</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Dự án mới</string>
     <string formatted="false" name="main_menu_programs">Dự án</string>
     <string formatted="false" name="main_menu_help">Trợ giúp</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Khám phá cộng đồng của chúng tôi</string>
     <string formatted="false" name="main_menu_upload">Tải lên dự án</string>
     <string formatted="false" name="main_menu_play">Chạy dự án</string>
     <string formatted="false" name="main_menu_rate_app">Đánh giá chúng tôi!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Tổng hợp giọng nói</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Bật các khối lệnh và cảm biến tổng hợp giọng nói</string>
     <string formatted="false" name="preference_title_ai_face_detection">Phát hiện khuôn mặt</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Phát hiện tên khuôn mặt</string>
     <string formatted="false" name="preference_description_ai_face_detection">Bật các khối lệnh và cảm biến phát hiện khuôn mặt</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Bật các khối lệnh và cảm biến phát hiện tên khuôn mặt</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Phát hiện tư thế</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Bật các khối lệnh và cảm biến phát hiện tư thế</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Nhận dạng văn bản</string>
@@ -641,39 +638,23 @@
     <string formatted="false" name="play_scene_dialog_current">Cảnh hiện tại (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Đăng nhập</string>
     <string formatted="false" name="username">Tên người dùng</string>
     <string formatted="false" name="password">Mật khẩu</string>
     <string formatted="false" name="reset_password">Đặt lại mật khẩu</string>
-    <string formatted="false" name="new_user_registered">Đã tạo tài khoản mới</string>
-    <string formatted="false" name="user_logged_in">Đăng nhập thành công</string>
-    <string formatted="false" name="register_error">Thông tin đăng nhập không hợp lệ</string>
     <string formatted="false" name="register_terms">Khi đăng ký, bạn đồng ý với</string>
     <string formatted="false" name="register_code_terms_of_use_text">Điều khoản sử dụng và dịch vụ</string>
     <string formatted="false" name="login">Đăng nhập</string>
     <string formatted="false" name="register">Đăng ký</string>
-    <string formatted="false" name="password_confirm">Xác nhận mật khẩu</string>
-    <string formatted="false" name="accountName">E-mail</string>
-    <string formatted="false" name="signin_thanks">Cảm ơn bạn đã đăng ký!</string>
-    <string formatted="false" name="signin_choose_username">Vui lòng chọn tên người dùng:</string>
-    <string formatted="false" name="signin_choose_username_empty">Vui lòng nhập tên người dùng.</string>
-    <string formatted="false" name="signin_choose_username_hint">Tên người dùng không nên là tên thật của bạn, cũng không nên là địa chỉ email.</string>
-    <string formatted="false" name="oauth_username_taken">Tên này đã có người dùng. Vui lòng chọn tên khác!</string>
+    <string formatted="false" name="sign_in_or">hoặc</string>
     <string formatted="false" name="show_password">Hiện mật khẩu</string>
     <string formatted="false" name="sign_in_error">Đã xảy ra lỗi khi đăng nhập.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Sai tên người dùng hoặc mật khẩu.</string>
+    <string formatted="false" name="sign_in_account_suspended">Tài khoản của bạn đã bị tạm ngưng, vì vậy hiện tại bạn không thể đăng nhập.</string>
     <string formatted="false" name="error_google_plus_sign_in">Lỗi đăng nhập Google. Trạng thái: %s</string>
-    <string formatted="false" name="error_session_expired">Phiên đã hết hạn, vui lòng đăng nhập.</string>
     <string formatted="false" name="error_register_empty_username">Tên người dùng trống</string>
-    <string formatted="false" name="error_register_username_as_email">Không thể dùng địa chỉ email làm tên người dùng</string>
     <string formatted="false" name="error_register_invalid_username">Tên người dùng chỉ được chứa chữ cái (a–z), chữ số (0–9), dấu gạch ngang (-), dấu gạch dưới (_) và dấu chấm (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Tên người dùng không được bắt đầu bằng dấu gạch ngang (-), dấu gạch dưới (_) hoặc dấu chấm (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Định dạng email không hợp lệ</string>
     <string formatted="false" name="error_register_empty_password">Ô mật khẩu đang trống</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Mật khẩu phải có ít nhất 6 ký tự</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Mật khẩu không khớp</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Ô xác nhận mật khẩu đang trống</string>
-    <string formatted="false" name="error_register_username_already_exists">Tên người dùng đã tồn tại</string>
-    <string formatted="false" name="error_register_email_exists">Địa chỉ email đã tồn tại</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Dự án đã tồn tại.</string>
@@ -697,6 +678,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Công cụ chuyển văn bản thành giọng nói\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Máy ảnh sau\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Phát hiện khuôn mặt\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Phát hiện tên khuôn mặt\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Nhận dạng vật thể\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Phát hiện tư thế\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Phát hiện văn bản\n</string>
@@ -846,6 +828,7 @@
     <string formatted="false" name="brick_delete_look">Xóa diện mạo</string>
     <string formatted="false" name="brick_delete_background">Xóa phông nền</string>
     <string formatted="false" name="brick_flash">Chuyển đèn pin sang</string>
+    <string formatted="false" name="brick_face_name">Thêm mẫu khuôn mặt và huấn luyện</string>
     <string formatted="false" name="brick_flash_on">bật</string>
     <string formatted="false" name="brick_flash_off">tắt</string>
     <string formatted="false" name="brick_vibration">Rung trong</string>
@@ -933,6 +916,9 @@
     <string formatted="false" name="brick_reset_timer">Đặt lại đồng hồ bấm giờ</string>
     <string formatted="false" name="brick_open">Mở</string>
     <string formatted="false" name="brick_in_browser">trong trình duyệt</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">được nhấn</string>
+    <string formatted="false" name="brick_show_toast">Hiện tin nhắn</string>
+    <string formatted="false" name="brick_show_toast_default_value">Xin chào thế giới!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Khi cảnh bắt đầu</string>
     <string formatted="false" name="brick_when">Khi được chạm</string>
@@ -984,11 +970,25 @@
     <string formatted="false" name="brick_touch_from_x">"từ x:"</string>
     <string formatted="false" name="brick_finish_stage">Kết thúc sân khấu</string>
     <string formatted="false" name="brick_finish_tests">Kết thúc kiểm thử</string>
+    <string formatted="false" name="brick_when_stage_exited">Khi thoát sân khấu</string>
     <string formatted="false" name="brick_assert_lists">Khẳng định danh sách</string>
     <string formatted="false" name="brick_assert_actual">Thực tế:</string>
     <string formatted="false" name="brick_assert_expected">Mong đợi:</string>
     <string formatted="false" name="brick_parameterized_assert">khẳng định</string>
     <string formatted="false" name="brick_parameterized_equals">bằng phần tử mong đợi của</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Mô phỏng nút tay cầm</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Mô phỏng cần điều khiển tay cầm</string>
+    <string formatted="false" name="gamepad_stick_left">Trái</string>
+    <string formatted="false" name="gamepad_stick_right">Phải</string>
+    <string formatted="false" name="gamepad_button_state_pressed">được nhấn</string>
+    <string formatted="false" name="gamepad_button_state_released">được thả</string>
+    <string formatted="false" name="gamepad_button_up">Lên</string>
+    <string formatted="false" name="gamepad_button_down">Xuống</string>
+    <string formatted="false" name="gamepad_button_left">Trái</string>
+    <string formatted="false" name="gamepad_button_right">Phải</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Bất kỳ</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="other">Với mỗi bộ phần tử của</item>
     </plurals>
@@ -1037,7 +1037,7 @@
     <string formatted="false" name="brick_replace_item_in_userlist_item_at_index">tại vị trí</string>
     <string formatted="false" name="brick_replace_item_in_userlist_with_value">bằng</string>
     <string formatted="false" name="brick_web_request">Gửi yêu cầu web đến</string>
-    <string formatted="false" name="brick_web_request_default_value">https://catrob.at/joke</string>
+    <string formatted="false" name="brick_web_request_default_value">https://share.catrobat.org/brick-defaults/joke.txt</string>
     <string formatted="false" name="brick_web_request_result">và lưu câu trả lời vào</string>
     <string formatted="false" name="web_request_warning_title">Cho phép truy cập web?</string>
     <string formatted="false" name="web_request_warning_message">Hãy hết sức cẩn thận trước khi cho phép truy cập, vì liên kết có thể làm lộ thông tin cá nhân của bạn, chẳng hạn như vị trí địa lý chính xác hoặc bất kỳ văn bản nào bạn đã nhập, cho kẻ xấu hoặc cho công chúng. Xem &lt;a href=%1s&gt;wiki&lt;/a&gt; của chúng tôi để biết thêm vì sao điều này có thể cực kỳ nguy hiểm.</string>
@@ -1187,6 +1187,13 @@
     <string formatted="false" name="runtime_permission_general">Ứng dụng cần các quyền được yêu cầu để hoạt động đúng. Ví dụ: khối lệnh Máy ảnh cần truy cập máy ảnh của thiết bị, phần tử công thức \"vị trí\" cần truy cập cảm biến định vị của thiết bị, và để nhập và xuất dự án từ và vào bộ nhớ trong, ứng dụng cần quyền đọc và ghi bộ nhớ đó. Bạn luôn có thể thay đổi quyền trong phần cài đặt của thiết bị.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Đã xảy ra lỗi khi tải lên dự án.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Bạn đã tải lên quá nhiều lần. Vui lòng đợi vài phút rồi thử lại.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Vui lòng xác nhận địa chỉ e-mail của bạn trước khi chia sẻ dự án. Chúng tôi đã gửi cho bạn một liên kết xác nhận.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Tài khoản của bạn đã bị tạm ngưng, vì vậy hiện tại bạn không thể chia sẻ dự án.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Bố mẹ bạn vẫn cần xác nhận tài khoản của bạn trước khi bạn có thể chia sẻ dự án.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Vui lòng hoàn tất đăng ký trước khi chia sẻ dự án.</string>
+    <string formatted="false" name="error_project_upload_login_required">Phiên đăng nhập của bạn đã hết hạn. Vui lòng đăng nhập lại và thử tải lên lần nữa.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Kích thước dự án %1$s vượt quá giới hạn tải lên %2$s MB. Vui lòng giảm kích thước dự án trước khi chia sẻ.</string>
     <string formatted="false" name="error_project_download">Đã xảy ra lỗi khi tải xuống dự án.</string>
     <string formatted="false" name="error_project_already_in_queue">"Dự án %s đã có trong hàng đợi."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Không thể bắt đầu tải xuống, có vẻ máy chủ của chúng tôi đang gặp sự cố."</string>
@@ -1201,7 +1208,6 @@
     <string formatted="false" name="error_upload_default_project">Bạn không thể tải lên dự án mẫu chưa được chỉnh sửa. Hãy thay đổi gì đó rồi thử lại.</string>
     <string formatted="false" name="error_adding_brick">Đã xảy ra lỗi khi thêm khối lệnh này.</string>
     <string formatted="false" name="error_copying_brick">Đã xảy ra lỗi khi sao chép khối lệnh này.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Không thể đổi tên dự án không tương thích.</string>
     <string formatted="false" name="error_embroidery_file_export">Đã xảy ra lỗi khi chia sẻ tệp thêu.</string>
     <string formatted="false" name="error_embroidery_file_write">Đã xảy ra lỗi khi ghi tệp thêu.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Thiếu dữ liệu thêu.</string>
@@ -1653,6 +1659,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">nút xuống tay cầm được nhấn</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">nút trái tay cầm được nhấn</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">nút phải tay cầm được nhấn</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">nút tay cầm A▾ được nhấn</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">nút tay cầm B▾ được nhấn</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">nút tay cầm X▾ được nhấn</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">nút tay cầm Y▾ được nhấn</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">nút tay cầm lên▾ được nhấn</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">nút tay cầm xuống▾ được nhấn</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">nút tay cầm trái▾ được nhấn</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">nút tay cầm phải▾ được nhấn</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">nút tay cầm Start▾ được nhấn</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">nút tay cầm Select▾ được nhấn</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">nút tay cầm L1▾ được nhấn</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">nút tay cầm L2▾ được nhấn</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">nút tay cầm R1▾ được nhấn</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">nút tay cầm R2▾ được nhấn</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">nút tay cầm bất kỳ▾ được nhấn</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">cần trái tay cầm x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">cần trái tay cầm y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">cần phải tay cầm x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">cần phải tay cầm y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Tiện ích mở rộng tay cầm</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Cho phép sử dụng tay cầm vật lý</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Bật khối lệnh và cảm biến</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Hoán đổi A/B và X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Dành cho tay cầm báo A và B, X và Y ngược nhau</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Phát hiện bố cục nút</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Nhấn A một lần để biết có cần hoán đổi A/B và X/Y không</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Nhấn nút có chữ A trên tay cầm, hoặc nút dưới cùng nếu các nút có ký hiệu.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A được báo là A, nên A/B và X/Y không bị hoán đổi</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A được báo là B, nên A/B và X/Y được hoán đổi</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Ứng dụng KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Một số tay cầm có thể được thiết lập bằng ứng dụng KeyLinker của ShenZhen ZhiXu Technology Co., Ltd., ví dụ để gán lại nút hoặc chỉnh tâm và đường cong phản hồi của cần điều khiển.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">chiều rộng sân khấu</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">chiều cao sân khấu</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">cảm biến trước bên trái phiro</string>
@@ -1695,6 +1732,7 @@
     <string formatted="false" name="formula_editor_object_look">Thuộc tính diện mạo</string>
     <string formatted="false" name="formula_editor_object_movement">Thuộc tính chuyển động</string>
     <string formatted="false" name="formula_editor_device_face_detection">Phát hiện khuôn mặt</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Phát hiện tên khuôn mặt</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Phát hiện tư thế</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Nhận dạng văn bản</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Nhận dạng vật thể</string>
@@ -1708,6 +1746,7 @@
     <string formatted="false" name="formula_editor_device_drone">Drone</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Tay cầm</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1739,6 +1778,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">các phần tử hiện tại</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Tạo thành danh sách</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">khuôn mặt thứ nhất hiển thị</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">tên khuôn mặt phát hiện được với ngưỡng</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">kích thước khuôn mặt thứ nhất</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">vị trí x khuôn mặt thứ nhất</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">vị trí y khuôn mặt thứ nhất</string>
@@ -1894,8 +1935,10 @@
     <string formatted="false" name="deletion_alert_text">Xóa một biến hoặc danh sách vẫn đang được dùng có thể gây lỗi. Bạn không thể hoàn tác thao tác này!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Dự án của bạn đang được tải lên trang chia sẻ của ứng dụng, nơi người khác có thể dùng và tải xuống. Bạn cũng có thể tải dự án của mình xuống dưới dạng một ứng dụng độc lập.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Đang xử lý trên máy chủ…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Tải lên thất bại. Tính năng tải lên hiện không khả dụng. Vui lòng thử lại sau.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Xem dự án</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Dự án bạn đang cố tải lên đã có trên nền tảng cộng đồng với nội dung giống hệt. Vui lòng thay đổi dự án, tốt nhất là cải tiến nó, trước khi tải lên bản phối lại của bạn.</string>
@@ -1958,4 +2001,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Thiết bị này yêu cầu cấp quyền tạo lối tắt trước khi thêm lối tắt vào màn hình chính. Vui lòng cấp quyền trong phần cài đặt.</string>
     <string formatted="false" name="miui_open_settings">Mở cài đặt</string>
     <string formatted="false" name="shortcut_already_pinned">Dự án này đã được ghim vào màn hình chính của bạn</string>
+    <string formatted="false" name="face_train_title">Tên khuôn mặt</string>
+    <string formatted="false" name="face_train_choose_name">Nhấn vào một tên để thêm ảnh</string>
+    <string formatted="false" name="face_train_retrain">Tính năng nhận dạng khuôn mặt đã được cập nhật. Nhấn vào từng tên và thêm lại ảnh</string>
+    <string formatted="false" name="face_train_add_new_name">Thêm tên mới</string>
+    <string formatted="false" name="face_train_no_names">Chưa có tên nào.</string>
+    <string formatted="false" name="face_train_name_hint">Nhập tên</string>
+    <string formatted="false" name="face_train_name_subtitle">Nhập tên, sau đó chọn những ảnh chỉ có người đó</string>
+    <string formatted="false" name="face_train_delete">Xóa một tên</string>
+    <string formatted="false" name="face_train_delete_choose_title">Xóa tên nào?</string>
+    <string formatted="false" name="face_train_delete_title">Xóa \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Đang huấn luyện</string>
+    <string formatted="false" name="face_train_progress_photo">Ảnh %1$d/%2$d</string>
+    <string formatted="false" name="face_train_success">Huấn luyện thành công</string>
+    <string formatted="false" name="face_train_no_face">Không tìm thấy khuôn mặt trong các ảnh đã chọn</string>
+    <string formatted="false" name="face_train_several_people">Chọn những ảnh chỉ có người này</string>
+    <string formatted="false" name="face_train_success_some_skipped">Huấn luyện thành công. Đã bỏ qua các ảnh có nhiều người</string>
+    <string formatted="false" name="face_train_error">Huấn luyện thất bại: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Chưa chọn ảnh nào</string>
+    <string formatted="false" name="face_train_no_photo_picker">Không tìm thấy ứng dụng để chọn ảnh</string>
+    <string formatted="false" name="face_train_name_rejected">Không thể dùng tên này</string>
+    <string formatted="false" name="face_train_not_available">Không thể khởi động nhận dạng khuôn mặt</string>
+    <string formatted="false" name="face_train_name_missing">Tên đó không còn trong danh sách</string>
+    <string formatted="false" name="face_train_not_saved">Không thể lưu các tên</string>
+    <string formatted="false" name="face_train_name_line_break">Tên không được chứa dấu ngắt dòng</string>
 </resources>

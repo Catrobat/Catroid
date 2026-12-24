@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -52,32 +52,32 @@ class HttpResponseTest : WebConnection.WebRequestListener {
 
     @Test
     fun testHttp() {
-        WebConnection(okHttpClient, this, "http://catrob.at/bot").sendWebRequest()
+        WebConnection(okHttpClient, this, "http://share.catrobat.org/").sendWebRequest()
         assertTrue(response.get().startsWith(HTML_RESPONSE_START))
-        assertTrue(response.get().endsWith(HTML_RESPONSE_END))
+        assertTrue(response.get().trimEnd().endsWith(HTML_RESPONSE_END))
     }
 
     @Test
     fun testHttps() {
-        WebConnection(okHttpClient, this, "https://catrob.at/bot").sendWebRequest()
+        WebConnection(okHttpClient, this, "https://share.catrobat.org/").sendWebRequest()
         assertTrue(response.get().startsWith(HTML_RESPONSE_START))
-        assertTrue(response.get().endsWith(HTML_RESPONSE_END))
+        assertTrue(response.get().trimEnd().endsWith(HTML_RESPONSE_END))
     }
 
     @Test
     fun testLook() {
-        WebConnection(okHttpClient, this, "https://catrob.at/penguin").sendWebRequest()
+        WebConnection(okHttpClient, this, "https://share.catrobat.org/brick-defaults/penguin.png").sendWebRequest()
         assertTrue(response.get().contains("PNG"))
     }
 
     @Test
     fun testBackground() {
-        WebConnection(okHttpClient, this, "https://catrob.at/HalloweenPortrait").sendWebRequest()
+        WebConnection(okHttpClient, this, "https://share.catrobat.org/brick-defaults/halloween-portrait.png").sendWebRequest()
         assertTrue(response.get().contains("PNG"))
     }
 
     override fun onRequestSuccess(httpResponse: Response) {
-        response.complete(httpResponse.body?.string() ?: "")
+        response.complete(httpResponse.body()?.string() ?: "")
     }
 
     override fun onRequestError(httpError: String) {
