@@ -63,6 +63,7 @@ import org.catrobat.catroid.ui.dialogs.TermsOfUseDialogFragment
 import org.catrobat.catroid.ui.recyclerview.dialog.AboutDialogFragment
 import org.catrobat.catroid.ui.recyclerview.fragment.MainMenuFragment
 import org.catrobat.catroid.ui.settingsfragments.SettingsFragment
+import org.catrobat.catroid.ui.settingsfragments.initializePreferenceDefaults
 import org.catrobat.catroid.utils.FileMetaDataExtractor
 import org.catrobat.catroid.utils.ScreenValueHandler
 import org.catrobat.catroid.utils.ToastUtil
@@ -85,11 +86,7 @@ class MainMenuActivity : BaseCastActivity(), ProjectLoadListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        SettingsFragment.setToChosenLanguage(this)
-
-        PreferenceManager.setDefaultValues(this, R.xml.preferences, true)
-        PreferenceManager.setDefaultValues(this, R.xml.nxt_preferences, true)
-        PreferenceManager.setDefaultValues(this, R.xml.ev3_preferences, true)
+        initializePreferenceDefaults(this)
         ScreenValueHandler.updateScreenWidthAndHeight(this)
 
         oldPrivacyPolicy = PreferenceManager.getDefaultSharedPreferences(this)

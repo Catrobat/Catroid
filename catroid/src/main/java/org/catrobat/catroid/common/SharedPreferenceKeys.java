@@ -29,6 +29,7 @@ public final class SharedPreferenceKeys {
 	}
 
 	public static final String ACCESSIBILITY_PROFILE_PREFERENCE_KEY = "AccessibilityProfile";
+	public static final String PREFERENCE_DEFAULTS_VERSION = "preferenceDefaultsVersion";
 	public static final String AGREED_TO_PRIVACY_POLICY_VERSION =
 			"AgreedToCurrentPrivacyPolicy";
 
