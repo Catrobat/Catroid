@@ -1245,6 +1245,8 @@
     <string formatted="false" name="error_new_project">Nagkaproblema habang gumagawa ng bagong proyekto.</string>
     <string formatted="false" name="error_rename_scene">Nagkaproblema habang pinapalitan ang pangalan ng eksena.</string>
     <string formatted="false" name="error_load_project">Nagkaproblema habang nilo-load ang proyekto.</string>
+    <string name="error_undo_save_project">Hindi ma-save ang proyekto. Hindi available ang i-undo at i-redo sa ngayon.</string>
+    <string name="undo_restore_in_progress">Pakihintay na matapos ang pag-undo o pag-redo.</string>
     <string formatted="false" name="error_screenshot_failed">Nagkaproblema habang sine-save ang preview na larawan.</string>
     <string formatted="false" name="error_internet_connection">May hindi kilalang error. Tingnan ang koneksyon mo sa Internet.</string>
     <string formatted="false" name="error_project_compatibility">Hindi compatible ang proyekto sa bersyong ito ng app.</string>

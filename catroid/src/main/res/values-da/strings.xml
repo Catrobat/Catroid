@@ -1245,6 +1245,8 @@
     <string formatted="false" name="error_new_project">Der opstod en fejl under oprettelse af et nyt projekt.</string>
     <string formatted="false" name="error_rename_scene">Der opstod en fejl under omdøbning af scenen.</string>
     <string formatted="false" name="error_load_project">Der opstod en fejl under indlæsning af projektet.</string>
+    <string name="error_undo_save_project">Projektet kunne ikke gemmes. Fortryd og gør om er ikke tilgængelige lige nu.</string>
+    <string name="undo_restore_in_progress">Vent venligst, til fortryd eller gør om er færdig.</string>
     <string formatted="false" name="error_screenshot_failed">Der opstod en fejl under lagring af eksempelbilledet.</string>
     <string formatted="false" name="error_internet_connection">Der opstod en ukendt fejl. Tjek din internetforbindelse.</string>
     <string formatted="false" name="error_project_compatibility">Projektet er ikke kompatibelt med denne version af appen.</string>

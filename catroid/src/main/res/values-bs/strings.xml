@@ -1290,6 +1290,8 @@
     <string formatted="false" name="error_new_project">Nešto nije u redu pri pravljenju novog projekta.</string>
     <string formatted="false" name="error_rename_scene">Nešto nije u redu pri preimenovanju scene.</string>
     <string formatted="false" name="error_load_project">Nešto nije u redu pri učitavanju projekta.</string>
+    <string name="error_undo_save_project">Projekat nije moguće sačuvati. Poništavanje i ponavljanje trenutno nisu dostupni.</string>
+    <string name="undo_restore_in_progress">Molim te, sačekaj da se poništavanje ili ponavljanje završi.</string>
     <string formatted="false" name="error_screenshot_failed">Nešto nije u redu pri čuvanju slike za pregled.</string>
     <string formatted="false" name="error_internet_connection">Došlo je do nepoznate greške. Provjeri internetsku vezu.</string>
     <string formatted="false" name="error_project_compatibility">Projekat nije kompatibilan s ovom verzijom aplikacije.</string>

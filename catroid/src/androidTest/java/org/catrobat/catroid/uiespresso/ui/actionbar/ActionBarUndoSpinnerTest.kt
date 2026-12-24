@@ -24,8 +24,8 @@ package org.catrobat.catroid.uiespresso.ui.actionbar
 
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions.click
-import androidx.test.espresso.assertion.ViewAssertions.doesNotExist
-import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
+import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.matcher.ViewMatchers.isEnabled
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.R
@@ -49,6 +49,7 @@ import org.catrobat.catroid.uiespresso.content.brick.utils.BrickDataInteractionW
 import org.catrobat.catroid.uiespresso.content.brick.utils.UiNFCTestUtils
 import org.catrobat.catroid.uiespresso.util.UiTestUtils.Companion.createProjectAndGetStartScript
 import org.catrobat.catroid.uiespresso.util.rules.FragmentActivityTestRule
+import org.hamcrest.Matchers.not
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -94,19 +95,19 @@ class ActionBarUndoSpinnerTest(
     }
 
     @Test
-    fun testUndoSpinnerActionVisible() {
-        onView(withId(R.id.menu_undo)).check(doesNotExist())
+    fun testUndoSpinnerActionEnabled() {
+        onView(withId(R.id.menu_undo)).check(matches(not(isEnabled())))
         BrickDataInteractionWrapper.onBrickAtPosition(brickPosition).onSpinner(brickSpinnerViewId)
             .performSelectNameable(secondItem)
 
         onView(withId(R.id.menu_undo))
-            .perform(waitFor(isDisplayed(), waitThreshold))
+            .perform(waitFor(isEnabled(), waitThreshold))
 
         BrickDataInteractionWrapper.onBrickAtPosition(brickPosition).onSpinner(brickSpinnerViewId)
             .performSelectNameable(firstItem)
 
         onView(withId(R.id.menu_undo))
-            .perform(waitFor(isDisplayed(), waitThreshold))
+            .perform(waitFor(isEnabled(), waitThreshold))
     }
 
     @Test
@@ -114,19 +115,21 @@ class ActionBarUndoSpinnerTest(
         BrickDataInteractionWrapper.onBrickAtPosition(brickPosition).onSpinner(brickSpinnerViewId)
             .performSelectNameable(secondItem)
         onView(withId(R.id.menu_undo))
-            .perform(waitFor(isDisplayed(), waitThreshold))
+            .perform(waitFor(isEnabled(), waitThreshold))
         onView(withId(R.id.menu_undo)).perform(click())
-        onView(withId(R.id.menu_undo)).check(doesNotExist())
+        onView(withId(R.id.menu_redo))
+            .perform(waitFor(isEnabled(), waitThreshold))
+        onView(withId(R.id.menu_undo)).check(matches(not(isEnabled())))
     }
 
     @Test
-    fun testUndoSpinnerNotVisibleAfterNewOptionSelected() {
+    fun testUndoSpinnerNotEnabledAfterNewOptionSelected() {
         if (brickPosition >= 4) {
             val newItem = "new"
             BrickDataInteractionWrapper.onBrickAtPosition(brickPosition)
                 .onVariableSpinner(brickSpinnerViewId).performNewVariable(newItem)
             onView(withId(R.id.menu_undo))
-                .check(doesNotExist())
+                .check(matches(not(isEnabled())))
         }
     }
 

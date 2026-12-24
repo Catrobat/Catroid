@@ -1245,6 +1245,8 @@
     <string formatted="false" name="error_new_project">Нещо се обърка при създаването на нов проект.</string>
     <string formatted="false" name="error_rename_scene">Нещо се обърка при преименуването на епизода.</string>
     <string formatted="false" name="error_load_project">Нещо се обърка при зареждането на проекта.</string>
+    <string name="error_undo_save_project">Проектът не можа да бъде запазен. Отмяната и повторението не са налични в момента.</string>
+    <string name="undo_restore_in_progress">Моля, изчакай отмяната или повторението да приключи.</string>
     <string formatted="false" name="error_screenshot_failed">Нещо се обърка при запазването на миниатюрата.</string>
     <string formatted="false" name="error_internet_connection">Възникна неизвестна грешка. Провери връзката си с интернет.</string>
     <string formatted="false" name="error_project_compatibility">Проектът не е съвместим с тази версия на приложението.</string>

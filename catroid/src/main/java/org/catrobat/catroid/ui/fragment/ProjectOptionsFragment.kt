@@ -59,6 +59,7 @@ import org.catrobat.catroid.ui.BottomBar.hideBottomBar
 import org.catrobat.catroid.ui.PROJECT_DIR
 import org.catrobat.catroid.ui.ProjectRenameHelper
 import org.catrobat.catroid.ui.ProjectUploadActivity
+import org.catrobat.catroid.ui.recyclerview.fragment.ProjectUndoManager
 import org.catrobat.catroid.ui.runtimepermissions.RequiresPermissionTask
 import org.catrobat.catroid.utils.ToastUtil
 import org.catrobat.catroid.utils.notifications.StatusBarNotificationManager
@@ -371,6 +372,7 @@ class ProjectOptionsFragment : Fragment() {
     private fun deleteProject(selectedProject: ProjectData) {
         try {
             StorageOperations.deleteDir(selectedProject.directory)
+            ProjectUndoManager.clearUndoHistoryForProject(selectedProject.directory)
         } catch (exception: IOException) {
             Log.e(TAG, Log.getStackTraceString(exception))
         }

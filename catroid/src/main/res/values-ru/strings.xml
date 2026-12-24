@@ -1335,6 +1335,8 @@
     <string formatted="false" name="error_new_project">Произошла ошибка при создании нового проекта.</string>
     <string formatted="false" name="error_rename_scene">Что-то пошло не так при переименовании эпизода.</string>
     <string formatted="false" name="error_load_project">Что-то пошло не так при загрузке проекта.</string>
+    <string name="error_undo_save_project">Не удалось сохранить проект. Отмена и повтор сейчас недоступны.</string>
+    <string name="undo_restore_in_progress">Пожалуйста, подождите, пока завершится отмена или повтор.</string>
     <string formatted="false" name="error_screenshot_failed">Что-то пошло не так при сохранении превью.</string>
     <string formatted="false" name="error_internet_connection">Произошла неизвестная ошибка. Проверьте подключение к интернету.</string>
     <string formatted="false" name="error_project_compatibility">Проект несовместим с этой версией приложения.</string>

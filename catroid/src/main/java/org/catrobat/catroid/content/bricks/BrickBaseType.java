@@ -185,6 +185,9 @@ public abstract class BrickBaseType implements Brick {
 				.getSupportFragmentManager().findFragmentByTag(ScriptFragment.TAG);
 		if (parentFragment != null) {
 			parentFragment.notifyDataSetChanged();
+			if (parentFragment.isResumed()) {
+				parentFragment.finishFormulaEdit();
+			}
 		}
 	}
 

@@ -1245,6 +1245,8 @@
     <string formatted="false" name="error_new_project">नया प्रोजेक्ट बनाते समय कुछ गड़बड़ हो गई।</string>
     <string formatted="false" name="error_rename_scene">दृश्य का नाम बदलते समय कुछ गड़बड़ हो गई।</string>
     <string formatted="false" name="error_load_project">प्रोजेक्ट लोड करते समय कुछ गड़बड़ हो गई।</string>
+    <string name="error_undo_save_project">प्रोजेक्ट सहेजा नहीं जा सका। पहले जैसा करना और फिर से करना अभी उपलब्ध नहीं है।</string>
+    <string name="undo_restore_in_progress">कृपया पहले जैसा करने या फिर से करने का काम पूरा होने तक इंतज़ार करें।</string>
     <string formatted="false" name="error_screenshot_failed">पूर्वावलोकन चित्र सहेजते समय कुछ गड़बड़ हो गई।</string>
     <string formatted="false" name="error_internet_connection">एक अज्ञात त्रुटि हुई। अपना इंटरनेट कनेक्शन जाँचें।</string>
     <string formatted="false" name="error_project_compatibility">यह प्रोजेक्ट ऐप के इस संस्करण के साथ काम नहीं करता।</string>

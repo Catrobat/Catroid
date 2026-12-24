@@ -1200,6 +1200,8 @@
     <string formatted="false" name="error_new_project">새 프로젝트를 만드는 동안 문제가 발생했습니다.</string>
     <string formatted="false" name="error_rename_scene">장면 이름을 바꾸는 동안 문제가 발생했습니다.</string>
     <string formatted="false" name="error_load_project">프로젝트를 불러오는 동안 문제가 발생했습니다.</string>
+    <string name="error_undo_save_project">프로젝트를 저장할 수 없습니다. 지금은 실행 취소와 다시 실행을 사용할 수 없습니다.</string>
+    <string name="undo_restore_in_progress">실행 취소 또는 다시 실행이 끝날 때까지 기다려 주세요.</string>
     <string formatted="false" name="error_screenshot_failed">미리 보기 이미지를 저장하는 동안 문제가 발생했습니다.</string>
     <string formatted="false" name="error_internet_connection">알 수 없는 오류가 발생했습니다. 인터넷 연결을 확인하세요.</string>
     <string formatted="false" name="error_project_compatibility">이 프로젝트는 이 버전의 앱과 호환되지 않습니다.</string>

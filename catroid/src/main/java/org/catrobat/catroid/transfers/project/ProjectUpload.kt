@@ -27,16 +27,19 @@ import android.util.Log
 import com.squareup.moshi.JsonDataException
 import okhttp3.ResponseBody
 import org.catrobat.catroid.common.Constants
+import org.catrobat.catroid.common.Constants.DEVICE_LIST_JSON_FILE_NAME
 import org.catrobat.catroid.common.Constants.DEVICE_VARIABLE_JSON_FILE_NAME
 import org.catrobat.catroid.common.Constants.UPLOAD_IMAGE_SCALE_HEIGHT
 import org.catrobat.catroid.common.Constants.UPLOAD_IMAGE_SCALE_WIDTH
 import org.catrobat.catroid.common.FlavoredConstants
 import org.catrobat.catroid.io.ProjectAndSceneScreenshotLoader
+import org.catrobat.catroid.io.LookFileGarbageCollector
 import org.catrobat.catroid.io.ZipArchiver
 import org.catrobat.catroid.retrofit.CatroidWebServer
 import org.catrobat.catroid.retrofit.WebService
 import org.catrobat.catroid.retrofit.models.ApiErrorResponse
 import org.catrobat.catroid.retrofit.models.ProjectUploadSessionRequest
+import org.catrobat.catroid.ui.recyclerview.fragment.ProjectUndoManager
 import org.catrobat.catroid.utils.ImageEditing
 import org.catrobat.catroid.utils.ProjectIdUtils
 import org.catrobat.catroid.utils.Utils
@@ -130,11 +133,17 @@ class ProjectUpload(
     private fun zipProjectToArchive(projectDirectory: File, archiveDirectory: File): File? {
         return try {
             val fileList = projectDirectory.listFiles() ?: emptyArray()
-            val filteredFileList = fileList.filter { file ->
-                file.name != DEVICE_VARIABLE_JSON_FILE_NAME && file.name != Constants.SERVER_PROJECT_ID_FILE_NAME
-            }
+            val filteredFileList = fileList.filter { file -> file.name !in FILES_NOT_UPLOADED }
+            val selection = LookFileGarbageCollector.selectForArchive(projectDirectory)
 
-            zipArchiver.zip(archiveDirectory, filteredFileList.toTypedArray())
+            if (selection.hasExclusions) {
+                zipArchiver.zip(
+                    archiveDirectory, filteredFileList.toTypedArray(), { it in selection.excludedFiles },
+                    mapOf(selection.codeXml!!)
+                )
+            } else {
+                zipArchiver.zip(archiveDirectory, filteredFileList.toTypedArray())
+            }
             archiveDirectory
         } catch (ioException: IOException) {
             Log.e(TAG, Log.getStackTraceString(ioException))
@@ -149,5 +158,11 @@ class ProjectUpload(
         const val UPLOAD_ZIP_ERROR_MESSAGE = "Failed to zip directory for upload"
         const val UPLOAD_FAILED_MESSAGE = "Upload failed"
         const val UPLOAD_NETWORK_ERROR = 32_203
+        private val FILES_NOT_UPLOADED = setOf(
+            DEVICE_VARIABLE_JSON_FILE_NAME,
+            DEVICE_LIST_JSON_FILE_NAME,
+            Constants.SERVER_PROJECT_ID_FILE_NAME,
+            ProjectUndoManager.RESTORE_FILE_NAME
+        )
     }
 }

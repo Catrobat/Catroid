@@ -27,9 +27,8 @@ import androidx.test.espresso.Espresso.closeSoftKeyboard
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.Espresso.pressBack
 import androidx.test.espresso.action.ViewActions.click
-import androidx.test.espresso.assertion.ViewAssertions.doesNotExist
 import androidx.test.espresso.assertion.ViewAssertions.matches
-import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
+import androidx.test.espresso.matcher.ViewMatchers.isEnabled
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -51,6 +50,7 @@ import org.catrobat.catroid.uiespresso.formulaeditor.utils.FormulaEditorDataList
 import org.catrobat.catroid.uiespresso.formulaeditor.utils.FormulaEditorWrapper.onFormulaEditor
 import org.catrobat.catroid.uiespresso.util.UiTestUtils
 import org.catrobat.catroid.uiespresso.util.rules.FragmentActivityTestRule
+import org.hamcrest.Matchers.not
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -112,7 +112,7 @@ class FormulaEditorUndoTest {
         pressBack()
 
         onView(withId(R.id.menu_undo))
-            .check(matches(isDisplayed()))
+            .check(matches(isEnabled()))
         onBrickAtPosition(brickPosition)
             .onFormulaTextField(R.id.brick_place_at_edit_text_x)
             .checkShowsNumber(1234)
@@ -120,10 +120,7 @@ class FormulaEditorUndoTest {
             .onFormulaTextField(R.id.brick_place_at_edit_text_y)
             .checkShowsNumber(745)
 
-        onView(withId(R.id.menu_undo))
-            .perform(click())
-        onView(withId(R.id.menu_undo))
-            .check(doesNotExist())
+        performUndo()
 
         onBrickAtPosition(brickPosition)
             .onFormulaTextField(R.id.brick_place_at_edit_text_x)
@@ -146,7 +143,7 @@ class FormulaEditorUndoTest {
         pressBack()
 
         onView(withId(R.id.menu_undo))
-            .check(doesNotExist())
+            .check(matches(not(isEnabled())))
 
         onBrickAtPosition(brickPosition)
             .onFormulaTextField(R.id.brick_place_at_edit_text_x)
@@ -180,7 +177,7 @@ class FormulaEditorUndoTest {
         pressBack()
 
         onView(withId(R.id.menu_undo))
-            .check(doesNotExist())
+            .check(matches(not(isEnabled())))
 
         onBrickAtPosition(brickPosition)
             .onFormulaTextField(R.id.brick_place_at_edit_text_x)
@@ -212,12 +209,9 @@ class FormulaEditorUndoTest {
         pressBack()
 
         onView(withId(R.id.menu_undo))
-            .check(matches(isDisplayed()))
+            .check(matches(isEnabled()))
 
-        onView(withId(R.id.menu_undo))
-            .perform(click())
-        onView(withId(R.id.menu_undo))
-            .check(doesNotExist())
+        performUndo()
 
         assertNull(ProjectManager.getInstance().currentProject.getUserVariable(NEW_VARIABLE_NAME))
 
@@ -240,7 +234,7 @@ class FormulaEditorUndoTest {
         pressBack()
 
         onView(withId(R.id.menu_undo))
-            .check(matches(isDisplayed()))
+            .check(matches(isEnabled()))
 
         assertNotNull(ProjectManager.getInstance().currentProject.getUserVariable(NEW_VARIABLE_NAME))
     }
@@ -267,12 +261,9 @@ class FormulaEditorUndoTest {
         pressBack()
 
         onView(withId(R.id.menu_undo))
-            .check(matches(isDisplayed()))
+            .check(matches(isEnabled()))
 
-        onView(withId(R.id.menu_undo))
-            .perform(click())
-        onView(withId(R.id.menu_undo))
-            .check(doesNotExist())
+        performUndo()
 
         assertNotNull(ProjectManager.getInstance().currentProject.getUserVariable(VARIABLE_NAME))
 
@@ -291,18 +282,15 @@ class FormulaEditorUndoTest {
         onDataList().performClose()
         pressBack()
 
-        onView(withId(R.id.menu_undo)).check(matches(isDisplayed()))
+        onView(withId(R.id.menu_undo)).check(matches(isEnabled()))
 
         assertNull(ProjectManager.getInstance().currentProject.getUserVariable(VARIABLE_NAME))
         assertNotNull(ProjectManager.getInstance().currentProject.getUserVariable(NEW_VARIABLE_NAME))
         assertEquals(ProjectManager.getInstance().currentProject.getUserVariable(NEW_VARIABLE_NAME), userVariable)
         assertEquals(ProjectManager.getInstance().currentProject.getUserVariable(NEW_VARIABLE_NAME).value, VARIABLE_VALUE)
 
-        onView(withId(R.id.menu_undo))
-            .perform(click())
+        performUndo()
         userVariable!!.name = VARIABLE_NAME
-        onView(withId(R.id.menu_undo))
-            .check(doesNotExist())
 
         assertNull(ProjectManager.getInstance().currentProject.getUserVariable(NEW_VARIABLE_NAME))
         assertNotNull(ProjectManager.getInstance().currentProject.getUserVariable(VARIABLE_NAME))
@@ -332,15 +320,12 @@ class FormulaEditorUndoTest {
         pressBack()
 
         onView(withId(R.id.menu_undo))
-            .check(matches(isDisplayed()))
+            .check(matches(isEnabled()))
 
         assertEquals(ProjectManager.getInstance().currentProject.getUserVariable(VARIABLE_NAME), userVariable)
         assertEquals(ProjectManager.getInstance().currentProject.getUserVariable(VARIABLE_NAME).value, NEW_VARIABLE_VALUE)
 
-        onView(withId(R.id.menu_undo))
-            .perform(click())
-        onView(withId(R.id.menu_undo))
-            .check(doesNotExist())
+        performUndo()
 
         assertEquals(ProjectManager.getInstance().currentProject.getUserVariable(VARIABLE_NAME), userVariable)
         assertEquals(ProjectManager.getInstance().currentProject.getUserVariable(VARIABLE_NAME).value, VARIABLE_VALUE)
@@ -377,12 +362,9 @@ class FormulaEditorUndoTest {
             .checkShowsText(R.string.new_option)
 
         onView(withId(R.id.menu_undo))
-            .check(matches(isDisplayed()))
+            .check(matches(isEnabled()))
 
-        onView(withId(R.id.menu_undo))
-            .perform(click())
-        onView(withId(R.id.menu_undo))
-            .check(doesNotExist())
+        performUndo()
 
         onBrickAtPosition(2)
             .onSpinner(R.id.set_variable_spinner)
@@ -418,12 +400,9 @@ class FormulaEditorUndoTest {
             .checkShowsNumber(0)
 
         onView(withId(R.id.menu_undo))
-            .check(matches(isDisplayed()))
+            .check(matches(isEnabled()))
 
-        onView(withId(R.id.menu_undo))
-            .perform(click())
-        onView(withId(R.id.menu_undo))
-            .check(doesNotExist())
+        performUndo()
 
         onBrickAtPosition(brickPosition)
             .onFormulaTextField(R.id.brick_place_at_edit_text_x)
@@ -455,7 +434,7 @@ class FormulaEditorUndoTest {
         pressBack()
 
         onView(withId(R.id.menu_undo))
-            .check(matches(isDisplayed()))
+            .check(matches(isEnabled()))
 
         assertNotNull(ProjectManager.getInstance().currentProject.getUserVariable(NEW_VARIABLE_NAME))
 
@@ -467,13 +446,9 @@ class FormulaEditorUndoTest {
         onBrickAtPosition(brickPosition).checkShowsText(R.string.brick_place_at)
 
         onView(withId(R.id.menu_undo))
-            .perform(waitFor(isDisplayed(), waitThreshold))
+            .perform(waitFor(isEnabled(), waitThreshold))
 
-        onView(withId(R.id.menu_undo))
-            .perform(click())
-
-        onView(withId(R.id.menu_undo))
-            .check(doesNotExist())
+        performUndo()
 
         assertNull(ProjectManager.getInstance().currentProject.getUserVariable(NEW_VARIABLE_NAME))
 
@@ -496,20 +471,43 @@ class FormulaEditorUndoTest {
         pressBack()
 
         onView(withId(R.id.menu_undo))
-            .perform(waitFor(isDisplayed(), waitThreshold))
+            .perform(waitFor(isEnabled(), waitThreshold))
 
-        onView(withId(R.id.menu_undo))
-            .perform(click())
-
-        onView(withId(R.id.menu_undo))
-            .check(doesNotExist())
+        performUndo()
 
         onBrickAtPosition(brickPosition)
             .onFormulaTextField(R.id.brick_place_at_edit_text_x)
             .checkShowsNumber(0)
 
         onView(withId(R.id.menu_undo))
-            .check(doesNotExist())
+            .check(matches(not(isEnabled())))
+    }
+
+    @Category(Cat.AppUi::class, Level.Smoke::class)
+    @Test
+    fun testClosingUnchangedFormulaEditorKeepsRedo() {
+        openFormulaEditor()
+        onFormulaEditor().performEnterFormula("1234")
+        pressBack()
+        performUndo()
+
+        openFormulaEditor()
+        pressBack()
+
+        onView(withId(R.id.menu_undo)).check(matches(not(isEnabled())))
+        onView(withId(R.id.menu_redo)).check(matches(isEnabled()))
+    }
+
+    private fun openFormulaEditor() {
+        onView(withId(R.id.brick_place_at_edit_text_x)).perform(click())
+        onView(withText(R.string.brick_context_dialog_formula_edit_brick)).perform(click())
+    }
+
+    /** Undoes the only step and waits until the project is restored. */
+    private fun performUndo() {
+        onView(withId(R.id.menu_undo)).perform(click())
+        onView(withId(R.id.menu_redo)).perform(waitFor(isEnabled(), waitThreshold))
+        onView(withId(R.id.menu_undo)).check(matches(not(isEnabled())))
     }
 
     companion object {

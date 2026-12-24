@@ -1245,6 +1245,8 @@
     <string formatted="false" name="error_new_project">Kuna kitu kimeharibika wakati wa kuunda mradi mpya.</string>
     <string formatted="false" name="error_rename_scene">Kuna kitu kimeharibika wakati wa kubadilisha jina la onyesho.</string>
     <string formatted="false" name="error_load_project">Kuna kitu kimeharibika wakati wa kufungua mradi.</string>
+    <string name="error_undo_save_project">Imeshindwa kuhifadhi mradi. Kutengua na kufanya tena hakupatikani kwa sasa.</string>
+    <string name="undo_restore_in_progress">Tafadhali subiri hadi kutengua au kufanya tena kukamilike.</string>
     <string formatted="false" name="error_screenshot_failed">Kuna kitu kimeharibika wakati wa kuhifadhi picha ya onyesho la awali.</string>
     <string formatted="false" name="error_internet_connection">Hitilafu isiyojulikana imetokea. Kagua muunganisho wako wa intaneti.</string>
     <string formatted="false" name="error_project_compatibility">Mradi hauoani na toleo hili la programu.</string>

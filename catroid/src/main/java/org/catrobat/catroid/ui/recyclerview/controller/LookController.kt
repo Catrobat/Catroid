@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,6 +26,7 @@ import org.catrobat.catroid.common.Constants
 import org.catrobat.catroid.common.LookData
 import org.catrobat.catroid.content.Scene
 import org.catrobat.catroid.content.Sprite
+import org.catrobat.catroid.io.LookFileGarbageCollector
 import org.catrobat.catroid.io.StorageOperations
 import org.catrobat.catroid.ui.controller.BackpackListManager
 import org.catrobat.catroid.ui.recyclerview.util.UniqueNameProvider
@@ -58,8 +59,10 @@ class LookController {
 
     @Throws(IOException::class)
     fun delete(lookToDelete: LookData?) {
-        if (lookToDelete?.file?.exists() == true) {
-            StorageOperations.deleteFile(lookToDelete.file)
+        val file = lookToDelete?.file ?: return
+        // Undo may restore this look; the next look file cleanup deletes it once no snapshot needs it.
+        if (file.exists() && !LookFileGarbageCollector.isKeptForUndo(file)) {
+            StorageOperations.deleteFile(file)
         }
     }
 

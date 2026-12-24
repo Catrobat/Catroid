@@ -1245,6 +1245,8 @@
     <string formatted="false" name="error_new_project">కొత్త ప్రాజెక్ట్‌ను సృష్టిస్తున్నప్పుడు ఏదో తప్పు జరిగింది.</string>
     <string formatted="false" name="error_rename_scene">దృశ్యం పేరు మారుస్తున్నప్పుడు ఏదో తప్పు జరిగింది.</string>
     <string formatted="false" name="error_load_project">ప్రాజెక్ట్‌ను లోడ్ చేస్తున్నప్పుడు ఏదో తప్పు జరిగింది.</string>
+    <string name="error_undo_save_project">ప్రాజెక్ట్‌ను సేవ్ చేయడం సాధ్యం కాలేదు. చర్య రద్దు చేయడం, మళ్లీ చేయడం ప్రస్తుతం అందుబాటులో లేవు.</string>
+    <string name="undo_restore_in_progress">చర్య రద్దు చేయడం లేదా మళ్లీ చేయడం పూర్తయ్యే వరకు దయచేసి వేచి ఉండండి.</string>
     <string formatted="false" name="error_screenshot_failed">ప్రివ్యూ చిత్రాన్ని సేవ్ చేస్తున్నప్పుడు ఏదో తప్పు జరిగింది.</string>
     <string formatted="false" name="error_internet_connection">తెలియని లోపం సంభవించింది. మీ ఇంటర్నెట్ కనెక్షన్‌ను తనిఖీ చేయండి.</string>
     <string formatted="false" name="error_project_compatibility">ఈ ప్రాజెక్ట్ యాప్ యొక్క ఈ వెర్షన్‌కు అనుకూలంగా లేదు.</string>

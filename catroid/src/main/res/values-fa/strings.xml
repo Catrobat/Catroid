@@ -1245,6 +1245,8 @@
     <string formatted="false" name="error_new_project">هنگام ساختن پروژهٔ جدید مشکلی پیش آمد.</string>
     <string formatted="false" name="error_rename_scene">هنگام تغییر نام سکانس مشکلی پیش آمد.</string>
     <string formatted="false" name="error_load_project">هنگام بارگذاری پروژه مشکلی پیش آمد.</string>
+    <string name="error_undo_save_project">پروژه ذخیره نشد. واگرد و انجام دوباره در حال حاضر در دسترس نیستند.</string>
+    <string name="undo_restore_in_progress">لطفاً تا پایان واگرد یا انجام دوباره صبر کنید.</string>
     <string formatted="false" name="error_screenshot_failed">هنگام ذخیرهٔ تصویر پیش‌نمایش مشکلی پیش آمد.</string>
     <string formatted="false" name="error_internet_connection">خطای ناشناخته‌ای رخ داد. اتصال اینترنت خود را بررسی کنید.</string>
     <string formatted="false" name="error_project_compatibility">این پروژه با این نسخهٔ برنامه سازگار نیست.</string>

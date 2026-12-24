@@ -1245,6 +1245,8 @@
     <string formatted="false" name="error_new_project">Une erreur s\'est produite lors de la création du nouveau projet.</string>
     <string formatted="false" name="error_rename_scene">Une erreur s\'est produite lors du renommage de la scène.</string>
     <string formatted="false" name="error_load_project">Une erreur s\'est produite lors du chargement du projet.</string>
+    <string name="error_undo_save_project">Impossible d\'enregistrer le projet. Les actions Annuler et Rétablir ne sont pas disponibles pour le moment.</string>
+    <string name="undo_restore_in_progress">Patiente jusqu\'à ce que l\'annulation ou le rétablissement soit terminé.</string>
     <string formatted="false" name="error_screenshot_failed">Une erreur s\'est produite lors de l\'enregistrement de l\'image d\'aperçu.</string>
     <string formatted="false" name="error_internet_connection">Une erreur inconnue s\'est produite. Vérifie ta connexion Internet.</string>
     <string formatted="false" name="error_project_compatibility">Le projet n\'est pas compatible avec cette version de l\'application.</string>

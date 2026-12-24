@@ -145,7 +145,7 @@ class AddUserDefinedBrickFragment : Fragment() {
                     userDefinedBrick?.removeLastLabel()
                 }
             } else {
-                currentSprite.addUserDefinedBrick(userDefinedBrick)
+                // The script editor registers the definition together with its script, as one undo step.
                 addUserDefinedScriptToScript(userDefinedBrick)
             }
         }

@@ -1245,6 +1245,8 @@
     <string formatted="false" name="error_new_project">Noe gikk galt under opprettelsen av et nytt prosjekt.</string>
     <string formatted="false" name="error_rename_scene">Noe gikk galt da scenen skulle få nytt navn.</string>
     <string formatted="false" name="error_load_project">Noe gikk galt under innlastingen av prosjektet.</string>
+    <string name="error_undo_save_project">Kunne ikke lagre prosjektet. Angre og gjør om er ikke tilgjengelig akkurat nå.</string>
+    <string name="undo_restore_in_progress">Vent til angre eller gjør om er ferdig.</string>
     <string formatted="false" name="error_screenshot_failed">Noe gikk galt under lagringen av forhåndsvisningsbildet.</string>
     <string formatted="false" name="error_internet_connection">Det oppstod en ukjent feil. Kontroller internettilkoblingen.</string>
     <string formatted="false" name="error_project_compatibility">Prosjektet er ikke kompatibelt med denne versjonen av appen.</string>

@@ -1245,6 +1245,8 @@
     <string formatted="false" name="error_new_project">Ocorreu um erro ao criar um novo projeto.</string>
     <string formatted="false" name="error_rename_scene">Ocorreu um erro ao mudar o nome da cena.</string>
     <string formatted="false" name="error_load_project">Ocorreu um erro ao abrir o projeto.</string>
+    <string name="error_undo_save_project">Não foi possível guardar o projeto. Anular e refazer não estão disponíveis neste momento.</string>
+    <string name="undo_restore_in_progress">Aguarde, por favor, até que a ação de anular ou refazer termine.</string>
     <string formatted="false" name="error_screenshot_failed">Ocorreu um erro ao guardar a imagem de pré-visualização.</string>
     <string formatted="false" name="error_internet_connection">Ocorreu um erro desconhecido. Verifique a sua ligação à Internet.</string>
     <string formatted="false" name="error_project_compatibility">O projeto não é compatível com esta versão da aplicação.</string>

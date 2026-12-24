@@ -36,7 +36,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.preference.PreferenceManager;
 import android.provider.Settings;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -50,8 +49,6 @@ import android.widget.LinearLayout;
 import android.widget.TableLayout;
 import android.widget.TableRow;
 import android.widget.TextView;
-
-import com.google.common.io.Files;
 
 import org.catrobat.catroid.ProjectManager;
 import org.catrobat.catroid.R;
@@ -80,7 +77,6 @@ import org.catrobat.catroid.io.XstreamSerializer;
 import org.catrobat.catroid.ui.BottomBar;
 import org.catrobat.catroid.ui.EdgeToEdge;
 import org.catrobat.catroid.ui.FormulaEditorClipboard;
-import org.catrobat.catroid.ui.SpriteActivity;
 import org.catrobat.catroid.ui.UiUtils;
 import org.catrobat.catroid.ui.dialogs.FormulaEditorComputeDialog;
 import org.catrobat.catroid.ui.dialogs.FormulaEditorIntroDialog;
@@ -89,7 +85,6 @@ import org.catrobat.catroid.ui.recyclerview.adapter.CategoryListRVAdapter;
 import org.catrobat.catroid.ui.recyclerview.dialog.TextInputDialog;
 import org.catrobat.catroid.ui.recyclerview.fragment.CategoryListFragment;
 import org.catrobat.catroid.ui.recyclerview.fragment.DataListFragment;
-import org.catrobat.catroid.ui.recyclerview.fragment.ScriptFragment;
 import org.catrobat.catroid.ui.runtimepermissions.BrickResourcesToRuntimePermissions;
 import org.catrobat.catroid.ui.runtimepermissions.RequiresPermissionTask;
 import org.catrobat.catroid.ui.settingsfragments.SettingsFragment;
@@ -100,9 +95,6 @@ import org.catrobat.catroid.utils.SnackbarUtil;
 import org.catrobat.catroid.utils.ToastUtil;
 import org.catrobat.paintroid.colorpicker.ColorPickerDialog;
 
-import java.io.File;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -115,8 +107,6 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
-import static org.catrobat.catroid.common.Constants.CODE_XML_FILE_NAME;
-import static org.catrobat.catroid.common.Constants.UNDO_CODE_XML_FILE_NAME;
 import static org.catrobat.catroid.ui.SpriteActivity.FRAGMENT_SCRIPTS;
 import static org.catrobat.catroid.ui.SpriteActivityOnTabSelectedListenerKt.addTabLayout;
 import static org.catrobat.catroid.ui.SpriteActivityOnTabSelectedListenerKt.removeTabLayout;
@@ -899,26 +889,7 @@ public class FormulaEditorFragment extends Fragment implements ViewTreeObserver.
 		}
 	}
 
-	private boolean hasFileChanged() {
-		File currentCodeFile = new File(ProjectManager.getInstance().getCurrentProject().getDirectory(), CODE_XML_FILE_NAME);
-		File undoCodeFile = new File(ProjectManager.getInstance().getCurrentProject().getDirectory(), UNDO_CODE_XML_FILE_NAME);
-
-		if (currentCodeFile.exists() && undoCodeFile.exists()) {
-			try {
-				List<String> currentFile = Files.readLines(currentCodeFile, StandardCharsets.UTF_8);
-				List<String> undoFile = Files.readLines(undoCodeFile, StandardCharsets.UTF_8);
-
-				return !currentFile.equals(undoFile);
-			} catch (IOException exception) {
-				Log.e(TAG, "Comparing project files failed.", exception);
-			}
-		}
-
-		return false;
-	}
-
 	public void exitFormulaEditorFragment() {
-		((SpriteActivity) getActivity()).setUndoMenuItemVisibility(false);
 		if (hasFormulaBeenChanged || formulaEditorEditText.hasChanges()) {
 			if (saveFormulaIfPossible()) {
 				hasFormulaBeenChanged = false;
@@ -928,12 +899,10 @@ public class FormulaEditorFragment extends Fragment implements ViewTreeObserver.
 		}
 		onUserDismiss();
 
-		ScriptFragment fragment = (ScriptFragment) getActivity().getSupportFragmentManager().findFragmentByTag(ScriptFragment.TAG);
-
+		// ScriptFragment records the undo step when it resumes, if anything changed.
 		XstreamSerializer.getInstance().saveProject(ProjectManager.getInstance().getCurrentProject());
-
-		if (hasFileChanged() || (fragment != null && fragment.checkVariables())) {
-			((SpriteActivity) getActivity()).setUndoMenuItemVisibility(true);
+		if (getActivity() != null) {
+			getActivity().invalidateOptionsMenu();
 		}
 	}
 

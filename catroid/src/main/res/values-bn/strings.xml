@@ -1245,6 +1245,8 @@
     <string formatted="false" name="error_new_project">নতুন প্রজেক্ট তৈরি করার সময় কিছু একটা ভুল হয়েছে।</string>
     <string formatted="false" name="error_rename_scene">দৃশ্যের নাম পরিবর্তন করার সময় কিছু একটা ভুল হয়েছে।</string>
     <string formatted="false" name="error_load_project">প্রজেক্টটি লোড করার সময় কিছু একটা ভুল হয়েছে।</string>
+    <string name="error_undo_save_project">প্রজেক্টটি সংরক্ষণ করা যায়নি। পূর্বাবস্থায় ফেরানো ও পুনরায় করা এখন সম্ভব নয়।</string>
+    <string name="undo_restore_in_progress">পূর্বাবস্থায় ফেরানো বা পুনরায় করা শেষ না হওয়া পর্যন্ত অনুগ্রহ করে অপেক্ষা করুন।</string>
     <string formatted="false" name="error_screenshot_failed">প্রিভিউ ছবি সংরক্ষণ করার সময় কিছু একটা ভুল হয়েছে।</string>
     <string formatted="false" name="error_internet_connection">একটি অজানা ত্রুটি ঘটেছে। আপনার ইন্টারনেট সংযোগ পরীক্ষা করুন।</string>
     <string formatted="false" name="error_project_compatibility">প্রজেক্টটি অ্যাপের এই সংস্করণের সঙ্গে সামঞ্জস্যপূর্ণ নয়।</string>

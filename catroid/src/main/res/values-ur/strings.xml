@@ -1245,6 +1245,8 @@
     <string formatted="false" name="error_new_project">نیا پروجیکٹ بناتے وقت کچھ غلط ہو گیا۔</string>
     <string formatted="false" name="error_rename_scene">منظر کا نام بدلتے وقت کچھ غلط ہو گیا۔</string>
     <string formatted="false" name="error_load_project">پروجیکٹ لوڈ کرتے وقت کچھ غلط ہو گیا۔</string>
+    <string name="error_undo_save_project">پروجیکٹ محفوظ نہیں ہو سکا۔ کالعدم کرنا اور دوبارہ کرنا اس وقت دستیاب نہیں ہیں۔</string>
+    <string name="undo_restore_in_progress">براہ کرم کالعدم کرنے یا دوبارہ کرنے کا عمل مکمل ہونے تک انتظار کریں۔</string>
     <string formatted="false" name="error_screenshot_failed">پیش منظر کی تصویر محفوظ کرتے وقت کچھ غلط ہو گیا۔</string>
     <string formatted="false" name="error_internet_connection">ایک نامعلوم خرابی پیش آئی۔ اپنا انٹرنیٹ کنکشن چیک کریں۔</string>
     <string formatted="false" name="error_project_compatibility">یہ پروجیکٹ ایپ کے اس ورژن کے ساتھ مطابقت نہیں رکھتا۔</string>

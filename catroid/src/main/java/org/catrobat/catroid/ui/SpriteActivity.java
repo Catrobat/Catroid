@@ -68,6 +68,7 @@ import org.catrobat.catroid.ui.recyclerview.dialog.textwatcher.DuplicateInputTex
 import org.catrobat.catroid.ui.recyclerview.fragment.DataListFragment;
 import org.catrobat.catroid.ui.recyclerview.fragment.ListSelectorFragment;
 import org.catrobat.catroid.ui.recyclerview.fragment.LookListFragment;
+import org.catrobat.catroid.ui.recyclerview.fragment.ProjectUndoManager;
 import org.catrobat.catroid.ui.recyclerview.fragment.ScriptFragment;
 import org.catrobat.catroid.ui.recyclerview.fragment.SoundListFragment;
 import org.catrobat.catroid.ui.recyclerview.util.UniqueNameProvider;
@@ -109,8 +110,16 @@ import static org.catrobat.catroid.visualplacement.VisualPlacementActivity.X_COO
 import static org.catrobat.catroid.visualplacement.VisualPlacementActivity.Y_COORDINATE_BUNDLE_ARGUMENT;
 
 public class SpriteActivity extends BaseActivity {
-
 	public static final String TAG = SpriteActivity.class.getSimpleName();
+
+	@Nullable
+	public ProjectUndoManager getUndoManager() {
+		Project project = ProjectManager.getInstance().getCurrentProject();
+		if (project == null || project.getDirectory() == null) {
+			return null;
+		}
+		return ProjectUndoManager.forProject(project.getDirectory());
+	}
 
 	public static final int FRAGMENT_SCRIPTS = 0;
 	public static final int FRAGMENT_LOOKS = 1;
@@ -177,7 +186,7 @@ public class SpriteActivity extends BaseActivity {
 
 		projectManager = ProjectManager.getInstance();
 		currentProject = projectManager.getCurrentProject();
-		currentSprite = projectManager.getCurrentSprite();
+		currentSprite = ScriptFragment.getEditedSprite();
 		currentScene = projectManager.getCurrentlyEditedScene();
 
 		setContentView(R.layout.activity_sprite);
@@ -208,18 +217,29 @@ public class SpriteActivity extends BaseActivity {
 	private static boolean isProjectInMemory() {
 		ProjectManager manager = ProjectManager.getInstance();
 		return manager.getCurrentProject() != null && manager.getCurrentlyEditedScene() != null
-				&& manager.getCurrentSprite() != null;
+				&& ScriptFragment.getEditedSprite() != null;
+	}
+
+	public void syncWithProjectManager() {
+		ProjectManager manager = ProjectManager.getInstance();
+		currentProject = manager.getCurrentProject();
+		currentScene = manager.getCurrentlyEditedScene();
+		currentSprite = manager.getCurrentSprite();
+		if (getSupportActionBar() != null && currentSprite != null && currentScene != null) {
+			getSupportActionBar().setTitle(createActionBarTitle());
+		}
 	}
 
 	public String createActionBarTitle() {
-		if (currentProject != null && currentProject.getSceneList() != null && currentProject.getSceneList().size() == 1) {
+		if (currentProject != null && currentProject.getSceneList() != null
+				&& currentProject.getSceneList().size() == 1) {
 			return currentSprite.getName();
 		} else {
 			return currentScene.getName() + ": " + currentSprite.getName();
 		}
 	}
 
-	Fragment getCurrentFragment() {
+	public Fragment getCurrentFragment() {
 		return getSupportFragmentManager().findFragmentById(R.id.fragment_container);
 	}
 
@@ -230,18 +250,32 @@ public class SpriteActivity extends BaseActivity {
 		return super.onCreateOptionsMenu(menu);
 	}
 
-	public void showUndo(boolean visible) {
+	public void showUndo(boolean enabled) {
 		if (optionsMenu != null) {
-			optionsMenu.findItem(R.id.menu_undo).setVisible(visible);
-			if (visible) {
+			MenuItem undoItem = optionsMenu.findItem(R.id.menu_undo);
+			undoItem.setEnabled(enabled);
+			undoItem.setIcon(enabled ? R.drawable.icon_undo : R.drawable.icon_undo_disabled);
+			if (!(getCurrentFragment() instanceof ScriptFragment)) {
+				undoItem.setVisible(enabled);
+			}
+			if (enabled) {
 				ProjectManager.getInstance().changedProject(currentProject.getName());
 			}
 		}
 	}
 
+	public void showRedo(boolean enabled) {
+		if (optionsMenu != null) {
+			MenuItem redoItem = optionsMenu.findItem(R.id.menu_redo);
+			redoItem.setEnabled(enabled);
+			redoItem.setIcon(enabled ? R.drawable.icon_redo : R.drawable.icon_redo_disabled);
+		}
+	}
+
 	public void checkForChange() {
 		if (optionsMenu != null) {
-			if (optionsMenu.findItem(R.id.menu_undo).isVisible()) {
+			MenuItem undoItem = optionsMenu.findItem(R.id.menu_undo);
+			if (undoItem.isVisible() && undoItem.isEnabled()) {
 				ProjectManager.getInstance().changedProject(currentProject.getName());
 			} else {
 				ProjectManager.getInstance().resetChangedFlag(currentProject);
@@ -251,38 +285,64 @@ public class SpriteActivity extends BaseActivity {
 
 	public void setUndoMenuItemVisibility(boolean isVisible) {
 		isUndoMenuItemVisible = isVisible;
+		invalidateOptionsMenu();
 	}
 
 	@Override
 	public boolean onPrepareOptionsMenu(Menu menu) {
 		if (getCurrentFragment() instanceof ScriptFragment) {
 			menu.findItem(R.id.comment_in_out).setVisible(true);
-			showUndo(isUndoMenuItemVisible);
+			menu.findItem(R.id.menu_undo).setVisible(true);
+			menu.findItem(R.id.menu_redo).setVisible(true);
+			// Script undo comes only from the history; isUndoMenuItemVisible belongs to the looks list.
+			ProjectUndoManager undoManager = getUndoManager();
+			boolean busy = undoManager == null || ScriptFragment.isRestoreLoading() || undoManager.isRestoring();
+			showUndo(!busy && undoManager.canUndo());
+			showRedo(!busy && undoManager.canRedo());
 		} else if (getCurrentFragment() instanceof LookListFragment) {
+			menu.findItem(R.id.comment_in_out).setVisible(false);
+			menu.findItem(R.id.menu_redo).setVisible(false);
 			showUndo(isUndoMenuItemVisible);
+		} else {
+			menu.findItem(R.id.comment_in_out).setVisible(false);
+			menu.findItem(R.id.menu_undo).setVisible(false);
+			menu.findItem(R.id.menu_redo).setVisible(false);
 		}
 		return super.onPrepareOptionsMenu(menu);
 	}
 
 	@Override
 	public boolean onOptionsItemSelected(MenuItem item) {
-		boolean isDragAndDropActiveInFragment = getCurrentFragment() instanceof ScriptFragment
-				&& ((ScriptFragment) getCurrentFragment()).isCurrentlyMoving();
+		if (item.getItemId() == android.R.id.home && rejectLeavingWhileRestoring()) {
+			return true;
+		}
+
+		boolean isDragAndDropActiveInFragment = getCurrentFragment() instanceof ScriptFragment scriptFragment
+				&& scriptFragment.isCurrentlyMoving();
 
 		if (item.getItemId() == android.R.id.home && isDragAndDropActiveInFragment) {
 			((ScriptFragment) getCurrentFragment()).highlightMovingItem();
 			return true;
 		}
 
-		if (item.getItemId() == R.id.menu_undo && getCurrentFragment() instanceof LookListFragment) {
-			setUndoMenuItemVisibility(false);
-			showUndo(isUndoMenuItemVisible);
-			Fragment fragment = getCurrentFragment();
-			if (fragment instanceof LookListFragment && !((LookListFragment) fragment).undo() && currentLookData != null) {
-				((LookListFragment) fragment).deleteItem(currentLookData);
-				currentLookData.dispose();
-				currentLookData = null;
+		if (item.getItemId() == R.id.menu_undo) {
+			if (getCurrentFragment() instanceof ScriptFragment scriptFragment) {
+				scriptFragment.loadProjectAfterUndoOption();
+				return true;
+			} else if (getCurrentFragment() instanceof LookListFragment lookListFragment) {
+				setUndoMenuItemVisibility(false);
+				showUndo(isUndoMenuItemVisible);
+				if (!lookListFragment.undo() && currentLookData != null) {
+					lookListFragment.deleteItem(currentLookData);
+					currentLookData.dispose();
+					currentLookData = null;
+				}
+				return true;
 			}
+		}
+
+		if (item.getItemId() == R.id.menu_redo && getCurrentFragment() instanceof ScriptFragment scriptFragment) {
+			scriptFragment.loadProjectAfterRedoOption();
 			return true;
 		}
 
@@ -304,6 +364,9 @@ public class SpriteActivity extends BaseActivity {
 
 	@Override
 	public void onBackPressed() {
+		if (rejectLeavingWhileRestoring()) {
+			return;
+		}
 		saveProject();
 
 		Fragment currentFragment = getCurrentFragment();
@@ -336,6 +399,14 @@ public class SpriteActivity extends BaseActivity {
 			return;
 		}
 		super.onBackPressed();
+	}
+
+	private boolean rejectLeavingWhileRestoring() {
+		if (!ScriptFragment.isRestoreLoading()) {
+			return false;
+		}
+		ToastUtil.showError(this, R.string.undo_restore_in_progress);
+		return true;
 	}
 
 	private void saveProject() {
@@ -455,13 +526,17 @@ public class SpriteActivity extends BaseActivity {
 				}
 
 				if (brick != null) {
+					// The formula editor records its own step when it is left.
+					if (fragment instanceof ScriptFragment scriptFragment
+							&& extras.getBoolean(CHANGED_COORDINATES)) {
+						scriptFragment.copyProjectForUndoOption();
+					}
 					((VisualPlacementBrick) brick).setCoordinates(xCoordinate, yCoordinate);
 					if (fragment instanceof FormulaEditorFragment) {
 						((FormulaEditorFragment) fragment).updateFragmentAfterVisualPlacement();
 					}
 				}
-
-				setUndoMenuItemVisibility(extras.getBoolean(CHANGED_COORDINATES));
+				invalidateOptionsMenu();
 
 				break;
 		}
@@ -855,9 +930,11 @@ public class SpriteActivity extends BaseActivity {
 
 		DuplicateInputTextWatcher<UserData> textWatcher = new DuplicateInputTextWatcher(variables);
 		TextInputDialog.Builder builder = new TextInputDialog.Builder(this);
-		UniqueNameProvider uniqueVariableNameProvider = builder.createUniqueNameProvider(R.string.default_variable_name);
+		UniqueNameProvider uniqueVariableNameProvider = builder
+				.createUniqueNameProvider(R.string.default_variable_name);
 		UniqueNameProvider uniqueListNameProvider = builder.createUniqueNameProvider(R.string.default_list_name);
-		generatedVariableName = uniqueVariableNameProvider.getUniqueName(getString(R.string.default_variable_name), null);
+		generatedVariableName = uniqueVariableNameProvider.getUniqueName(getString(R.string.default_variable_name),
+				null);
 		builder.setTextWatcher(textWatcher)
 				.setText(generatedVariableName)
 				.setPositiveButton(getString(R.string.ok), (TextInputDialog.OnClickListener) (dialog, textInput) -> {
@@ -911,9 +988,9 @@ public class SpriteActivity extends BaseActivity {
 				alertDialog.setTitle(getString(R.string.formula_editor_variable_dialog_title));
 				textWatcher.setOriginalScope(variables);
 				if (currentName.equals(generatedVariableName)) {
-					generatedVariableName =
-							uniqueVariableNameProvider.getUniqueName(getString(R.string.default_variable_name),
-									null);
+					generatedVariableName = uniqueVariableNameProvider.getUniqueName(
+							getString(R.string.default_variable_name),
+							null);
 					textInputEditText.setText(generatedVariableName);
 				}
 			}
@@ -958,6 +1035,9 @@ public class SpriteActivity extends BaseActivity {
 	}
 
 	public void handlePlayButton(View view) {
+		if (rejectLeavingWhileRestoring()) {
+			return;
+		}
 		Fragment currentFragment = getCurrentFragment();
 		if (currentFragment instanceof ScriptFragment) {
 			if (((ScriptFragment) currentFragment).isCurrentlyHighlighted()) {
@@ -988,7 +1068,8 @@ public class SpriteActivity extends BaseActivity {
 	@Override
 	public void onActionModeFinished(ActionMode mode) {
 		Fragment fragment = getCurrentFragment();
-		if (isFragmentWithTablayout(fragment) && (!(fragment instanceof ScriptFragment) || !((ScriptFragment) fragment).isFinderOpen())) {
+		if (isFragmentWithTablayout(fragment)
+				&& (!(fragment instanceof ScriptFragment scriptFragment) || !scriptFragment.isFinderOpen())) {
 			addTabLayout(this, getTabPositionInSpriteActivity(fragment));
 		}
 		super.onActionModeFinished(mode);

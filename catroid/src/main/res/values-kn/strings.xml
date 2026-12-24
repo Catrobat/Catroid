@@ -1245,6 +1245,8 @@
     <string formatted="false" name="error_new_project">ಹೊಸ ಪ್ರಾಜೆಕ್ಟ್ ರಚಿಸುವಾಗ ಏನೋ ತಪ್ಪಾಗಿದೆ.</string>
     <string formatted="false" name="error_rename_scene">ದೃಶ್ಯವನ್ನು ಮರುಹೆಸರಿಸುವಾಗ ಏನೋ ತಪ್ಪಾಗಿದೆ.</string>
     <string formatted="false" name="error_load_project">ಪ್ರಾಜೆಕ್ಟ್ ಅನ್ನು ಲೋಡ್ ಮಾಡುವಾಗ ಏನೋ ತಪ್ಪಾಗಿದೆ.</string>
+    <string name="error_undo_save_project">ಪ್ರಾಜೆಕ್ಟ್ ಅನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಹಿಂತೆಗೆಯುವುದು ಮತ್ತು ಮತ್ತೆ ಮಾಡುವುದು ಈಗ ಲಭ್ಯವಿಲ್ಲ.</string>
+    <string name="undo_restore_in_progress">ಹಿಂತೆಗೆಯುವುದು ಅಥವಾ ಮತ್ತೆ ಮಾಡುವುದು ಮುಗಿಯುವವರೆಗೆ ದಯವಿಟ್ಟು ನಿರೀಕ್ಷಿಸಿ.</string>
     <string formatted="false" name="error_screenshot_failed">ಪೂರ್ವವೀಕ್ಷಣೆ ಚಿತ್ರವನ್ನು ಉಳಿಸುವಾಗ ಏನೋ ತಪ್ಪಾಗಿದೆ.</string>
     <string formatted="false" name="error_internet_connection">ಅಜ್ಞಾತ ದೋಷ ಸಂಭವಿಸಿದೆ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ.</string>
     <string formatted="false" name="error_project_compatibility">ಈ ಪ್ರಾಜೆಕ್ಟ್ ಆ್ಯಪ್‌ನ ಈ ಆವೃತ್ತಿಗೆ ಹೊಂದಿಕೆಯಾಗುವುದಿಲ್ಲ.</string>

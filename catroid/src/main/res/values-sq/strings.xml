@@ -1245,6 +1245,8 @@
     <string formatted="false" name="error_new_project">Diçka shkoi keq gjatë krijimit të projektit të ri.</string>
     <string formatted="false" name="error_rename_scene">Diçka shkoi keq gjatë riemërtimit të episodit.</string>
     <string formatted="false" name="error_load_project">Diçka shkoi keq gjatë ngarkimit të projektit.</string>
+    <string name="error_undo_save_project">Projekti nuk mund të ruhej. Zhbërja dhe ribërja nuk janë të disponueshme tani.</string>
+    <string name="undo_restore_in_progress">Të lutem prit derisa të përfundojë zhbërja ose ribërja.</string>
     <string formatted="false" name="error_screenshot_failed">Diçka shkoi keq gjatë ruajtjes së figurës së parapamjes.</string>
     <string formatted="false" name="error_internet_connection">Ndodhi një gabim i panjohur. Kontrollo lidhjen me internetin.</string>
     <string formatted="false" name="error_project_compatibility">Projekti nuk është i përputhshëm me këtë version të aplikacionit.</string>
