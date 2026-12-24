@@ -30,10 +30,7 @@ import android.os.Build
 import android.os.Bundle
 import android.preference.PreferenceManager
 import android.text.Html
-import android.text.Spannable
-import android.text.SpannableString
 import android.text.method.LinkMovementMethod
-import android.text.style.ForegroundColorSpan
 import android.util.Log
 import android.view.KeyEvent
 import android.view.Menu
@@ -250,17 +247,6 @@ class MainMenuActivity : BaseCastActivity(), ProjectLoadListener {
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.menu_main_menu, menu)
-        val scratchConverter = getString(R.string.main_menu_scratch_converter)
-        val scratchConverterBeta = SpannableString(
-            scratchConverter + " " + getString(R.string.beta)
-        )
-
-        scratchConverterBeta.setSpan(
-            ForegroundColorSpan(resources.getColor(R.color.beta_label_color, theme)),
-            scratchConverter.length, scratchConverterBeta.length,
-            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-        )
-        menu.findItem(R.id.menu_scratch_converter).title = scratchConverterBeta
         return super.onCreateOptionsMenu(menu)
     }
 
@@ -294,13 +280,6 @@ class MainMenuActivity : BaseCastActivity(), ProjectLoadListener {
                 supportFragmentManager,
                 AboutDialogFragment.TAG
             )
-            R.id.menu_scratch_converter -> if (Utils.checkIsNetworkAvailableAndShowErrorMessage(this)) {
-                // Share converts Scratch projects now; the old converter server is gone.
-                startActivity(
-                    Intent(this, WebViewActivity::class.java)
-                        .putExtra(WebViewActivity.INTENT_PARAMETER_URL, Constants.BASE_APP_URL_HTTPS + "search/")
-                )
-            }
             R.id.settings -> startActivity(Intent(this, SettingsActivity::class.java))
             R.id.menu_help -> startActivity(
                 Intent(
