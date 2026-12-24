@@ -545,6 +545,7 @@ dependencies {
         implementation "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose:2.8.3"
         implementation "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose:2.8.2"
         implementation "androidx.compose.material:material-icons-extended:1.7.5"
+        implementation "com.google.accompanist:accompanist-drawablepainter:0.37.3"
     }
 
     // Compose
