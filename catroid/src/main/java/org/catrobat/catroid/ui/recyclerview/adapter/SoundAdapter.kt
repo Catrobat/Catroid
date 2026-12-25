@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,6 +28,7 @@ import android.text.format.DateUtils
 import android.util.Log
 import org.catrobat.catroid.R
 import org.catrobat.catroid.common.SoundInfo
+import org.catrobat.catroid.ui.FinderDataManager
 import org.catrobat.catroid.ui.recyclerview.viewholder.ExtendedViewHolder
 import org.catrobat.catroid.utils.FileMetaDataExtractor
 import java.io.IOException
@@ -36,6 +37,7 @@ import java.util.Locale
 private const val SOUND_DURATION_DIVISOR = 1000
 
 class SoundAdapter(items: List<SoundInfo?>?) : ExtendedRVAdapter<SoundInfo?>(items) {
+    var highlightsSearchResult = false
 
     private var mediaPlayer = MediaPlayer()
     private var currentPlaying: SoundInfo? = null
@@ -46,6 +48,12 @@ class SoundAdapter(items: List<SoundInfo?>?) : ExtendedRVAdapter<SoundInfo?>(ite
 
         holder?.title?.text = item?.name
         holder?.image?.setImageResource(R.drawable.ic_media_play_dark)
+
+        if (highlightsSearchResult && position == FinderDataManager.instance.currentMatchIndex) {
+            holder?.itemView?.setBackgroundResource(R.drawable.button_background_pressed)
+        } else {
+            holder?.itemView?.setBackgroundResource(R.drawable.button_background_selector)
+        }
 
         holder?.image?.setOnClickListener {
             if (mediaPlayer.isPlaying) {

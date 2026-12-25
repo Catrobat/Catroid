@@ -248,6 +248,15 @@ class ProjectActivity : BaseCastActivity() {
     }
 
     override fun onBackPressed() {
+        val currentFragment = supportFragmentManager.findFragmentById(R.id.fragment_container)
+        if (currentFragment is RecyclerViewFragment<*> && currentFragment.isFinderOpen) {
+            currentFragment.closeFinder()
+            return
+        }
+        navigateBack()
+    }
+
+    fun navigateBack() {
         val currentProject = projectManager.currentProject
         if (currentProject == null) {
             finish()

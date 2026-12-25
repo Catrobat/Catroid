@@ -68,6 +68,7 @@ import org.catrobat.catroid.ui.recyclerview.dialog.textwatcher.DuplicateInputTex
 import org.catrobat.catroid.ui.recyclerview.fragment.DataListFragment;
 import org.catrobat.catroid.ui.recyclerview.fragment.ListSelectorFragment;
 import org.catrobat.catroid.ui.recyclerview.fragment.LookListFragment;
+import org.catrobat.catroid.ui.recyclerview.fragment.RecyclerViewFragment;
 import org.catrobat.catroid.ui.recyclerview.fragment.ScriptFragment;
 import org.catrobat.catroid.ui.recyclerview.fragment.SoundListFragment;
 import org.catrobat.catroid.ui.recyclerview.util.UniqueNameProvider;
@@ -321,6 +322,10 @@ public class SpriteActivity extends BaseActivity {
 				((ScriptFragment) currentFragment).cancelHighlighting();
 				return;
 			}
+		} else if (currentFragment instanceof RecyclerViewFragment
+				&& ((RecyclerViewFragment<?>) currentFragment).isFinderOpen()) {
+			((RecyclerViewFragment<?>) currentFragment).closeFinder();
+			return;
 		} else if (currentFragment instanceof FormulaEditorFragment) {
 			((FormulaEditorFragment) currentFragment).exitFormulaEditorFragment();
 			return;
@@ -336,6 +341,11 @@ public class SpriteActivity extends BaseActivity {
 			return;
 		}
 		super.onBackPressed();
+	}
+
+	public void returnToProject() {
+		saveProject();
+		finish();
 	}
 
 	private void saveProject() {

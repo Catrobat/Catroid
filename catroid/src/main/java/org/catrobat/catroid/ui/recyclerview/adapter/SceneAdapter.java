@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -30,6 +30,7 @@ import org.catrobat.catroid.R;
 import org.catrobat.catroid.content.Scene;
 import org.catrobat.catroid.content.Sprite;
 import org.catrobat.catroid.io.ProjectAndSceneScreenshotLoader;
+import org.catrobat.catroid.ui.FinderDataManager;
 import org.catrobat.catroid.ui.recyclerview.viewholder.ExtendedViewHolder;
 
 import java.io.File;
@@ -37,6 +38,8 @@ import java.util.List;
 import java.util.Locale;
 
 public class SceneAdapter extends ExtendedRVAdapter<Scene> {
+
+	public boolean highlightsSearchResult = false;
 
 	public SceneAdapter(List<Scene> items) {
 		super(items);
@@ -53,6 +56,13 @@ public class SceneAdapter extends ExtendedRVAdapter<Scene> {
 		holder.title.setText(item.getName());
 
 		loader.loadAndShowScreenshot(projectDir.getName(), item.getDirectory().getName(), false, holder.image);
+
+		if (highlightsSearchResult
+				&& position == FinderDataManager.Companion.getInstance().getCurrentMatchIndex()) {
+			holder.itemView.setBackgroundResource(R.drawable.button_background_pressed);
+		} else {
+			holder.itemView.setBackgroundResource(R.drawable.button_background_selector);
+		}
 
 		if (showDetails) {
 			holder.details.setText(String.format(Locale.getDefault(),
