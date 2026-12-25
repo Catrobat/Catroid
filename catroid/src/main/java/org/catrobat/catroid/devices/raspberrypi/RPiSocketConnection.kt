@@ -90,15 +90,19 @@ class RPiSocketConnection {
             isConnected = true
 
             respondVersion()
-            val interruptReceiverPort = readServerPort()
-
-            val receiver = Thread { receiveInterrupts(host, interruptReceiverPort) }
-            // Stored before it starts, so a disconnect() from another thread cannot miss a running receiver.
-            receiverThread = receiver
-            receiver.start()
+            startInterruptReceiver(host, readServerPort())
             return true
         }
         return false
+    }
+
+    /** Stores the thread and its socket before the thread starts, so disconnect() always closes the right ones. */
+    private fun startInterruptReceiver(host: String, port: Int) {
+        val socket = Socket()
+        receiverSocket = socket
+        val receiver = Thread { receiveInterrupts(socket, host, port) }
+        receiverThread = receiver
+        receiver.start()
     }
 
     @Throws(IOException::class)
@@ -154,11 +158,10 @@ class RPiSocketConnection {
         return receivedLine
     }
 
-    private fun receiveInterrupts(host: String, port: Int) {
+    private fun receiveInterrupts(newSocket: Socket, host: String, port: Int) {
         try {
-            Socket().use { socket ->
-                receiverSocket = socket
-                // disconnect() clears isConnected before it closes receiverSocket, so it cannot miss this socket.
+            newSocket.use { socket ->
+                // A disconnect() during the handshake came too early to close this socket.
                 if (!isConnected) return
                 socket.connect(InetSocketAddress(host, port), CONNECT_TIMEOUT_IN_MS)
                 val receiverReader = BufferedReader(InputStreamReader(socket.getInputStream()))
