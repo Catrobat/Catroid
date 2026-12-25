@@ -42,6 +42,7 @@ import org.catrobat.catroid.content.Scene
 import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.io.XstreamSerializer
 import org.catrobat.catroid.io.XstreamSerializer.SaveResult
+import org.catrobat.catroid.io.asynctask.loadProject
 import org.catrobat.catroid.io.asynctask.renameProject
 import org.catrobat.catroid.io.asynctask.saveProjectSerial
 import org.catrobat.catroid.ui.ProjectRenameHelper
@@ -133,6 +134,31 @@ class ProjectRenameHelperTest {
         assertTrue(saveProjectSerial(project.apply { description = "edit" }, activity))
         assertFalse(newDir.exists())
         verify(exactly = 0) { ShortcutHelper.updateShortcutOnRename(any(), any(), any()) }
+    }
+
+    @Test
+    fun `failed reload and rollback keep subsequent saves in the moved project folder`() {
+        val oldName = "RollbackFailOld"
+        val newName = "RollbackFailNew"
+        val project = createSavedProject(oldName)
+        val oldDir = project.directory
+        val newDir = projectDir(newName)
+        addLook(project, "look1.png")
+        openProject(project)
+        mockkStatic(::loadProject, ::renameProject)
+        every { loadProject(newDir, any()) } returns false
+        every { renameProject(newDir, oldName) } returns null
+
+        assertNull(ProjectRenameHelper.renameProject(activity, oldDir, oldName, newName))
+
+        assertSame(project, ProjectManager.getInstance().currentProject)
+        assertEquals(newName, project.name)
+        assertEquals(newDir, project.directory)
+        assertTrue(lookFile(project).isFile)
+        assertTrue(saveProjectSerial(project.apply { description = "Edit after failed rollback" }, activity))
+        assertFalse(oldDir.exists())
+        val saved = XstreamSerializer.getInstance().loadProject(newDir, activity)
+        assertEquals("Edit after failed rollback", saved.description)
     }
 
     @Test

@@ -32,6 +32,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.common.Constants
+import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.io.XstreamSerializer
 import org.catrobat.catroid.io.XstreamSerializer.SaveResult
 import org.catrobat.catroid.io.asynctask.loadProject
@@ -60,7 +61,8 @@ object ProjectRenameHelper {
      *    reference points to the new folder. The edited scene and sprite are restored.
      * 4. The last used project and all shortcuts of the project follow the new name.
      *
-     * When this returns null, nothing was changed. This does disk I/O and blocks.
+     * This does disk I/O and blocks. A failed reload normally rolls back the rename. If rollback
+     * fails and the folder is still at its new path, the open project follows that folder.
      *
      * @return the renamed project directory, or null if the rename failed.
      */
@@ -126,6 +128,9 @@ object ProjectRenameHelper {
             Log.e(TAG, "Cannot reload renamed project, moving it back to $oldName")
             if (renameProjectOnDisk(renamedDirectory, oldName) == null) {
                 Log.e(TAG, "Rollback of ${renamedDirectory.name} failed")
+                if (renamedDirectory.isDirectory) {
+                    recoverMovedProject(openProject, projectDirectory, renamedDirectory, newName)
+                }
             }
             projectManager.currentProject = openProject
             projectManager.currentlyEditedScene = editedScene
@@ -140,6 +145,26 @@ object ProjectRenameHelper {
         openProject.name = newName
         openProject.directory = renamedDirectory
         return renamedDirectory
+    }
+
+    private fun recoverMovedProject(project: Project, oldDirectory: File, newDirectory: File, newName: String) {
+        // The in-memory project still has its media references from before the move.
+        project.name = newName
+        project.directory = newDirectory
+        val oldPath = oldDirectory.toPath()
+        val newPath = newDirectory.toPath()
+
+        fun movedFile(file: File?): File? {
+            val path = file?.toPath() ?: return null
+            return if (path.startsWith(oldPath)) newPath.resolve(oldPath.relativize(path)).toFile() else null
+        }
+
+        for (scene in project.sceneList) {
+            for (sprite in scene.spriteList) {
+                sprite.lookList.forEach { look -> movedFile(look.file)?.let { look.file = it } }
+                sprite.soundList.forEach { sound -> movedFile(sound.file)?.let { sound.file = it } }
+            }
+        }
     }
 
     /** Selects the scene and sprite of the reloaded project that match the given names. */
