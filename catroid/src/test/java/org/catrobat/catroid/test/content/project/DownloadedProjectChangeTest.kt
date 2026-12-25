@@ -31,12 +31,14 @@ import org.catrobat.catroid.common.FlavoredConstants
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.formulaeditor.UserVariable
 import org.catrobat.catroid.io.XstreamSerializer
-import org.catrobat.catroid.io.asynctask.saveProjectSerial
+import org.catrobat.catroid.io.XstreamSerializer.SaveResult
+import org.catrobat.catroid.io.asynctask.saveProjectSerialWithResult
 import org.hamcrest.CoreMatchers.containsString
 import org.hamcrest.MatcherAssert.assertThat
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -99,6 +101,21 @@ class DownloadedProjectChangeTest {
     }
 
     @Test
+    fun `an edited project is changed when its language update could not be saved`() {
+        createProject { it.withLanguageVersion(OLDER_VERSION) }
+        projectManager.addNewDownloadedProject(PROJECT_NAME)
+        val blocker = File(directory, "${Constants.TMP_CODE_XML_FILE_NAME}/blocker").apply { parentFile?.mkdirs() }
+        blocker.writeText("The project cannot be saved while this folder has the name of the temporary file.")
+        projectManager.loadProject(directory)
+        assertThat(codeXml.readText(), containsString(versionTag(OLDER_VERSION)))
+        blocker.parentFile?.deleteRecursively()
+
+        val project = projectManager.currentProject.apply { addUserVariable(UserVariable("score")) }
+
+        assertTrue(isChangedAfterSaving(project))
+    }
+
+    @Test
     fun `opening an own project of an older language version does not save it`() {
         createProject { it.withLanguageVersion(OLDER_VERSION) }
         val ownXml = codeXml.readText()
@@ -128,7 +145,7 @@ class DownloadedProjectChangeTest {
     }
 
     private fun isChangedAfterSaving(project: Project): Boolean {
-        saveProjectSerial(project, context)
+        assertNotEquals(SaveResult.FAILED, saveProjectSerialWithResult(project, context))
         assertThat(codeXml.readText(), containsString(versionTag(Constants.CURRENT_CATROBAT_LANGUAGE_VERSION.toString())))
         return projectManager.isChangedProject(project)
     }
