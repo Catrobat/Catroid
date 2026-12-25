@@ -36,9 +36,12 @@ import org.junit.BeforeClass
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.Timeout
+import org.mockito.AdditionalAnswers.delegatesTo
 import org.mockito.Mockito.`when`
 import org.mockito.Mockito.doThrow
+import org.mockito.Mockito.mock
 import org.mockito.Mockito.mockConstruction
+import org.mockito.Mockito.mockConstructionWithAnswer
 import java.io.BufferedReader
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
@@ -464,16 +467,54 @@ class RPiSocketConnectionCleanupTest {
         assertFalse("the app opens an interrupt connection", pi.receivesAnInterruptConnection())
     }
 
+    @Test
+    fun aReceiverThatStartsLateDoesNotKeepDisconnectFromClosingTheNextInterruptConnection() {
+        pi.greet()
+        val lateReceiver = connectWithoutStartingTheReceiver()
+        pi.answer("quit", "quit")
+        assertNull(disconnectAndWait())
+
+        FakeRaspberryPi().use { nextPi ->
+            nextPi.acceptAndGreet()
+            connection.connect(LOOPBACK, nextPi.port)
+            nextPi.awaitSteps()
+            appThread.failureOf("the late receiver") {
+                // disconnect() has interrupted its thread.
+                Thread.currentThread().interrupt()
+                lateReceiver.run()
+            }
+            nextPi.answer("quit", "quit")
+
+            assertNull(disconnectAndWait())
+
+            assertTrue("the app keeps the interrupt connection open", nextPi.appClosedInterruptConnection())
+        }
+    }
+
     private fun disconnectAndWait(): Throwable? =
         appThread.failureOf("disconnect()") { connection.disconnect() }
 
-    /** Mockito only replaces the sockets of the calling thread, so the interrupt receiver uses a real one. */
-    private fun connectOverASocketThatFailsToClose(input: InputStream) {
-        mockConstruction(Socket::class.java) { socket, _ ->
-            `when`(socket.getInputStream()).thenReturn(input)
-            `when`(socket.getOutputStream()).thenReturn(ByteArrayOutputStream())
-            doThrow(closeFailure).`when`(socket).close()
+    /** Returns what the receiver's thread would run, as if the system had not let the thread run yet. */
+    private fun connectWithoutStartingTheReceiver(): Runnable {
+        val receivers = mutableListOf<Runnable>()
+        mockConstruction(Thread::class.java) { _, context ->
+            receivers.add(context.arguments().single() as Runnable)
         }.use { connection.connect(LOOPBACK, pi.port) }
+        return receivers.single()
+    }
+
+    /** The first socket that the connecting thread creates is for the commands. The next one is a normal socket. */
+    private fun connectOverASocketThatFailsToClose(input: InputStream) {
+        val commandSocket = mock(Socket::class.java)
+        `when`(commandSocket.getInputStream()).thenReturn(input)
+        `when`(commandSocket.getOutputStream()).thenReturn(ByteArrayOutputStream())
+        doThrow(closeFailure).`when`(commandSocket).close()
+
+        mockConstructionWithAnswer(
+            Socket::class.java,
+            delegatesTo<Any>(commandSocket),
+            delegatesTo<Any>(Socket())
+        ).use { connection.connect(LOOPBACK, pi.port) }
     }
 
     /** Java asks for a proxy at the start of each connect, also for the sockets of other threads. */
@@ -507,7 +548,8 @@ class RPiSocketConnectionCleanupTest {
         /** On a busy machine, Mockito's first mock takes many seconds, which must not count as time of a test. */
         @BeforeClass
         @JvmStatic
-        fun prepareMockito() = mockConstruction(Socket::class.java).close()
+        fun prepareMockito() =
+            listOf(Socket::class.java, Thread::class.java).forEach { mockConstruction(it).close() }
     }
 }
 
