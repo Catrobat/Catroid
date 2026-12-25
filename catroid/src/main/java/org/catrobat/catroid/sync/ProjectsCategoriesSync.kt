@@ -68,7 +68,6 @@ class DefaultProjectsCategoriesSync(
         Log.d(javaClass.simpleName, "$categories")
 
         categories?.toProjectCategoryWithResponsesList()?.let {
-            appDatabase.projectCategoryDao().nukeAll()
             appDatabase.projectCategoryDao().insertProjectCategoriesWithResponses(it)
         }
     }
