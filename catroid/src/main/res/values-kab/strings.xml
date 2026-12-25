@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Kkes afran meṛṛa</string>
     <string formatted="false" name="skip">zgel</string>
     <string formatted="false" name="warning">Ḥader</string>
-    <string formatted="false" name="error">Tuccḍa</string>
     <string formatted="false" name="loading">Yessalay-d…</string>
-    <string formatted="false" name="please_wait">Ma ulac aɣilif, rǧu</string>
     <string formatted="false" name="search_hint">Anadi…</string>
     <string formatted="false" name="backpack_add">Rnu ɣer uqrab</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">sekcem tasarut API dagi</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Asenqed n yisefka n tuqqna…</string>
-    <string formatted="false" name="loading_google_exchange_code">Asemmeskel n yisefka n tuqqna Google…</string>
-    <string formatted="false" name="loading_google_login">Tuqqna s Google ɣer uqeddac-nneɣ temmed…</string>
     <string formatted="false" name="logout_successful">Tuffɣa tedda akken iwata</string>
     <string formatted="false" name="degrees">tiseddarin</string>
     <string formatted="false" name="background">Agilal</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Asenfar amaynut</string>
     <string formatted="false" name="main_menu_programs">Isenfaren</string>
     <string formatted="false" name="main_menu_help">Tallelt</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Snirem tamɣiwant-nneɣ</string>
     <string formatted="false" name="main_menu_upload">Sali asenfar</string>
     <string formatted="false" name="main_menu_play">Urar asenfar</string>
     <string formatted="false" name="main_menu_rate_app">Mudd-aɣ tazmilt!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Asuddes n wawal</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Rmed iblugen d imaṭṭafen n usuddes n wawal</string>
     <string formatted="false" name="preference_title_ai_face_detection">Tifin n wudem</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Tifin n yisem n wudem</string>
     <string formatted="false" name="preference_description_ai_face_detection">Rmed iblugen d imaṭṭafen n tifin n wudem</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Rmed iblugen d imaṭṭafen n tifin n yisem n wudem</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Tifin n tɣessa</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Rmed iblugen d imaṭṭafen n tifin n tɣessa</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Tiɣimit n uḍris</string>
@@ -679,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Aḥric amiran (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Qqen</string>
     <string formatted="false" name="username">Isem n useqdac</string>
     <string formatted="false" name="password">Awal uffir</string>
     <string formatted="false" name="reset_password">Wennez awal uffir</string>
-    <string formatted="false" name="new_user_registered">Amiḍan amaynut yettwarna</string>
-    <string formatted="false" name="user_logged_in">Tuqqna tedda akken iwata</string>
-    <string formatted="false" name="register_error">Tuqqna d tarameɣtut</string>
     <string formatted="false" name="register_terms">S ujerred, ad tqebleḍ</string>
     <string formatted="false" name="register_code_terms_of_use_text">Tiwtilin n useqdec d tenfa</string>
     <string formatted="false" name="login">Qqen</string>
     <string formatted="false" name="register">Jerred</string>
-    <string formatted="false" name="password_confirm">Sentem awal uffir</string>
-    <string formatted="false" name="accountName">Imayl</string>
-    <string formatted="false" name="signin_thanks">Tanemmirt ɣef ujerred!</string>
-    <string formatted="false" name="signin_choose_username">Ma ulac aɣilif, fren isem-ik·im n useqdac:</string>
-    <string formatted="false" name="signin_choose_username_empty">Ma ulac aɣilif, sekcem isem n useqdac.</string>
-    <string formatted="false" name="signin_choose_username_hint">Isem n useqdac ur ilaq ara ad yili d isem-ik·im n tidet, ur ilaq ara daɣen ad yili d tansa n yimayl.</string>
-    <string formatted="false" name="oauth_username_taken">Yella win iseqdacen yakan isem-a. Ma ulac aɣilif, fren wayeḍ!</string>
+    <string formatted="false" name="sign_in_or">neɣ</string>
     <string formatted="false" name="show_password">Sken awal uffir</string>
     <string formatted="false" name="sign_in_error">Yella wayen ur neddi ara deg tuqqna.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Isem n useqdac neɣ awal uffir d arameɣtu.</string>
+    <string formatted="false" name="sign_in_account_suspended">Amiḍan-ik·im yettwaḥbes, ihi ur tezmireḍ ara ad teqqneḍ akka tura.</string>
     <string formatted="false" name="error_google_plus_sign_in">Tuccḍa deg tuqqna s Google. Addad: %s</string>
-    <string formatted="false" name="error_session_expired">Tiɣimit temmut, ma ulac aɣilif qqen.</string>
     <string formatted="false" name="error_register_empty_username">Isem n useqdac d ilem</string>
-    <string formatted="false" name="error_register_username_as_email">Tansa n yimayl ur tezmir ara ad tettwaseqdec d isem n useqdac</string>
     <string formatted="false" name="error_register_invalid_username">Isem n useqdac ilaq ad yegber kan isekkilen (a–z), uṭṭunen (0–9), ijerriden (-), ijerriden n wadda (_), d tenqiḍin (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Isem n useqdac ur ilaq ara ad yebdu s yijerriden (-), s yijerriden n wadda (_), neɣ s tenqiḍin (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Amasal n yimayl d arameɣtu</string>
     <string formatted="false" name="error_register_empty_password">Urti n wawal uffir d ilem</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Awal uffir ilaq ad yesɛu ma drus 6 n yisekkilen</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Awalen uffiren ur mṣadan ara</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Urti n usentem n wawal uffir d ilem</string>
-    <string formatted="false" name="error_register_username_already_exists">Isem n useqdac yella yakan</string>
-    <string formatted="false" name="error_register_email_exists">Tansa n yimayl tella yakan</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Asenfar yella.</string>
@@ -735,6 +716,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Amsedday n usuddes n wawal\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Takamiṛat n deffir\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Tifin n wudem\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Tifin n yisem n wudem\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Tiɣimit n tɣawsiwin\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Tifin n tɣessa\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Tifin n uḍris\n</string>
@@ -886,6 +868,7 @@
     <string formatted="false" name="brick_delete_look">Kkes talɣa</string>
     <string formatted="false" name="brick_delete_background">Kkes agilal</string>
     <string formatted="false" name="brick_flash">Sbadu taftilt</string>
+    <string formatted="false" name="brick_face_name">Rnu tilmatin n wudem u sselmed</string>
     <string formatted="false" name="brick_flash_on">termed</string>
     <string formatted="false" name="brick_flash_off">tensa</string>
     <string formatted="false" name="brick_vibration">Sergagi i</string>
@@ -973,6 +956,9 @@
     <string formatted="false" name="brick_reset_timer">Wennez amakud</string>
     <string formatted="false" name="brick_open">Ldi</string>
     <string formatted="false" name="brick_in_browser">deg yiminig</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">tettwasit</string>
+    <string formatted="false" name="brick_show_toast">Sken izen</string>
+    <string formatted="false" name="brick_show_toast_default_value">Azul a ddunit!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Mi ara yebdu uḥric</string>
     <string formatted="false" name="brick_when">Mi ara yettwasit</string>
@@ -1025,11 +1011,25 @@
     <string formatted="false" name="brick_touch_from_x">"seg x:"</string>
     <string formatted="false" name="brick_finish_stage">Mdel asayes</string>
     <string formatted="false" name="brick_finish_tests">Fak isekyad</string>
+    <string formatted="false" name="brick_when_stage_exited">Mi ara teffɣeḍ seg usayes</string>
     <string formatted="false" name="brick_assert_lists">Ssentem tibdarin</string>
     <string formatted="false" name="brick_assert_actual">Ayen yellan:</string>
     <string formatted="false" name="brick_assert_expected">Ayen yettwarǧan:</string>
     <string formatted="false" name="brick_parameterized_assert">ssentem</string>
     <string formatted="false" name="brick_parameterized_equals">yegda aferdis yettwarǧan n</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Sserwes taqeffalt n umsenqed n wurar</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Sserwes ajeǧǧiḍ n umsenqed n wurar</string>
+    <string formatted="false" name="gamepad_stick_left">Azelmaḍ</string>
+    <string formatted="false" name="gamepad_stick_right">Ayeffus</string>
+    <string formatted="false" name="gamepad_button_state_pressed">tettwasit</string>
+    <string formatted="false" name="gamepad_button_state_released">tettwaserreḥ</string>
+    <string formatted="false" name="gamepad_button_up">Asawen</string>
+    <string formatted="false" name="gamepad_button_down">Akessar</string>
+    <string formatted="false" name="gamepad_button_left">Zelmeḍ</string>
+    <string formatted="false" name="gamepad_button_right">Yefus</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Yal yiwet</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">I yal aferdis n</item>
         <item quantity="other">I yal agraw n yiferdisen n</item>
@@ -1232,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">Asnas-a yesra tisirag yettwasutren i wakken ad iteddu akken iwata. Amedya, ablug Takamiṛat yesra anekcum ɣer tkamiṛat n yibenk, aferdis n tenfalit \"adig\" yesra anekcum ɣer umaṭṭaf n wadig asiɣzan n yibenk, yerna i ukter d usifeḍ n yisenfaren seg tkatut tadigant d ɣur-s, asnas yesra anekcum n tɣuri d tira ɣur-s. Tzemreḍ yal tikkelt ad tbeddleḍ tisirag deg yiɣewwaṛen n yibenk-ik·im.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Yella wayen ur neddi ara deg usali n usenfar.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Aṭas n usali. Ma ulac aɣilif, rǧu kra n tesdatin syin ɛreḍ tikkelt-nniḍen.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Ma ulac aɣilif, sentem tansa-ik·im n yimayl send ad tebḍuḍ asenfar. Nuzen-ak·am-d aseɣwen n usentem.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Amiḍan-ik·im yettwaḥbes, ihi ur tezmireḍ ara ad tebḍuḍ isenfaren akka tura.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Imawlan-ik·im ilaq mazal ad sentmen amiḍan-ik·im send ad tizmireḍ ad tebḍuḍ isenfaren.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Ma ulac aɣilif, smed ajerred-ik·im send ad tebḍuḍ asenfar.</string>
+    <string formatted="false" name="error_project_upload_login_required">Tiɣimit-ik·im tfuk. Ma ulac aɣilif, qqen tikkelt-nniḍen syin ɛreḍ asali tikkelt-nniḍen.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Teɣzi n usenfar %1$s tɛedda talast n usali n %2$s MB. Ma ulac aɣilif, senqes teɣzi n usenfar send ad t-tebḍuḍ.</string>
     <string formatted="false" name="error_project_download">Yella wayen ur neddi ara deg usader n usenfar.</string>
     <string formatted="false" name="error_project_already_in_queue">"Asenfar %s yella yakan deg udras."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Asader-ik·im ur yezmir ara ad yebdu, yettban-d yella wugur deg uqeddac-nneɣ."</string>
@@ -1246,7 +1253,6 @@
     <string formatted="false" name="error_upload_default_project">Ur tezmireḍ ara ad tsaliḍ asenfar n umedya ur nettwabeddel ara. Ma ulac aɣilif, beddel kra syin ɛreḍ tikkelt-nniḍen.</string>
     <string formatted="false" name="error_adding_brick">Yella wayen ur neddi ara deg tmerna n yiblug-a.</string>
     <string formatted="false" name="error_copying_brick">Yella wayen ur neddi ara deg unɣal n yiblug-a.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Ur yezmir ara ad yettwasnifel yisem n usenfar ur nemṣada ara.</string>
     <string formatted="false" name="error_embroidery_file_export">Yella wayen ur neddi ara deg beṭṭu n ufaylu n ṭṭerz.</string>
     <string formatted="false" name="error_embroidery_file_write">Yella wayen ur neddi ara deg tira n ufaylu n ṭṭerz.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Ṭṭerz ulac-it.</string>
@@ -1698,6 +1704,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">akessar n umsenqed n wurar yettwasit</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">zelmeḍ n umsenqed n wurar yettwasit</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">yefus n umsenqed n wurar yettwasit</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">taqeffalt A▾ n umsenqed n wurar tettwasit</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">taqeffalt B▾ n umsenqed n wurar tettwasit</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">taqeffalt X▾ n umsenqed n wurar tettwasit</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">taqeffalt Y▾ n umsenqed n wurar tettwasit</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">taqeffalt asawen▾ n umsenqed n wurar tettwasit</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">taqeffalt akessar▾ n umsenqed n wurar tettwasit</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">taqeffalt zelmeḍ▾ n umsenqed n wurar tettwasit</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">taqeffalt yefus▾ n umsenqed n wurar tettwasit</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">taqeffalt start▾ n umsenqed n wurar tettwasit</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">taqeffalt select▾ n umsenqed n wurar tettwasit</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">taqeffalt L1▾ n umsenqed n wurar tettwasit</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">taqeffalt L2▾ n umsenqed n wurar tettwasit</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">taqeffalt R1▾ n umsenqed n wurar tettwasit</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">taqeffalt R2▾ n umsenqed n wurar tettwasit</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">taqeffalt yal yiwet▾ n umsenqed n wurar tettwasit</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">ajeǧǧiḍ azelmaḍ n umsenqed n wurar x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">ajeǧǧiḍ azelmaḍ n umsenqed n wurar y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">ajeǧǧiḍ ayeffus n umsenqed n wurar x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">ajeǧǧiḍ ayeffus n umsenqed n wurar y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Asiɣzef n umsenqed n wurar</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Sireg aseqdec n umsenqed n wurar n tidet</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Rmed iblugen d imaṭṭafen</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Beddel A/B d X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">I yimsenqaden n wurar i d-yettazznen A d B, akked X d Y, s umgal</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Af-d taneɣruft n tqeffalin</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Af-d s yiwen n usiti ɣef A ma ilaq ad ttwabeddlen A/B d X/Y</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Sit ɣef tqeffalt yesɛan A deg umsenqed n wurar, neɣ ɣef tqeffalt n wadda ma yella tiqeffalin-ik sɛant izamulen.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A yettwazen am A, ihi A/B d X/Y ur ttwabeddlen ara</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A yettwazen am B, ihi A/B d X/Y ttwabeddlen</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Asnas KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Kra n yimsenqaden n wurar zemren ad ttwasbadun s usnas KeyLinker n ShenZhen ZhiXu Technology Co., Ltd., amedya i usnifel n tqeffalin neɣ i useggem n wammas d tririt n yijeǧǧiḍen.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">tehri n usayes</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">teɣzi n usayes</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">amaṭṭaf n zdat ɣer zelmeḍ n phiro</string>
@@ -1740,6 +1777,7 @@
     <string formatted="false" name="formula_editor_object_look">Ayla n telɣa</string>
     <string formatted="false" name="formula_editor_object_movement">Ayla n umussu</string>
     <string formatted="false" name="formula_editor_device_face_detection">Tifin n wudem</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Tifin n yisem n wudem</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Tifin n tɣessa</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Tiɣimit n uḍris</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Tiɣimit n tɣawsiwin</string>
@@ -1753,6 +1791,7 @@
     <string formatted="false" name="formula_editor_device_drone">Adrun</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Amsenqed n wurar</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1784,6 +1823,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">iferdisen imiranen</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Err-it d tabdart</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">udem amezwaru yettban</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">isem n wudem yettwafen s tlisa</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">tiddi n wudem amezwaru</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">adeg x n wudem amezwaru</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">adeg y n wudem amezwaru</string>
@@ -1939,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">Tukksa n umutti neɣ n tebdart i mazal yettwasqedcen tezmer ad d-tesseɣli tuccḍiwin. Ur tezmireḍ ara ad tesfesxeḍ aya!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Asenfar-ik·im ad yettwasali ɣer usmel n beṭṭu n usnas, anida wiyaḍ zemren ad t-sqedcen yerna ad t-id-sadren. Tzemreḍ daɣen ad d-tsadreḍ asenfar-ik·im d asnas iman-is.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Asesfer ɣef uqeddac…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Asali ur yeddi ara. Tamahilt n usali ulac-itt akka tura. Ma ulac aɣilif, ɛreḍ tikkelt-nniḍen ticki.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Sken asenfar</string>
+    <string name="upload_progress_percent">%1$d %%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Asenfar i tɛerḍeḍ ad tsaliḍ yella yakan deg tɣerɣert n temɣiwant s yiwet n talɣa kifkif. Ma ulac aɣilif, beddel asenfar-ik·im, xersum s usnerni-ines, send ad tsaliḍ asenfar-ik·im yettwaɛawden.</string>
@@ -2003,4 +2046,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Ibenk-a yesra ad d-tettunefk tsiregt n yinegzumen send ad yettwarnu unegzum ɣer ugdil agejdan. Ma ulac aɣilif, efk tasiregt deg yiɣewwaṛen.</string>
     <string formatted="false" name="miui_open_settings">Ldi iɣewwaṛen</string>
     <string formatted="false" name="shortcut_already_pinned">Asenfar-a yettwarna yakan ɣer ugdil-ik·im agejdan</string>
+    <string formatted="false" name="face_train_title">Ismawen n wudmawen</string>
+    <string formatted="false" name="face_train_choose_name">Sit ɣef yisem akken ad ternuḍ tugniwin</string>
+    <string formatted="false" name="face_train_retrain">Tifin n wudem tettwaleqqem. Sit ɣef yal isem u rnu tugniwin-is tikkelt-nniḍen</string>
+    <string formatted="false" name="face_train_add_new_name">Rnu isem amaynut</string>
+    <string formatted="false" name="face_train_no_names">Ulac ismawen akka tura.</string>
+    <string formatted="false" name="face_train_name_hint">Sekcem isem</string>
+    <string formatted="false" name="face_train_name_subtitle">Aru isem, syin fren tugniwin i d-yeskanen kan amdan-nni</string>
+    <string formatted="false" name="face_train_delete">Kkes isem</string>
+    <string formatted="false" name="face_train_delete_choose_title">Anwa isem ara tekkseḍ?</string>
+    <string formatted="false" name="face_train_delete_title">Kkes \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Asmussen iteddu</string>
+    <string formatted="false" name="face_train_progress_photo">Tugna %1$d seg %2$d</string>
+    <string formatted="false" name="face_train_success">Yedda usmussen akken iwata</string>
+    <string formatted="false" name="face_train_no_face">Ulac udem yettwafen deg tugniwin yettwafernen</string>
+    <string formatted="false" name="face_train_several_people">Fren tugniwin i d-yeskanen kan amdan-a</string>
+    <string formatted="false" name="face_train_success_some_skipped">Yedda usmussen akken iwata. Tugniwin ideg llan aṭas n yimdanen ttwazeglent</string>
+    <string formatted="false" name="face_train_error">Yecceḍ usmussen: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Ulac tugniwin yettwafernen</string>
+    <string formatted="false" name="face_train_no_photo_picker">Ulac asnas i ufran n tugniwin</string>
+    <string formatted="false" name="face_train_name_rejected">Isem-a ur yezmir ara ad yettwaseqdec</string>
+    <string formatted="false" name="face_train_not_available">Tifin n wudem ur tezmir ara ad tebdu</string>
+    <string formatted="false" name="face_train_name_missing">Isem-nni ulac-it deg tebdart</string>
+    <string formatted="false" name="face_train_not_saved">Ismawen ur ttwaskelsen ara</string>
+    <string formatted="false" name="face_train_name_line_break">Isem ur yezmir ara ad yegber agemmay n yizirig</string>
 </resources>

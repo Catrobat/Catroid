@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Zrušit výběr</string>
     <string formatted="false" name="skip">Přeskočit</string>
     <string formatted="false" name="warning">Varování</string>
-    <string formatted="false" name="error">Chyba</string>
     <string formatted="false" name="loading">Načítání…</string>
-    <string formatted="false" name="please_wait">Počkej prosím</string>
     <string formatted="false" name="search_hint">Hledat</string>
     <string formatted="false" name="backpack_add">Přidat do batohu</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">sem vlož klíč API</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Kontrola přihlašovacích údajů…</string>
-    <string formatted="false" name="loading_google_exchange_code">Výměna přihlašovacích údajů Google…</string>
-    <string formatted="false" name="loading_google_login">Přihlášení přes Google na našem serveru je dokončeno…</string>
     <string formatted="false" name="logout_successful">Odhlášení proběhlo úspěšně</string>
     <string formatted="false" name="degrees">stupňů</string>
     <string formatted="false" name="background">Pozadí</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Nový projekt</string>
     <string formatted="false" name="main_menu_programs">Projekty</string>
     <string formatted="false" name="main_menu_help">Nápověda</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Prozkoumej naši komunitu</string>
     <string formatted="false" name="main_menu_upload">Nahrát projekt</string>
     <string formatted="false" name="main_menu_play">Spustit projekt</string>
     <string formatted="false" name="main_menu_rate_app">Ohodnoť nás!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Syntéza řeči</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Zapnout bloky a senzory syntézy řeči</string>
     <string formatted="false" name="preference_title_ai_face_detection">Rozpoznávání obličejů</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Rozpoznávání jména podle obličeje</string>
     <string formatted="false" name="preference_description_ai_face_detection">Zapnout bloky a senzory rozpoznávání obličejů</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Zapnout bloky a senzory rozpoznávání jména podle obličeje</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Rozpoznávání postoje</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Zapnout bloky a senzory rozpoznávání postoje</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Rozpoznávání textu</string>
@@ -755,39 +752,23 @@
     <string formatted="false" name="play_scene_dialog_current">Aktuální scéna (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Přihlášení</string>
     <string formatted="false" name="username">Uživatelské jméno</string>
     <string formatted="false" name="password">Heslo</string>
     <string formatted="false" name="reset_password">Obnovit heslo</string>
-    <string formatted="false" name="new_user_registered">Nový účet byl vytvořen</string>
-    <string formatted="false" name="user_logged_in">Přihlášení proběhlo úspěšně</string>
-    <string formatted="false" name="register_error">Neplatné přihlášení</string>
     <string formatted="false" name="register_terms">Registrací souhlasíš s našimi</string>
     <string formatted="false" name="register_code_terms_of_use_text">Podmínkami používání a služby</string>
     <string formatted="false" name="login">Přihlásit se</string>
     <string formatted="false" name="register">Registrovat se</string>
-    <string formatted="false" name="password_confirm">Potvrzení hesla</string>
-    <string formatted="false" name="accountName">E-mail</string>
-    <string formatted="false" name="signin_thanks">Děkujeme za registraci!</string>
-    <string formatted="false" name="signin_choose_username">Vyber si uživatelské jméno:</string>
-    <string formatted="false" name="signin_choose_username_empty">Zadej prosím uživatelské jméno.</string>
-    <string formatted="false" name="signin_choose_username_hint">Uživatelské jméno by nemělo být tvoje skutečné jméno ani e-mailová adresa.</string>
-    <string formatted="false" name="oauth_username_taken">Toto jméno už používá někdo jiný. Vyber si prosím jiné!</string>
+    <string formatted="false" name="sign_in_or">nebo</string>
     <string formatted="false" name="show_password">Zobrazit heslo</string>
     <string formatted="false" name="sign_in_error">Při přihlašování se něco pokazilo.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Nesprávné uživatelské jméno nebo heslo.</string>
+    <string formatted="false" name="sign_in_account_suspended">Tvůj účet byl pozastaven, takže se teď nemůžeš přihlásit.</string>
     <string formatted="false" name="error_google_plus_sign_in">Chyba přihlášení přes Google. Stav: %s</string>
-    <string formatted="false" name="error_session_expired">Relace vypršela, přihlas se prosím.</string>
     <string formatted="false" name="error_register_empty_username">Prázdné uživatelské jméno</string>
-    <string formatted="false" name="error_register_username_as_email">E-mailovou adresu nelze použít jako uživatelské jméno</string>
     <string formatted="false" name="error_register_invalid_username">Uživatelské jméno smí obsahovat jen písmena (a–z), číslice (0–9), pomlčky (-), podtržítka (_) a tečky (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Uživatelské jméno nesmí začínat pomlčkou (-), podtržítkem (_) ani tečkou (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Neplatný formát e-mailu</string>
     <string formatted="false" name="error_register_empty_password">Pole pro heslo je prázdné</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Heslo musí mít alespoň 6 znaků</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Hesla se neshodují</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Pole pro potvrzení hesla je prázdné</string>
-    <string formatted="false" name="error_register_username_already_exists">Toto uživatelské jméno už existuje</string>
-    <string formatted="false" name="error_register_email_exists">Tato e-mailová adresa už existuje</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Projekt existuje.</string>
@@ -811,6 +792,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Převod textu na řeč\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Zadní fotoaparát\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Rozpoznávání obličejů\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Rozpoznávání jména podle obličeje\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Rozpoznávání předmětů\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Rozpoznávání postoje\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Rozpoznávání textu\n</string>
@@ -966,6 +948,7 @@
     <string formatted="false" name="brick_delete_look">Smaž vzhled</string>
     <string formatted="false" name="brick_delete_background">Smaž pozadí</string>
     <string formatted="false" name="brick_flash">Svítilnu</string>
+    <string formatted="false" name="brick_face_name">Přidat ukázky obličeje a natrénovat</string>
     <string formatted="false" name="brick_flash_on">zapni</string>
     <string formatted="false" name="brick_flash_off">vypni</string>
     <string formatted="false" name="brick_vibration">Vibruj</string>
@@ -1053,6 +1036,9 @@
     <string formatted="false" name="brick_reset_timer">Vynuluj stopky</string>
     <string formatted="false" name="brick_open">Otevři</string>
     <string formatted="false" name="brick_in_browser">v prohlížeči</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">stisknuto</string>
+    <string formatted="false" name="brick_show_toast">Zobraz zprávu</string>
+    <string formatted="false" name="brick_show_toast_default_value">Ahoj, světe!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Když se scéna spustí</string>
     <string formatted="false" name="brick_when">Když na tebe někdo klepne</string>
@@ -1107,11 +1093,25 @@
     <string formatted="false" name="brick_touch_from_x">"z x:"</string>
     <string formatted="false" name="brick_finish_stage">Ukonči jeviště</string>
     <string formatted="false" name="brick_finish_tests">Ukonči testy</string>
+    <string formatted="false" name="brick_when_stage_exited">Když se opustí jeviště</string>
     <string formatted="false" name="brick_assert_lists">Ověř seznamy</string>
     <string formatted="false" name="brick_assert_actual">Skutečný:</string>
     <string formatted="false" name="brick_assert_expected">Očekávaný:</string>
     <string formatted="false" name="brick_parameterized_assert">ověř, že</string>
     <string formatted="false" name="brick_parameterized_equals">se rovná očekávané položce ze seznamu</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Simuluj tlačítko gamepadu</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Simuluj páčku gamepadu</string>
+    <string formatted="false" name="gamepad_stick_left">Levá</string>
+    <string formatted="false" name="gamepad_stick_right">Pravá</string>
+    <string formatted="false" name="gamepad_button_state_pressed">stisknuto</string>
+    <string formatted="false" name="gamepad_button_state_released">uvolněno</string>
+    <string formatted="false" name="gamepad_button_up">Nahoru</string>
+    <string formatted="false" name="gamepad_button_down">Dolů</string>
+    <string formatted="false" name="gamepad_button_left">Doleva</string>
+    <string formatted="false" name="gamepad_button_right">Doprava</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Libovolné</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Pro každou položku ze seznamu</item>
         <item quantity="few">Pro každou n-tici položek ze seznamů</item>
@@ -1322,6 +1322,13 @@
     <string formatted="false" name="runtime_permission_general">Aby aplikace správně fungovala, potřebuje požadovaná oprávnění. Například blok Fotoaparát potřebuje přístup k fotoaparátu zařízení, prvek vzorce „poloha“ potřebuje přístup k určování polohy zařízení a k importu a exportu projektů z místního úložiště a do něj potřebuje aplikace přístup pro čtení i zápis. Oprávnění můžeš kdykoli změnit v nastavení zařízení.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Při nahrávání projektu se něco pokazilo.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Příliš mnoho nahrávání. Počkej prosím pár minut a zkus to znovu.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Před sdílením projektu prosím potvrď svou e-mailovou adresu. Poslali jsme ti potvrzovací odkaz.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Tvůj účet byl pozastaven, takže teď nemůžeš sdílet projekty.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Než budeš moct sdílet projekty, musí tvoji rodiče ještě potvrdit tvůj účet.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Před sdílením projektu prosím dokonči registraci.</string>
+    <string formatted="false" name="error_project_upload_login_required">Tvoje přihlášení vypršelo. Přihlas se prosím znovu a zkus nahrání zopakovat.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Velikost projektu %1$s překračuje limit pro nahrání %2$s MB. Před sdílením prosím zmenši velikost projektu.</string>
     <string formatted="false" name="error_project_download">Při stahování projektu se něco pokazilo.</string>
     <string formatted="false" name="error_project_already_in_queue">"Projekt %s už je ve frontě."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Stahování se nepodařilo spustit, zdá se, že je problém s naším serverem."</string>
@@ -1336,7 +1343,6 @@
     <string formatted="false" name="error_upload_default_project">Neupravený ukázkový projekt nelze nahrát. Něco v něm prosím změň a zkus to znovu.</string>
     <string formatted="false" name="error_adding_brick">Při přidávání tohoto bloku se něco pokazilo.</string>
     <string formatted="false" name="error_copying_brick">Při kopírování tohoto bloku se něco pokazilo.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Nekompatibilní projekt nelze přejmenovat.</string>
     <string formatted="false" name="error_embroidery_file_export">Při sdílení souboru s vyšíváním se něco pokazilo.</string>
     <string formatted="false" name="error_embroidery_file_write">Při zápisu souboru s vyšíváním se něco pokazilo.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Data vyšívání chybí.</string>
@@ -1788,6 +1794,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">gamepad dolů stisknuto</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">gamepad doleva stisknuto</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">gamepad doprava stisknuto</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">tlačítko gamepadu A▾ stisknuto</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">tlačítko gamepadu B▾ stisknuto</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">tlačítko gamepadu X▾ stisknuto</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">tlačítko gamepadu Y▾ stisknuto</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">tlačítko gamepadu nahoru▾ stisknuto</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">tlačítko gamepadu dolů▾ stisknuto</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">tlačítko gamepadu doleva▾ stisknuto</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">tlačítko gamepadu doprava▾ stisknuto</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">tlačítko gamepadu start▾ stisknuto</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">tlačítko gamepadu select▾ stisknuto</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">tlačítko gamepadu L1▾ stisknuto</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">tlačítko gamepadu L2▾ stisknuto</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">tlačítko gamepadu R1▾ stisknuto</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">tlačítko gamepadu R2▾ stisknuto</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">tlačítko gamepadu libovolné▾ stisknuto</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">levá páčka gamepadu x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">levá páčka gamepadu y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">pravá páčka gamepadu x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">pravá páčka gamepadu y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Rozšíření gamepad</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Povolit používání fyzického gamepadu</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Zapnout bloky a senzory</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Prohodit A/B a X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Pro gamepady, které hlásí A a B i X a Y obráceně</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Zjistit rozložení tlačítek</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Jedním stisknutím A zjisti, zda prohodit A/B a X/Y</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Stiskni na gamepadu tlačítko označené A, nebo spodní tlačítko, pokud mají tlačítka symboly.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A se hlásí jako A, takže A/B a X/Y se neprohazují</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A se hlásí jako B, takže A/B a X/Y se prohazují</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Aplikace KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Některé gamepady lze nastavit aplikací KeyLinker od ShenZhen ZhiXu Technology Co., Ltd., například pro přemapování tlačítek nebo úpravu středu a křivky odezvy páček.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">šířka jeviště</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">výška jeviště</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">phiro přední levý senzor</string>
@@ -1830,6 +1867,7 @@
     <string formatted="false" name="formula_editor_object_look">Vlastnosti vzhledu</string>
     <string formatted="false" name="formula_editor_object_movement">Vlastnosti pohybu</string>
     <string formatted="false" name="formula_editor_device_face_detection">Rozpoznávání obličejů</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Rozpoznávání jména podle obličeje</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Rozpoznávání postoje</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Rozpoznávání textu</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Rozpoznávání předmětů</string>
@@ -1843,6 +1881,7 @@
     <string formatted="false" name="formula_editor_device_drone">Dron</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Gamepad</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1874,6 +1913,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">aktuální položky</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Vytvořit jako seznam</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">první obličej je vidět</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">rozpoznané jméno obličeje s prahem</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">velikost prvního obličeje</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">pozice x prvního obličeje</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">pozice y prvního obličeje</string>
@@ -2029,8 +2070,10 @@
     <string formatted="false" name="deletion_alert_text">Smazání proměnné nebo seznamu, které se ještě používají, může způsobit chyby. Tuto akci nelze vrátit zpět!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Tvůj projekt se nahraje na stránku pro sdílení, kde ho ostatní mohou používat a stahovat. Projekt si tam můžeš stáhnout i jako samostatnou aplikaci.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Zpracovává se na serveru…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Nahrání se nezdařilo. Nahrávání teď není k dispozici. Zkus to prosím později.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Zobrazit projekt</string>
+    <string name="upload_progress_percent">%1$d %%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Projekt, který se snažíš nahrát, už v komunitě existuje v úplně stejné podobě. Než svůj remix nahraješ, prosím ho změň, nejlépe vylepši.</string>
@@ -2093,4 +2136,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Než na tomto zařízení přidáš zkratku na plochu, musíš udělit oprávnění pro zkratky. Uděl ho prosím v nastavení.</string>
     <string formatted="false" name="miui_open_settings">Otevřít nastavení</string>
     <string formatted="false" name="shortcut_already_pinned">Tento projekt už je připnutý na ploše</string>
+    <string formatted="false" name="face_train_title">Jména obličejů</string>
+    <string formatted="false" name="face_train_choose_name">Klepnutím na jméno přidáte fotky</string>
+    <string formatted="false" name="face_train_retrain">Rozpoznávání obličejů bylo aktualizováno. Klepněte na každé jméno a znovu přidejte jeho fotky</string>
+    <string formatted="false" name="face_train_add_new_name">Přidat nové jméno</string>
+    <string formatted="false" name="face_train_no_names">Zatím žádná jména.</string>
+    <string formatted="false" name="face_train_name_hint">Zadejte jméno</string>
+    <string formatted="false" name="face_train_name_subtitle">Napište jméno a pak vyberte fotky, na kterých je jen tato osoba</string>
+    <string formatted="false" name="face_train_delete">Smazat jméno</string>
+    <string formatted="false" name="face_train_delete_choose_title">Které jméno smazat?</string>
+    <string formatted="false" name="face_train_delete_title">Smazat \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Trénování</string>
+    <string formatted="false" name="face_train_progress_photo">Fotka %1$d z %2$d</string>
+    <string formatted="false" name="face_train_success">Úspěšně natrénováno</string>
+    <string formatted="false" name="face_train_no_face">Na vybraných fotkách nebyl nalezen žádný obličej</string>
+    <string formatted="false" name="face_train_several_people">Vyberte fotky, na kterých je jen tato osoba</string>
+    <string formatted="false" name="face_train_success_some_skipped">Úspěšně natrénováno. Fotky s více lidmi byly přeskočeny</string>
+    <string formatted="false" name="face_train_error">Trénování se nezdařilo: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Nejsou vybrány žádné fotky</string>
+    <string formatted="false" name="face_train_no_photo_picker">Nebyla nalezena aplikace pro výběr fotek</string>
+    <string formatted="false" name="face_train_name_rejected">Toto jméno nelze použít</string>
+    <string formatted="false" name="face_train_not_available">Rozpoznávání obličejů se nepodařilo spustit</string>
+    <string formatted="false" name="face_train_name_missing">Toto jméno už v seznamu není</string>
+    <string formatted="false" name="face_train_not_saved">Jména se nepodařilo uložit</string>
+    <string formatted="false" name="face_train_name_line_break">Jméno nemůže obsahovat zalomení řádku</string>
 </resources>

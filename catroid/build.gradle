@@ -24,6 +24,8 @@
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
+import javax.inject.Inject
+
 buildscript {
     repositories {
         google()
@@ -50,6 +52,9 @@ ext {
     appName = '@string/app_name'
     manifestAppName = '@string/app_name'
     manifestAppIcon = '@mipmap/ic_launcher'
+
+    defaultGoogleServerClientId =
+            '427226922034-r016ige5kb30q9vflqbt1h0i3arng8u1.apps.googleusercontent.com'
 
     projectVersion = "0.9"
     gdxVersion = "1.13.0"
@@ -101,11 +106,49 @@ ext.copyGoogleServicesFile = { flavorName, flavorId ->
     }
 }
 
-def defaultVersionCode = 102
-def defaultVersionName = "1.4.1"
+def defaultVersionCode = 105
+def defaultVersionName = "1.5.0"
+
+// Face-recognition fixtures for the instrumented tests. The archive stays in
+// src/androidTest/assets; its contents are unpacked into a build directory that
+// AGP registers as a generated androidTest asset source. Nothing is written into
+// src/, so no other task reads this task's output without a declared dependency.
+abstract class UnpackFaceTestAssets extends DefaultTask {
+    @InputFile
+    @PathSensitive(PathSensitivity.NONE)
+    abstract RegularFileProperty getArchive()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @Inject
+    abstract FileSystemOperations getFileSystem()
+
+    @Inject
+    abstract ArchiveOperations getArchives()
+
+    @TaskAction
+    void unpack() {
+        File zip = archive.get().asFile
+        if (!zip.isFile()) {
+            throw new GradleException("Required face test archive is missing: $zip")
+        }
+        File target = outputDir.get().dir('faces').asFile
+        fileSystem.sync {
+            from(archives.zipTree(zip))
+            into(target)
+        }
+    }
+}
+
+def unpackFaceTestAssets = tasks.register('unpackFaceTestAssets', UnpackFaceTestAssets) {
+    group = 'verification'
+    description = 'Unpacks face-recognition fixtures for instrumented tests.'
+    archive.set(layout.projectDirectory.file('src/androidTest/assets/faces.zip'))
+}
 
 android {
-    compileSdk = 35
+    compileSdk = 36
 
     namespace = 'org.catrobat.catroid'
 
@@ -116,7 +159,7 @@ android {
 
     defaultConfig {
         minSdkVersion 28
-        targetSdkVersion 35
+        targetSdkVersion 36
         applicationId appId
         testInstrumentationRunner 'org.catrobat.catroid.runner.UiTestApplicationRunner'
         versionCode defaultVersionCode
@@ -133,6 +176,13 @@ android {
         buildConfigField "String", "WEB_TEST_URL", "\"" + project.getProperties().get('webTestUrl') + "\""
         buildConfigField "boolean", "WEB_TEST_FLAG", (project.hasProperty('webTestUrl') ? 'true' :
                 'false')
+
+        // Audience of the Google ID token. It has to match the GOOGLE_ID the share platform
+        // verifies against, so testing against an own server needs an own OAuth client here:
+        // -PgoogleServerClientId=<client id>
+        buildConfigField "String", "GOOGLE_SERVER_CLIENT_ID", "\"" + (project.hasProperty('googleServerClientId')
+                ? project.getProperties().get('googleServerClientId')
+                : defaultGoogleServerClientId) + "\""
 
         buildConfigField "String", "PROJECT_NAME", "\"No Standalone Project\""
         buildConfigField "String", "START_PROJECT", "\"No Starting Project\""
@@ -353,6 +403,10 @@ dependencies {
     } else {
         implementation fileTree(dir: 'src/main/libs', include: ['*.aar'])
     }
+    // LiteRT is TensorFlow Lite under its new name (same org.tensorflow.lite API).
+    // 1.4.0 ships 16 KB aligned native libraries, which Android 15+ devices and
+    // Google Play need; tensorflow-lite 2.12.0 was aligned to 4 KB.
+    implementation 'com.google.ai.edge.litert:litert:1.4.0'
     implementation 'com.nostra13.universalimageloader:universal-image-loader:1.9.5'
     implementation ('com.esotericsoftware:kryo:5.1.1')
     implementation 'id.zelory:compressor:2.1.1'
@@ -398,6 +452,8 @@ dependencies {
     implementation 'com.squareup.retrofit2:retrofit:2.9.0'
     // retrofit moshi converter
     implementation 'com.squareup.retrofit2:converter-moshi:2.7.1'
+    // Moshi Kotlin support (reflection adapter for Kotlin data classes)
+    implementation 'com.squareup.moshi:moshi-kotlin:1.15.1'
     // Glide (Images downloader)
     implementation 'com.github.bumptech.glide:glide:4.11.0'
 
@@ -490,6 +546,7 @@ dependencies {
     testImplementation "io.mockk:mockk:${mockkVersion}"
 
     testImplementation 'org.hamcrest:hamcrest-library:1.3'
+    testImplementation 'androidx.test:core:1.5.0'
 
     testImplementation 'org.robolectric:robolectric:4.16.1'
 
@@ -498,6 +555,7 @@ dependencies {
 
     // Retrofit testing
     androidTestImplementation 'com.squareup.okhttp3:mockwebserver:3.14.9'
+    testImplementation 'com.squareup.okhttp3:mockwebserver:3.14.9'
 
     // Koin for Unit tests
     androidTestImplementation "io.insert-koin:koin-test:$koin_version"
@@ -559,6 +617,15 @@ tasks.register('copyAndroidNatives') {
 tasks.configureEach { packageTask ->
     if (packageTask.name.contains("package")) {
         packageTask.dependsOn 'copyAndroidNatives'
+    }
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        // Registers the unpacked fixtures as androidTest assets (served as
+        // assets/faces/...) and wires the task dependency for every consumer.
+        variant.androidTest?.sources?.assets?.addGeneratedSourceDirectory(
+                unpackFaceTestAssets, { UnpackFaceTestAssets task -> task.outputDir })
     }
 }
 

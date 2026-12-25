@@ -1,0 +1,37 @@
+# Adds the "Needs Translation" label to pull requests whose new or changed strings are not translated into every
+# language yet, and removes it once they are (see .github/scripts/translation_label.py).
+#
+# pull_request_target gives pull requests from forks a token that may set labels. The job therefore checks out only the
+# base branch, runs the script from there and reads the files of the pull request as data through the GitHub API. It
+# never checks out or runs pull request code.
+name: Translation Label
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+
+permissions: {}
+
+concurrency:
+  group: translation-label-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  label:
+    name: Translation Label
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Check out the script from the base branch
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+
+      - name: Add or remove the label
+        run: python3 .github/scripts/translation_label.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}

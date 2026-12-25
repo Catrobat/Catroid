@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Снять выделение</string>
     <string formatted="false" name="skip">пропустить</string>
     <string formatted="false" name="warning">Предупреждение</string>
-    <string formatted="false" name="error">Ошибка</string>
     <string formatted="false" name="loading">Загрузка…</string>
-    <string formatted="false" name="please_wait">Пожалуйста, подождите</string>
     <string formatted="false" name="search_hint">Поиск</string>
     <string formatted="false" name="backpack_add">Положить в портфель</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">вставьте сюда ключ API</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Проверка данных для входа…</string>
-    <string formatted="false" name="loading_google_exchange_code">Обмен данными для входа в Google…</string>
-    <string formatted="false" name="loading_google_login">Вход через Google на нашем сервере выполнен…</string>
     <string formatted="false" name="logout_successful">Выход выполнен</string>
     <string formatted="false" name="degrees">градусов</string>
     <string formatted="false" name="background">Фон</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Новый проект</string>
     <string formatted="false" name="main_menu_programs">Проекты</string>
     <string formatted="false" name="main_menu_help">Помощь</string>
-    <string formatted="false" name="main_menu_web">Сообщество Catrobat</string>
+    <string formatted="false" name="explore_share">Познакомьтесь с нашим сообществом</string>
     <string formatted="false" name="main_menu_upload">Выложить проект</string>
     <string formatted="false" name="main_menu_play">Запустить проект</string>
     <string formatted="false" name="main_menu_rate_app">Оцените нас!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Синтез речи</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Включить блоки и датчики синтеза речи</string>
     <string formatted="false" name="preference_title_ai_face_detection">Обнаружение лиц</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Обнаружение имени по лицу</string>
     <string formatted="false" name="preference_description_ai_face_detection">Включить блоки и датчики обнаружения лиц</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Включить блоки и датчики обнаружения имени по лицу</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Обнаружение позы</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Включить блоки и датчики обнаружения позы</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Распознавание текста</string>
@@ -755,39 +752,23 @@
     <string formatted="false" name="play_scene_dialog_current">Текущий эпизод (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Войти в аккаунт</string>
     <string formatted="false" name="username">Имя пользователя</string>
     <string formatted="false" name="password">Пароль</string>
     <string formatted="false" name="reset_password">Сбросить пароль</string>
-    <string formatted="false" name="new_user_registered">Новый аккаунт создан</string>
-    <string formatted="false" name="user_logged_in">Вы успешно вошли в аккаунт</string>
-    <string formatted="false" name="register_error">Неверные данные для входа</string>
     <string formatted="false" name="register_terms">Регистрируясь, вы соглашаетесь с нашими</string>
     <string formatted="false" name="register_code_terms_of_use_text">Условиями использования</string>
     <string formatted="false" name="login">Войти</string>
     <string formatted="false" name="register">Зарегистрироваться</string>
-    <string formatted="false" name="password_confirm">Подтвердить пароль</string>
-    <string formatted="false" name="accountName">Электронная почта</string>
-    <string formatted="false" name="signin_thanks">Спасибо за регистрацию!</string>
-    <string formatted="false" name="signin_choose_username">Пожалуйста, выберите имя пользователя:</string>
-    <string formatted="false" name="signin_choose_username_empty">Пожалуйста, введите имя пользователя.</string>
-    <string formatted="false" name="signin_choose_username_hint">Имя пользователя не должно совпадать с вашим настоящим именем и не должно быть адресом электронной почты.</string>
-    <string formatted="false" name="oauth_username_taken">Кто-то уже использует это имя. Пожалуйста, выберите другое!</string>
+    <string formatted="false" name="sign_in_or">или</string>
     <string formatted="false" name="show_password">Показать пароль</string>
     <string formatted="false" name="sign_in_error">Что-то пошло не так при входе в аккаунт.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Неверное имя пользователя или пароль.</string>
+    <string formatted="false" name="sign_in_account_suspended">Ваш аккаунт заблокирован, поэтому сейчас вы не можете войти.</string>
     <string formatted="false" name="error_google_plus_sign_in">Ошибка входа в аккаунт Google. Статус: %s</string>
-    <string formatted="false" name="error_session_expired">Сессия истекла, пожалуйста, войдите в аккаунт.</string>
     <string formatted="false" name="error_register_empty_username">Пустое имя пользователя</string>
-    <string formatted="false" name="error_register_username_as_email">Адрес электронной почты не может быть использован как имя пользователя</string>
     <string formatted="false" name="error_register_invalid_username">Имя пользователя может содержать только буквы (a–z), цифры (0–9), дефисы (-), подчеркивания (_) и точки (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Имя пользователя не должно начинаться с дефиса (-), подчеркивания (_) или точки (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Недопустимый формат электронной почты</string>
     <string formatted="false" name="error_register_empty_password">Не заполнено поле \"Пароль\"</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Пароль должен содержать не менее 6 символов</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Пароли не совпадают</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Не заполнено поле \"Подтвердить пароль\"</string>
-    <string formatted="false" name="error_register_username_already_exists">Это имя пользователя уже зарегистрировано</string>
-    <string formatted="false" name="error_register_email_exists">Этот адрес электронной почты уже зарегистрирован</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Проект уже существует.</string>
@@ -811,6 +792,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Синтезатор речи\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Задняя камера\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Обнаружение лиц\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Обнаружение имени по лицу\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Распознавание объектов\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Обнаружение позы\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Обнаружение текста\n</string>
@@ -966,6 +948,7 @@
     <string formatted="false" name="brick_delete_look">Удалить образ</string>
     <string formatted="false" name="brick_delete_background">Удалить фон</string>
     <string formatted="false" name="brick_flash">Фонарик:</string>
+    <string formatted="false" name="brick_face_name">Добавить образцы лиц и обучить</string>
     <string formatted="false" name="brick_flash_on">вкл.</string>
     <string formatted="false" name="brick_flash_off">выкл.</string>
     <string formatted="false" name="brick_vibration">Вибрировать</string>
@@ -1053,6 +1036,9 @@
     <string formatted="false" name="brick_reset_timer">Сбросить таймер</string>
     <string formatted="false" name="brick_open">Открыть</string>
     <string formatted="false" name="brick_in_browser">в браузере</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">нажата</string>
+    <string formatted="false" name="brick_show_toast">Показать сообщение</string>
+    <string formatted="false" name="brick_show_toast_default_value">Привет Мир!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">При запуске эпизода</string>
     <string formatted="false" name="brick_when">При нажатии</string>
@@ -1107,11 +1093,25 @@
     <string formatted="false" name="brick_touch_from_x">"от x:"</string>
     <string formatted="false" name="brick_finish_stage">Завершить сцену</string>
     <string formatted="false" name="brick_finish_tests">Закончить тесты</string>
+    <string formatted="false" name="brick_when_stage_exited">При выходе со сцены</string>
     <string formatted="false" name="brick_assert_lists">Проверить списки</string>
     <string formatted="false" name="brick_assert_actual">Фактически:</string>
     <string formatted="false" name="brick_assert_expected">Ожидается:</string>
     <string formatted="false" name="brick_parameterized_assert">проверить, что</string>
     <string formatted="false" name="brick_parameterized_equals">равно ожидаемому элементу из</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Имитировать кнопку геймпада</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Имитировать стик геймпада</string>
+    <string formatted="false" name="gamepad_stick_left">Левый</string>
+    <string formatted="false" name="gamepad_stick_right">Правый</string>
+    <string formatted="false" name="gamepad_button_state_pressed">нажата</string>
+    <string formatted="false" name="gamepad_button_state_released">отпущена</string>
+    <string formatted="false" name="gamepad_button_up">Вверх</string>
+    <string formatted="false" name="gamepad_button_down">Вниз</string>
+    <string formatted="false" name="gamepad_button_left">Влево</string>
+    <string formatted="false" name="gamepad_button_right">Вправо</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Любая</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Для каждого элемента из</item>
         <item quantity="few">Для каждого набора элементов из</item>
@@ -1322,6 +1322,13 @@
     <string formatted="false" name="runtime_permission_general">Этому приложению для правильной работы нужны запрошенные разрешения. Например, блоку камеры нужен доступ к камере устройства, элементу формулы \"местоположение\" нужен доступ к датчику геолокации устройства, а для импорта и экспорта проектов в локальную память приложению нужен доступ к ней на чтение и запись. Вы всегда можете изменить разрешения в настройках устройства.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Что-то пошло не так во время выкладывания проекта.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Слишком много попыток выложить проект. Пожалуйста, подождите несколько минут и повторите попытку.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Пожалуйста, подтвердите адрес электронной почты, прежде чем делиться проектом. Мы отправили вам ссылку для подтверждения.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Ваш аккаунт заблокирован, поэтому сейчас вы не можете делиться проектами.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Прежде чем вы сможете делиться проектами, ваши родители должны подтвердить ваш аккаунт.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Пожалуйста, завершите регистрацию, прежде чем делиться проектом.</string>
+    <string formatted="false" name="error_project_upload_login_required">Срок действия сеанса истёк. Пожалуйста, войдите снова и повторите попытку выложить проект.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Размер проекта (%1$s) превышает лимит в %2$s МБ. Пожалуйста, уменьшите размер проекта, прежде чем делиться им.</string>
     <string formatted="false" name="error_project_download">Что-то пошло не так при скачивании проекта.</string>
     <string formatted="false" name="error_project_already_in_queue">"Проект %s уже в очереди."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Не удалось начать скачивание: похоже, возникла проблема с нашим сервером."</string>
@@ -1336,7 +1343,6 @@
     <string formatted="false" name="error_upload_default_project">Вы не можете выложить неизмененный пример проекта. Пожалуйста, измените что-то и повторите попытку.</string>
     <string formatted="false" name="error_adding_brick">Что-то пошло не так при добавлении этого блока.</string>
     <string formatted="false" name="error_copying_brick">Что-то пошло не так при копировании этого блока.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Переименование несовместимого проекта невозможно.</string>
     <string formatted="false" name="error_embroidery_file_export">Что-то пошло не так при отправке файла вышивки.</string>
     <string formatted="false" name="error_embroidery_file_write">Что-то пошло не так при записи файла вышивки.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Данные вышивки отсутствуют.</string>
@@ -1788,6 +1794,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">на геймпаде нажата \"вниз\"</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">на геймпаде нажата \"влево\"</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">на геймпаде нажата \"вправо\"</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">на геймпаде нажата кнопка A▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">на геймпаде нажата кнопка B▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">на геймпаде нажата кнопка X▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">на геймпаде нажата кнопка Y▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">на геймпаде нажата кнопка \"вверх\"▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">на геймпаде нажата кнопка \"вниз\"▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">на геймпаде нажата кнопка \"влево\"▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">на геймпаде нажата кнопка \"вправо\"▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">на геймпаде нажата кнопка Start▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">на геймпаде нажата кнопка Select▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">на геймпаде нажата кнопка L1▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">на геймпаде нажата кнопка L2▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">на геймпаде нажата кнопка R1▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">на геймпаде нажата кнопка R2▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">на геймпаде нажата кнопка \"любая\"▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">левый стик геймпада x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">левый стик геймпада y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">правый стик геймпада x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">правый стик геймпада y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Расширение геймпада</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Разрешить использование физического геймпада</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Включить блоки и датчики</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Поменять местами A/B и X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Для геймпадов, которые передают A и B, а также X и Y наоборот</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Определить расположение кнопок</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Одним нажатием A узнайте, нужно ли поменять местами A/B и X/Y</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Нажмите на геймпаде кнопку с буквой A или нижнюю кнопку, если на кнопках символы.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A передаётся как A, поэтому A/B и X/Y не меняются местами</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A передаётся как B, поэтому A/B и X/Y меняются местами</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Приложение KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Некоторые геймпады можно настроить в приложении KeyLinker от ShenZhen ZhiXu Technology Co., Ltd., например переназначить кнопки или настроить центр и кривую отклика стиков.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">ширина сцены</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">высота сцены</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">передний левый датчик phiro</string>
@@ -1830,6 +1867,7 @@
     <string formatted="false" name="formula_editor_object_look">Свойства образа</string>
     <string formatted="false" name="formula_editor_object_movement">Свойства движения</string>
     <string formatted="false" name="formula_editor_device_face_detection">Обнаружение лиц</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Обнаружение имени по лицу</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Обнаружение позы</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Распознавание текста</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Распознавание объектов</string>
@@ -1843,6 +1881,7 @@
     <string formatted="false" name="formula_editor_device_drone">Дрон</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Геймпад</string>
     <string formatted="false" name="formula_editor_string">Абв</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1874,6 +1913,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">текущие элементы</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Сделать списком</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">видно первое лицо</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">обнаруженное имя по лицу с порогом</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">размер первого лица</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">положение первого лица по оси X</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">положение первого лица по оси Y</string>
@@ -2029,8 +2070,10 @@
     <string formatted="false" name="deletion_alert_text">Удаление переменной или списка, которые все еще используются, может вызвать ошибки. Это действие нельзя отменить!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Ваш проект выкладывается на сайт приложения, где другие смогут использовать и скачивать его. Вы также можете скачать свой проект как отдельное приложение.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Обработка на сервере…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Не удалось выложить проект. Функция выкладывания сейчас недоступна. Пожалуйста, повторите попытку позже.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Показать проект</string>
+    <string name="upload_progress_percent">%1$d %%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Проект, который вы пытаетесь выложить, уже есть на платформе сообщества точно в таком же виде. Пожалуйста, измените свой проект, а лучше улучшите его, прежде чем выкладывать свой ремикс.</string>
@@ -2093,4 +2136,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Чтобы добавить ярлык на главный экран, на этом устройстве нужно разрешение на создание ярлыков. Пожалуйста, предоставьте его в настройках.</string>
     <string formatted="false" name="miui_open_settings">Открыть настройки</string>
     <string formatted="false" name="shortcut_already_pinned">Этот проект уже добавлен на главный экран</string>
+    <string formatted="false" name="face_train_title">Имена лиц</string>
+    <string formatted="false" name="face_train_choose_name">Нажмите на имя, чтобы добавить фото</string>
+    <string formatted="false" name="face_train_retrain">Распознавание лиц обновлено. Нажмите на каждое имя и добавьте его фото заново</string>
+    <string formatted="false" name="face_train_add_new_name">Добавить новое имя</string>
+    <string formatted="false" name="face_train_no_names">Имён пока нет.</string>
+    <string formatted="false" name="face_train_name_hint">Введите имя</string>
+    <string formatted="false" name="face_train_name_subtitle">Введите имя, затем выберите фото, на которых только этот человек</string>
+    <string formatted="false" name="face_train_delete">Удалить имя</string>
+    <string formatted="false" name="face_train_delete_choose_title">Какое имя удалить?</string>
+    <string formatted="false" name="face_train_delete_title">Удалить \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Обучение</string>
+    <string formatted="false" name="face_train_progress_photo">Фото %1$d из %2$d</string>
+    <string formatted="false" name="face_train_success">Обучение успешно завершено</string>
+    <string formatted="false" name="face_train_no_face">На выбранных фото лицо не найдено</string>
+    <string formatted="false" name="face_train_several_people">Выберите фото, на которых только этот человек</string>
+    <string formatted="false" name="face_train_success_some_skipped">Обучение успешно завершено. Фото с несколькими людьми пропущены</string>
+    <string formatted="false" name="face_train_error">Ошибка обучения: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Фото не выбраны</string>
+    <string formatted="false" name="face_train_no_photo_picker">Не найдено приложение для выбора фото</string>
+    <string formatted="false" name="face_train_name_rejected">Это имя нельзя использовать</string>
+    <string formatted="false" name="face_train_not_available">Не удалось запустить распознавание лиц</string>
+    <string formatted="false" name="face_train_name_missing">Этого имени больше нет в списке</string>
+    <string formatted="false" name="face_train_not_saved">Не удалось сохранить имена</string>
+    <string formatted="false" name="face_train_name_line_break">Имя не может содержать перенос строки</string>
 </resources>

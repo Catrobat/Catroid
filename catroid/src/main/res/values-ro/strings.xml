@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Deselectează tot</string>
     <string formatted="false" name="skip">omite</string>
     <string formatted="false" name="warning">Avertisment</string>
-    <string formatted="false" name="error">Eroare</string>
     <string formatted="false" name="loading">Se încarcă…</string>
-    <string formatted="false" name="please_wait">Te rog să aștepți</string>
     <string formatted="false" name="search_hint">Caută</string>
     <string formatted="false" name="backpack_add">Pune în rucsac</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">introdu cheia API aici</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Se verifică datele de conectare…</string>
-    <string formatted="false" name="loading_google_exchange_code">Se transmit datele de conectare Google…</string>
-    <string formatted="false" name="loading_google_login">Conectarea cu Google pe serverul nostru s-a încheiat…</string>
     <string formatted="false" name="logout_successful">Te-ai deconectat</string>
     <string formatted="false" name="degrees">grade</string>
     <string formatted="false" name="background">Fundal</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Proiect nou</string>
     <string formatted="false" name="main_menu_programs">Proiecte</string>
     <string formatted="false" name="main_menu_help">Ajutor</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Explorează comunitatea noastră</string>
     <string formatted="false" name="main_menu_upload">Încarcă proiectul</string>
     <string formatted="false" name="main_menu_play">Pornește proiectul</string>
     <string formatted="false" name="main_menu_rate_app">Evaluează-ne!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Sinteză vocală</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Activează blocurile și senzorii de sinteză vocală</string>
     <string formatted="false" name="preference_title_ai_face_detection">Detectarea fețelor</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Detectarea numelui după față</string>
     <string formatted="false" name="preference_description_ai_face_detection">Activează blocurile și senzorii de detectare a fețelor</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Activează blocurile și senzorii de detectare a numelui după față</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Detectarea posturii</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Activează blocurile și senzorii de detectare a posturii</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Recunoașterea textului</string>
@@ -717,39 +714,23 @@
     <string formatted="false" name="play_scene_dialog_current">Scena curentă (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Conectare</string>
     <string formatted="false" name="username">Nume de utilizator</string>
     <string formatted="false" name="password">Parolă</string>
     <string formatted="false" name="reset_password">Resetează parola</string>
-    <string formatted="false" name="new_user_registered">Contul nou a fost creat</string>
-    <string formatted="false" name="user_logged_in">Te-ai conectat</string>
-    <string formatted="false" name="register_error">Date de conectare nevalide</string>
     <string formatted="false" name="register_terms">Prin înregistrare, accepți</string>
     <string formatted="false" name="register_code_terms_of_use_text">Termenii și condițiile de utilizare</string>
     <string formatted="false" name="login">Conectare</string>
     <string formatted="false" name="register">Înregistrare</string>
-    <string formatted="false" name="password_confirm">Confirmă parola</string>
-    <string formatted="false" name="accountName">E-mail</string>
-    <string formatted="false" name="signin_thanks">Îți mulțumim că te-ai înregistrat!</string>
-    <string formatted="false" name="signin_choose_username">Alege-ți numele de utilizator:</string>
-    <string formatted="false" name="signin_choose_username_empty">Introdu un nume de utilizator.</string>
-    <string formatted="false" name="signin_choose_username_hint">Numele de utilizator nu trebuie să fie numele tău real și nici o adresă de e-mail.</string>
-    <string formatted="false" name="oauth_username_taken">Acest nume este deja folosit de altcineva. Alege altul!</string>
+    <string formatted="false" name="sign_in_or">sau</string>
     <string formatted="false" name="show_password">Afișează parola</string>
     <string formatted="false" name="sign_in_error">Ceva nu a mers bine la conectare.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Nume de utilizator sau parolă greșite.</string>
+    <string formatted="false" name="sign_in_account_suspended">Contul tău a fost suspendat, așa că momentan nu te poți conecta.</string>
     <string formatted="false" name="error_google_plus_sign_in">Eroare la conectarea cu Google. Stare: %s</string>
-    <string formatted="false" name="error_session_expired">Sesiunea a expirat. Conectează-te din nou.</string>
     <string formatted="false" name="error_register_empty_username">Numele de utilizator lipsește</string>
-    <string formatted="false" name="error_register_username_as_email">Adresa de e-mail nu poate fi folosită ca nume de utilizator</string>
     <string formatted="false" name="error_register_invalid_username">Numele de utilizator poate conține doar litere (a–z), cifre (0–9), cratime (-), liniuțe de subliniere (_) și puncte (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Numele de utilizator nu trebuie să înceapă cu cratimă (-), liniuță de subliniere (_) sau punct (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Format de e-mail nevalid</string>
     <string formatted="false" name="error_register_empty_password">Câmpul pentru parolă este gol</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Parola trebuie să aibă cel puțin 6 caractere</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Parolele nu coincid</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Câmpul de confirmare a parolei este gol</string>
-    <string formatted="false" name="error_register_username_already_exists">Numele de utilizator există deja</string>
-    <string formatted="false" name="error_register_email_exists">Adresa de e-mail există deja</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Proiectul există.</string>
@@ -773,6 +754,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Motor de sinteză vocală\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Camera din spate\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Detectarea fețelor\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Detectarea numelui după față\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Recunoașterea obiectelor\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Detectarea posturii\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Detectarea textului\n</string>
@@ -926,6 +908,7 @@
     <string formatted="false" name="brick_delete_look">Șterge costumul</string>
     <string formatted="false" name="brick_delete_background">Șterge fundalul</string>
     <string formatted="false" name="brick_flash">Comută lanterna pe</string>
+    <string formatted="false" name="brick_face_name">Adaugă mostre de fețe și antrenează</string>
     <string formatted="false" name="brick_flash_on">pornit</string>
     <string formatted="false" name="brick_flash_off">oprit</string>
     <string formatted="false" name="brick_vibration">Vibrează timp de</string>
@@ -1013,6 +996,9 @@
     <string formatted="false" name="brick_reset_timer">Resetează cronometrul</string>
     <string formatted="false" name="brick_open">Deschide</string>
     <string formatted="false" name="brick_in_browser">în browser</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">este apăsat</string>
+    <string formatted="false" name="brick_show_toast">Afișează mesajul</string>
+    <string formatted="false" name="brick_show_toast_default_value">Salut, lume!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Când pornește scena</string>
     <string formatted="false" name="brick_when">Când ești atins</string>
@@ -1066,11 +1052,25 @@
     <string formatted="false" name="brick_touch_from_x">"de la x:"</string>
     <string formatted="false" name="brick_finish_stage">Închide zona de joc</string>
     <string formatted="false" name="brick_finish_tests">Încheie testele</string>
+    <string formatted="false" name="brick_when_stage_exited">Când se închide zona de joc</string>
     <string formatted="false" name="brick_assert_lists">Verifică listele</string>
     <string formatted="false" name="brick_assert_actual">Valoarea reală:</string>
     <string formatted="false" name="brick_assert_expected">Valoarea așteptată:</string>
     <string formatted="false" name="brick_parameterized_assert">verifică dacă</string>
     <string formatted="false" name="brick_parameterized_equals">este egal cu elementul așteptat din</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Simulează butonul de gamepad</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Simulează joystickul gamepadului</string>
+    <string formatted="false" name="gamepad_stick_left">Stânga</string>
+    <string formatted="false" name="gamepad_stick_right">Dreapta</string>
+    <string formatted="false" name="gamepad_button_state_pressed">apăsat</string>
+    <string formatted="false" name="gamepad_button_state_released">eliberat</string>
+    <string formatted="false" name="gamepad_button_up">Sus</string>
+    <string formatted="false" name="gamepad_button_down">Jos</string>
+    <string formatted="false" name="gamepad_button_left">Stânga</string>
+    <string formatted="false" name="gamepad_button_right">Dreapta</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Oricare</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Pentru fiecare element din</item>
         <item quantity="few">Pentru fiecare tuplu de elemente din</item>
@@ -1277,6 +1277,13 @@
     <string formatted="false" name="runtime_permission_general">Această aplicație are nevoie de permisiunile cerute pentru a funcționa corect. De exemplu, blocul Cameră are nevoie de acces la camera dispozitivului, elementul de formulă „locație” are nevoie de acces la senzorul de geolocalizare al dispozitivului, iar pentru a importa și a exporta proiecte în și din memoria locală, aplicația are nevoie de acces de citire și scriere la aceasta. Poți schimba oricând permisiunile din setările dispozitivului.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Ceva nu a mers bine la încărcarea proiectului.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Prea multe încărcări. Așteaptă câteva minute și încearcă din nou.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Confirmă-ți adresa de e-mail înainte de a partaja un proiect. Ți-am trimis un link de confirmare.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Contul tău a fost suspendat, așa că momentan nu poți partaja proiecte.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Părinții tăi trebuie încă să-ți confirme contul înainte să poți partaja proiecte.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Finalizează-ți înregistrarea înainte de a partaja un proiect.</string>
+    <string formatted="false" name="error_project_upload_login_required">Sesiunea ta a expirat. Conectează-te din nou și reîncearcă încărcarea.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Dimensiunea proiectului (%1$s) depășește limita de încărcare de %2$s MB. Redu dimensiunea proiectului înainte de a-l partaja.</string>
     <string formatted="false" name="error_project_download">Ceva nu a mers bine la descărcarea proiectului.</string>
     <string formatted="false" name="error_project_already_in_queue">"Proiectul %s este deja în coadă."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Descărcarea nu a putut fi pornită, se pare că există o problemă cu serverul nostru."</string>
@@ -1291,7 +1298,6 @@
     <string formatted="false" name="error_upload_default_project">Nu poți încărca un proiect exemplu nemodificat. Modifică ceva și încearcă din nou.</string>
     <string formatted="false" name="error_adding_brick">Ceva nu a mers bine la adăugarea acestui bloc.</string>
     <string formatted="false" name="error_copying_brick">Ceva nu a mers bine la copierea acestui bloc.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Un proiect incompatibil nu poate fi redenumit.</string>
     <string formatted="false" name="error_embroidery_file_export">Ceva nu a mers bine la partajarea fișierului de broderie.</string>
     <string formatted="false" name="error_embroidery_file_write">Ceva nu a mers bine la scrierea fișierului de broderie.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Broderia lipsește.</string>
@@ -1743,6 +1749,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">gamepad jos apăsat</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">gamepad stânga apăsat</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">gamepad dreapta apăsat</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">butonul de gamepad A▾ apăsat</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">butonul de gamepad B▾ apăsat</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">butonul de gamepad X▾ apăsat</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">butonul de gamepad Y▾ apăsat</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">butonul de gamepad sus▾ apăsat</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">butonul de gamepad jos▾ apăsat</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">butonul de gamepad stânga▾ apăsat</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">butonul de gamepad dreapta▾ apăsat</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">butonul de gamepad start▾ apăsat</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">butonul de gamepad select▾ apăsat</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">butonul de gamepad L1▾ apăsat</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">butonul de gamepad L2▾ apăsat</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">butonul de gamepad R1▾ apăsat</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">butonul de gamepad R2▾ apăsat</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">butonul de gamepad oricare▾ apăsat</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">joystickul stâng al gamepadului x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">joystickul stâng al gamepadului y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">joystickul drept al gamepadului x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">joystickul drept al gamepadului y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Extensia gamepad</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Permite utilizarea unui gamepad fizic</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Activează blocurile și senzorii</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Inversează A/B și X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Pentru gamepaduri care raportează A și B, precum și X și Y, invers</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Detectează dispunerea butoanelor</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Află cu o singură apăsare pe A dacă trebuie inversate A/B și X/Y</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Apasă pe gamepad butonul marcat cu A sau butonul de jos, dacă butoanele au simboluri.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A este raportat ca A, deci A/B și X/Y nu sunt inversate</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A este raportat ca B, deci A/B și X/Y sunt inversate</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Aplicația KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Unele gamepaduri pot fi configurate cu aplicația KeyLinker de la ShenZhen ZhiXu Technology Co., Ltd., de exemplu pentru a realoca butoanele sau pentru a ajusta centrul și curba de răspuns ale joystickurilor.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">lățimea zonei de joc</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">înălțimea zonei de joc</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">senzorul phiro din față stânga</string>
@@ -1785,6 +1822,7 @@
     <string formatted="false" name="formula_editor_object_look">Proprietățile costumului</string>
     <string formatted="false" name="formula_editor_object_movement">Proprietățile mișcării</string>
     <string formatted="false" name="formula_editor_device_face_detection">Detectarea fețelor</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Detectarea numelui după față</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Detectarea posturii</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Recunoașterea textului</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Recunoașterea obiectelor</string>
@@ -1798,6 +1836,7 @@
     <string formatted="false" name="formula_editor_device_drone">Dronă</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Gamepad</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1829,6 +1868,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">elemente curente</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Transformă în listă</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">prima față este vizibilă</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">numele feței detectat cu prag</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">dimensiunea primei fețe</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">poziția x a primei fețe</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">poziția y a primei fețe</string>
@@ -1984,8 +2025,10 @@
     <string formatted="false" name="deletion_alert_text">Ștergerea unei variabile sau liste care este încă folosită poate cauza erori. Această acțiune nu poate fi anulată!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Proiectul tău se încarcă pe site-ul de partajare al aplicației, unde alții îl pot folosi și descărca. Îți poți descărca proiectul și ca aplicație de sine stătătoare.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Se procesează pe server…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Încărcarea a eșuat. Funcția de încărcare nu este disponibilă momentan. Încearcă din nou mai târziu.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Afișează proiectul</string>
+    <string name="upload_progress_percent">%1$d %%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Proiectul pe care încerci să-l încarci există deja pe platforma comunității exact în aceeași formă. Modifică-ți proiectul, ideal îmbunătățindu-l, înainte de a încărca remixul.</string>
@@ -2048,4 +2091,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Pe acest dispozitiv trebuie să acorzi permisiunea pentru comenzi rapide înainte de a adăuga o comandă rapidă pe ecranul de pornire. Acordă permisiunea în setări.</string>
     <string formatted="false" name="miui_open_settings">Deschide setările</string>
     <string formatted="false" name="shortcut_already_pinned">Acest proiect este deja fixat pe ecranul de pornire</string>
+    <string formatted="false" name="face_train_title">Numele fețelor</string>
+    <string formatted="false" name="face_train_choose_name">Atinge un nume pentru a adăuga fotografii</string>
+    <string formatted="false" name="face_train_retrain">Recunoașterea facială a fost actualizată. Atinge fiecare nume și adaugă din nou fotografiile lui</string>
+    <string formatted="false" name="face_train_add_new_name">Adaugă un nume nou</string>
+    <string formatted="false" name="face_train_no_names">Încă nu există nume.</string>
+    <string formatted="false" name="face_train_name_hint">Introdu un nume</string>
+    <string formatted="false" name="face_train_name_subtitle">Scrie numele, apoi alege fotografii care arată doar acea persoană</string>
+    <string formatted="false" name="face_train_delete">Șterge un nume</string>
+    <string formatted="false" name="face_train_delete_choose_title">Ce nume ștergi?</string>
+    <string formatted="false" name="face_train_delete_title">Ștergi \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Antrenare</string>
+    <string formatted="false" name="face_train_progress_photo">Fotografia %1$d din %2$d</string>
+    <string formatted="false" name="face_train_success">Antrenat cu succes</string>
+    <string formatted="false" name="face_train_no_face">Nu s-a găsit nicio față în fotografiile selectate</string>
+    <string formatted="false" name="face_train_several_people">Alege fotografii care arată doar această persoană</string>
+    <string formatted="false" name="face_train_success_some_skipped">Antrenat cu succes. Fotografiile cu mai multe persoane au fost omise</string>
+    <string formatted="false" name="face_train_error">Antrenarea a eșuat: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Nicio fotografie selectată</string>
+    <string formatted="false" name="face_train_no_photo_picker">Nu s-a găsit nicio aplicație pentru alegerea fotografiilor</string>
+    <string formatted="false" name="face_train_name_rejected">Acest nume nu poate fi folosit</string>
+    <string formatted="false" name="face_train_not_available">Recunoașterea facială nu a putut porni</string>
+    <string formatted="false" name="face_train_name_missing">Acel nume nu mai este în listă</string>
+    <string formatted="false" name="face_train_not_saved">Numele nu au putut fi salvate</string>
+    <string formatted="false" name="face_train_name_line_break">Un nume nu poate conține un salt de linie</string>
 </resources>

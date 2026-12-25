@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Desautatu denak</string>
     <string formatted="false" name="skip">saltatu</string>
     <string formatted="false" name="warning">Abisua</string>
-    <string formatted="false" name="error">Errorea</string>
     <string formatted="false" name="loading">Kargatzen…</string>
-    <string formatted="false" name="please_wait">Itxaron, mesedez</string>
     <string formatted="false" name="search_hint">Bilatu</string>
     <string formatted="false" name="backpack_add">Gehitu motxilara</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">txertatu API gakoa hemen</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Saioa hasteko datuak egiaztatzen…</string>
-    <string formatted="false" name="loading_google_exchange_code">Google-ko saio-datuak trukatzen…</string>
-    <string formatted="false" name="loading_google_login">Gure zerbitzarian Google bidezko saio-hasiera osatu da…</string>
     <string formatted="false" name="logout_successful">Saioa behar bezala amaitu da</string>
     <string formatted="false" name="degrees">gradu</string>
     <string formatted="false" name="background">Atzeko planoa</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Proiektu berria</string>
     <string formatted="false" name="main_menu_programs">Proiektuak</string>
     <string formatted="false" name="main_menu_help">Laguntza</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Esploratu gure komunitatea</string>
     <string formatted="false" name="main_menu_upload">Igo proiektua</string>
     <string formatted="false" name="main_menu_play">Abiarazi proiektua</string>
     <string formatted="false" name="main_menu_rate_app">Baloratu gaitzazu!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Ahots-sintesia</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Gaitu ahots-sintesiko bloke eta sentsoreak</string>
     <string formatted="false" name="preference_title_ai_face_detection">Aurpegi-detekzioa</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Aurpegi-izenaren detekzioa</string>
     <string formatted="false" name="preference_description_ai_face_detection">Gaitu aurpegi-detekzioko bloke eta sentsoreak</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Gaitu aurpegi-izenaren detekzioko bloke eta sentsoreak</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Jarrera-detekzioa</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Gaitu jarrera-detekzioko bloke eta sentsoreak</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Testu-ezagutza</string>
@@ -679,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Uneko eszena (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Hasi saioa</string>
     <string formatted="false" name="username">Erabiltzaile-izena</string>
     <string formatted="false" name="password">Pasahitza</string>
     <string formatted="false" name="reset_password">Berrezarri pasahitza</string>
-    <string formatted="false" name="new_user_registered">Kontu berria sortu da</string>
-    <string formatted="false" name="user_logged_in">Saioa behar bezala hasi da</string>
-    <string formatted="false" name="register_error">Saio-hasiera baliogabea</string>
     <string formatted="false" name="register_terms">Erregistratzean, hau onartzen duzu:</string>
     <string formatted="false" name="register_code_terms_of_use_text">Erabilera- eta zerbitzu-baldintzak</string>
     <string formatted="false" name="login">Hasi saioa</string>
     <string formatted="false" name="register">Erregistratu</string>
-    <string formatted="false" name="password_confirm">Berretsi pasahitza</string>
-    <string formatted="false" name="accountName">Helbide elektronikoa</string>
-    <string formatted="false" name="signin_thanks">Eskerrik asko erregistratzeagatik!</string>
-    <string formatted="false" name="signin_choose_username">Aukeratu zure erabiltzaile-izena:</string>
-    <string formatted="false" name="signin_choose_username_empty">Idatzi erabiltzaile-izen bat.</string>
-    <string formatted="false" name="signin_choose_username_hint">Erabiltzaile-izenak ez luke zure benetako izena izan behar, ezta helbide elektroniko bat ere.</string>
-    <string formatted="false" name="oauth_username_taken">Beste norbaitek erabiltzen du izen hori jada. Aukeratu beste bat!</string>
+    <string formatted="false" name="sign_in_or">edo</string>
     <string formatted="false" name="show_password">Erakutsi pasahitza</string>
     <string formatted="false" name="sign_in_error">Zerbait gaizki joan da saioa hastean.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Erabiltzaile-izena edo pasahitza okerra da.</string>
+    <string formatted="false" name="sign_in_account_suspended">Zure kontua eten egin da; beraz, une honetan ezin duzu saioa hasi.</string>
     <string formatted="false" name="error_google_plus_sign_in">Errorea Google bidez saioa hastean. Egoera: %s</string>
-    <string formatted="false" name="error_session_expired">Saioa iraungi da. Hasi saioa berriro.</string>
     <string formatted="false" name="error_register_empty_username">Erabiltzaile-izena hutsik dago</string>
-    <string formatted="false" name="error_register_username_as_email">Helbide elektronikoa ezin da erabiltzaile-izen gisa erabili</string>
     <string formatted="false" name="error_register_invalid_username">Erabiltzaile-izenak letrak (a–z), zenbakiak (0–9), marratxoak (-), azpimarrak (_) eta puntuak (.) soilik izan ditzake.</string>
-    <string formatted="false" name="error_register_username_start_with">Erabiltzaile-izena ezin da marratxoz (-), azpimarraz (_) edo puntuz (.) hasi.</string>
-    <string formatted="false" name="error_register_invalid_email_format">Helbide elektronikoaren formatua ez da baliozkoa</string>
     <string formatted="false" name="error_register_empty_password">Pasahitzaren eremua hutsik dago</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Pasahitzak gutxienez 6 karaktere izan behar ditu</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Pasahitzak ez datoz bat</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Pasahitza berresteko eremua hutsik dago</string>
-    <string formatted="false" name="error_register_username_already_exists">Erabiltzaile-izen hori badago jada</string>
-    <string formatted="false" name="error_register_email_exists">Helbide elektroniko hori badago jada</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Proiektua badago jada.</string>
@@ -735,6 +716,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Testua ahots bihurtzeko motorra\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Atzeko kamera\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Aurpegi-detekzioa\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Aurpegi-izenaren detekzioa\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Objektu-ezagutza\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Jarrera-detekzioa\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Testu-detekzioa\n</string>
@@ -886,6 +868,7 @@
     <string formatted="false" name="brick_delete_look">Ezabatu itxura</string>
     <string formatted="false" name="brick_delete_background">Ezabatu atzeko planoa</string>
     <string formatted="false" name="brick_flash">Jarri linterna</string>
+    <string formatted="false" name="brick_face_name">Gehitu aurpegi-laginak eta entrenatu</string>
     <string formatted="false" name="brick_flash_on">piztuta</string>
     <string formatted="false" name="brick_flash_off">itzalita</string>
     <string formatted="false" name="brick_vibration">Bibratu</string>
@@ -973,6 +956,9 @@
     <string formatted="false" name="brick_reset_timer">Berrezarri kronometroa</string>
     <string formatted="false" name="brick_open">Ireki</string>
     <string formatted="false" name="brick_in_browser">nabigatzailean</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">sakatzen denean</string>
+    <string formatted="false" name="brick_show_toast">Erakutsi mezua</string>
+    <string formatted="false" name="brick_show_toast_default_value">Kaixo, mundua!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Eszena hastean</string>
     <string formatted="false" name="brick_when">Sakatzean</string>
@@ -1025,11 +1011,25 @@
     <string formatted="false" name="brick_touch_from_x">"hemendik: x:"</string>
     <string formatted="false" name="brick_finish_stage">Amaitu agertokia</string>
     <string formatted="false" name="brick_finish_tests">Amaitu probak</string>
+    <string formatted="false" name="brick_when_stage_exited">Agertokitik irtetean</string>
     <string formatted="false" name="brick_assert_lists">Egiaztatu zerrendak</string>
     <string formatted="false" name="brick_assert_actual">Benetakoa:</string>
     <string formatted="false" name="brick_assert_expected">Esperotakoa:</string>
     <string formatted="false" name="brick_parameterized_assert">egiaztatu</string>
     <string formatted="false" name="brick_parameterized_equals">eta zerrenda honetan espero den elementua berdinak direla:</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Simulatu joko-kontrolagailuaren botoia</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Simulatu joko-kontrolagailuaren palanka</string>
+    <string formatted="false" name="gamepad_stick_left">Ezkerra</string>
+    <string formatted="false" name="gamepad_stick_right">Eskuina</string>
+    <string formatted="false" name="gamepad_button_state_pressed">sakatuta</string>
+    <string formatted="false" name="gamepad_button_state_released">askatuta</string>
+    <string formatted="false" name="gamepad_button_up">Gora</string>
+    <string formatted="false" name="gamepad_button_down">Behera</string>
+    <string formatted="false" name="gamepad_button_left">Ezkerrera</string>
+    <string formatted="false" name="gamepad_button_right">Eskuinera</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Edozein</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Zerrenda honetako elementu bakoitzeko:</item>
         <item quantity="other">Zerrenda hauetako elementu-tupla bakoitzeko:</item>
@@ -1232,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">Aplikazio honek eskatutako baimenak behar ditu behar bezala funtzionatzeko. Adibidez, Kamera blokeak gailuaren kamera erabili behar du, \"kokapena\" formula-elementuak gailuaren geokokapen-sentsorea erabili behar du, eta proiektuak barneko memoriatik inportatzeko eta hara esportatzeko, aplikazioak memoria hori irakurtzeko eta idazteko baimena behar du. Baimenak edonoiz alda ditzakezu gailuaren ezarpenetan.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Zerbait gaizki joan da proiektua igotzean.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Igoera gehiegi. Itxaron minutu batzuk eta saiatu berriro.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Berretsi zure helbide elektronikoa proiektu bat partekatu aurretik. Berresteko esteka bat bidali dizugu.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Zure kontua eten egin da; beraz, une honetan ezin duzu proiekturik partekatu.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Zure gurasoek oraindik zure kontua berretsi behar dute proiektuak partekatu ahal izateko.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Osatu zure erregistroa proiektu bat partekatu aurretik.</string>
+    <string formatted="false" name="error_project_upload_login_required">Saioa iraungi da. Hasi saioa berriro eta saiatu berriro igotzen.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Proiektuaren tamainak (%1$s) %2$s MB-ko igotze-muga gainditzen du. Txikitu proiektuaren tamaina partekatu aurretik.</string>
     <string formatted="false" name="error_project_download">Zerbait gaizki joan da proiektua deskargatzean.</string>
     <string formatted="false" name="error_project_already_in_queue">"%s proiektua ilaran dago jada."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Ezin izan da deskarga hasi. Badirudi arazo bat dagoela gure zerbitzarian."</string>
@@ -1246,7 +1253,6 @@
     <string formatted="false" name="error_upload_default_project">Ezin duzu aldatu gabeko adibide-proiektu bat igo. Aldatu zerbait eta saiatu berriro.</string>
     <string formatted="false" name="error_adding_brick">Zerbait gaizki joan da bloke hau gehitzean.</string>
     <string formatted="false" name="error_copying_brick">Zerbait gaizki joan da bloke hau kopiatzean.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Ezin zaio izena aldatu proiektu bateraezin bati.</string>
     <string formatted="false" name="error_embroidery_file_export">Zerbait gaizki joan da brodatu-fitxategia partekatzean.</string>
     <string formatted="false" name="error_embroidery_file_write">Zerbait gaizki joan da brodatu-fitxategia idaztean.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Brodatua falta da.</string>
@@ -1698,6 +1704,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">joko-kontrolagailuaren behera sakatuta</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">joko-kontrolagailuaren ezkerrera sakatuta</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">joko-kontrolagailuaren eskuinera sakatuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">joko-kontrolagailuaren A▾ botoia sakatuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">joko-kontrolagailuaren B▾ botoia sakatuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">joko-kontrolagailuaren X▾ botoia sakatuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">joko-kontrolagailuaren Y▾ botoia sakatuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">joko-kontrolagailuaren gora▾ botoia sakatuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">joko-kontrolagailuaren behera▾ botoia sakatuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">joko-kontrolagailuaren ezkerrera▾ botoia sakatuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">joko-kontrolagailuaren eskuinera▾ botoia sakatuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">joko-kontrolagailuaren start▾ botoia sakatuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">joko-kontrolagailuaren select▾ botoia sakatuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">joko-kontrolagailuaren L1▾ botoia sakatuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">joko-kontrolagailuaren L2▾ botoia sakatuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">joko-kontrolagailuaren R1▾ botoia sakatuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">joko-kontrolagailuaren R2▾ botoia sakatuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">joko-kontrolagailuaren edozein▾ botoia sakatuta</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">joko-kontrolagailuaren ezkerreko palanka x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">joko-kontrolagailuaren ezkerreko palanka y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">joko-kontrolagailuaren eskuineko palanka x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">joko-kontrolagailuaren eskuineko palanka y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Joko-kontrolagailu hedapena</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Baimendu joko-kontrolagailu fisiko bat erabiltzea</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Gaitu blokeak eta sentsoreak</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Trukatu A/B eta X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">A eta B, eta X eta Y, alderantziz ematen dituzten kontrolagailuetarako</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Detektatu botoien antolaera</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Jakin A behin sakatuta A/B eta X/Y trukatu behar diren</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Sakatu joko-kontrolagailuan A duen botoia, edo beheko botoia botoiek ikurrak badituzte.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A A gisa ematen da; beraz, A/B eta X/Y ez dira trukatzen</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A B gisa ematen da; beraz, A/B eta X/Y trukatzen dira</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker aplikazioa</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Joko-kontrolagailu batzuk ShenZhen ZhiXu Technology Co., Ltd. enpresaren KeyLinker aplikazioarekin konfigura daitezke, adibidez botoiak berriro esleitzeko edo palanken erdigunea eta erantzun-kurba doitzeko.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">agertokiaren zabalera</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">agertokiaren altuera</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">phiro aurreko ezkerreko sentsorea</string>
@@ -1740,6 +1777,7 @@
     <string formatted="false" name="formula_editor_object_look">Itxuraren propietateak</string>
     <string formatted="false" name="formula_editor_object_movement">Mugimenduaren propietateak</string>
     <string formatted="false" name="formula_editor_device_face_detection">Aurpegi-detekzioa</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Aurpegi-izenaren detekzioa</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Jarrera-detekzioa</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Testu-ezagutza</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Objektu-ezagutza</string>
@@ -1753,6 +1791,7 @@
     <string formatted="false" name="formula_editor_device_drone">Dronea</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Joko-kontrolagailua</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1784,6 +1823,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">uneko elementuak</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Bihurtu zerrenda</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">lehen aurpegia ikusgai dago</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">atalasearekin detektatutako aurpegi-izena</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">lehen aurpegiaren tamaina</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">lehen aurpegiaren x posizioa</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">lehen aurpegiaren y posizioa</string>
@@ -1939,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">Oraindik erabiltzen ari den aldagai edo zerrenda bat ezabatzeak erroreak eragin ditzake. Ezin izango duzu hau desegin!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Zure proiektua aplikazioaren partekatze-gunera igotzen da, eta beste batzuek erabili eta deskargatu ahal izango dute. Zure proiektua aplikazio independente gisa ere deskarga dezakezu.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Zerbitzarian prozesatzen…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Igoerak huts egin du. Igotzeko funtzioa ez dago erabilgarri une honetan. Saiatu berriro geroago.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Erakutsi proiektua</string>
+    <string name="upload_progress_percent">%% %1$d</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Igo nahi duzun proiektua komunitatearen plataforman dago jada, forma berean. Aldatu zure proiektua, ahal bada hobetuz, zure remixa igo aurretik.</string>
@@ -2003,4 +2046,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Gailu honetan, lasterbideak sortzeko baimena eman behar da hasierako pantailan lasterbide bat gehitu aurretik. Eman baimena ezarpenetan.</string>
     <string formatted="false" name="miui_open_settings">Ireki ezarpenak</string>
     <string formatted="false" name="shortcut_already_pinned">Proiektu hau hasierako pantailan ainguratuta dago jada</string>
+    <string formatted="false" name="face_train_title">Aurpegi-izenak</string>
+    <string formatted="false" name="face_train_choose_name">Sakatu izen bat argazkiak gehitzeko</string>
+    <string formatted="false" name="face_train_retrain">Aurpegi-ezagutza eguneratu da. Sakatu izen bakoitza eta gehitu berriro haren argazkiak</string>
+    <string formatted="false" name="face_train_add_new_name">Gehitu izen berria</string>
+    <string formatted="false" name="face_train_no_names">Oraindik ez dago izenik.</string>
+    <string formatted="false" name="face_train_name_hint">Idatzi izen bat</string>
+    <string formatted="false" name="face_train_name_subtitle">Idatzi izena eta aukeratu pertsona hori bakarrik erakusten duten argazkiak</string>
+    <string formatted="false" name="face_train_delete">Ezabatu izen bat</string>
+    <string formatted="false" name="face_train_delete_choose_title">Zein izen ezabatu?</string>
+    <string formatted="false" name="face_train_delete_title">\"%1$s\" ezabatu?</string>
+    <string formatted="false" name="face_train_progress_title">Entrenatzen</string>
+    <string formatted="false" name="face_train_progress_photo">%1$d/%2$d argazkia</string>
+    <string formatted="false" name="face_train_success">Ongi entrenatu da</string>
+    <string formatted="false" name="face_train_no_face">Ez da aurpegirik aurkitu hautatutako argazkietan</string>
+    <string formatted="false" name="face_train_several_people">Aukeratu pertsona hau bakarrik erakusten duten argazkiak</string>
+    <string formatted="false" name="face_train_success_some_skipped">Ongi entrenatu da. Hainbat pertsona dituzten argazkiak saltatu dira</string>
+    <string formatted="false" name="face_train_error">Entrenamenduak huts egin du: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Ez da argazkirik hautatu</string>
+    <string formatted="false" name="face_train_no_photo_picker">Ez da aurkitu argazkiak aukeratzeko aplikaziorik</string>
+    <string formatted="false" name="face_train_name_rejected">Izen hau ezin da erabili</string>
+    <string formatted="false" name="face_train_not_available">Ezin izan da aurpegi-ezagutza abiarazi</string>
+    <string formatted="false" name="face_train_name_missing">Izen hori jada ez dago zerrendan</string>
+    <string formatted="false" name="face_train_not_saved">Ezin izan dira izenak gorde</string>
+    <string formatted="false" name="face_train_name_line_break">Izen batek ezin du lerro-jauzirik izan</string>
 </resources>

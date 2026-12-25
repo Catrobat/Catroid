@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Alisin ang pagpili sa lahat</string>
     <string formatted="false" name="skip">laktawan</string>
     <string formatted="false" name="warning">Babala</string>
-    <string formatted="false" name="error">Error</string>
     <string formatted="false" name="loading">Naglo-load…</string>
-    <string formatted="false" name="please_wait">Pakihintay</string>
     <string formatted="false" name="search_hint">Maghanap</string>
     <string formatted="false" name="backpack_add">Idagdag sa backpack</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">ilagay dito ang API key</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Sinusuri ang datos ng login…</string>
-    <string formatted="false" name="loading_google_exchange_code">Ipinapalitan ang datos ng Google login…</string>
-    <string formatted="false" name="loading_google_login">Tapos na ang Google login sa aming server…</string>
     <string formatted="false" name="logout_successful">Matagumpay na naka-log out</string>
     <string formatted="false" name="degrees">digri</string>
     <string formatted="false" name="background">Background</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Bagong proyekto</string>
     <string formatted="false" name="main_menu_programs">Mga proyekto</string>
     <string formatted="false" name="main_menu_help">Tulong</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Tuklasin ang aming komunidad</string>
     <string formatted="false" name="main_menu_upload">I-upload ang proyekto</string>
     <string formatted="false" name="main_menu_play">I-play ang proyekto</string>
     <string formatted="false" name="main_menu_rate_app">I-rate kami!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Pagbuo ng pananalita</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">I-enable ang mga block at sensor para sa pagbuo ng pananalita</string>
     <string formatted="false" name="preference_title_ai_face_detection">Pagtukoy ng mukha</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Pagtukoy ng pangalan ng mukha</string>
     <string formatted="false" name="preference_description_ai_face_detection">I-enable ang mga block at sensor para sa pagtukoy ng mukha</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">I-enable ang mga block at sensor para sa pagtukoy ng pangalan ng mukha</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Pagtukoy ng tindig</string>
     <string formatted="false" name="preference_description_ai_pose_detection">I-enable ang mga block at sensor para sa pagtukoy ng tindig</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Pagkilala ng teksto</string>
@@ -679,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Kasalukuyang eksena (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Mag-log in</string>
     <string formatted="false" name="username">Username</string>
     <string formatted="false" name="password">Password</string>
     <string formatted="false" name="reset_password">I-reset ang password</string>
-    <string formatted="false" name="new_user_registered">Nagawa ang bagong account</string>
-    <string formatted="false" name="user_logged_in">Matagumpay na naka-log in</string>
-    <string formatted="false" name="register_error">Hindi wasto ang login</string>
     <string formatted="false" name="register_terms">Sa pagpaparehistro, sumasang-ayon ka sa aming</string>
     <string formatted="false" name="register_code_terms_of_use_text">Mga Tuntunin ng Paggamit at Serbisyo</string>
     <string formatted="false" name="login">Mag-log in</string>
     <string formatted="false" name="register">Magparehistro</string>
-    <string formatted="false" name="password_confirm">Kumpirmahin ang password</string>
-    <string formatted="false" name="accountName">E-mail</string>
-    <string formatted="false" name="signin_thanks">Salamat sa pagpaparehistro!</string>
-    <string formatted="false" name="signin_choose_username">Pumili ng iyong username:</string>
-    <string formatted="false" name="signin_choose_username_empty">Maglagay ng username.</string>
-    <string formatted="false" name="signin_choose_username_hint">Hindi dapat ang tunay mong pangalan o isang email address ang username.</string>
-    <string formatted="false" name="oauth_username_taken">Ginagamit na ng iba ang pangalang ito. Pumili ng iba!</string>
+    <string formatted="false" name="sign_in_or">o</string>
     <string formatted="false" name="show_password">Ipakita ang password</string>
     <string formatted="false" name="sign_in_error">Nagkaproblema habang nagla-log in.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Mali ang username o password.</string>
+    <string formatted="false" name="sign_in_account_suspended">Na-suspend ang account mo, kaya hindi ka muna makakapag-log in.</string>
     <string formatted="false" name="error_google_plus_sign_in">Error sa Google sign-in. Status: %s</string>
-    <string formatted="false" name="error_session_expired">Nag-expire na ang session. Mag-log in ulit.</string>
     <string formatted="false" name="error_register_empty_username">Walang username</string>
-    <string formatted="false" name="error_register_username_as_email">Hindi puwedeng gamitin ang email address bilang username</string>
     <string formatted="false" name="error_register_invalid_username">Mga titik (a–z), numero (0–9), gitling (-), underscore (_) at tuldok (.) lang ang dapat nasa username.</string>
-    <string formatted="false" name="error_register_username_start_with">Hindi dapat magsimula ang username sa gitling (-), underscore (_) o tuldok (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Hindi wasto ang format ng email</string>
     <string formatted="false" name="error_register_empty_password">Walang laman ang field ng password</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Dapat hindi bababa sa 6 na character ang password</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Hindi magkatugma ang mga password</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Walang laman ang field ng pagkumpirma ng password</string>
-    <string formatted="false" name="error_register_username_already_exists">May gumagamit na ng username na ito</string>
-    <string formatted="false" name="error_register_email_exists">May gumagamit na ng email address na ito</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">May proyekto nang ganito.</string>
@@ -735,6 +716,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Text-to-Speech engine\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Camera sa likod\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Pagtukoy ng mukha\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Pagtukoy ng pangalan ng mukha\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Pagkilala ng mga bagay\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Pagtukoy ng tindig\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Pagtukoy ng teksto\n</string>
@@ -886,6 +868,7 @@
     <string formatted="false" name="brick_delete_look">I-delete ang itsura</string>
     <string formatted="false" name="brick_delete_background">I-delete ang background</string>
     <string formatted="false" name="brick_flash">Itakda ang flashlight sa</string>
+    <string formatted="false" name="brick_face_name">Magdagdag ng mga sample ng mukha at sanayin</string>
     <string formatted="false" name="brick_flash_on">naka-on</string>
     <string formatted="false" name="brick_flash_off">naka-off</string>
     <string formatted="false" name="brick_vibration">Mag-vibrate nang</string>
@@ -973,6 +956,9 @@
     <string formatted="false" name="brick_reset_timer">I-reset ang timer</string>
     <string formatted="false" name="brick_open">Buksan ang</string>
     <string formatted="false" name="brick_in_browser">sa browser</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">ay pinindot</string>
+    <string formatted="false" name="brick_show_toast">Ipakita ang mensahe</string>
+    <string formatted="false" name="brick_show_toast_default_value">Kumusta, Mundo!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Kapag nagsimula ang eksena</string>
     <string formatted="false" name="brick_when">Kapag na-tap</string>
@@ -1025,11 +1011,25 @@
     <string formatted="false" name="brick_touch_from_x">"mula sa x:"</string>
     <string formatted="false" name="brick_finish_stage">Tapusin ang entablado</string>
     <string formatted="false" name="brick_finish_tests">Tapusin ang mga pagsubok</string>
+    <string formatted="false" name="brick_when_stage_exited">Kapag lumabas sa entablado</string>
     <string formatted="false" name="brick_assert_lists">Tiyakin ang mga listahan</string>
     <string formatted="false" name="brick_assert_actual">Aktuwal:</string>
     <string formatted="false" name="brick_assert_expected">Inaasahan:</string>
     <string formatted="false" name="brick_parameterized_assert">tiyakin na</string>
     <string formatted="false" name="brick_parameterized_equals">ay katumbas ng inaasahang item ng</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">I-simulate ang gamepad button</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">I-simulate ang gamepad stick</string>
+    <string formatted="false" name="gamepad_stick_left">Kaliwa</string>
+    <string formatted="false" name="gamepad_stick_right">Kanan</string>
+    <string formatted="false" name="gamepad_button_state_pressed">pinindot</string>
+    <string formatted="false" name="gamepad_button_state_released">binitawan</string>
+    <string formatted="false" name="gamepad_button_up">Pataas</string>
+    <string formatted="false" name="gamepad_button_down">Pababa</string>
+    <string formatted="false" name="gamepad_button_left">Pakaliwa</string>
+    <string formatted="false" name="gamepad_button_right">Pakanan</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Kahit alin</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Para sa bawat item ng</item>
         <item quantity="other">Para sa bawat tuple ng mga item ng</item>
@@ -1232,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">Kailangan ng app na ito ang mga hinihinging pahintulot para gumana nang maayos. Halimbawa, kailangan ng Camera block ng access sa camera ng device, kailangan ng formula element na \"lokasyon\" ng access sa geolocation sensor ng device, at para makapag-import at makapag-export ng mga proyekto mula at papunta sa lokal na memory, kailangan ng app ng access para magbasa at magsulat dito. Puwede mong baguhin ang mga pahintulot anumang oras sa mga setting ng device mo.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Nagkaproblema habang ina-upload ang proyekto.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Masyadong maraming upload. Maghintay ng ilang minuto at subukan ulit.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Pakikumpirma ang iyong e-mail address bago magbahagi ng proyekto. Nagpadala kami sa iyo ng link para sa kumpirmasyon.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Na-suspend ang account mo, kaya hindi ka muna makakapagbahagi ng mga proyekto.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Kailangan pang kumpirmahin ng mga magulang mo ang account mo bago ka makapagbahagi ng mga proyekto.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Pakitapos ang pagpaparehistro mo bago magbahagi ng proyekto.</string>
+    <string formatted="false" name="error_project_upload_login_required">Nag-expire na ang session mo. Mag-log in ulit at subukang i-upload muli.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Ang laki ng proyekto na %1$s ay lampas sa %2$s MB na limitasyon sa pag-upload. Paliitin muna ang proyekto bago ito ibahagi.</string>
     <string formatted="false" name="error_project_download">Nagkaproblema habang dina-download ang proyekto.</string>
     <string formatted="false" name="error_project_already_in_queue">"Nasa pila na ang proyektong %s."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Hindi masimulan ang pag-download mo, mukhang may problema sa aming server."</string>
@@ -1246,7 +1253,6 @@
     <string formatted="false" name="error_upload_default_project">Hindi ka puwedeng mag-upload ng halimbawang proyekto na hindi binago. Baguhin ang isang bagay at subukan ulit.</string>
     <string formatted="false" name="error_adding_brick">Nagkaproblema habang idinadagdag ang block na ito.</string>
     <string formatted="false" name="error_copying_brick">Nagkaproblema habang kinokopya ang block na ito.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Hindi puwedeng palitan ang pangalan ng hindi compatible na proyekto.</string>
     <string formatted="false" name="error_embroidery_file_export">Nagkaproblema habang ibinabahagi ang file ng pagbuburda.</string>
     <string formatted="false" name="error_embroidery_file_write">Nagkaproblema habang isinusulat ang file ng pagbuburda.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Walang data ng pagbuburda.</string>
@@ -1698,6 +1704,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">pinindot ang gamepad pababa</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">pinindot ang gamepad pakaliwa</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">pinindot ang gamepad pakanan</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">pinindot ang gamepad button A▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">pinindot ang gamepad button B▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">pinindot ang gamepad button X▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">pinindot ang gamepad button Y▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">pinindot ang gamepad button pataas▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">pinindot ang gamepad button pababa▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">pinindot ang gamepad button pakaliwa▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">pinindot ang gamepad button pakanan▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">pinindot ang gamepad button start▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">pinindot ang gamepad button select▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">pinindot ang gamepad button L1▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">pinindot ang gamepad button L2▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">pinindot ang gamepad button R1▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">pinindot ang gamepad button R2▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">pinindot ang gamepad button kahit alin▾</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">kaliwang stick ng gamepad x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">kaliwang stick ng gamepad y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">kanang stick ng gamepad x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">kanang stick ng gamepad y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Extension para sa gamepad</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Payagan ang paggamit ng pisikal na gamepad</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">I-enable ang mga block at sensor</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Pagpalitin ang A/B at X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Para sa mga gamepad na baligtad mag-ulat ng A at B, at ng X at Y</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Tukuyin ang ayos ng mga button</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Alamin sa isang pindot ng A kung kailangang pagpalitin ang A/B at X/Y</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Pindutin ang button na may markang A sa iyong gamepad, o ang ibabang button kung may mga simbolo ang iyong mga button.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">Iniuulat ang A bilang A, kaya hindi pinagpapalit ang A/B at X/Y</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">Iniuulat ang A bilang B, kaya pinagpapalit ang A/B at X/Y</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker app</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Maaaring i-set up ang ilang gamepad gamit ang KeyLinker app ng ShenZhen ZhiXu Technology Co., Ltd., halimbawa para i-remap ang mga button o i-adjust ang gitna at response curve ng mga stick.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">lapad ng entablado</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">taas ng entablado</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">phiro sensor sa harap-kaliwa</string>
@@ -1740,6 +1777,7 @@
     <string formatted="false" name="formula_editor_object_look">Mga katangian ng itsura</string>
     <string formatted="false" name="formula_editor_object_movement">Mga katangian ng paggalaw</string>
     <string formatted="false" name="formula_editor_device_face_detection">Pagtukoy ng mukha</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Pagtukoy ng pangalan ng mukha</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Pagtukoy ng tindig</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Pagkilala ng teksto</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Pagkilala ng mga bagay</string>
@@ -1753,6 +1791,7 @@
     <string formatted="false" name="formula_editor_device_drone">Drone</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Gamepad</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1784,6 +1823,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">mga kasalukuyang item</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Gawin itong listahan</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">nakikita ang unang mukha</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">natukoy na pangalan ng mukha na may threshold</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">laki ng unang mukha</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">posisyon x ng unang mukha</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">posisyon y ng unang mukha</string>
@@ -1939,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">Maaaring magdulot ng mga error ang pag-delete ng variable o listahang ginagamit pa. Hindi mo na ito maa-undo!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Ina-upload ang proyekto mo sa sharing site ng app, kung saan puwede itong gamitin at i-download ng iba. Puwede mo ring i-download ang proyekto mo bilang hiwalay na app.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Pinoproseso sa server…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Hindi na-upload. Hindi available ngayon ang pag-upload. Pakisubukan ulit mamaya.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Ipakita ang proyekto</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Ang proyektong sinusubukan mong i-upload ay nasa community platform na nang eksaktong ganito. Baguhin muna ang proyekto mo, mas mabuti kung pagagandahin mo ito, bago i-upload ang remix mo.</string>
@@ -2003,4 +2046,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Kailangan ng device na ito ng pahintulot para sa shortcut bago makapagdagdag ng shortcut sa home screen. Ibigay ang pahintulot sa mga setting.</string>
     <string formatted="false" name="miui_open_settings">Buksan ang Mga Setting</string>
     <string formatted="false" name="shortcut_already_pinned">Naka-pin na ang proyektong ito sa home screen mo</string>
+    <string formatted="false" name="face_train_title">Mga pangalan ng mukha</string>
+    <string formatted="false" name="face_train_choose_name">Mag-tap ng pangalan para magdagdag ng mga larawan</string>
+    <string formatted="false" name="face_train_retrain">Na-update ang pagkilala ng mukha. I-tap ang bawat pangalan at idagdag muli ang mga larawan nito</string>
+    <string formatted="false" name="face_train_add_new_name">Magdagdag ng bagong pangalan</string>
+    <string formatted="false" name="face_train_no_names">Wala pang mga pangalan.</string>
+    <string formatted="false" name="face_train_name_hint">Maglagay ng pangalan</string>
+    <string formatted="false" name="face_train_name_subtitle">I-type ang pangalan, tapos pumili ng mga larawang iyon lang na tao ang makikita</string>
+    <string formatted="false" name="face_train_delete">Burahin ang isang pangalan</string>
+    <string formatted="false" name="face_train_delete_choose_title">Aling pangalan ang buburahin?</string>
+    <string formatted="false" name="face_train_delete_title">Burahin ang \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Nagsasanay</string>
+    <string formatted="false" name="face_train_progress_photo">Larawan %1$d ng %2$d</string>
+    <string formatted="false" name="face_train_success">Matagumpay na nasanay</string>
+    <string formatted="false" name="face_train_no_face">Walang nakitang mukha sa mga napiling larawan</string>
+    <string formatted="false" name="face_train_several_people">Pumili ng mga larawang ang taong ito lang ang makikita</string>
+    <string formatted="false" name="face_train_success_some_skipped">Matagumpay na nasanay. Nilaktawan ang mga larawang may ilang tao</string>
+    <string formatted="false" name="face_train_error">Hindi nagtagumpay ang pagsasanay: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Walang napiling larawan</string>
+    <string formatted="false" name="face_train_no_photo_picker">Walang nakitang app para pumili ng mga larawan</string>
+    <string formatted="false" name="face_train_name_rejected">Hindi magagamit ang pangalang ito</string>
+    <string formatted="false" name="face_train_not_available">Hindi masimulan ang pagkilala ng mukha</string>
+    <string formatted="false" name="face_train_name_missing">Wala na sa listahan ang pangalang iyon</string>
+    <string formatted="false" name="face_train_not_saved">Hindi ma-save ang mga pangalan</string>
+    <string formatted="false" name="face_train_name_line_break">Hindi maaaring may line break ang pangalan</string>
 </resources>

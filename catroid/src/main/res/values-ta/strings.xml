@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">அனைத்தையும் தேர்வுநீக்கு</string>
     <string formatted="false" name="skip">தவிர்</string>
     <string formatted="false" name="warning">எச்சரிக்கை</string>
-    <string formatted="false" name="error">பிழை</string>
     <string formatted="false" name="loading">ஏற்றுகிறது…</string>
-    <string formatted="false" name="please_wait">தயவுசெய்து காத்திருக்கவும்</string>
     <string formatted="false" name="search_hint">தேடு</string>
     <string formatted="false" name="backpack_add">முதுகுப்பையில் சேர்</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">API விசையை இங்கே செருகவும்</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">உள்நுழைவுத் தரவைச் சரிபார்க்கிறது…</string>
-    <string formatted="false" name="loading_google_exchange_code">Google உள்நுழைவுத் தரவைப் பரிமாறுகிறது…</string>
-    <string formatted="false" name="loading_google_login">எங்கள் சேவையகத்தில் Google உள்நுழைவு முடிந்தது…</string>
     <string formatted="false" name="logout_successful">வெற்றிகரமாக வெளியேறினீர்கள்</string>
     <string formatted="false" name="degrees">பாகைகள்</string>
     <string formatted="false" name="background">பின்னணி</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">புதிய திட்டம்</string>
     <string formatted="false" name="main_menu_programs">திட்டங்கள்</string>
     <string formatted="false" name="main_menu_help">உதவி</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">எங்கள் சமூகத்தை ஆராயுங்கள்</string>
     <string formatted="false" name="main_menu_upload">திட்டத்தைப் பதிவேற்று</string>
     <string formatted="false" name="main_menu_play">திட்டத்தை இயக்கு</string>
     <string formatted="false" name="main_menu_rate_app">எங்களை மதிப்பிடுங்கள்!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">பேச்சு உருவாக்கம்</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">பேச்சு உருவாக்கத் தொகுதிகளையும் உணரிகளையும் இயக்கு</string>
     <string formatted="false" name="preference_title_ai_face_detection">முகம் கண்டறிதல்</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">முகப் பெயர் கண்டறிதல்</string>
     <string formatted="false" name="preference_description_ai_face_detection">முகம் கண்டறிதல் தொகுதிகளையும் உணரிகளையும் இயக்கு</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">முகப் பெயர் கண்டறிதல் தொகுதிகளையும் உணரிகளையும் இயக்கு</string>
     <string formatted="false" name="preference_title_ai_pose_detection">உடல்நிலை கண்டறிதல்</string>
     <string formatted="false" name="preference_description_ai_pose_detection">உடல்நிலை கண்டறிதல் தொகுதிகளையும் உணரிகளையும் இயக்கு</string>
     <string formatted="false" name="preference_title_ai_text_recognition">உரை அறிதல்</string>
@@ -679,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">தற்போதைய காட்சி (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">உள்நுழை</string>
     <string formatted="false" name="username">பயனர் பெயர்</string>
     <string formatted="false" name="password">கடவுச்சொல்</string>
     <string formatted="false" name="reset_password">கடவுச்சொல்லை மீட்டமை</string>
-    <string formatted="false" name="new_user_registered">புதிய கணக்கு உருவாக்கப்பட்டது</string>
-    <string formatted="false" name="user_logged_in">வெற்றிகரமாக உள்நுழைந்தீர்கள்</string>
-    <string formatted="false" name="register_error">உள்நுழைவுத் தகவல் தவறானது</string>
     <string formatted="false" name="register_terms">பதிவுசெய்வதன் மூலம் நீங்கள் இவற்றை ஏற்கிறீர்கள்:</string>
     <string formatted="false" name="register_code_terms_of_use_text">பயன்பாட்டு மற்றும் சேவை விதிமுறைகள்</string>
     <string formatted="false" name="login">உள்நுழை</string>
     <string formatted="false" name="register">பதிவுசெய்</string>
-    <string formatted="false" name="password_confirm">கடவுச்சொல்லை உறுதிப்படுத்து</string>
-    <string formatted="false" name="accountName">மின்னஞ்சல்</string>
-    <string formatted="false" name="signin_thanks">பதிவுசெய்ததற்கு நன்றி!</string>
-    <string formatted="false" name="signin_choose_username">உங்கள் பயனர் பெயரைத் தேர்ந்தெடுக்கவும்:</string>
-    <string formatted="false" name="signin_choose_username_empty">பயனர் பெயரை உள்ளிடவும்.</string>
-    <string formatted="false" name="signin_choose_username_hint">பயனர் பெயர் உங்கள் உண்மையான பெயராகவோ மின்னஞ்சல் முகவரியாகவோ இருக்கக்கூடாது.</string>
-    <string formatted="false" name="oauth_username_taken">இந்தப் பெயரை ஏற்கனவே வேறொருவர் பயன்படுத்துகிறார். வேறு பெயரைத் தேர்ந்தெடுக்கவும்!</string>
+    <string formatted="false" name="sign_in_or">அல்லது</string>
     <string formatted="false" name="show_password">கடவுச்சொல்லைக் காட்டு</string>
     <string formatted="false" name="sign_in_error">உள்நுழையும்போது ஏதோ தவறு நடந்தது.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">பயனர் பெயர் அல்லது கடவுச்சொல் தவறானது.</string>
+    <string formatted="false" name="sign_in_account_suspended">உங்கள் கணக்கு இடைநிறுத்தப்பட்டுள்ளது, எனவே தற்போது உள்நுழைய முடியாது.</string>
     <string formatted="false" name="error_google_plus_sign_in">Google உள்நுழைவுப் பிழை. நிலை: %s</string>
-    <string formatted="false" name="error_session_expired">அமர்வு காலாவதியானது, மீண்டும் உள்நுழையவும்.</string>
     <string formatted="false" name="error_register_empty_username">பயனர் பெயர் காலியாக உள்ளது</string>
-    <string formatted="false" name="error_register_username_as_email">மின்னஞ்சல் முகவரியைப் பயனர் பெயராகப் பயன்படுத்த முடியாது</string>
     <string formatted="false" name="error_register_invalid_username">பயனர் பெயரில் எழுத்துகள் (a–z), எண்கள் (0–9), சிறுகோடுகள் (-), அடிக்கோடுகள் (_), புள்ளிகள் (.) மட்டுமே இருக்க வேண்டும்.</string>
-    <string formatted="false" name="error_register_username_start_with">பயனர் பெயர் சிறுகோடு (-), அடிக்கோடு (_) அல்லது புள்ளியில் (.) தொடங்கக்கூடாது.</string>
-    <string formatted="false" name="error_register_invalid_email_format">தவறான மின்னஞ்சல் வடிவம்</string>
     <string formatted="false" name="error_register_empty_password">கடவுச்சொல் புலம் காலியாக உள்ளது</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">கடவுச்சொல் குறைந்தது 6 எழுத்துகளாக இருக்க வேண்டும்</string>
-    <string formatted="false" name="error_register_passwords_mismatch">கடவுச்சொற்கள் பொருந்தவில்லை</string>
-    <string formatted="false" name="error_register_empty_confirm_password">கடவுச்சொல் உறுதிப்படுத்தல் புலம் காலியாக உள்ளது</string>
-    <string formatted="false" name="error_register_username_already_exists">இந்தப் பயனர் பெயர் ஏற்கனவே உள்ளது</string>
-    <string formatted="false" name="error_register_email_exists">மின்னஞ்சல் முகவரி ஏற்கனவே உள்ளது</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">திட்டம் ஏற்கனவே உள்ளது.</string>
@@ -735,6 +716,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 உரையிலிருந்து பேச்சு இயந்திரம்\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 பின்பக்கக் கேமரா\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 முகம் கண்டறிதல்\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 முகப் பெயர் கண்டறிதல்\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 பொருள் அறிதல்\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 உடல்நிலை கண்டறிதல்\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 உரை கண்டறிதல்\n</string>
@@ -886,6 +868,7 @@
     <string formatted="false" name="brick_delete_look">தோற்றத்தை நீக்கு</string>
     <string formatted="false" name="brick_delete_background">பின்னணியை நீக்கு</string>
     <string formatted="false" name="brick_flash">டார்ச் விளக்கை</string>
+    <string formatted="false" name="brick_face_name">முக மாதிரிகளைச் சேர்த்துப் பயிற்சியளி</string>
     <string formatted="false" name="brick_flash_on">இயக்கு</string>
     <string formatted="false" name="brick_flash_off">அணை</string>
     <string formatted="false" name="brick_vibration">இவ்வளவு நேரம் அதிர்:</string>
@@ -973,6 +956,9 @@
     <string formatted="false" name="brick_reset_timer">நேரமானியை மீட்டமை</string>
     <string formatted="false" name="brick_open">திற:</string>
     <string formatted="false" name="brick_in_browser">உலாவியில்</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">அழுத்தப்படும்போது</string>
+    <string formatted="false" name="brick_show_toast">செய்தியைக் காட்டு</string>
+    <string formatted="false" name="brick_show_toast_default_value">வணக்கம் உலகம்!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">காட்சி தொடங்கும்போது</string>
     <string formatted="false" name="brick_when">தட்டப்படும்போது</string>
@@ -1025,11 +1011,25 @@
     <string formatted="false" name="brick_touch_from_x">"தொடக்க x:"</string>
     <string formatted="false" name="brick_finish_stage">மேடை இயக்கத்தை முடி</string>
     <string formatted="false" name="brick_finish_tests">சோதனைகளை முடி</string>
+    <string formatted="false" name="brick_when_stage_exited">மேடையிலிருந்து வெளியேறும்போது</string>
     <string formatted="false" name="brick_assert_lists">பட்டியல்களை உறுதிசெய்</string>
     <string formatted="false" name="brick_assert_actual">உண்மையானது:</string>
     <string formatted="false" name="brick_assert_expected">எதிர்பார்த்தது:</string>
     <string formatted="false" name="brick_parameterized_assert">உறுதிசெய்:</string>
     <string formatted="false" name="brick_parameterized_equals">இதன் எதிர்பார்த்த உருப்படிக்குச் சமம்:</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">கேம்பேட் பொத்தானை உருவகப்படுத்து</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">கேம்பேட் குச்சியை உருவகப்படுத்து</string>
+    <string formatted="false" name="gamepad_stick_left">இடது</string>
+    <string formatted="false" name="gamepad_stick_right">வலது</string>
+    <string formatted="false" name="gamepad_button_state_pressed">அழுத்தப்பட்டது</string>
+    <string formatted="false" name="gamepad_button_state_released">விடுவிக்கப்பட்டது</string>
+    <string formatted="false" name="gamepad_button_up">மேல்</string>
+    <string formatted="false" name="gamepad_button_down">கீழ்</string>
+    <string formatted="false" name="gamepad_button_left">இடது</string>
+    <string formatted="false" name="gamepad_button_right">வலது</string>
+    <string formatted="false" name="gamepad_button_start">ஸ்டார்ட்</string>
+    <string formatted="false" name="gamepad_button_select">செலக்ட்</string>
+    <string formatted="false" name="gamepad_button_any">ஏதேனும்</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">இதன் ஒவ்வொரு உருப்படிக்கும்:</item>
         <item quantity="other">இவற்றின் ஒவ்வொரு உருப்படித் தொகுப்புக்கும்:</item>
@@ -1232,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">இந்தச் செயலி சரியாகச் செயல்படக் கோரப்பட்ட அனுமதிகள் தேவை. எ.கா., கேமரா தொகுதிக்குச் சாதனத்தின் கேமராவை அணுக வேண்டும், \"இருப்பிடம்\" சூத்திர உறுப்புக்குச் சாதனத்தின் புவியிருப்பிட உணரியை அணுக வேண்டும், மேலும் சாதன நினைவகத்திலிருந்து திட்டங்களை இறக்குமதி செய்யவும் அதில் ஏற்றுமதி செய்யவும் செயலிக்கு அதைப் படிக்கவும் எழுதவும் அனுமதி தேவை. உங்கள் சாதனத்தின் அமைப்புகளில் அனுமதிகளை எப்போது வேண்டுமானாலும் மாற்றலாம்.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">திட்டத்தைப் பதிவேற்றும்போது ஏதோ தவறு நடந்தது.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">அதிகமான பதிவேற்றங்கள். சில நிமிடங்கள் காத்திருந்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string formatted="false" name="error_project_upload_verify_email">திட்டத்தைப் பகிர்வதற்கு முன் உங்கள் மின்னஞ்சல் முகவரியை உறுதிப்படுத்தவும். உறுதிப்படுத்தல் இணைப்பை உங்களுக்கு அனுப்பியுள்ளோம்.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">உங்கள் கணக்கு இடைநிறுத்தப்பட்டுள்ளது, எனவே தற்போது திட்டங்களைப் பகிர முடியாது.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">நீங்கள் திட்டங்களைப் பகிர்வதற்கு முன் உங்கள் பெற்றோர் இன்னும் உங்கள் கணக்கை உறுதிப்படுத்த வேண்டும்.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">திட்டத்தைப் பகிர்வதற்கு முன் உங்கள் பதிவை நிறைவு செய்யவும்.</string>
+    <string formatted="false" name="error_project_upload_login_required">உங்கள் அமர்வு காலாவதியாகிவிட்டது. மீண்டும் உள்நுழைந்து பதிவேற்றத்தை மீண்டும் முயற்சிக்கவும்.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">திட்டத்தின் அளவு %1$s, இது %2$s MB பதிவேற்ற வரம்பை மீறுகிறது. பகிர்வதற்கு முன் திட்டத்தின் அளவைக் குறைக்கவும்.</string>
     <string formatted="false" name="error_project_download">திட்டத்தைப் பதிவிறக்கும்போது ஏதோ தவறு நடந்தது.</string>
     <string formatted="false" name="error_project_already_in_queue">"திட்டம் %s ஏற்கனவே வரிசையில் உள்ளது."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"உங்கள் பதிவிறக்கத்தைத் தொடங்க முடியவில்லை, எங்கள் சேவையகத்தில் சிக்கல் இருப்பதாகத் தெரிகிறது."</string>
@@ -1246,7 +1253,6 @@
     <string formatted="false" name="error_upload_default_project">மாற்றப்படாத மாதிரித் திட்டத்தைப் பதிவேற்ற முடியாது. ஏதாவது ஒன்றை மாற்றி மீண்டும் முயற்சிக்கவும்.</string>
     <string formatted="false" name="error_adding_brick">இந்தத் தொகுதியைச் சேர்க்கும்போது ஏதோ தவறு நடந்தது.</string>
     <string formatted="false" name="error_copying_brick">இந்தத் தொகுதியை நகலெடுக்கும்போது ஏதோ தவறு நடந்தது.</string>
-    <string formatted="false" name="error_rename_incompatible_project">பொருந்தாத திட்டத்தை மறுபெயரிடுவது சாத்தியமில்லை.</string>
     <string formatted="false" name="error_embroidery_file_export">பூத்தையல் கோப்பைப் பகிரும்போது ஏதோ தவறு நடந்தது.</string>
     <string formatted="false" name="error_embroidery_file_write">பூத்தையல் கோப்பை எழுதும்போது ஏதோ தவறு நடந்தது.</string>
     <string formatted="false" name="error_embroidery_data_not_found">பூத்தையல் தரவு இல்லை.</string>
@@ -1698,6 +1704,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">கேம்பேட் கீழ் அழுத்தப்பட்டது</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">கேம்பேட் இடது அழுத்தப்பட்டது</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">கேம்பேட் வலது அழுத்தப்பட்டது</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">கேம்பேட் பொத்தான் A▾ அழுத்தப்பட்டது</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">கேம்பேட் பொத்தான் B▾ அழுத்தப்பட்டது</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">கேம்பேட் பொத்தான் X▾ அழுத்தப்பட்டது</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">கேம்பேட் பொத்தான் Y▾ அழுத்தப்பட்டது</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">கேம்பேட் பொத்தான் மேல்▾ அழுத்தப்பட்டது</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">கேம்பேட் பொத்தான் கீழ்▾ அழுத்தப்பட்டது</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">கேம்பேட் பொத்தான் இடது▾ அழுத்தப்பட்டது</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">கேம்பேட் பொத்தான் வலது▾ அழுத்தப்பட்டது</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">கேம்பேட் பொத்தான் ஸ்டார்ட்▾ அழுத்தப்பட்டது</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">கேம்பேட் பொத்தான் செலக்ட்▾ அழுத்தப்பட்டது</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">கேம்பேட் பொத்தான் L1▾ அழுத்தப்பட்டது</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">கேம்பேட் பொத்தான் L2▾ அழுத்தப்பட்டது</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">கேம்பேட் பொத்தான் R1▾ அழுத்தப்பட்டது</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">கேம்பேட் பொத்தான் R2▾ அழுத்தப்பட்டது</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">கேம்பேட் பொத்தான் ஏதேனும்▾ அழுத்தப்பட்டது</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">கேம்பேட் இடது குச்சி x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">கேம்பேட் இடது குச்சி y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">கேம்பேட் வலது குச்சி x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">கேம்பேட் வலது குச்சி y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">கேம்பேட் நீட்சி</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">வன்பொருள் கேம்பேடைப் பயன்படுத்த அனுமதி</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">தொகுதிகளையும் உணரிகளையும் இயக்கு</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">A/B மற்றும் X/Y ஐ இடமாற்று</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">A, B மற்றும் X, Y ஐத் தலைகீழாகத் தெரிவிக்கும் கேம்பேட்களுக்கு</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">பொத்தான் அமைப்பைக் கண்டறி</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">A-ஐ ஒருமுறை அழுத்தி A/B மற்றும் X/Y ஐ இடமாற்ற வேண்டுமா என அறி</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">உங்கள் கேம்பேடில் A எனக் குறிக்கப்பட்ட பொத்தானை அழுத்தவும், அல்லது பொத்தான்களில் குறியீடுகள் இருந்தால் கீழ்ப் பொத்தானை அழுத்தவும்.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A, A ஆகத் தெரிவிக்கப்படுகிறது, எனவே A/B மற்றும் X/Y இடமாற்றப்படவில்லை</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A, B ஆகத் தெரிவிக்கப்படுகிறது, எனவே A/B மற்றும் X/Y இடமாற்றப்படுகின்றன</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">KeyLinker செயலி</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">சில கேம்பேட்களை ShenZhen ZhiXu Technology Co., Ltd. நிறுவனத்தின் KeyLinker செயலி மூலம் அமைக்கலாம், எடுத்துக்காட்டாக பொத்தான்களை மீண்டும் ஒதுக்க அல்லது குச்சிகளின் மையத்தையும் பதில் வளைவையும் சரிசெய்ய.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">மேடையின் அகலம்</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">மேடையின் உயரம்</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">Phiro முன் இடது உணரி</string>
@@ -1740,6 +1777,7 @@
     <string formatted="false" name="formula_editor_object_look">தோற்றப் பண்புகள்</string>
     <string formatted="false" name="formula_editor_object_movement">இயக்கப் பண்புகள்</string>
     <string formatted="false" name="formula_editor_device_face_detection">முகம் கண்டறிதல்</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">முகப் பெயர் கண்டறிதல்</string>
     <string formatted="false" name="formula_editor_device_pose_detection">உடல்நிலை கண்டறிதல்</string>
     <string formatted="false" name="formula_editor_device_text_recognition">உரை அறிதல்</string>
     <string formatted="false" name="formula_editor_device_object_recognition">பொருள் அறிதல்</string>
@@ -1753,6 +1791,7 @@
     <string formatted="false" name="formula_editor_device_drone">ட்ரோன்</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">கேம்பேட்</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1784,6 +1823,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">தற்போதைய உருப்படிகள்</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">இதைப் பட்டியலாக்கு</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">முதல் முகம் தெரிகிறது</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">வரம்புடன் கண்டறியப்பட்ட முகப் பெயர்</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">முதல் முகத்தின் அளவு</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">முதல் முகத்தின் x இடம்</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">முதல் முகத்தின் y இடம்</string>
@@ -1939,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">இன்னும் பயன்பாட்டில் உள்ள மாறி அல்லது பட்டியலை நீக்கினால் பிழைகள் ஏற்படலாம். இதைச் செயல்தவிர்க்க முடியாது!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">உங்கள் திட்டம் செயலியின் பகிர்வுத் தளத்தில் பதிவேற்றப்படும்; அங்கே மற்றவர்கள் அதைப் பயன்படுத்தவும் பதிவிறக்கவும் முடியும். உங்கள் திட்டத்தைத் தனிச் செயலியாகவும் பதிவிறக்கலாம்.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">சேவையகத்தில் செயலாக்கப்படுகிறது…</string>
     <string formatted="false" name="progress_upload_dialog_failed">பதிவேற்றம் தோல்வியடைந்தது. பதிவேற்ற வசதி தற்போது கிடைக்கவில்லை. பின்னர் மீண்டும் முயற்சிக்கவும்.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">திட்டத்தைக் காட்டு</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">நீங்கள் பதிவேற்ற முயலும் திட்டம் சமூகத் தளத்தில் இதே வடிவில் ஏற்கனவே உள்ளது. உங்கள் ரீமிக்ஸ் திட்டத்தைப் பதிவேற்றும் முன் அதை மாற்றவும், முடிந்தால் மேம்படுத்தவும்.</string>
@@ -2003,4 +2046,28 @@
     <string formatted="false" name="shortcut_permission_required_message">முகப்புத் திரையில் குறுக்குவழியைச் சேர்க்கும் முன், இந்தச் சாதனத்தில் குறுக்குவழி அனுமதி வழங்கப்பட வேண்டும். அமைப்புகளில் அனுமதியை வழங்கவும்.</string>
     <string formatted="false" name="miui_open_settings">அமைப்புகளைத் திற</string>
     <string formatted="false" name="shortcut_already_pinned">இந்தத் திட்டம் ஏற்கனவே உங்கள் முகப்புத் திரையில் பொருத்தப்பட்டுள்ளது</string>
+    <string formatted="false" name="face_train_title">முகப் பெயர்கள்</string>
+    <string formatted="false" name="face_train_choose_name">புகைப்படங்களைச் சேர்க்க ஒரு பெயரைத் தட்டவும்</string>
+    <string formatted="false" name="face_train_retrain">முக அடையாளம் புதுப்பிக்கப்பட்டது. ஒவ்வொரு பெயரையும் தட்டி அதன் புகைப்படங்களை மீண்டும் சேர்க்கவும்</string>
+    <string formatted="false" name="face_train_add_new_name">புதிய பெயரைச் சேர்</string>
+    <string formatted="false" name="face_train_no_names">இன்னும் பெயர்கள் இல்லை.</string>
+    <string formatted="false" name="face_train_name_hint">ஒரு பெயரை உள்ளிடவும்</string>
+    <string formatted="false" name="face_train_name_subtitle">பெயரைத் தட்டச்சு செய்து, அந்த நபரை மட்டும் காட்டும் புகைப்படங்களைத் தேர்ந்தெடுக்கவும்</string>
+    <string formatted="false" name="face_train_delete">ஒரு பெயரை அழி</string>
+    <string formatted="false" name="face_train_delete_choose_title">எந்தப் பெயரை அழிக்க வேண்டும்?</string>
+    <string formatted="false" name="face_train_delete_title">\"%1$s\" அழிக்கவா?</string>
+    <string formatted="false" name="face_train_progress_title">பயிற்சி நடக்கிறது</string>
+    <string formatted="false" name="face_train_progress_photo">புகைப்படம் %1$d / %2$d</string>
+    <string formatted="false" name="face_train_success">பயிற்சி வெற்றிகரமாக முடிந்தது</string>
+    <string formatted="false" name="face_train_no_face">தேர்ந்தெடுத்த புகைப்படங்களில் முகம் கிடைக்கவில்லை</string>
+    <string formatted="false" name="face_train_several_people">இந்த நபரை மட்டும் காட்டும் புகைப்படங்களைத் தேர்ந்தெடுக்கவும்</string>
+    <string formatted="false" name="face_train_success_some_skipped">பயிற்சி வெற்றிகரமாக முடிந்தது. பலர் உள்ள புகைப்படங்கள் தவிர்க்கப்பட்டன</string>
+    <string formatted="false" name="face_train_error">பயிற்சி தோல்வியடைந்தது: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">புகைப்படங்கள் எதுவும் தேர்ந்தெடுக்கப்படவில்லை</string>
+    <string formatted="false" name="face_train_no_photo_picker">புகைப்படங்களைத் தேர்ந்தெடுக்க செயலி கிடைக்கவில்லை</string>
+    <string formatted="false" name="face_train_name_rejected">இந்தப் பெயரைப் பயன்படுத்த முடியாது</string>
+    <string formatted="false" name="face_train_not_available">முக அடையாளத்தைத் தொடங்க முடியவில்லை</string>
+    <string formatted="false" name="face_train_name_missing">அந்தப் பெயர் இனி பட்டியலில் இல்லை</string>
+    <string formatted="false" name="face_train_not_saved">பெயர்களைச் சேமிக்க முடியவில்லை</string>
+    <string formatted="false" name="face_train_name_line_break">பெயரில் வரி முறிவு இருக்கக்கூடாது</string>
 </resources>

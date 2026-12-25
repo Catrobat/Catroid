@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Hiq të gjitha zgjedhjet</string>
     <string formatted="false" name="skip">kapërce</string>
     <string formatted="false" name="warning">Paralajmërim</string>
-    <string formatted="false" name="error">Gabim</string>
     <string formatted="false" name="loading">Po ngarkohet…</string>
-    <string formatted="false" name="please_wait">Të lutem prit</string>
     <string formatted="false" name="search_hint">Kërko</string>
     <string formatted="false" name="backpack_add">Shto në çantë</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">vendos çelësin API këtu</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Po kontrollohen të dhënat e hyrjes…</string>
-    <string formatted="false" name="loading_google_exchange_code">Po shkëmbehen të dhënat e hyrjes me Google…</string>
-    <string formatted="false" name="loading_google_login">Hyrja me Google në serverin tonë përfundoi…</string>
     <string formatted="false" name="logout_successful">Dalja u krye me sukses</string>
     <string formatted="false" name="degrees">gradë</string>
     <string formatted="false" name="background">Sfondi</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Projekt i ri</string>
     <string formatted="false" name="main_menu_programs">Projektet</string>
     <string formatted="false" name="main_menu_help">Ndihmë</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Eksploro komunitetin tonë</string>
     <string formatted="false" name="main_menu_upload">Ngarko projektin</string>
     <string formatted="false" name="main_menu_play">Luaj projektin</string>
     <string formatted="false" name="main_menu_rate_app">Na vlerëso!</string>
@@ -119,7 +114,9 @@
     <string formatted="false" name="preference_title_ai_speech_synthetization">Sinteza e të folurit</string>
     <string formatted="false" name="preference_description_ai_speech_synthetization">Aktivizo blloqet dhe sensorët e sintezës së të folurit</string>
     <string formatted="false" name="preference_title_ai_face_detection">Zbulimi i fytyrës</string>
+    <string formatted="false" name="preference_title_ai_face_name_detection">Zbulimi i emrit të fytyrës</string>
     <string formatted="false" name="preference_description_ai_face_detection">Aktivizo blloqet dhe sensorët e zbulimit të fytyrës</string>
+    <string formatted="false" name="preference_description_ai_face_name_detection">Aktivizo blloqet dhe sensorët e zbulimit të emrit të fytyrës</string>
     <string formatted="false" name="preference_title_ai_pose_detection">Zbulimi i pozës</string>
     <string formatted="false" name="preference_description_ai_pose_detection">Aktivizo blloqet dhe sensorët e zbulimit të pozës</string>
     <string formatted="false" name="preference_title_ai_text_recognition">Njohja e tekstit</string>
@@ -679,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Episodi aktual (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Hyr</string>
     <string formatted="false" name="username">Emri i përdoruesit</string>
     <string formatted="false" name="password">Fjalëkalimi</string>
     <string formatted="false" name="reset_password">Rivendos fjalëkalimin</string>
-    <string formatted="false" name="new_user_registered">Llogaria e re u krijua</string>
-    <string formatted="false" name="user_logged_in">Hyrja u krye me sukses</string>
-    <string formatted="false" name="register_error">Hyrja e pavlefshme</string>
     <string formatted="false" name="register_terms">Duke u regjistruar, pranon</string>
     <string formatted="false" name="register_code_terms_of_use_text">Kushtet e përdorimit dhe të shërbimit</string>
     <string formatted="false" name="login">Hyr</string>
     <string formatted="false" name="register">Regjistrohu</string>
-    <string formatted="false" name="password_confirm">Konfirmo fjalëkalimin</string>
-    <string formatted="false" name="accountName">Email</string>
-    <string formatted="false" name="signin_thanks">Faleminderit që u regjistrove!</string>
-    <string formatted="false" name="signin_choose_username">Zgjidh emrin tënd të përdoruesit:</string>
-    <string formatted="false" name="signin_choose_username_empty">Shkruaj një emër përdoruesi.</string>
-    <string formatted="false" name="signin_choose_username_hint">Emri i përdoruesit nuk duhet të jetë emri yt i vërtetë dhe as një adresë email.</string>
-    <string formatted="false" name="oauth_username_taken">Dikush tjetër e përdor tashmë këtë emër. Zgjidh një tjetër!</string>
+    <string formatted="false" name="sign_in_or">ose</string>
     <string formatted="false" name="show_password">Shfaq fjalëkalimin</string>
     <string formatted="false" name="sign_in_error">Diçka shkoi keq gjatë hyrjes.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Emër përdoruesi ose fjalëkalim i gabuar.</string>
+    <string formatted="false" name="sign_in_account_suspended">Llogaria jote është pezulluar, prandaj për momentin nuk mund të hysh.</string>
     <string formatted="false" name="error_google_plus_sign_in">Gabim gjatë hyrjes me Google. Statusi: %s</string>
-    <string formatted="false" name="error_session_expired">Sesioni skadoi, hyr përsëri.</string>
     <string formatted="false" name="error_register_empty_username">Emri i përdoruesit është bosh</string>
-    <string formatted="false" name="error_register_username_as_email">Adresa email nuk mund të përdoret si emër përdoruesi</string>
     <string formatted="false" name="error_register_invalid_username">Emri i përdoruesit duhet të përmbajë vetëm shkronja (a–z), numra (0–9), viza (-), nënvija (_) dhe pika (.).</string>
-    <string formatted="false" name="error_register_username_start_with">Emri i përdoruesit nuk duhet të fillojë me vizë (-), nënvijë (_) ose pikë (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Format i pavlefshëm email-i</string>
     <string formatted="false" name="error_register_empty_password">Fusha e fjalëkalimit është bosh</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Fjalëkalimi duhet të ketë të paktën 6 karaktere</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Fjalëkalimet nuk përputhen</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Fusha e konfirmimit të fjalëkalimit është bosh</string>
-    <string formatted="false" name="error_register_username_already_exists">Ky emër përdoruesi ekziston tashmë</string>
-    <string formatted="false" name="error_register_email_exists">Kjo adresë email ekziston tashmë</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Projekti ekziston.</string>
@@ -735,6 +716,7 @@
     <string formatted="false" name="prestage_text_to_speech_error">\u2022 Motori i shndërrimit të tekstit në të folur\n</string>
     <string formatted="false" name="prestage_no_back_camera_available">\u2022 Kamera e pasme\n</string>
     <string formatted="false" name="prestage_no_face_detection_available">\u2022 Zbulimi i fytyrës\n</string>
+    <string formatted="false" name="prestage_no_face_name_detection_available">\u2022 Zbulimi i emrit të fytyrës\n</string>
     <string formatted="false" name="prestage_no_object_detection_available">\u2022 Njohja e objekteve\n</string>
     <string formatted="false" name="prestage_no_pose_detection_available">\u2022 Zbulimi i pozës\n</string>
     <string formatted="false" name="prestage_no_text_detection_available">\u2022 Zbulimi i tekstit\n</string>
@@ -886,6 +868,7 @@
     <string formatted="false" name="brick_delete_look">Fshi pamjen</string>
     <string formatted="false" name="brick_delete_background">Fshi sfondin</string>
     <string formatted="false" name="brick_flash">Kalo elektrikun në</string>
+    <string formatted="false" name="brick_face_name">Shto mostra fytyrash dhe stërvit</string>
     <string formatted="false" name="brick_flash_on">ndezur</string>
     <string formatted="false" name="brick_flash_off">fikur</string>
     <string formatted="false" name="brick_vibration">Dridhu për</string>
@@ -973,6 +956,9 @@
     <string formatted="false" name="brick_reset_timer">Rivendos kohëmatësin</string>
     <string formatted="false" name="brick_open">Hap</string>
     <string formatted="false" name="brick_in_browser">në shfletues</string>
+    <string formatted="false" name="brick_when_gamepad_button_pressed">shtypet</string>
+    <string formatted="false" name="brick_show_toast">Shfaq mesazhin</string>
+    <string formatted="false" name="brick_show_toast_default_value">Përshëndetje, botë!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Kur fillon episodi</string>
     <string formatted="false" name="brick_when">Kur prekesh</string>
@@ -1025,11 +1011,25 @@
     <string formatted="false" name="brick_touch_from_x">"nga x:"</string>
     <string formatted="false" name="brick_finish_stage">Përfundo skenën</string>
     <string formatted="false" name="brick_finish_tests">Përfundo testet</string>
+    <string formatted="false" name="brick_when_stage_exited">Kur mbyllet skena</string>
     <string formatted="false" name="brick_assert_lists">Verifiko listat</string>
     <string formatted="false" name="brick_assert_actual">Aktuale:</string>
     <string formatted="false" name="brick_assert_expected">E pritur:</string>
     <string formatted="false" name="brick_parameterized_assert">verifiko</string>
     <string formatted="false" name="brick_parameterized_equals">është e barabartë me elementin e pritur të</string>
+    <string formatted="false" name="brick_simulate_gamepad_button">Simulo butonin e tastierës së lojës</string>
+    <string formatted="false" name="brick_simulate_gamepad_stick">Simulo levën e tastierës së lojës</string>
+    <string formatted="false" name="gamepad_stick_left">Majtas</string>
+    <string formatted="false" name="gamepad_stick_right">Djathtas</string>
+    <string formatted="false" name="gamepad_button_state_pressed">i shtypur</string>
+    <string formatted="false" name="gamepad_button_state_released">i lëshuar</string>
+    <string formatted="false" name="gamepad_button_up">Lart</string>
+    <string formatted="false" name="gamepad_button_down">Poshtë</string>
+    <string formatted="false" name="gamepad_button_left">Majtas</string>
+    <string formatted="false" name="gamepad_button_right">Djathtas</string>
+    <string formatted="false" name="gamepad_button_start">Start</string>
+    <string formatted="false" name="gamepad_button_select">Select</string>
+    <string formatted="false" name="gamepad_button_any">Cilido</string>
     <plurals name="brick_parameterized_foreach_plural">
         <item quantity="one">Për çdo element të</item>
         <item quantity="other">Për çdo grup elementesh të</item>
@@ -1232,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">Ky aplikacion ka nevojë për lejet e kërkuara për të funksionuar si duhet. P.sh., blloku Kamera ka nevojë për qasje në kamerën e pajisjes, elementi i formulës \"vendndodhja\" ka nevojë për qasje në sensorin e gjeolokacionit të pajisjes, dhe për të importuar dhe eksportuar projekte nga dhe në memorien lokale, aplikacioni ka nevojë për qasje leximi dhe shkrimi në të. Lejet mund t\'i ndryshosh kurdoherë te cilësimet e pajisjes.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Diçka shkoi keq gjatë ngarkimit të projektit.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Shumë ngarkime. Prit disa minuta dhe provo përsëri.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Konfirmo adresën tënde të email-it para se të ndash një projekt. Të dërguam një lidhje konfirmimi.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Llogaria jote është pezulluar, prandaj për momentin nuk mund të ndash projekte.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Prindërit e tu duhet ende të konfirmojnë llogarinë tënde para se të mund të ndash projekte.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Përfundo regjistrimin para se të ndash një projekt.</string>
+    <string formatted="false" name="error_project_upload_login_required">Seanca jote ka skaduar. Hyr përsëri dhe provo sërish ngarkimin.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Madhësia e projektit (%1$s) e tejkalon kufirin e ngarkimit prej %2$s MB. Zvogëlo madhësinë e projektit para se ta ndash.</string>
     <string formatted="false" name="error_project_download">Diçka shkoi keq gjatë shkarkimit të projektit.</string>
     <string formatted="false" name="error_project_already_in_queue">"Projekti %s është tashmë në radhë."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Shkarkimi yt nuk mund të nisej, duket se ka një problem me serverin tonë."</string>
@@ -1246,7 +1253,6 @@
     <string formatted="false" name="error_upload_default_project">Nuk mund të ngarkosh një projekt shembull të pandryshuar. Ndrysho diçka dhe provo përsëri.</string>
     <string formatted="false" name="error_adding_brick">Diçka shkoi keq gjatë shtimit të këtij blloku.</string>
     <string formatted="false" name="error_copying_brick">Diçka shkoi keq gjatë kopjimit të këtij blloku.</string>
-    <string formatted="false" name="error_rename_incompatible_project">Një projekt i papërputhshëm nuk mund të riemërtohet.</string>
     <string formatted="false" name="error_embroidery_file_export">Diçka shkoi keq gjatë ndarjes së skedarit të qëndisjes.</string>
     <string formatted="false" name="error_embroidery_file_write">Diçka shkoi keq gjatë shkrimit të skedarit të qëndisjes.</string>
     <string formatted="false" name="error_embroidery_data_not_found">Qëndisja mungon.</string>
@@ -1698,6 +1704,37 @@
     <string formatted="false" name="formula_editor_sensor_gamepad_down_pressed">poshtë në tastierën e lojës u shtyp</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_left_pressed">majtas në tastierën e lojës u shtyp</string>
     <string formatted="false" name="formula_editor_sensor_gamepad_right_pressed">djathtas në tastierën e lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_a_pressed">butoni A▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_b_pressed">butoni B▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_x_pressed">butoni X▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_y_pressed">butoni Y▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_up_pressed">butoni lart▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_down_pressed">butoni poshtë▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_left_pressed">butoni majtas▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_right_pressed">butoni djathtas▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_start_pressed">butoni Start▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_select_pressed">butoni Select▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l1_pressed">butoni L1▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_l2_pressed">butoni L2▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r1_pressed">butoni R1▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_r2_pressed">butoni R2▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_button_any_pressed">butoni cilido▾ i tastierës fizike të lojës u shtyp</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_x">leva e majtë e tastierës së lojës x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_left_stick_y">leva e majtë e tastierës së lojës y</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_x">leva e djathtë e tastierës së lojës x</string>
+    <string formatted="false" name="formula_editor_sensor_gamepad_right_stick_y">leva e djathtë e tastierës së lojës y</string>
+    <string formatted="false" name="preference_title_enable_physical_gamepad_bricks">Shtesa tastierë loje</string>
+    <string formatted="false" name="preference_description_physical_gamepad_bricks">Lejo përdorimin e një tastiere fizike loje</string>
+    <string formatted="false" name="preference_gamepad_enable_bricks">Aktivizo blloqet dhe sensorët</string>
+    <string formatted="false" name="preference_title_gamepad_swap_face_buttons">Ndërro A/B dhe X/Y</string>
+    <string formatted="false" name="preference_description_gamepad_swap_face_buttons">Për tastierat e lojës që i raportojnë A dhe B, si dhe X dhe Y, së prapthi</string>
+    <string formatted="false" name="preference_title_gamepad_detect_face_buttons">Zbulo renditjen e butonave</string>
+    <string formatted="false" name="preference_description_gamepad_detect_face_buttons">Zbulo me një shtypje të A nëse duhen ndërruar A/B dhe X/Y</string>
+    <string formatted="false" name="dialog_gamepad_detect_face_buttons">Shtyp butonin me shenjën A në tastierën e lojës, ose butonin e poshtëm nëse butonat kanë simbole.</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_as_labeled">A raportohet si A, prandaj A/B dhe X/Y nuk ndërrohen</string>
+    <string formatted="false" name="gamepad_face_buttons_detected_swapped">A raportohet si B, prandaj A/B dhe X/Y ndërrohen</string>
+    <string formatted="false" name="preference_title_gamepad_keylinker">Aplikacioni KeyLinker</string>
+    <string formatted="false" name="preference_description_gamepad_keylinker">Disa tastiera loje mund të konfigurohen me aplikacionin KeyLinker të ShenZhen ZhiXu Technology Co., Ltd., për shembull për të ricaktuar butonat ose për të rregulluar qendrën dhe kurbën e reagimit të levave.</string>
     <string formatted="false" name="formula_editor_sensor_stage_width">gjerësia e skenës</string>
     <string formatted="false" name="formula_editor_sensor_stage_height">lartësia e skenës</string>
     <string formatted="false" name="formula_editor_phiro_sensor_front_left">sensori i përparmë majtas i phiro</string>
@@ -1740,6 +1777,7 @@
     <string formatted="false" name="formula_editor_object_look">Vetitë e pamjes</string>
     <string formatted="false" name="formula_editor_object_movement">Vetitë e lëvizjes</string>
     <string formatted="false" name="formula_editor_device_face_detection">Zbulimi i fytyrës</string>
+    <string formatted="false" name="formula_editor_device_face_name_detection">Zbulimi i emrit të fytyrës</string>
     <string formatted="false" name="formula_editor_device_pose_detection">Zbulimi i pozës</string>
     <string formatted="false" name="formula_editor_device_text_recognition">Njohja e tekstit</string>
     <string formatted="false" name="formula_editor_device_object_recognition">Njohja e objekteve</string>
@@ -1753,6 +1791,7 @@
     <string formatted="false" name="formula_editor_device_drone">Dron</string>
     <string formatted="false" name="formula_editor_device_nfc">NFC</string>
     <string formatted="false" name="formula_editor_device_cast">Chromecast</string>
+    <string formatted="false" name="formula_editor_device_gamepad">Tastierë loje</string>
     <string formatted="false" name="formula_editor_string">Abc</string>
     <string formatted="false" name="formula_editor_logic_notequal">≠</string>
     <string formatted="false" name="formula_editor_logic_lesserthan">&lt;</string>
@@ -1784,6 +1823,8 @@
     <string formatted="false" name="formula_editor_fragment_data_current_items">elementet aktuale</string>
     <string formatted="false" name="formula_editor_data_dialog_is_list">Bëje listë</string>
     <string formatted="false" name="formula_editor_sensor_face_detected">fytyra e parë është e dukshme</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold">emri i zbuluar i fytyrës me prag</string>
+    <string formatted="false" name="formula_editor_function_face_name_with_threshold_parameter">(0.53)</string>
     <string formatted="false" name="formula_editor_sensor_face_size">madhësia e fytyrës së parë</string>
     <string formatted="false" name="formula_editor_sensor_face_x_position">pozicioni x i fytyrës së parë</string>
     <string formatted="false" name="formula_editor_sensor_face_y_position">pozicioni y i fytyrës së parë</string>
@@ -1939,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">Fshirja e një variable ose liste që është ende në përdorim mund të shkaktojë gabime. Këtë nuk mund ta zhbësh!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Projekti yt ngarkohet në faqen e ndarjes së aplikacionit, ku të tjerët mund ta përdorin dhe ta shkarkojnë. Mund ta shkarkosh projektin tënd edhe si aplikacion më vete.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Po përpunohet në server…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Ngarkimi dështoi. Funksioni i ngarkimit nuk është i disponueshëm për momentin. Provo përsëri më vonë.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Shfaq projektin</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Projekti që po përpiqesh të ngarkosh ekziston tashmë në platformën e komunitetit saktësisht në të njëjtën formë. Ndryshoje projektin, mundësisht duke e përmirësuar, përpara se ta ngarkosh si remiks.</string>
@@ -2003,4 +2046,28 @@
     <string formatted="false" name="shortcut_permission_required_message">Kjo pajisje kërkon leje për shkurtoret përpara se të shtohet një shkurtore në ekranin bazë. Jepe lejen te cilësimet.</string>
     <string formatted="false" name="miui_open_settings">Hap cilësimet</string>
     <string formatted="false" name="shortcut_already_pinned">Ky projekt është tashmë i fiksuar në ekranin bazë</string>
+    <string formatted="false" name="face_train_title">Emrat e fytyrave</string>
+    <string formatted="false" name="face_train_choose_name">Prek një emër për të shtuar foto</string>
+    <string formatted="false" name="face_train_retrain">Njohja e fytyrës u përditësua. Prek çdo emër dhe shto përsëri fotot e tij</string>
+    <string formatted="false" name="face_train_add_new_name">Shto emër të ri</string>
+    <string formatted="false" name="face_train_no_names">Ende nuk ka emra.</string>
+    <string formatted="false" name="face_train_name_hint">Fut një emër</string>
+    <string formatted="false" name="face_train_name_subtitle">Shkruaj emrin, pastaj zgjidh foto që tregojnë vetëm atë person</string>
+    <string formatted="false" name="face_train_delete">Fshije një emër</string>
+    <string formatted="false" name="face_train_delete_choose_title">Cilin emër të fshish?</string>
+    <string formatted="false" name="face_train_delete_title">Të fshihet \"%1$s\"?</string>
+    <string formatted="false" name="face_train_progress_title">Stërvitje</string>
+    <string formatted="false" name="face_train_progress_photo">Foto %1$d nga %2$d</string>
+    <string formatted="false" name="face_train_success">U stërvit me sukses</string>
+    <string formatted="false" name="face_train_no_face">Nuk u gjet asnjë fytyrë në fotot e zgjedhura</string>
+    <string formatted="false" name="face_train_several_people">Zgjidh foto që tregojnë vetëm këtë person</string>
+    <string formatted="false" name="face_train_success_some_skipped">U stërvit me sukses. Fotot me disa persona u anashkaluan</string>
+    <string formatted="false" name="face_train_error">Stërvitja dështoi: %1$s</string>
+    <string formatted="false" name="face_train_no_photos">Nuk u zgjodh asnjë foto</string>
+    <string formatted="false" name="face_train_no_photo_picker">Nuk u gjet asnjë aplikacion për të zgjedhur foto</string>
+    <string formatted="false" name="face_train_name_rejected">Ky emër nuk mund të përdoret</string>
+    <string formatted="false" name="face_train_not_available">Njohja e fytyrës nuk mund të nisej</string>
+    <string formatted="false" name="face_train_name_missing">Ai emër nuk është më në listë</string>
+    <string formatted="false" name="face_train_not_saved">Emrat nuk u ruajtën dot</string>
+    <string formatted="false" name="face_train_name_line_break">Një emër nuk mund të përmbajë ndërprerje rreshti</string>
 </resources>
