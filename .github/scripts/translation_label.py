@@ -119,9 +119,10 @@ def update_label(github, number: int, dry_run: bool = False) -> Result:
                     locale_base = github.file(path, base) if changed else None
                     lacking = missing_translations(added, changed, locale_base, github.file(path, head))
                 else:
-                    # A language file the pull request does not touch keeps its old translations, and it is assumed
-                    # to lack the new strings.
-                    lacking = sorted(added | changed)
+                    # Untouched translations remain stale for changed English strings, but may already contain
+                    # a resource newly added to the default file.
+                    untranslated = missing_translations(added, set(), None, github.file(path, head)) if added else []
+                    lacking = sorted(set(untranslated) | changed)
                 if lacking:
                     missing[path] = lacking
 

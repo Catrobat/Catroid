@@ -232,6 +232,17 @@ class MissingTranslationsTest(unittest.TestCase):
 
 
 class UpdateLabelTest(unittest.TestCase):
+    def test_accepts_existing_translations_in_untouched_files(self):
+        github = FakeGitHub({
+            (DEFAULT_STRINGS, "head"): resources(string("added", "Added")),
+            (GERMAN, "head"): resources(string("added", "Hinzugefügt")),
+        }, changed={DEFAULT_STRINGS}, locales=[GERMAN], labels=[LABEL])
+
+        result = update_label(github, 7)
+
+        self.assertEqual(Result(["added"], {}, "removed"), result)
+        self.assertEqual([("remove_label", 7)], github.label_calls())
+
     def test_reads_no_strings_when_values_strings_xml_is_unchanged(self):
         github = FakeGitHub({}, changed={"README.md"})
 
@@ -260,7 +271,7 @@ class UpdateLabelTest(unittest.TestCase):
         self.assertEqual(Result(["added"], {FRENCH: ["added"]}, "added"), result)
         self.assertEqual([("ensure_label",), ("add_label", 7)], github.label_calls())
 
-    def test_reads_neither_untouched_nor_merge_base_language_files_for_new_strings(self):
+    def test_reads_head_but_not_merge_base_language_files_for_new_strings(self):
         github = FakeGitHub({
             (DEFAULT_STRINGS, "head"): resources(string("added", "Added")),
             (GERMAN, "head"): resources(string("added", "Hinzugefügt")),
@@ -269,7 +280,8 @@ class UpdateLabelTest(unittest.TestCase):
         update_label(github, 7)
 
         self.assertEqual(
-            [("file", DEFAULT_STRINGS, "base"), ("file", DEFAULT_STRINGS, "head"), ("file", GERMAN, "head")],
+            [("file", DEFAULT_STRINGS, "base"), ("file", DEFAULT_STRINGS, "head"),
+             ("file", GERMAN, "head"), ("file", FRENCH, "head")],
             [call for call in github.calls if call[0] == "file"],
         )
 
