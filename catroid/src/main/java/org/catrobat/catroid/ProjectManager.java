@@ -73,7 +73,7 @@ import androidx.annotation.VisibleForTesting;
 
 import static org.catrobat.catroid.common.Constants.CURRENT_CATROBAT_LANGUAGE_VERSION;
 import static org.catrobat.catroid.common.Constants.PERMISSIONS_FILE_NAME;
-import static org.catrobat.catroid.io.asynctask.ProjectSaverKt.saveProjectSerial;
+import static org.catrobat.catroid.io.asynctask.ProjectSaverKt.saveProjectSerialWithResult;
 
 public final class ProjectManager {
 
@@ -224,7 +224,10 @@ public final class ProjectManager {
 		if (isLanguageVersionUpdated && !isChangedProject(project)) {
 			// Saves the update before the user can edit the project. An update also changes fields other than the
 			// version, so in one save with an edit the two cannot be told apart.
-			saveProjectSerial(project, context);
+			if (saveProjectSerialWithResult(project, context) == XstreamSerializer.SaveResult.FAILED) {
+				// The next save may contain an edit that would not be noticed, and the upload would be refused.
+				changedProject(project.getName());
+			}
 		}
 
 		currentlyEditedScene = project.getDefaultScene();
