@@ -435,13 +435,16 @@ class RPiSocketConnectionCleanupTest {
             // disconnect() interrupts the receiver, which would end any wait on the latch.
             while (disconnected.count > 0) Thread.yield()
         }
-        pi.greet()
-        connection.connect(LOOPBACK, pi.port)
-        connecting.await()
-        pi.answer("quit", "quit")
+        try {
+            pi.greet()
+            connection.connect(LOOPBACK, pi.port)
+            connecting.await()
+            pi.answer("quit", "quit")
 
-        assertNull(disconnectAndWait())
-        disconnected.countDown()
+            assertNull(disconnectAndWait())
+        } finally {
+            disconnected.countDown()
+        }
 
         assertFalse("the app opens an interrupt connection", pi.receivesAnInterruptConnection())
     }
