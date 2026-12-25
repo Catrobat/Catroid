@@ -23,8 +23,13 @@
 
 package org.catrobat.catroid.ui
 
+import android.content.Intent
+import android.os.Bundle
+import org.catrobat.catroid.common.Constants
 import org.catrobat.catroid.ui.controller.ProjectUploadController
+import org.catrobat.catroid.utils.ProjectIdUtils
 import org.mockito.Mockito.spy
+import java.io.File
 
 class ProjectUploadTestActivity : ProjectUploadActivity() {
     override fun createProjectUploadController(): ProjectUploadController? {
@@ -36,5 +41,31 @@ class ProjectUploadTestActivity : ProjectUploadActivity() {
         onCreateView()
     }
 
+    override fun loadTags(onLoaded: (List<String>) -> Unit) {
+        if (intent.hasExtra(SIMULATED_UPLOAD_ID)) {
+            onLoaded(listOf("Game"))
+        } else {
+            super.loadTags(onLoaded)
+        }
+    }
+
+    override fun startUploadService(intent: Intent?) {
+        val id = this.intent.getStringExtra(SIMULATED_UPLOAD_ID)
+        if (id == null) {
+            super.startUploadService(intent)
+            return
+        }
+
+        val projectPath = requireNotNull(intent?.getStringExtra(Constants.EXTRA_PROJECT_PATH))
+        check(ProjectIdUtils.saveServerProjectId(File(projectPath), id))
+        showUploadDialog()
+        val result = Bundle().apply { putString(Constants.EXTRA_PROJECT_ID, id) }
+        onReceiveResult(Constants.UPLOAD_RESULT_RECEIVER_RESULT_CODE, result)
+    }
+
     fun projectUploadController(): ProjectUploadController? = projectUploadController
+
+    companion object {
+        const val SIMULATED_UPLOAD_ID = "simulatedUploadId"
+    }
 }

@@ -56,8 +56,6 @@ import org.catrobat.catroid.databinding.DialogUploadUnchangedProjectBinding
 import org.catrobat.catroid.exceptions.ProjectException
 import org.catrobat.catroid.io.ProjectAndSceneScreenshotLoader
 import org.catrobat.catroid.io.asynctask.ProjectLoader.ProjectLoadListener
-import org.catrobat.catroid.io.asynctask.loadProject
-import org.catrobat.catroid.io.asynctask.renameProject
 import org.catrobat.catroid.retrofit.WebService
 import org.catrobat.catroid.web.CatrobatWebClient
 import org.catrobat.catroid.web.LoginRepository
@@ -178,7 +176,7 @@ open class ProjectUploadActivity : BaseActivity(),
     }
 
     private fun loadProjectActivity() {
-        getTags()
+        loadTags { tags = it }
         project = projectManager.currentProject
         projectUploadController = createProjectUploadController()
         verifyUserIdentity()
@@ -457,11 +455,7 @@ open class ProjectUploadActivity : BaseActivity(),
                 }
             }
             .setPositiveButton(getText(R.string.next)) { _, _ ->
-                project.tags = checkedTags
-                projectUploadController?.startUpload(
-                    projectName, projectDescription,
-                    notesAndCredits, project
-                )
+                startUpload(checkedTags)
             }
             .setNegativeButton(getText(R.string.cancel)) { dialog, which ->
                 Utils.invalidateLoginTokenIfUserRestricted(this)
@@ -487,20 +481,24 @@ open class ProjectUploadActivity : BaseActivity(),
         binding.inputProjectDescription.visibility = visibility
     }
 
-    private val projectName: String
-        get() {
-            val name = binding.inputProjectName.editText?.text.toString().trim { it <= ' ' }
-            if (project.name != name) {
-                val renamedDirectory = renameProject(project.directory, name)
-                if (renamedDirectory == null) {
-                    Log.e(TAG, "Creating renamed directory failed!")
-                    return name
-                }
-                loadProject(renamedDirectory, applicationContext)
-                project = projectManager.currentProject
+    private fun startUpload(checkedTags: List<String>) {
+        val name = binding.inputProjectName.editText?.text.toString().trim { it <= ' ' }
+        if (project.name != name) {
+            val renamedDirectory = ProjectRenameHelper.renameProject(
+                this, project.directory, project.name, name
+            )
+            if (renamedDirectory == null) {
+                ToastUtil.showError(this, R.string.error_rename_project)
+                setShowProgressBar(false)
+                setNextButtonEnabled(true)
+                return
             }
-            return name
+            project = projectManager.currentProject
         }
+
+        project.tags = checkedTags
+        projectUploadController?.startUpload(name, projectDescription, notesAndCredits, project)
+    }
 
     private val projectDescription: String
         get() = binding.inputProjectDescription.editText?.text.toString().trim { it <= ' ' }
@@ -698,13 +696,13 @@ open class ProjectUploadActivity : BaseActivity(),
         }
     }
 
-    private fun getTags() {
+    protected open fun loadTags(onLoaded: (List<String>) -> Unit) {
         CoroutineScope(dispatcherProvider.io).launch {
             try {
                 val response = webService.getProjectTags().execute()
                 if (response.isSuccessful) {
                     val tagNames = response.body()?.data?.map { it.text } ?: emptyList()
-                    withContext(dispatcherProvider.main) { this@ProjectUploadActivity.tags = tagNames }
+                    withContext(dispatcherProvider.main) { onLoaded(tagNames) }
                 }
             } catch (_: Exception) {
                 // Tags are optional

@@ -109,7 +109,7 @@ class ProjectOptionsFragment : Fragment() {
             setText(project?.name)
             addTextChangedListener(object : NewProjectNameTextWatcher<Nameable>() {
                 override fun afterTextChanged(s: Editable?) {
-                    val error = if (s.toString() != project!!.name) {
+                    val error = if (s.toString() != project?.name) {
                         validateInput(s.toString(), getContext())
                     } else {
                         null
@@ -130,9 +130,9 @@ class ProjectOptionsFragment : Fragment() {
 
     private fun addTags() {
         binding.chipGroupTags.removeAllViews()
-        val tags = project!!.tags
+        val tags = project?.tags.orEmpty()
 
-        if (tags.size == 1 && tags[0].isEmpty()) {
+        if (tags.isEmpty() || (tags.size == 1 && tags[0].isEmpty())) {
             binding.tags.visibility = View.GONE
             return
         }
@@ -236,7 +236,11 @@ class ProjectOptionsFragment : Fragment() {
     override fun onResume() {
         super.onResume()
 
-        projectManager.currentProject = project
+        // Upload can reload this project from disk, with a new directory or share URL.
+        if (project !== projectManager.currentProject) {
+            project = projectManager.currentProject
+            project?.getSceneByName(sceneName)?.let { projectManager.currentlyEditedScene = it }
+        }
         binding.projectOptionsNameLayout.editText?.setText(project?.name)
         setupDescriptionInputLayout()
         setupNotesAndCreditsInputLayout()

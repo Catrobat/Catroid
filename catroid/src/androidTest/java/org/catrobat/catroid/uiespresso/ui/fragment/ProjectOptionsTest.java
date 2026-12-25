@@ -27,22 +27,31 @@ import android.app.Activity;
 import android.app.Instrumentation;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
+import android.preference.PreferenceManager;
 import android.widget.EditText;
 
 import org.catrobat.catroid.ProjectManager;
 import org.catrobat.catroid.R;
 import org.catrobat.catroid.common.Constants;
+import org.catrobat.catroid.common.LookData;
 import org.catrobat.catroid.common.ScreenModes;
+import org.catrobat.catroid.common.SoundInfo;
 import org.catrobat.catroid.content.Project;
+import org.catrobat.catroid.content.Sprite;
 import org.catrobat.catroid.io.ResourceImporter;
 import org.catrobat.catroid.io.StorageOperations;
+import org.catrobat.catroid.io.XstreamSerializer;
 import org.catrobat.catroid.io.asynctask.ProjectSaver;
+import org.catrobat.catroid.test.utils.TestUtils;
 import org.catrobat.catroid.ui.ProjectActivity;
+import org.catrobat.catroid.ui.ProjectUploadTestActivity;
 import org.catrobat.catroid.uiespresso.util.UiTestUtils;
 import org.catrobat.catroid.uiespresso.util.actions.CustomActions;
 import org.catrobat.catroid.uiespresso.util.rules.FragmentActivityTestRule;
+import org.catrobat.catroid.utils.ProjectIdUtils;
 import org.hamcrest.Matcher;
 import org.hamcrest.core.AllOf;
 import org.junit.After;
@@ -56,6 +65,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import androidx.test.core.app.ApplicationProvider;
@@ -68,6 +78,7 @@ import static org.catrobat.catroid.R.id.tab_layout;
 import static org.catrobat.catroid.common.Constants.CATROBAT_EXTENSION;
 import static org.catrobat.catroid.common.Constants.DOWNLOAD_DIRECTORY;
 import static org.catrobat.catroid.common.FlavoredConstants.DEFAULT_ROOT_DIRECTORY;
+import static org.catrobat.catroid.ui.ProjectUploadActivityKt.NUMBER_OF_UPLOADED_PROJECTS;
 import static org.catrobat.catroid.uiespresso.ui.fragment.rvutils.RecyclerViewInteractionWrapper.onRecyclerView;
 import static org.catrobat.catroid.uiespresso.util.UiTestUtils.onToast;
 import static org.catrobat.catroid.uiespresso.util.actions.TabActionsKt.selectTabAtPosition;
@@ -143,6 +154,88 @@ public class ProjectOptionsTest {
 	@After
 	public void tearDown() {
 		baseActivityTestRule.deleteAllProjects();
+	}
+
+	@Test
+	public void saveAfterUploadKeepsShareUrlAndTags() throws Exception {
+		uploadAndSaveInProjectOptions(PROJECT_NAME);
+	}
+
+	@Test
+	public void saveAfterUploadRenameKeepsNewFolderAndMedia() throws Exception {
+		uploadAndSaveInProjectOptions(NEW_PROJECT_NAME);
+	}
+
+	private void uploadAndSaveInProjectOptions(String uploadName) throws Exception {
+		String uploadId = "8a87925d-8feb-4e71-8c6b-5b9ef6c685cb";
+		Project originalProject = ProjectManager.getInstance().getCurrentProject();
+		File originalDirectory = originalProject.getDirectory();
+		addMedia(originalProject);
+
+		SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
+		int originalUploadCount = preferences.getInt(NUMBER_OF_UPLOADED_PROJECTS, 0);
+		preferences.edit().putInt(NUMBER_OF_UPLOADED_PROJECTS, 0).apply();
+		try {
+			// Cover Project Options with the upload screen using a local upload response.
+			ProjectActivity activity = baseActivityTestRule.getActivity();
+			Intent intent = new Intent(activity, ProjectUploadTestActivity.class);
+			intent.putExtra(ProjectUploadTestActivity.SIMULATED_UPLOAD_ID, uploadId);
+			InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> activity.startActivity(intent));
+
+			if (!PROJECT_NAME.equals(uploadName)) {
+				onView(withId(R.id.project_upload_name)).perform(replaceText(uploadName));
+				closeSoftKeyboard();
+			}
+			onView(withId(R.id.next)).perform(click());
+			onView(withId(R.id.next)).perform(click());
+			onView(withText("Game")).inRoot(isDialog()).perform(click());
+			onView(withText(R.string.next)).inRoot(isDialog()).perform(click());
+			onView(withText(R.string.done)).inRoot(isDialog()).perform(click());
+
+			onView(withId(R.id.project_options_name)).check(matches(withText(uploadName)));
+			onView(withText("Game")).check(matches(isDisplayed()));
+			onView(withId(R.id.project_options_description)).perform(replaceText(DESCRIPTION));
+			closeSoftKeyboard();
+			pressBack();
+
+			File uploadDirectory = new File(DEFAULT_ROOT_DIRECTORY, uploadName);
+			assertEquals(PROJECT_NAME.equals(uploadName), originalDirectory.exists());
+			Project saved = XstreamSerializer.getInstance().loadProject(uploadDirectory, context);
+			assertEquals(uploadName, saved.getName());
+			assertEquals(DESCRIPTION, saved.getDescription());
+			assertEquals(Collections.singletonList("Game"), saved.getTags());
+			assertEquals(Constants.SHARE_PROJECT_URL + uploadId,
+					saved.getXmlHeader().getRemixParentsUrlString());
+			assertEquals(uploadId, ProjectIdUtils.INSTANCE.readServerProjectId(uploadDirectory));
+			Sprite sprite = saved.getDefaultScene().getSprite(TestUtils.DEFAULT_TEST_SPRITE_NAME);
+			assertTrue(sprite.getLookList().get(0).getFile().isFile());
+			assertTrue(sprite.getSoundList().get(0).getFile().isFile());
+		} finally {
+			preferences.edit().putInt(NUMBER_OF_UPLOADED_PROJECTS, originalUploadCount).apply();
+		}
+	}
+
+	private void addMedia(Project target) throws IOException {
+		Sprite sprite = target.getDefaultScene().getSprite(TestUtils.DEFAULT_TEST_SPRITE_NAME);
+		File scene = target.getDefaultScene().getDirectory();
+		Context testContext = InstrumentationRegistry.getInstrumentation().getContext();
+
+		File image = ResourceImporter.createImageFileFromResourcesInDirectory(testContext.getResources(),
+				org.catrobat.catroid.test.R.drawable.catroid_banzai, new File(scene, Constants.IMAGE_DIRECTORY_NAME),
+				"look.png", 1);
+		LookData look = new LookData();
+		look.setName("Look");
+		look.setFile(image);
+		sprite.getLookList().add(look);
+
+		File audio = ResourceImporter.createSoundFileFromResourcesInDirectory(testContext.getResources(),
+				org.catrobat.catroid.test.R.raw.longsound,
+				new File(scene, Constants.SOUND_DIRECTORY_NAME), "sound.mp3");
+		SoundInfo sound = new SoundInfo();
+		sound.setName("Sound");
+		sound.setFile(audio);
+		sprite.getSoundList().add(sound);
+		XstreamSerializer.getInstance().saveProject(target);
 	}
 
 	@Test
