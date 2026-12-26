@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -62,17 +62,15 @@ public class MathFunctionProvider implements FunctionProvider {
 			return dividend;
 		}
 
-		if (divisor > 0) {
-			while (dividend < 0) {
-				dividend += Math.abs(divisor);
-			}
-		} else {
-			if (dividend > 0) {
-				return (dividend % divisor) + divisor;
+		double remainder = dividend % divisor;
+		if (remainder != 0 && (remainder < 0) != (divisor < 0)) {
+			remainder += divisor;
+			if (Double.isFinite(divisor) && remainder == divisor) {
+				return 0.0;
 			}
 		}
 
-		return dividend % divisor;
+		return remainder == 0 ? 0.0 : remainder;
 	}
 
 	private double interpretFunctionArcTan2(double firstArgument, double secondArgument) {
