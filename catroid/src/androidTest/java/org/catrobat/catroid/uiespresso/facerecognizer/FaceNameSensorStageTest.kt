@@ -589,7 +589,13 @@ class FaceNameSensorStageTest {
         val photo = harness.fixtureBitmap(fileName)
         val image = imageOfSize(photo)
         val frame = mockk<ImageProxy>(relaxed = true)
-        FaceDetector.processImage(image, InputImage.fromBitmap(photo, 0), DetectorsCompleteListener(1, frame))
+        FaceDetector.processImage(
+            image,
+            InputImage.fromBitmap(photo, 0),
+            DetectorsCompleteListener(1, frame),
+            frontCamera = true,
+            onError = { _, _ -> }
+        )
         waitUntil("ML Kit to release the frame") {
             try {
                 verify(exactly = 1) { frame.close() }

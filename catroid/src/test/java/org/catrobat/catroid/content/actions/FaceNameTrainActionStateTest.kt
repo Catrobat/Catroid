@@ -1193,7 +1193,9 @@ class FaceNameTrainActionStateTest {
         FaceNameDetector.processImage(
             mockk<Image>(relaxed = true),
             mockk<InputImage>(relaxed = true),
-            DetectorsCompleteListener(1, mockk<ImageProxy>(relaxed = true))
+            DetectorsCompleteListener(1, mockk<ImageProxy>(relaxed = true)),
+            frontCamera = true,
+            onError = { _, _ -> }
         )
         while (queuedRecognitions.isNotEmpty()) {
             queuedRecognitions.removeFirst().run()
