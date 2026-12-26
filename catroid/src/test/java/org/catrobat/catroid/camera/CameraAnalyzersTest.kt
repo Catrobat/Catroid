@@ -53,7 +53,7 @@ class CameraAnalyzersTest {
         FaceNameDetector.recognizerProvider = savedRecognizerProvider
         FaceNameDetector.frameSource = null
         FaceNameDetector.reset()
-        CatdroidImageAnalyzer.setActiveDetectorsWithContext(null)
+        CatdroidImageAnalyzer.setActiveDetectorsWithContext(null, true) { _, _ -> }
     }
 
     /**
@@ -63,7 +63,7 @@ class CameraAnalyzersTest {
      */
     @Test
     fun aFrameNoDetectorLooksAtIsReleased() {
-        CatdroidImageAnalyzer.setActiveDetectorsWithContext(null)
+        CatdroidImageAnalyzer.setActiveDetectorsWithContext(null, true) { _, _ -> }
         val frame = frame()
 
         CatdroidImageAnalyzer.analyze(frame)
