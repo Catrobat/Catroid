@@ -95,4 +95,19 @@ public class VisualPlacementTouchListenerTest {
 		boolean returnValue = listener.onTouch(imageView, firstEvent, coordinateInterface);
 		assertTrue(returnValue);
 	}
+
+	@Test
+	public void testZoomedDragIsScaledDown() {
+		listener.setZoom(4f);
+		listener.onTouch(imageView, firstEvent, coordinateInterface);
+
+		when(secondEvent.getAction()).thenReturn(MotionEvent.ACTION_MOVE);
+		when(secondEvent.getEventTime()).thenReturn(150L);
+		when(secondEvent.getRawX()).thenReturn(100f);
+		when(secondEvent.getRawY()).thenReturn(40f);
+		listener.onTouch(imageView, secondEvent, coordinateInterface);
+
+		verify(imageView).setX(25f);
+		verify(imageView).setY(10f);
+	}
 }

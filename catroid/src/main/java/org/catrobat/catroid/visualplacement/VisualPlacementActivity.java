@@ -42,6 +42,7 @@ import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.MotionEvent;
+import android.view.ScaleGestureDetector;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
@@ -125,6 +126,13 @@ public class VisualPlacementActivity extends BaseCastActivity implements View.On
 	private float layoutWidthRatio;
 	private float layoutHeightRatio;
 	private VisualPlacementTouchListener visualPlacementTouchListener;
+	private static final float MIN_ZOOM = 1f;
+	private static final float MAX_ZOOM = 4f;
+	private ScaleGestureDetector scaleGestureDetector;
+	private float zoom = MIN_ZOOM;
+	private boolean isMultiTouch;
+	private float previousFocusX;
+	private float previousFocusY;
 
 	@Override
 	public boolean onCreateOptionsMenu(Menu menu) {
@@ -221,6 +229,19 @@ public class VisualPlacementActivity extends BaseCastActivity implements View.On
 
 		toolbar.bringToFront();
 		frameLayout.setOnTouchListener(this);
+
+		scaleGestureDetector = new ScaleGestureDetector(this,
+				new ScaleGestureDetector.SimpleOnScaleGestureListener() {
+					@Override
+					public boolean onScale(ScaleGestureDetector detector) {
+						zoom = Math.max(MIN_ZOOM, Math.min(zoom * detector.getScaleFactor(), MAX_ZOOM));
+						frameLayout.setScaleX(zoom);
+						frameLayout.setScaleY(zoom);
+						visualPlacementTouchListener.setZoom(zoom);
+						return true;
+					}
+				});
+		scaleGestureDetector.setQuickScaleEnabled(false);
 	}
 
 	private void setBackground() {
@@ -358,7 +379,42 @@ public class VisualPlacementActivity extends BaseCastActivity implements View.On
 	}
 
 	@Override
+	public boolean dispatchTouchEvent(MotionEvent event) {
+		scaleGestureDetector.onTouchEvent(event);
+		pan(event);
+		return super.dispatchTouchEvent(event);
+	}
+
+	private void pan(MotionEvent event) {
+		if (event.getPointerCount() != 2) {
+			return;
+		}
+		float focusX = (event.getX(0) + event.getX(1)) / 2;
+		float focusY = (event.getY(0) + event.getY(1)) / 2;
+
+		if (event.getActionMasked() == MotionEvent.ACTION_MOVE) {
+			float maxX = frameLayout.getWidth() * (zoom - MIN_ZOOM) / 2;
+			float maxY = frameLayout.getHeight() * (zoom - MIN_ZOOM) / 2;
+			float x = frameLayout.getTranslationX() + focusX - previousFocusX;
+			float y = frameLayout.getTranslationY() + focusY - previousFocusY;
+			frameLayout.setTranslationX(Math.max(-maxX, Math.min(x, maxX)));
+			frameLayout.setTranslationY(Math.max(-maxY, Math.min(y, maxY)));
+		}
+		previousFocusX = focusX;
+		previousFocusY = focusY;
+	}
+
+	@Override
 	public boolean onTouch(View view, MotionEvent event) {
+		if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+			isMultiTouch = false;
+		}
+		if (event.getPointerCount() > 1) {
+			isMultiTouch = true;
+		}
+		if (isMultiTouch) {
+			return true;
+		}
 		return visualPlacementTouchListener.onTouch(imageView, event, this);
 	}
 

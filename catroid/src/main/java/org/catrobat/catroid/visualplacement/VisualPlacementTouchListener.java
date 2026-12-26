@@ -32,6 +32,7 @@ import java.util.List;
 public class VisualPlacementTouchListener {
 
 	private Mode mode;
+	private float zoom = 1f;
 	private static final long TAP_DELAY_THRESHOLD = 100;
 	private static final long JITTER_DELAY_THRESHOLD = 30;
 	private static final float JITTER_DISTANCE_THRESHOLD = 10.f * 10.f;
@@ -87,8 +88,8 @@ public class VisualPlacementTouchListener {
 								dY -= distanceCorrectionY;
 							}
 						}
-						imageView.setX(imageView.getX() + dX);
-						imageView.setY(imageView.getY() + dY);
+						imageView.setX(imageView.getX() + dX / zoom);
+						imageView.setY(imageView.getY() + dY / zoom);
 					}
 					break;
 				case MotionEvent.ACTION_MOVE:
@@ -97,8 +98,8 @@ public class VisualPlacementTouchListener {
 						setMode(Mode.MOVE);
 						float dX = currentX - previousX;
 						float dY = currentY - previousY;
-						imageView.setX(imageView.getX() + dX);
-						imageView.setY(imageView.getY() + dY);
+						imageView.setX(imageView.getX() + dX / zoom);
+						imageView.setY(imageView.getY() + dY / zoom);
 						recentTouchEventsData.add(new TouchEventData(motionEventTime, currentX, currentY));
 						previousX = currentX;
 						previousY = currentY;
@@ -129,4 +130,7 @@ public class VisualPlacementTouchListener {
 	}
 
 	public enum Mode {MOVE, TAP}
+	public void setZoom(float zoom) {
+		this.zoom = zoom;
+	}
 }
