@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       WEB_TEST_URL:
-        description: "When set, all the archived APKs will point to this Catrobat web server, useful for testing web changes. E.g https://web-test.catrob.at"
+        description: "When set, all the archived APKs will point to this Catrobat web server, useful for testing web changes. E.g https://share.catrobat.org"
         required: false
         type: string
         default: ""
@@ -51,7 +51,7 @@ jobs:
         with:
           distribution: "temurin"
           java-version: ${{ env.JAVA_VERSION }}
-          cache: gradle
+          # No "cache: gradle" here: it stops setup-gradle from restoring its own cache.
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -85,7 +85,7 @@ jobs:
         with:
           distribution: "temurin"
           java-version: ${{ env.JAVA_VERSION }}
-          cache: gradle
+          # No "cache: gradle" here: it stops setup-gradle from restoring its own cache.
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -109,6 +109,16 @@ jobs:
           path: |
             catroid/build/reports/tests/testCatroidDebugUnitTest
 
+  script-tests:
+    needs: repo-check
+    name: Script Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run the tests of the scripts in .github/scripts
+        run: python3 -m unittest discover --start-directory .github/scripts --verbose
+
   code-analysis:
     needs: repo-check
     name: Code Analysis
@@ -129,7 +139,7 @@ jobs:
         with:
           distribution: "temurin"
           java-version: ${{ env.JAVA_VERSION }}
-          cache: gradle
+          # No "cache: gradle" here: it stops setup-gradle from restoring its own cache.
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4

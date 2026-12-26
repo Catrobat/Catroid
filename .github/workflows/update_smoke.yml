@@ -39,11 +39,11 @@ jobs:
     timeout-minutes: 35
 
     steps:
-      - name: Checkout PR
+      # On pull requests, test the merge result so older branches also get the smoke script.
+      - name: Checkout code under test
         uses: actions/checkout@v4
         with:
           path: pr
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Checkout baseline
         uses: actions/checkout@v4
@@ -117,11 +117,11 @@ jobs:
       - name: Build PR APK
         working-directory: pr
         run: |
-          ./gradlew :catroid:copyAndroidNatives :catroid:assembleCatroidUpdateTest \
+          ./gradlew :catroid:copyAndroidNatives :catroid:assembleCatroidRelease \
             -PversionCodeOverride=${{ steps.pr-version.outputs.version-code }} \
             --stacktrace
 
-          pr_apk="$(find catroid/build/outputs/apk/catroid/updateTest -name '*.apk' -print -quit)"
+          pr_apk="$(find catroid/build/outputs/apk/catroid/release -name '*.apk' -print -quit)"
           test -n "$pr_apk"
           echo "$pr_apk" > ../pr-apk-path.txt
 
@@ -134,7 +134,7 @@ jobs:
       - name: Run update smoke test
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: 36
           arch: x86_64
           force-avd-creation: true
           emulator-boot-timeout: 900

@@ -3,12 +3,15 @@
 This smoke test exercises the update path users take from the currently deployed
 Play Store branch to the APK under test.
 
-The workflow builds a release-style baseline APK from `main`, and a
-release-style `updateTest` APK for the PR with the same package
-name and a higher version code. Both APKs are built locally and signed with the
-same debug key so Android accepts the in-place update. The `updateTest` build
-type is not suitable for updating over an APK actually downloaded from Google
-Play, because Play-signed and debug-signed APKs cannot update each other.
+The workflow builds the `catroidRelease` APK from `main` and the PR merge result.
+Both builds use the same package name and debug key. The PR build gets the
+baseline version code plus one. These APKs cannot update a Play-signed install.
+
+The baseline is installed without launching it. The test seeds projects and a
+legacy database directly, so it does not cover preferences, files or databases
+created by running the current release. After the update, the test checks that
+Play opens the stage for Pong Starter and that tapping the broken project
+does not crash Catroid.
 
 ## Local Run
 

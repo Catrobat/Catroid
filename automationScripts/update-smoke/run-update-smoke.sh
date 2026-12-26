@@ -51,10 +51,7 @@ capture_failure_artifacts() {
   if [ "$exit_code" -ne 0 ]; then
     log "Capturing failure artifacts after exit code $exit_code"
     capture_logcat "failure"
-    "$ADB" shell uiautomator dump /sdcard/update-smoke-failure-window.xml \
-      > "$ARTIFACT_DIR/failure-uiautomator.txt" 2>&1 || true
-    "$ADB" pull /sdcard/update-smoke-failure-window.xml "$ARTIFACT_DIR/failure-window.xml" \
-      > "$ARTIFACT_DIR/failure-adb-pull-window.txt" 2>&1 || true
+    dump_window "failure" || true
   fi
 }
 
@@ -69,9 +66,15 @@ trap finish EXIT
 
 assert_no_crash() {
   local name="$1"
+  local package_re="${PACKAGE_NAME//./[.]}"
   capture_logcat "$name"
 
-  if grep -E "FATAL EXCEPTION|ANR in $PACKAGE_NAME|Process: $PACKAGE_NAME|BaseExceptionHandler: uncaughtException|Process $PACKAGE_NAME .*has died" "$ARTIFACT_DIR/$name-logcat.txt"; then
+  # Logcat covers the whole device. AndroidRuntime identifies the crashing app on its Process line.
+  if grep -E -e "Process: $package_re(:[^, ]+)?, PID:" \
+      -e "ANR in $package_re([[:space:]]|:|$)" \
+      -e "Process $package_re .*has died" \
+      -e ">>> $package_re <<<" \
+      -e "BaseExceptionHandler: uncaughtException" "$ARTIFACT_DIR/$name-logcat.txt"; then
     log "Crash or ANR found in $name logcat"
     exit 1
   fi
@@ -206,11 +209,23 @@ wait_for_process() {
 
 dump_window() {
   local name="$1"
+  local remote=/sdcard/update-smoke-window.xml
+  local xml="$ARTIFACT_DIR/$name-window.xml"
+  local attempt
 
-  "$ADB" shell uiautomator dump /sdcard/update-smoke-window.xml \
-    > "$ARTIFACT_DIR/$name-uiautomator.txt" 2>&1 || true
-  "$ADB" pull /sdcard/update-smoke-window.xml "$ARTIFACT_DIR/$name-window.xml" \
-    > "$ARTIFACT_DIR/$name-adb-pull-window.txt" 2>&1 || true
+  # UIAutomator can return success without writing XML when the screen is busy.
+  rm -f "$xml"
+  for attempt in 1 2 3; do
+    if "$ADB" shell rm -f "$remote" &&
+        "$ADB" shell uiautomator dump "$remote" > "$ARTIFACT_DIR/$name-uiautomator.txt" 2>&1 &&
+        "$ADB" pull "$remote" "$xml" > "$ARTIFACT_DIR/$name-adb-pull-window.txt" 2>&1 &&
+        [ -s "$xml" ]; then
+      return 0
+    fi
+    [ "$attempt" -eq 3 ] || sleep 1
+  done
+  log "Could not capture a fresh UI dump for $name"
+  return 1
 }
 
 tap_first_matching_node() {
@@ -226,8 +241,7 @@ tap_first_matching_node() {
   local x
   local y
 
-  "$ADB" shell uiautomator dump /sdcard/update-smoke-window.xml >/dev/null 2>&1 || return 1
-  "$ADB" pull /sdcard/update-smoke-window.xml "$xml_file" >/dev/null 2>&1 || return 1
+  dump_window "tap" || return 1
 
   node="$(tr '<' '\n' < "$xml_file" | grep -E "$pattern" \
     | grep -F "package=\"$PACKAGE_NAME\"" | head -n 1 || true)"
@@ -260,9 +274,25 @@ hide_hints_dialog_if_present() {
   tap_first_matching_node 'text="HIDE"' "hide hints button" || true
 }
 
+wait_for_stage() {
+  local attempt
+  local package_re="${PACKAGE_NAME//./[.]}"
+  local activities="$ARTIFACT_DIR/after-play-activities.txt"
+  for ((attempt = 0; attempt < 15; attempt++)); do
+    if "$ADB" shell dumpsys activity activities > "$activities" &&
+        grep -Eq "(topResumedActivity|mResumedActivity).* $package_re/(org[.]catrobat[.]catroid)?[.]stage[.]StageActivity " "$activities"; then
+      log "StageActivity resumed"
+      return 0
+    fi
+    sleep 1
+  done
+  log "StageActivity did not resume after tapping Play"
+  return 1
+}
+
 run_optional_ui_smoke() {
   accept_first_run_dialog_if_present
-  dump_window "after-launch"
+  dump_window "after-launch" || true
 
   open_project_list_if_needed
 
@@ -277,6 +307,9 @@ run_optional_ui_smoke() {
   assert_no_crash "after-good-project-tap"
 
   if tap_first_matching_node 'resource-id="[^"]*:id/button_play"' "play button"; then
+    if ! wait_for_stage && [ "$STRICT_UI" = "true" ]; then
+      exit 1
+    fi
     sleep 10
     assert_no_crash "after-good-project-play"
     "$ADB" shell input keyevent KEYCODE_BACK || true
