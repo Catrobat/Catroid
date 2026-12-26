@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -30,6 +30,7 @@ import com.google.gson.GsonBuilder;
 
 import org.catrobat.catroid.common.RecentBricksHolder;
 import org.catrobat.catroid.content.bricks.Brick;
+import org.catrobat.catroid.content.bricks.UserDataHashMap;
 import org.catrobat.catroid.userbrick.UserDefinedBrickData;
 
 import java.io.BufferedReader;
@@ -56,6 +57,7 @@ public final class RecentBrickListSerializer {
 				new BackpackInterfaceSerializerAndDeserializer(recentBricksFile));
 		gsonBuilder.registerTypeAdapter(Brick.FormulaField.class,
 				new BackpackFormulaFieldSerializerAndDeserializer(recentBricksFile));
+		gsonBuilder.registerTypeAdapter(UserDataHashMap.class, new UserDataHashMapDeserializer());
 		recentBrickListGson = gsonBuilder.create();
 	}
 

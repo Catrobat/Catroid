@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -32,6 +32,9 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import com.google.gson.JsonSerializationContext;
 import com.google.gson.JsonSerializer;
+
+import org.catrobat.catroid.content.bricks.Brick;
+import org.catrobat.catroid.content.bricks.UserDataBrick;
 
 import java.io.File;
 import java.lang.reflect.Type;
@@ -71,9 +74,19 @@ public class BackpackInterfaceSerializerAndDeserializer<T> implements JsonSerial
 			classToDeserialize = Class.forName(type);
 		} catch (ClassNotFoundException classNotFoundException) {
 			Log.e(TAG, "Could not deserialize backpacked element: " + type);
-			file.delete();
 			return null;
 		}
-		return context.deserialize(element, classToDeserialize);
+		T object = context.deserialize(element, classToDeserialize);
+		if (object instanceof UserDataBrick) {
+			addUnselectedUserData((UserDataBrick) object);
+		}
+		return object;
+	}
+
+	/** Gson does not save null, so a list or variable that is not selected is missing in the file. */
+	private void addUnselectedUserData(UserDataBrick brick) {
+		for (Brick.BrickData brickData : brick.brickDataToTextViewIdMap.keySet()) {
+			brick.getUserDataMap().putIfAbsent(brickData, null);
+		}
 	}
 }

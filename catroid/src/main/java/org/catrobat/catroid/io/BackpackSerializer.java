@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,18 +27,26 @@ import android.util.Log;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.google.gson.reflect.TypeToken;
 
 import org.catrobat.catroid.common.Backpack;
 import org.catrobat.catroid.content.Script;
 import org.catrobat.catroid.content.bricks.Brick;
+import org.catrobat.catroid.content.bricks.UserDataHashMap;
 import org.catrobat.catroid.userbrick.UserDefinedBrickData;
 
 import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
 
 public final class BackpackSerializer {
 
@@ -58,6 +66,8 @@ public final class BackpackSerializer {
 				new BackpackInterfaceSerializerAndDeserializer(backpackFile));
 		gsonBuilder.registerTypeAdapter(Brick.FormulaField.class,
 				new BackpackFormulaFieldSerializerAndDeserializer(backpackFile));
+		gsonBuilder.registerTypeAdapter(UserDataHashMap.class, new UserDataHashMapDeserializer());
+		gsonBuilder.registerTypeAdapter(new TypeToken<List<Brick>>() { }.getType(), new BrickListDeserializer());
 		backpackGson = gsonBuilder.create();
 	}
 
@@ -89,15 +99,56 @@ public final class BackpackSerializer {
 			return new Backpack();
 		}
 
-		try {
-			BufferedReader bufferedReader = new BufferedReader(new FileReader(backpackFile));
-			return backpackGson.fromJson(bufferedReader, Backpack.class);
+		try (BufferedReader bufferedReader = new BufferedReader(new FileReader(backpackFile))) {
+			Backpack backpack = backpackGson.fromJson(bufferedReader, Backpack.class);
+			return backpack == null ? new Backpack() : backpack;
 		} catch (Exception e) {
-			if (!(e instanceof FileNotFoundException)) {
-				backpackFile.delete();
+			Log.e(TAG, "Cannot load the whole Backpack. Leaving out what cannot be loaded.", e);
+			return loadReadableItems();
+		}
+	}
+
+	private Backpack loadReadableItems() {
+		try (BufferedReader bufferedReader = new BufferedReader(new FileReader(backpackFile))) {
+			JsonObject json = JsonParser.parseReader(bufferedReader).getAsJsonObject();
+			for (Map.Entry<String, JsonElement> section : json.entrySet()) {
+				removeUnreadableItems(section.getKey(), section.getValue());
 			}
-			Log.e(TAG, "Cannot load Backpack. Creating new Backpack File.", e);
+			return backpackGson.fromJson(json, Backpack.class);
+		} catch (Exception e) {
+			Log.e(TAG, "Cannot load anything from the Backpack.", e);
 			return new Backpack();
+		}
+	}
+
+	private void removeUnreadableItems(String section, JsonElement items) {
+		if (items.isJsonArray()) {
+			Iterator<JsonElement> iterator = items.getAsJsonArray().iterator();
+			while (iterator.hasNext()) {
+				JsonArray singleItem = new JsonArray();
+				singleItem.add(iterator.next());
+				if (!isReadable(section, singleItem)) {
+					iterator.remove();
+				}
+			}
+		} else if (items.isJsonObject()) {
+			items.getAsJsonObject().entrySet().removeIf(item -> {
+				JsonObject singleItem = new JsonObject();
+				singleItem.add(item.getKey(), item.getValue());
+				return !isReadable(section, singleItem);
+			});
+		}
+	}
+
+	private boolean isReadable(String section, JsonElement items) {
+		JsonObject json = new JsonObject();
+		json.add(section, items);
+		try {
+			backpackGson.fromJson(json, Backpack.class);
+			return true;
+		} catch (RuntimeException e) {
+			Log.e(TAG, "Leaving out an item of " + section, e);
+			return false;
 		}
 	}
 }
