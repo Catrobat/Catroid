@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,6 +23,7 @@
 
 package org.catrobat.catroid.uiespresso.ui.fragment;
 
+import android.app.Instrumentation;
 import android.app.Activity;
 import android.app.Instrumentation;
 import android.content.Context;
@@ -90,6 +91,7 @@ import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.instanceOf;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.assertFalse;
 
@@ -158,29 +160,38 @@ public class ProjectOptionsTest {
 
 	@Test
 	public void saveAfterUploadKeepsShareUrlAndTags() throws Exception {
-		uploadAndSaveInProjectOptions(PROJECT_NAME);
+		uploadAndSaveInProjectOptions(PROJECT_NAME, false, false);
 	}
 
 	@Test
 	public void saveAfterUploadRenameKeepsNewFolderAndMedia() throws Exception {
-		uploadAndSaveInProjectOptions(NEW_PROJECT_NAME);
+		uploadAndSaveInProjectOptions(NEW_PROJECT_NAME, false, false);
 	}
 
-	private void uploadAndSaveInProjectOptions(String uploadName) throws Exception {
+	@Test
+	public void saveAfterClosingAnInProgressUploadKeepsShareUrl() throws Exception {
+		uploadAndSaveInProjectOptions(PROJECT_NAME, true, false);
+	}
+
+	@Test
+	public void uploadRenameUsesTheProjectFromTheFormWhenAnotherProjectIsOpen() throws Exception {
+		uploadAndSaveInProjectOptions(NEW_PROJECT_NAME, false, true);
+	}
+
+	private void uploadAndSaveInProjectOptions(String uploadName, boolean finishUploadAfterDone,
+			boolean switchProjectsBeforeRename) throws Exception {
 		String uploadId = "8a87925d-8feb-4e71-8c6b-5b9ef6c685cb";
-		Project originalProject = ProjectManager.getInstance().getCurrentProject();
+		ProjectManager projectManager = ProjectManager.getInstance();
+		Project originalProject = projectManager.getCurrentProject();
 		File originalDirectory = originalProject.getDirectory();
 		addMedia(originalProject);
 
+		Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
 		SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
 		int originalUploadCount = preferences.getInt(NUMBER_OF_UPLOADED_PROJECTS, 0);
 		preferences.edit().putInt(NUMBER_OF_UPLOADED_PROJECTS, 0).apply();
 		try {
-			// Cover Project Options with the upload screen using a local upload response.
-			ProjectActivity activity = baseActivityTestRule.getActivity();
-			Intent intent = new Intent(activity, ProjectUploadTestActivity.class);
-			intent.putExtra(ProjectUploadTestActivity.SIMULATED_UPLOAD_ID, uploadId);
-			InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> activity.startActivity(intent));
+			ProjectUploadTestActivity uploadActivity = launchSimulatedUpload(uploadId, finishUploadAfterDone);
 
 			if (!PROJECT_NAME.equals(uploadName)) {
 				onView(withId(R.id.project_upload_name)).perform(replaceText(uploadName));
@@ -189,11 +200,26 @@ public class ProjectOptionsTest {
 			onView(withId(R.id.next)).perform(click());
 			onView(withId(R.id.next)).perform(click());
 			onView(withText("Game")).inRoot(isDialog()).perform(click());
+			File otherDirectory = new File(DEFAULT_ROOT_DIRECTORY, EXISTING_PROJECT_NAME);
+			Project otherProject = switchProjectsBeforeRename
+					? XstreamSerializer.getInstance().loadProject(otherDirectory, context) : null;
+			String otherDescription = otherProject == null ? null : otherProject.getDescription();
+			List<String> otherTags = otherProject == null ? null : otherProject.getTags();
+			String otherServerId = otherProject == null ? null
+					: ProjectIdUtils.INSTANCE.readServerProjectId(otherDirectory);
+			if (otherProject != null) {
+				instrumentation.runOnMainSync(() -> projectManager.setCurrentProject(otherProject));
+			}
 			onView(withText(R.string.next)).inRoot(isDialog()).perform(click());
 			onView(withText(R.string.done)).inRoot(isDialog()).perform(click());
 
 			onView(withId(R.id.project_options_name)).check(matches(withText(uploadName)));
 			onView(withText("Game")).check(matches(isDisplayed()));
+			if (finishUploadAfterDone) {
+				assertFalse((Constants.SHARE_PROJECT_URL + uploadId).equals(
+						projectManager.getCurrentProject().getXmlHeader().getRemixParentsUrlString()));
+				uploadActivity.completeSimulatedUpload();
+			}
 			onView(withId(R.id.project_options_description)).perform(replaceText(DESCRIPTION));
 			closeSoftKeyboard();
 			pressBack();
@@ -210,8 +236,34 @@ public class ProjectOptionsTest {
 			Sprite sprite = saved.getDefaultScene().getSprite(TestUtils.DEFAULT_TEST_SPRITE_NAME);
 			assertTrue(sprite.getLookList().get(0).getFile().isFile());
 			assertTrue(sprite.getSoundList().get(0).getFile().isFile());
+			if (otherProject != null) {
+				Project untouched = XstreamSerializer.getInstance().loadProject(otherDirectory, context);
+				assertEquals(EXISTING_PROJECT_NAME, untouched.getName());
+				assertEquals(otherDescription, untouched.getDescription());
+				assertEquals(otherTags, untouched.getTags());
+				assertEquals(otherServerId, ProjectIdUtils.INSTANCE.readServerProjectId(otherDirectory));
+			}
 		} finally {
 			preferences.edit().putInt(NUMBER_OF_UPLOADED_PROJECTS, originalUploadCount).apply();
+		}
+	}
+
+	private ProjectUploadTestActivity launchSimulatedUpload(String uploadId, boolean deferCompletion) {
+		Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
+		Instrumentation.ActivityMonitor monitor =
+				instrumentation.addMonitor(ProjectUploadTestActivity.class.getName(), null, false);
+		try {
+			ProjectActivity activity = baseActivityTestRule.getActivity();
+			Intent intent = new Intent(activity, ProjectUploadTestActivity.class);
+			intent.putExtra(ProjectUploadTestActivity.SIMULATED_UPLOAD_ID, uploadId);
+			intent.putExtra(ProjectUploadTestActivity.DEFER_SIMULATED_UPLOAD, deferCompletion);
+			instrumentation.runOnMainSync(() -> activity.startActivity(intent));
+			ProjectUploadTestActivity uploadActivity =
+					(ProjectUploadTestActivity) monitor.waitForActivityWithTimeout(5000);
+			assertNotNull(uploadActivity);
+			return uploadActivity;
+		} finally {
+			instrumentation.removeMonitor(monitor);
 		}
 	}
 

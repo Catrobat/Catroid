@@ -57,8 +57,8 @@ object ProjectRenameHelper {
      *    with it. If that save fails, the rename is aborted.
      * 2. The folder is moved and `<programName>` in code.xml is rewritten. If the rewrite
      *    fails, the folder is moved back.
-     * 3. If the project is open, it is reloaded from the renamed folder, so every file
-     *    reference points to the new folder. The edited scene and sprite are restored.
+     * 3. The open project is reloaded from the renamed folder and its editing state is restored.
+     *    Upload can also supply [projectToOpen] to load the renamed project when another is open.
      * 4. The last used project and all shortcuts of the project follow the new name.
      *
      * This does disk I/O and blocks. A failed reload normally rolls back the rename. If rollback
@@ -67,15 +67,17 @@ object ProjectRenameHelper {
      * @return the renamed project directory, or null if the rename failed.
      */
     @JvmStatic
+    @JvmOverloads
     fun renameProject(
         context: Context,
         projectDirectory: File,
         oldName: String,
-        newName: String
+        newName: String,
+        projectToOpen: Project? = null
     ): File? {
         val appContext = context.applicationContext ?: context
         val renamedDirectory = synchronized(XstreamSerializer.getSaveLock()) {
-            renameAndReload(appContext, projectDirectory, oldName, newName)
+            renameAndReload(appContext, projectDirectory, oldName, newName, projectToOpen)
         } ?: return null
 
         updateLastUsedProjectName(appContext, oldName, newName)
@@ -103,10 +105,12 @@ object ProjectRenameHelper {
         context: Context,
         projectDirectory: File,
         oldName: String,
-        newName: String
+        newName: String,
+        projectToOpen: Project?
     ): File? {
         val projectManager = ProjectManager.getInstance()
-        val openProject = projectManager.currentProject
+        val previousProject = projectManager.currentProject
+        val openProject = previousProject
             ?.takeIf { it.directory?.absolutePath == projectDirectory.absolutePath }
         val editedScene = projectManager.currentlyEditedScene
         val currentSprite = projectManager.currentSprite
@@ -120,7 +124,7 @@ object ProjectRenameHelper {
         }
 
         val renamedDirectory = renameProjectOnDisk(projectDirectory, newName) ?: return null
-        if (openProject == null) {
+        if (openProject == null && projectToOpen == null) {
             return renamedDirectory
         }
 
@@ -129,21 +133,25 @@ object ProjectRenameHelper {
             if (renameProjectOnDisk(renamedDirectory, oldName) == null) {
                 Log.e(TAG, "Rollback of ${renamedDirectory.name} failed")
                 if (renamedDirectory.isDirectory) {
-                    recoverMovedProject(openProject, projectDirectory, renamedDirectory, newName)
+                    (openProject ?: projectToOpen)?.let {
+                        recoverMovedProject(it, projectDirectory, renamedDirectory, newName)
+                    }
                 }
             }
-            projectManager.currentProject = openProject
+            projectManager.currentProject = previousProject
             projectManager.currentlyEditedScene = editedScene
             projectManager.currentSprite = currentSprite
             return null
         }
-        restoreEditingState(editedScene?.name, currentSprite?.name)
+        if (openProject != null) {
+            restoreEditingState(editedScene?.name, currentSprite?.name)
+        }
 
-        // A save that still holds the old object, such as an onPause save waiting for the
-        // lock, must write to the renamed folder instead of recreating the old one. The
-        // reloaded project stays the one in use.
-        openProject.name = newName
-        openProject.directory = renamedDirectory
+        // A save that still holds the old object must write to the renamed folder.
+        (openProject ?: projectToOpen)?.let {
+            it.name = newName
+            it.directory = renamedDirectory
+        }
         return renamedDirectory
     }
 

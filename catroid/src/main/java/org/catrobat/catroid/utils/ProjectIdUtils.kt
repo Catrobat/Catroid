@@ -23,7 +23,9 @@
 
 package org.catrobat.catroid.utils
 
+import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.common.Constants
+import org.catrobat.catroid.io.XstreamSerializer
 import java.io.File
 import java.io.IOException
 import java.nio.file.Files
@@ -58,16 +60,22 @@ object ProjectIdUtils {
         }
     }
 
-    /** Remembers [projectId] after the user's own upload, in the id file and the share URL. */
+    /** Persists [projectId] after upload and updates the share URL of the matching open project. */
     fun saveServerProjectId(projectDir: File, projectId: String): Boolean {
         if (!UUID_REGEX.matches(projectId)) {
             return false
         }
-        return try {
-            File(projectDir, Constants.SERVER_PROJECT_ID_FILE_NAME).writeText(projectId)
-            writeShareUrl(projectDir, Constants.SHARE_PROJECT_URL + projectId)
-        } catch (_: IOException) {
-            false
+        return synchronized(XstreamSerializer.getSaveLock()) {
+            try {
+                val shareUrl = Constants.SHARE_PROJECT_URL + projectId
+                File(projectDir, Constants.SERVER_PROJECT_ID_FILE_NAME).writeText(projectId)
+                ProjectManager.getInstance()?.currentProject
+                    ?.takeIf { it.directory?.absolutePath == projectDir.absolutePath }
+                    ?.xmlHeader?.remixParentsUrlString = shareUrl
+                writeShareUrl(projectDir, shareUrl)
+            } catch (_: IOException) {
+                false
+            }
         }
     }
 

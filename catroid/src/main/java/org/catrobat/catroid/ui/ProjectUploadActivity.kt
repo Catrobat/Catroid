@@ -55,6 +55,7 @@ import org.catrobat.catroid.databinding.DialogReplaceApiKeyBinding
 import org.catrobat.catroid.databinding.DialogUploadUnchangedProjectBinding
 import org.catrobat.catroid.exceptions.ProjectException
 import org.catrobat.catroid.io.ProjectAndSceneScreenshotLoader
+import org.catrobat.catroid.io.XstreamSerializer
 import org.catrobat.catroid.io.asynctask.ProjectLoader.ProjectLoadListener
 import org.catrobat.catroid.retrofit.WebService
 import org.catrobat.catroid.web.CatrobatWebClient
@@ -391,15 +392,17 @@ open class ProjectUploadActivity : BaseActivity(),
      * link, the tags, the description and the notes.
      */
     private fun loadBackup() {
-        if (secretsReplaced) {
-            val codeXml = File(project.directory, Constants.CODE_XML_FILE_NAME)
-            try {
-                codeXml.writeText(restoreScripts(backUpXml, codeXml.readText()))
-            } catch (exception: IOException) {
-                Log.e(TAG, Log.getStackTraceString(exception))
+        synchronized(XstreamSerializer.getSaveLock()) {
+            if (secretsReplaced) {
+                val codeXml = File(project.directory, Constants.CODE_XML_FILE_NAME)
+                try {
+                    codeXml.writeText(restoreScripts(backUpXml, codeXml.readText()))
+                } catch (exception: IOException) {
+                    Log.e(TAG, Log.getStackTraceString(exception))
+                }
             }
+            reloadProject()
         }
-        reloadProject()
     }
 
     private fun showApiReplacementDialog(secret: String) {
@@ -485,15 +488,18 @@ open class ProjectUploadActivity : BaseActivity(),
         val name = binding.inputProjectName.editText?.text.toString().trim { it <= ' ' }
         if (project.name != name) {
             val renamedDirectory = ProjectRenameHelper.renameProject(
-                this, project.directory, project.name, name
+                this, project.directory, project.name, name, projectToOpen = project
             )
-            if (renamedDirectory == null) {
+            val renamedProject = renamedDirectory?.let { directory ->
+                projectManager.currentProject?.takeIf { it.directory == directory }
+            }
+            if (renamedProject == null) {
                 ToastUtil.showError(this, R.string.error_rename_project)
                 setShowProgressBar(false)
                 setNextButtonEnabled(true)
                 return
             }
-            project = projectManager.currentProject
+            project = renamedProject
         }
 
         project.tags = checkedTags

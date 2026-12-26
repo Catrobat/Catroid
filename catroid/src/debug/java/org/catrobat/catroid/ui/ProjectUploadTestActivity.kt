@@ -32,6 +32,8 @@ import org.mockito.Mockito.spy
 import java.io.File
 
 class ProjectUploadTestActivity : ProjectUploadActivity() {
+    private var pendingUploadCompletion: (() -> Unit)? = null
+
     override fun createProjectUploadController(): ProjectUploadController? {
         projectUploadController = spy(ProjectUploadController(this))
         return projectUploadController
@@ -57,15 +59,29 @@ class ProjectUploadTestActivity : ProjectUploadActivity() {
         }
 
         val projectPath = requireNotNull(intent?.getStringExtra(Constants.EXTRA_PROJECT_PATH))
-        check(ProjectIdUtils.saveServerProjectId(File(projectPath), id))
         showUploadDialog()
-        val result = Bundle().apply { putString(Constants.EXTRA_PROJECT_ID, id) }
-        onReceiveResult(Constants.UPLOAD_RESULT_RECEIVER_RESULT_CODE, result)
+        pendingUploadCompletion = {
+            check(ProjectIdUtils.saveServerProjectId(File(projectPath), id))
+            if (!isFinishing && !isDestroyed) {
+                val result = Bundle().apply { putString(Constants.EXTRA_PROJECT_ID, id) }
+                onReceiveResult(Constants.UPLOAD_RESULT_RECEIVER_RESULT_CODE, result)
+            }
+        }
+        if (!this.intent.getBooleanExtra(DEFER_SIMULATED_UPLOAD, false)) {
+            completeSimulatedUpload()
+        }
+    }
+
+    fun completeSimulatedUpload() {
+        val completion = checkNotNull(pendingUploadCompletion)
+        pendingUploadCompletion = null
+        completion()
     }
 
     fun projectUploadController(): ProjectUploadController? = projectUploadController
 
     companion object {
         const val SIMULATED_UPLOAD_ID = "simulatedUploadId"
+        const val DEFER_SIMULATED_UPLOAD = "deferSimulatedUpload"
     }
 }

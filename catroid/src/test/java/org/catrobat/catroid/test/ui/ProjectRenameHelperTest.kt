@@ -247,6 +247,27 @@ class ProjectRenameHelperTest {
     }
 
     @Test
+    fun `a failed upload rename reload rolls back without replacing the unrelated open project`() {
+        val openProject = createSavedProject("UnrelatedOpen")
+        openProject(openProject)
+        val uploadProject = createSavedProject("UploadOld")
+        val oldDir = uploadProject.directory
+        val newDir = projectDir("UploadNew")
+        mockkStatic(::loadProject)
+        every { loadProject(newDir, any()) } returns false
+
+        val result = ProjectRenameHelper.renameProject(
+            activity, oldDir, "UploadOld", "UploadNew", projectToOpen = uploadProject
+        )
+
+        assertNull(result)
+        assertSame(openProject, ProjectManager.getInstance().currentProject)
+        assertEquals(oldDir, uploadProject.directory)
+        assertEquals("UploadOld", XstreamSerializer.getInstance().loadProject(oldDir, activity).name)
+        assertFalse(newDir.exists())
+    }
+
+    @Test
     fun `renaming updates the last used project name`() {
         val dir = createSavedProject("PrefOld").directory
         val preferences = PreferenceManager.getDefaultSharedPreferences(activity)
