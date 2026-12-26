@@ -59,6 +59,7 @@ import org.catrobat.catroid.web.Cookie;
 import org.catrobat.catroid.web.GlobalProjectDownloadQueue;
 import org.catrobat.catroid.web.LoginHelper;
 import org.catrobat.catroid.web.ProjectDownloader;
+import org.catrobat.catroid.web.WebViewProjectDownload;
 
 import java.io.File;
 import java.net.URI;
@@ -216,44 +217,29 @@ public class WebViewActivity extends AppCompatActivity {
 		public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
 			String url = request.getUrl().toString();
 
-			Matcher projectMatcher = PROJECT_DOWNLOAD_PATTERN.matcher(url);
-			if (isShareUrl(url) && projectMatcher.find()) {
-				return interceptProjectDownload(url);
+			if ("GET".equals(request.getMethod()) && isShareUrl(url)) {
+				Matcher projectMatcher = PROJECT_DOWNLOAD_PATTERN.matcher(request.getUrl().getPath());
+				if (projectMatcher.matches()) {
+					String projectId = projectMatcher.group(1);
+					return WebViewProjectDownload.intercept(CatrobatWebClient.INSTANCE.getClient(), url,
+							disposition -> startProjectDownload(url, projectId, disposition),
+							error -> {
+								Log.e(TAG, "Project download interception failed", error);
+								showDownloadError();
+							});
+				}
 			}
 
 			return super.shouldInterceptRequest(view, request);
 		}
 
-		private WebResourceResponse interceptProjectDownload(String url) {
-			// Only the name is needed here; the download service fetches the file itself. The share
-			// site downloads with fetch(), so the DownloadListener only sees a blob: URL, which it skips.
-			okhttp3.Request httpRequest = new okhttp3.Request.Builder().url(url).head().build();
-			try (okhttp3.Response httpResponse = CatrobatWebClient.INSTANCE.getClient()
-					.newCall(httpRequest).execute()) {
-				if (!httpResponse.isSuccessful()) {
-					Log.w(TAG, "Project download check answered " + httpResponse.code() + " for " + url);
-					showDownloadError();
-					return null;
-				}
-				Matcher idMatcher = PROJECT_DOWNLOAD_PATTERN.matcher(url);
-				String serverProjectId = idMatcher.find() ? idMatcher.group(1) : null;
-				String projectName = extractProjectNameFromContentDisposition(
-						httpResponse.header("Content-Disposition"));
-				if (projectName == null) {
-					projectName = serverProjectId != null ? serverProjectId : "Project";
-				}
-				final String finalName = projectName;
-
-				// The download service does the whole import: the replace dialog for an existing
-				// name, the rename, the remix URL and the server project id.
-				new Handler(Looper.getMainLooper()).post(() ->
-						new ProjectDownloader(GlobalProjectDownloadQueue.INSTANCE.getQueue(), url,
-								ProjectDownloadUtil.INSTANCE, finalName).download(WebViewActivity.this));
-			} catch (Exception e) {
-				Log.e(TAG, "Project download interception failed", e);
-				showDownloadError();
-			}
-			return null;
+		private void startProjectDownload(String url, String projectId, String disposition) {
+			String projectName = extractProjectNameFromContentDisposition(disposition);
+			String finalName = projectName != null ? projectName : projectId;
+			// The native downloader handles replacement, renaming and importing the project.
+			new Handler(Looper.getMainLooper()).post(() ->
+					new ProjectDownloader(GlobalProjectDownloadQueue.INSTANCE.getQueue(), url,
+							ProjectDownloadUtil.INSTANCE, finalName).download(WebViewActivity.this));
 		}
 
 		/**
