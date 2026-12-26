@@ -224,6 +224,8 @@ public final class ProjectManager {
 		if (isLanguageVersionUpdated && !isChangedProject(project)) {
 			// Saves the update before the user can edit the project. An update also changes fields other than the
 			// version, so in one save with an edit the two cannot be told apart.
+			// ProjectActivity renames an object with the background's name. In a later save, that would look like an edit.
+			project.checkIfSpriteNameEqualBackground(context);
 			if (saveProjectSerialWithResult(project, context) == XstreamSerializer.SaveResult.FAILED) {
 				// The next save may contain an edit that would not be noticed, and the upload would be refused.
 				changedProject(project.getName());
