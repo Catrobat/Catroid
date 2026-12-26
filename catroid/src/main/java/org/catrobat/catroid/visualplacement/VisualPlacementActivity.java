@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -42,6 +42,7 @@ import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.MotionEvent;
+import android.view.ScaleGestureDetector;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
@@ -125,6 +126,14 @@ public class VisualPlacementActivity extends BaseCastActivity implements View.On
 	private float layoutWidthRatio;
 	private float layoutHeightRatio;
 	private VisualPlacementTouchListener visualPlacementTouchListener;
+	private static final float MIN_ZOOM = 1f;
+	private static final float MAX_ZOOM = 4f;
+	private ScaleGestureDetector scaleGestureDetector;
+	private float zoom = MIN_ZOOM;
+	private boolean isMultiTouch;
+	private float previousFocusX;
+	private float previousFocusY;
+	private boolean hasPreviousFocus;
 
 	@Override
 	public boolean onCreateOptionsMenu(Menu menu) {
@@ -221,6 +230,20 @@ public class VisualPlacementActivity extends BaseCastActivity implements View.On
 
 		toolbar.bringToFront();
 		frameLayout.setOnTouchListener(this);
+
+		scaleGestureDetector = new ScaleGestureDetector(this,
+				new ScaleGestureDetector.SimpleOnScaleGestureListener() {
+					@Override
+					public boolean onScale(ScaleGestureDetector detector) {
+						zoom = Math.max(MIN_ZOOM, Math.min(zoom * detector.getScaleFactor(), MAX_ZOOM));
+						frameLayout.setScaleX(zoom);
+						frameLayout.setScaleY(zoom);
+						clampTranslation();
+						visualPlacementTouchListener.setZoom(zoom);
+						return true;
+					}
+				});
+		scaleGestureDetector.setQuickScaleEnabled(false);
 	}
 
 	private void setBackground() {
@@ -358,7 +381,48 @@ public class VisualPlacementActivity extends BaseCastActivity implements View.On
 	}
 
 	@Override
+	public boolean dispatchTouchEvent(MotionEvent event) {
+		if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+			isMultiTouch = false;
+		}
+		if (event.getPointerCount() > 1) {
+			isMultiTouch = true;
+		}
+		scaleGestureDetector.onTouchEvent(event);
+		pan(event);
+		return super.dispatchTouchEvent(event);
+	}
+
+	private void pan(MotionEvent event) {
+		if (event.getPointerCount() != 2) {
+			hasPreviousFocus = false;
+			return;
+		}
+		float focusX = (event.getX(0) + event.getX(1)) / 2;
+		float focusY = (event.getY(0) + event.getY(1)) / 2;
+
+		if (hasPreviousFocus && event.getActionMasked() == MotionEvent.ACTION_MOVE) {
+			frameLayout.setTranslationX(frameLayout.getTranslationX() + focusX - previousFocusX);
+			frameLayout.setTranslationY(frameLayout.getTranslationY() + focusY - previousFocusY);
+			clampTranslation();
+		}
+		previousFocusX = focusX;
+		previousFocusY = focusY;
+		hasPreviousFocus = true;
+	}
+
+	private void clampTranslation() {
+		float maxX = frameLayout.getWidth() * (zoom - MIN_ZOOM) / 2;
+		float maxY = frameLayout.getHeight() * (zoom - MIN_ZOOM) / 2;
+		frameLayout.setTranslationX(Math.max(-maxX, Math.min(frameLayout.getTranslationX(), maxX)));
+		frameLayout.setTranslationY(Math.max(-maxY, Math.min(frameLayout.getTranslationY(), maxY)));
+	}
+
+	@Override
 	public boolean onTouch(View view, MotionEvent event) {
+		if (isMultiTouch) {
+			return true;
+		}
 		return visualPlacementTouchListener.onTouch(imageView, event, this);
 	}
 

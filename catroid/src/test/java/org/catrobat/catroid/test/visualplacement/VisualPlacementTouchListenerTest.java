@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -94,5 +94,20 @@ public class VisualPlacementTouchListenerTest {
 		when(firstEvent.getPointerId(0)).thenReturn(0);
 		boolean returnValue = listener.onTouch(imageView, firstEvent, coordinateInterface);
 		assertTrue(returnValue);
+	}
+
+	@Test
+	public void testZoomedDragIsScaledDown() {
+		listener.setZoom(4f);
+		listener.onTouch(imageView, firstEvent, coordinateInterface);
+
+		when(secondEvent.getAction()).thenReturn(MotionEvent.ACTION_MOVE);
+		when(secondEvent.getEventTime()).thenReturn(150L);
+		when(secondEvent.getRawX()).thenReturn(100f);
+		when(secondEvent.getRawY()).thenReturn(40f);
+		listener.onTouch(imageView, secondEvent, coordinateInterface);
+
+		verify(imageView).setX(25f);
+		verify(imageView).setY(10f);
 	}
 }
