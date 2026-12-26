@@ -503,7 +503,7 @@ public abstract class RecyclerViewFragment<T extends Nameable> extends Fragment 
 	protected abstract int getDeleteAlertTitleId();
 
 	protected void showDeleteAlert(final List<T> selectedItems) {
-		new AlertDialog.Builder(requireContext()).setTitle(getResources().getQuantityString(getDeleteAlertTitleId(), selectedItems.size())).setMessage(R.string.dialog_confirm_delete).setPositiveButton(R.string.delete, (dialog, id) -> deleteItems(selectedItems)).setNegativeButton(R.string.cancel, null).setCancelable(false).show();
+		new AlertDialog.Builder(requireContext()).setTitle(getResources().getQuantityString(getDeleteAlertTitleId(), selectedItems.size())).setPositiveButton(R.string.delete, (dialog, id) -> deleteItems(selectedItems)).setNegativeButton(R.string.cancel, null).setCancelable(false).show();
 	}
 
 	protected abstract void deleteItems(List<T> selectedItems);
