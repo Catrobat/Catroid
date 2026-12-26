@@ -683,7 +683,9 @@ class FaceNameDetectorTest {
         FaceNameDetector.processImage(
             mockk<Image>(relaxed = true),
             mockk<InputImage>(relaxed = true),
-            DetectorsCompleteListener(1, frame)
+            DetectorsCompleteListener(1, frame),
+            frontCamera = true,
+            onError = { _, _ -> }
         )
         return frame
     }

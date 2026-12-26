@@ -70,7 +70,7 @@ class VisualDetectionHandlerAfterStageTest {
         VisualDetectionHandler.handleAlreadyExistingFaces(listOf(face))
         VisualDetectionHandler.handleNewFaces(listOf(face))
 
-        VisualDetectionHandler.updateAllFaceSensorValues(IMAGE_WIDTH, IMAGE_HEIGHT)
+        VisualDetectionHandler.updateAllFaceSensorValues(IMAGE_WIDTH, IMAGE_HEIGHT, false)
 
         assertTrue("The face sensors are still written", writes.contains(Sensors.FACE_X))
     }
