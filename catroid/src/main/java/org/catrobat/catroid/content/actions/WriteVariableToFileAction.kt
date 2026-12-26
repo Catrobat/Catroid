@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -83,19 +83,49 @@ class WriteVariableToFileAction : Action(), IntentListener {
 
     @VisibleForTesting
     fun createFile(fileName: String): File? {
-        val file = File(Constants.EXTERNAL_STORAGE_ROOT_EXPORT_DIRECTORY, fileName)
-        return if (file.exists() || file.createNewFile()) {
-            file
-        } else null
+        if (!Constants.DOWNLOAD_DIRECTORY.isDirectory && !Constants.DOWNLOAD_DIRECTORY.mkdirs()) {
+            Log.e(javaClass.simpleName, "Could not create Download directory.")
+            return null
+        }
+        val file = File(Constants.DOWNLOAD_DIRECTORY, fileName)
+        return try {
+            if (file.exists() || file.createNewFile()) file else null
+        } catch (e: IOException) {
+            Log.e(javaClass.simpleName, "Could not create variable file.", e)
+            null
+        }
     }
 
     @VisibleForTesting
     fun writeToFile(file: File, content: String) {
+        val parentDir = file.parentFile ?: Constants.DOWNLOAD_DIRECTORY
+        var tempFile: File? = null
         try {
-            file.writeText(content)
+            tempFile = File.createTempFile("var_", Constants.TEXT_FILE_EXTENSION, parentDir)
+            tempFile.writeText(content)
+            if (!tempFile.renameTo(file)) {
+                if (file.exists() && !file.delete()) {
+                    throw IOException("Could not replace destination file ${file.name}")
+                }
+                if (!tempFile.renameTo(file)) {
+                    throw IOException("Could not rename temporary file to ${file.name}")
+                }
+            }
+            retireLegacyFile(file.name)
             showSuccessMessage(file.name)
         } catch (e: IOException) {
-            Log.e(javaClass.simpleName, "Could not write variable value to storage.")
+            if (tempFile?.delete() == false) {
+                Log.w(javaClass.simpleName, "Could not delete temporary variable file.")
+            }
+            Log.e(javaClass.simpleName, "Could not write variable value to storage.", e)
+        }
+    }
+
+    @VisibleForTesting
+    fun retireLegacyFile(fileName: String) {
+        val legacyFile = File(Constants.EXTERNAL_STORAGE_ROOT_EXPORT_DIRECTORY, fileName)
+        if (legacyFile.exists() && !legacyFile.delete()) {
+            Log.w(javaClass.simpleName, "Could not delete superseded legacy variable file.")
         }
     }
 
