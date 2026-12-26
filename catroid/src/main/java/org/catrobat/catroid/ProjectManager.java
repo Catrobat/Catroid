@@ -653,7 +653,8 @@ public final class ProjectManager {
 		currentlyPlayingScene = scene;
 	}
 
-	public void addNewDownloadedProject(String projectName) {
+	// Several projects can be copied in parallel, so all access to downloadedProjects is synchronized.
+	public synchronized void addNewDownloadedProject(String projectName) {
 		Boolean flag = downloadedProjects.get(projectName);
 		if (flag == null || flag) {
 			downloadedProjects.put(projectName, false);
@@ -661,7 +662,7 @@ public final class ProjectManager {
 		}
 	}
 
-	public void resetChangedFlag(Project project) {
+	public synchronized void resetChangedFlag(Project project) {
 		String projectName = project.getName();
 		Boolean isChanged = downloadedProjects.get(projectName);
 		if (isChanged != null && isChanged) {
@@ -670,7 +671,7 @@ public final class ProjectManager {
 		}
 	}
 
-	public boolean isChangedProject(Project project) {
+	public synchronized boolean isChangedProject(Project project) {
 		String projectName = project.getName();
 		Boolean isChanged = downloadedProjects.get(projectName);
 		if (isChanged == null) {
@@ -679,11 +680,11 @@ public final class ProjectManager {
 		return isChanged;
 	}
 
-	public void deleteDownloadedProjectInformation(String projectName) {
+	public synchronized void deleteDownloadedProjectInformation(String projectName) {
 		downloadedProjects.remove(projectName);
 	}
 
-	public void changedProject(String projectName) {
+	public synchronized void changedProject(String projectName) {
 		Boolean isChanged = downloadedProjects.get(projectName);
 		if (isChanged != null && !isChanged) {
 			downloadedProjects.put(projectName, true);
@@ -691,7 +692,7 @@ public final class ProjectManager {
 		}
 	}
 
-	public void saveDownloadedProjects() {
+	public synchronized void saveDownloadedProjects() {
 		SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(applicationContext);
 		SharedPreferences.Editor editor = sharedPreferences.edit();
 		Gson gson = new Gson();
@@ -700,7 +701,7 @@ public final class ProjectManager {
 		editor.apply();
 	}
 
-	public void loadDownloadedProjects() {
+	public synchronized void loadDownloadedProjects() {
 		SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(applicationContext);
 		Gson gson = new Gson();
 		if (sharedPreferences != null) {
@@ -714,7 +715,7 @@ public final class ProjectManager {
 		}
 	}
 
-	public void moveChangedFlag(String source, String destination) {
+	public synchronized void moveChangedFlag(String source, String destination) {
 		Boolean value = downloadedProjects.get(source);
 		if (null != value) {
 			downloadedProjects.remove(source);
