@@ -23,17 +23,25 @@
 
 package org.catrobat.catroid.test.ui
 
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
 import junit.framework.TestCase.assertEquals
+import junit.framework.TestCase.assertTrue
 import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.content.Scene
 import org.catrobat.catroid.content.Script
 import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.content.bricks.AddItemToUserListBrick
 import org.catrobat.catroid.content.bricks.Brick
+import org.catrobat.catroid.content.bricks.HideBrick
+import org.catrobat.catroid.content.bricks.SetListeningLanguageBrick
 import org.catrobat.catroid.content.bricks.SetVariableBrick
+import org.catrobat.catroid.content.bricks.WaitBrick
 import org.catrobat.catroid.formulaeditor.Formula
 import org.catrobat.catroid.formulaeditor.UserList
 import org.catrobat.catroid.formulaeditor.UserVariable
+import org.catrobat.catroid.io.BackpackSerializer
+import org.catrobat.catroid.io.RecentBrickListSerializer
 import org.catrobat.catroid.test.utils.TestUtils
 import org.catrobat.catroid.ui.controller.BackpackListManager
 import org.catrobat.catroid.ui.recyclerview.controller.ScriptController
@@ -42,6 +50,7 @@ import org.catrobat.catroid.uiespresso.util.UiTestUtils
 import org.junit.After
 import org.junit.Test
 import org.koin.java.KoinJavaComponent.inject
+import java.io.File
 
 class BackpackTest {
 
@@ -51,6 +60,59 @@ class BackpackTest {
     @After
     fun tearDown() {
         TestUtils.deleteProjects(projectName + "_1", projectName + "_2")
+    }
+
+    @Test
+    fun loadsAndSavesLegacyBackpackAndRecentBricksWithStableNames() {
+        val cache = ApplicationProvider.getApplicationContext<Context>().cacheDir
+        val backpackFile = File.createTempFile("backpack", ".json", cache)
+        val recentFile = File.createTempFile("recent", ".json", cache)
+        // Literal on-disk names catch renaming even when both reader and writer are optimized.
+        val brickName = "org.catrobat.catroid.content.bricks.HideBrick"
+        val brick = """{"type":"$brickName","properties":{}}"""
+        val wait = """{"type":"org.catrobat.catroid.content.bricks.WaitBrick","properties":{
+            "formulaMap":{"TIME_TO_WAIT_IN_SECONDS":{"formulaTree":{"type":"NUMBER","value":"3"}}}
+        }}"""
+        val language = """{"type":"org.catrobat.catroid.content.bricks.SetListeningLanguageBrick","properties":{
+            "languageObject":{"languageName":"German","languageTag":"de-AT"}
+        }}"""
+        val script = """{"scripttype":"StartScript","properties":{"brickList":[$brick,$wait,$language]}}"""
+        try {
+            backpackFile.writeText("""{"backpackedScripts":{"Legacy":[$script]}}""")
+            recentFile.writeText("""{"recentBricks":[$brick]}""")
+            val serializer = BackpackSerializer(backpackFile)
+            val backpack = serializer.loadBackpack()
+            val scripts = backpack.backpackedScripts.getValue("Legacy")
+            assertEquals("StartScript", scripts.single().javaClass.simpleName)
+            assertLegacyBricks(scripts.single())
+            assertTrue(serializer.saveBackpack(backpack))
+            val saved = backpackFile.readText()
+            assertTrue(saved.contains(brickName))
+            assertTrue(saved.contains("languageName") && saved.contains("German"))
+            assertTrue(saved.contains("languageTag") && saved.contains("de-AT"))
+            val restored = BackpackSerializer(backpackFile).loadBackpack()
+            assertLegacyBricks(restored.backpackedScripts.getValue("Legacy").single())
+
+            val recent = RecentBrickListSerializer(recentFile)
+            val holder = recent.loadRecentBricks()
+            assertTrue(holder.recentBricks.single() is HideBrick)
+            assertTrue(recent.saveRecentBricks(holder))
+            assertTrue(recentFile.readText().contains(brickName))
+            assertTrue(RecentBrickListSerializer(recentFile).loadRecentBricks().recentBricks.single() is HideBrick)
+        } finally {
+            backpackFile.delete()
+            recentFile.delete()
+        }
+    }
+
+    private fun assertLegacyBricks(script: Script) {
+        val bricks = script.brickList
+        assertEquals(3, bricks.size)
+        assertTrue(bricks[0] is HideBrick)
+        val wait = bricks[1] as WaitBrick
+        val time = wait.getFormulaWithBrickField(Brick.BrickField.TIME_TO_WAIT_IN_SECONDS)
+        assertEquals("3", time.formulaTree.value)
+        assertTrue(bricks[2] is SetListeningLanguageBrick)
     }
 
     @Test
