@@ -162,7 +162,7 @@ android {
         targetSdkVersion 36
         applicationId appId
         testInstrumentationRunner 'org.catrobat.catroid.runner.UiTestApplicationRunner'
-        versionCode defaultVersionCode
+        versionCode = rootProject.findProperty('versionCodeOverride')?.toInteger() ?: defaultVersionCode
         versionName defaultVersionName
         println "VersionCode is $versionCode"
         println "VersionName is $versionName"
@@ -226,7 +226,6 @@ android {
         }
     }
 
-
     testOptions {
         unitTests.returnDefaultValues = true
         unitTests.includeAndroidResources = true
@@ -250,7 +249,6 @@ android {
             excludes += ['LICENSE.txt', 'META-INF/LICENSE.md', 'META-INF/INDEX.LIST', 'lib/mips/*', 'lib/armeabi/*']
         }
     }
-
 
     signingConfigs {
         signedRelease {
