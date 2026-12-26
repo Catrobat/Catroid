@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -34,7 +34,6 @@ import org.catrobat.catroid.utils.ToastUtil
 import org.catrobat.catroid.exceptions.LoadingProjectException
 import org.catrobat.catroid.io.ProjectAndSceneScreenshotLoader
 import org.catrobat.catroid.utils.FileMetaDataExtractor
-import org.catrobat.catroid.common.FlavoredConstants
 import org.catrobat.catroid.ui.recyclerview.dialog.TextInputDialog
 import android.text.format.DateFormat
 import android.text.format.DateUtils
@@ -45,7 +44,6 @@ import androidx.fragment.app.Fragment
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.databinding.FragmentProjectShowDetailsBinding
 import org.koin.android.ext.android.inject
-import java.io.File
 import java.io.IOException
 import java.util.Date
 
@@ -99,15 +97,11 @@ class ProjectDetailsFragment : Fragment() {
         val screenshotLoader = ProjectAndSceneScreenshotLoader(thumbnailWidth, thumbnailHeight)
         val header = project.xmlHeader
         screenshotLoader.loadAndShowScreenshot(
-            projectData.name,
+            project.directory.name,
             screenshotLoader.getScreenshotSceneName(project.directory), false,
             binding.image
         )
-        val size = FileMetaDataExtractor
-            .getSizeAsString(
-                File(FlavoredConstants.DEFAULT_ROOT_DIRECTORY, projectData.name),
-                requireContext()
-            )
+        val size = FileMetaDataExtractor.getSizeAsString(project.directory, requireContext())
         val modeText = if (header.islandscapeMode()) {
             R.string.landscape
         } else {
