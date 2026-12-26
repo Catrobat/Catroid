@@ -163,7 +163,8 @@ class RPiSocketConnection {
             newSocket.use { socket ->
                 // A disconnect() during the handshake came too early to close this socket.
                 if (!isConnected) return
-                socket.connect(InetSocketAddress(host, port), CONNECT_TIMEOUT_IN_MS)
+                // Needs no time limit, because disconnect() can close the socket while it is still connecting.
+                socket.connect(InetSocketAddress(host, port))
                 val receiverReader = BufferedReader(InputStreamReader(socket.getInputStream()))
                 while (!Thread.interrupted()) {
                     val receivedLine = receiverReader.readLine() ?: break
