@@ -30,6 +30,7 @@ import androidx.work.WorkerParameters
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.koin.java.KoinJavaComponent.inject
+import java.util.Locale
 
 class ProjectsCategoriesSyncWorker(context: Context, params: WorkerParameters) :
     CoroutineWorker(context, params) {
@@ -40,8 +41,10 @@ class ProjectsCategoriesSyncWorker(context: Context, params: WorkerParameters) :
     override suspend fun doWork(): Result {
         Log.d(javaClass.simpleName, "doWork()")
         return withContext(Dispatchers.IO) {
+            val language = Locale.getDefault().language
             projectsCategoriesSync.sync()
-            Result.success()
+            // KEEP may have coalesced a refresh requested while this call was in flight.
+            if (language == Locale.getDefault().language) Result.success() else Result.retry()
         }
     }
 }

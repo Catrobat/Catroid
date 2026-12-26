@@ -27,13 +27,12 @@ import android.util.Log
 import androidx.annotation.WorkerThread
 import org.catrobat.catroid.db.AppDatabase
 import org.catrobat.catroid.retrofit.WebService
-import org.catrobat.catroid.retrofit.models.ProjectsCategoryApi
 import org.catrobat.catroid.ui.recyclerview.repository.LocalHashVersionRepository
 import org.catrobat.catroid.utils.toProjectCategoryWithResponsesList
+import java.util.Locale
 
 interface ProjectsCategoriesSync {
 
-    // after language change from settings call it with force = true
     fun sync(force: Boolean = false)
 }
 
@@ -44,7 +43,9 @@ class DefaultProjectsCategoriesSync(
 ) : ProjectsCategoriesSync {
 
     @WorkerThread
+    @Synchronized
     override fun sync(force: Boolean) {
+        val language = Locale.getDefault().language
         val localHashVersion = localHashVersionRepository.getProjectsCategoriesHashVersion()
         val response = webService.getProjectCategories().execute()
         if (!response.isSuccessful) {
@@ -54,25 +55,18 @@ class DefaultProjectsCategoriesSync(
         val serverHashVersion = response.headers().get("x-response-hash")
         Log.d(javaClass.simpleName, "local stored hash version: $localHashVersion")
         Log.d(javaClass.simpleName, "server hash version: $serverHashVersion")
-        if (requireUpdate(localHashVersion, serverHashVersion) || force) {
-            val body = response.body()
-            update(body?.data)
-            localHashVersionRepository.setProjectsCategoriesHashVersion(serverHashVersion)
-        } else {
-            Log.d(javaClass.simpleName, "no update needed! you've latest version :)")
+        val categories = response.body()?.data ?: return
+        if (language != Locale.getDefault().language) return
+        val languageChanged = localHashVersionRepository.categoriesLanguage() != language
+        if (force || languageChanged || requireUpdate(localHashVersion, serverHashVersion)) {
+            appDatabase.projectCategoryDao().insertProjectCategoriesWithResponses(
+                categories.toProjectCategoryWithResponsesList()
+            )
         }
-    }
-
-    private fun update(categories: List<ProjectsCategoryApi>?) {
-        Log.d(javaClass.simpleName, "updating projectsCategories")
-        Log.d(javaClass.simpleName, "$categories")
-
-        categories?.toProjectCategoryWithResponsesList()?.let {
-            appDatabase.projectCategoryDao().nukeAll()
-            appDatabase.projectCategoryDao().insertProjectCategoriesWithResponses(it)
-        }
+        localHashVersionRepository.recordCategoriesSync(serverHashVersion, language)
     }
 
     private fun requireUpdate(localHashVersion: String?, serverHashVersion: String?) =
-        localHashVersion == null || localHashVersion != serverHashVersion
+        localHashVersion == null || localHashVersion != serverHashVersion ||
+            !appDatabase.projectCategoryDao().hasProjectCategories()
 }
