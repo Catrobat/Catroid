@@ -89,6 +89,8 @@ def node_export(folder: str) -> Export:
                        str(export / "export.mjs"), *(["--text"] if as_text else []), str(file)]
             try:
                 result = subprocess.run(command, env={}, capture_output=True, encoding="utf-8", timeout=TIMEOUT_SECONDS)
+            except OSError as error:
+                raise ExportError(f"The export could not start: {error}") from error
             except subprocess.TimeoutExpired as error:
                 raise ExportError(f"The export did not finish within {TIMEOUT_SECONDS} seconds.") from error
         if result.returncode:
