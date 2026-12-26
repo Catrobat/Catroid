@@ -23,10 +23,15 @@
 
 package org.catrobat.catroid.retrofit
 
+import okhttp3.RequestBody
+import okhttp3.ResponseBody
 import org.catrobat.catroid.retrofit.models.AuthResponse
+import org.catrobat.catroid.retrofit.models.HandoffExchangeRequest
 import org.catrobat.catroid.retrofit.models.LoginRequest
 import org.catrobat.catroid.retrofit.models.OAuthLoginRequest
 import org.catrobat.catroid.retrofit.models.RefreshRequest
+import org.catrobat.catroid.retrofit.models.RestoreCredentialResponse
+import org.catrobat.catroid.retrofit.models.RestoreCredentialRevokeRequest
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -54,4 +59,32 @@ interface AuthService {
         @Header("Authorization") bearer: String,
         @Header("X-Refresh") refreshToken: String
     ): Response<Unit>
+
+    // Restore Credentials. The options are handed to Credential Manager as they are, and Android's
+    // response JSON goes back as the request body itself: the server wants an object, not a string.
+
+    @POST("restore-credentials/registration/options")
+    suspend fun restoreRegistrationOptions(@Header("Authorization") bearer: String): ResponseBody
+
+    @POST("restore-credentials/registration/verify")
+    suspend fun restoreRegistrationVerify(
+        @Header("Authorization") bearer: String,
+        @Body responseJson: RequestBody
+    ): RestoreCredentialResponse
+
+    @POST("restore-credentials/sign-in/options")
+    suspend fun restoreSignInOptions(): ResponseBody
+
+    @POST("restore-credentials/sign-in/verify")
+    suspend fun restoreSignInVerify(@Body authenticationResponseJson: RequestBody): AuthResponse
+
+    @POST("restore-credentials/revoke")
+    suspend fun revokeRestoreCredential(
+        @Header("Authorization") bearer: String,
+        @Body body: RestoreCredentialRevokeRequest
+    ): Response<Unit>
+
+    /** Trades the code the share site's login page hands the WebView for a session of the app's own. */
+    @POST("restore-credentials/handoff/exchange")
+    suspend fun exchangeHandoffCode(@Body body: HandoffExchangeRequest): AuthResponse
 }

@@ -532,6 +532,12 @@ dependencies {
     natives "com.badlogicgames.gdx:gdx-box2d-platform:$gdxVersion:natives-arm64-v8a"
 
     implementation "com.google.android.gms:play-services-auth:17.0.0"
+    // Restore Credentials: signs the user back in after a move to a new device
+    implementation "androidx.credentials:credentials:$credentials_version"
+    implementation "androidx.credentials:credentials-play-services-auth:$credentials_version"
+    // Credentials needs androidx.core 1.15, which brings lifecycle 2.6. The activity version the
+    // other libraries resolve to was built against lifecycle 2.5 and does not compile with it.
+    implementation "androidx.activity:activity:1.7.2"
 
     androidTestImplementation('tools.fastlane:screengrab:2.1.1') {
         // https://issuetracker.google.com/issues/123060356

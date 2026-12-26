@@ -36,6 +36,7 @@ import org.catrobat.catroid.transfers.GoogleLoginHandler;
 import org.catrobat.catroid.ui.recyclerview.dialog.login.LoginDialogFragment;
 import org.catrobat.catroid.ui.recyclerview.dialog.login.SignInCompleteListener;
 import org.catrobat.catroid.utils.Utils;
+import org.catrobat.catroid.web.JwtTokenStore;
 
 import static org.catrobat.catroid.transfers.GoogleLoginHandler.REQUEST_CODE_GOOGLE_SIGNIN;
 
@@ -88,6 +89,18 @@ public class SignInActivity extends BaseActivity implements SignInCompleteListen
 		Intent intent = new Intent(this, WebViewActivity.class);
 		intent.putExtra(WebViewActivity.INTENT_PARAMETER_URL, url);
 		startActivity(intent);
+	}
+
+	/**
+	 * A registration or login in the web view signs the app in as well (see
+	 * {@link org.catrobat.catroid.web.WebLoginHandoff}), so coming back from there completes this screen.
+	 */
+	@Override
+	protected void onResume() {
+		super.onResume();
+		if (org.koin.java.KoinJavaComponent.inject(JwtTokenStore.class).getValue().isLoggedIn()) {
+			onLoginSuccessful(new Bundle());
+		}
 	}
 
 	@Override
