@@ -23,8 +23,12 @@
 package org.catrobat.catroid.io
 
 import org.catrobat.catroid.common.RecentBricksHolder
+import org.catrobat.catroid.content.bricks.Brick.BrickData
 import org.catrobat.catroid.content.bricks.FaceNameTrainBrick
+import org.catrobat.catroid.content.bricks.ForItemInUserListBrick
 import org.catrobat.catroid.content.bricks.NoteBrick
+import org.catrobat.catroid.formulaeditor.UserList
+import org.catrobat.catroid.formulaeditor.UserVariable
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Before
@@ -86,6 +90,20 @@ class RecentBrickListSerializerTest {
 
         assertFalse("A recent brick may not be null", bricks.contains(null))
         assertEquals(listOf(FaceNameTrainBrick::class.java, NoteBrick::class.java), bricks.map { it.javaClass })
+    }
+
+    /** CATROID-1529: one such brick used to empty the list of recently used bricks. */
+    @Test
+    fun aForEachItemBrickKeepsItsListAndVariable() {
+        val brick = ForItemInUserListBrick()
+        brick.userDataMap[BrickData.FOR_ITEM_IN_USERLIST_LIST] = UserList("names")
+        brick.userDataMap[BrickData.FOR_ITEM_IN_USERLIST_VARIABLE] = UserVariable("name")
+        serializer.saveRecentBricks(RecentBricksHolder().apply { insert(brick) })
+
+        val loaded = serializer.loadRecentBricks().recentBricks.single() as ForItemInUserListBrick
+
+        assertEquals("names", loaded.getUserListWithBrickData(BrickData.FOR_ITEM_IN_USERLIST_LIST)?.name)
+        assertEquals("name", loaded.getUserVariableWithBrickData(BrickData.FOR_ITEM_IN_USERLIST_VARIABLE)?.name)
     }
 
     private fun saveRecentBricks() {
