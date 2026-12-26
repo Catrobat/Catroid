@@ -109,7 +109,11 @@ def show(archive: bytes, export: Export) -> Code:
         return Code("", f"The archive's code.xml cannot be read: {error}")
     try:
         code = json.loads(export(code_xml, False))
+        if not isinstance(code, dict):
+            return Code("", "The export JSON must be an object.")
         if "error" in code:
+            if not isinstance(code["error"], str):
+                return Code("", "The export error must be a string.")
             return Code("", code["error"].strip() or "The export gives no reason.")
         problems = sorted(set(incomplete_bricks(code)))
         if code.get("missing_layouts"):
