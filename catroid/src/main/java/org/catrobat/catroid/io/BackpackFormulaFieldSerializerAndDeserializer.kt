@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -20,28 +20,24 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+package org.catrobat.catroid.io
 
-package org.catrobat.catroid.io;
+import com.google.gson.JsonDeserializationContext
+import com.google.gson.JsonElement
+import org.catrobat.catroid.content.bricks.Brick
+import java.lang.reflect.Type
 
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonElement;
+class BackpackFormulaFieldSerializerAndDeserializer :
+    BackpackInterfaceSerializerAndDeserializer<Brick.FormulaField>() {
 
-import org.catrobat.catroid.content.bricks.Brick;
-
-import java.io.File;
-import java.lang.reflect.Type;
-
-public class BackpackFormulaFieldSerializerAndDeserializer extends BackpackInterfaceSerializerAndDeserializer<Brick.FormulaField> {
-
-	public BackpackFormulaFieldSerializerAndDeserializer(File file) {
-		super(file);
-	}
-
-	@Override
-	public Brick.FormulaField deserialize(JsonElement json, Type interfaceType, JsonDeserializationContext context) {
-		if (!json.isJsonObject()) {
-			return Brick.BrickField.valueOf(json.getAsString());
-		}
-		return super.deserialize(json, interfaceType, context);
-	}
+    override fun deserialize(
+        json: JsonElement,
+        interfaceType: Type,
+        context: JsonDeserializationContext
+    ): Brick.FormulaField? =
+        if (json.isJsonObject) {
+            super.deserialize(json, interfaceType, context)
+        } else {
+            Brick.BrickField.valueOf(json.asString)
+        }
 }
