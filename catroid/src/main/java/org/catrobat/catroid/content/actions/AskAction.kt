@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -36,6 +36,7 @@ class AskAction : Action() {
     var questionFormula: Formula? = null
     var answerVariable: UserVariable? = null
     var questionAsked = false
+    @Volatile
     private var answerReceived = false
     private fun askQuestion() {
         StageActivity.messageHandler ?: return
@@ -55,8 +56,15 @@ class AskAction : Action() {
     }
 
     fun setAnswerText(answer: String) {
-        answerVariable ?: return
-        answerVariable!!.value = answer
+        answerVariable?.value = answer
+        answerReceived = true
+    }
+
+    /**
+     * The user closed the ask dialog without an answer. The variable keeps its
+     * old value and the script goes on instead of waiting forever.
+     */
+    fun cancelAnswer() {
         answerReceived = true
     }
 
