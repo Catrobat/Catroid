@@ -593,7 +593,21 @@ public class Sprite implements Nameable, Serializable {
 		if (hasCollision(scene)) {
 			renameSpriteInCollisionFormulas(newSpriteName, scene);
 		}
+		// An imported sprite is renamed before it is added; its old name may belong to another sprite in the scene.
+		if (scene.getSprite(getName()) == this) {
+			renameSpriteInBounceOffScripts(newSpriteName, scene);
+		}
 		setName(newSpriteName);
+	}
+
+	private void renameSpriteInBounceOffScripts(String newName, Scene scene) {
+		for (Sprite sprite : scene.getSpriteList()) {
+			for (Script script : sprite.getScriptList()) {
+				if (script instanceof WhenBounceOffScript) {
+					((WhenBounceOffScript) script).renameSpriteToBounceOff(getName(), newName);
+				}
+			}
+		}
 	}
 
 	public boolean hasCollision(Scene scene) {
