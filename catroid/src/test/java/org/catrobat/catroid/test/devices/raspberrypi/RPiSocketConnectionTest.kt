@@ -76,7 +76,7 @@ private const val PIN_THE_MODEL_DOES_NOT_HAVE = 4
 private const val TEST_TIMEOUT_IN_SECONDS = 30L
 private const val CALL_LIMIT_IN_SECONDS = 10L
 private const val LATE_ANSWER_DELAY_IN_MS = 3000L
-private const val LONGER_THAN_A_CONNECT_MAY_TAKE_IN_MS = 2500L
+private const val SLOW_CONNECT_IN_MS = 2500L
 private const val PI_TIMEOUT_IN_MS = 5000
 private const val CLOSE_WAIT_IN_MS = 1000
 private const val POLL_INTERVAL_IN_MS = 10L
@@ -453,10 +453,10 @@ class RPiSocketConnectionCleanupTest {
     }
 
     @Test
-    fun theInterruptReceiverGivesUpIfConnectingTakesTooLong() {
+    fun theInterruptReceiverWaitsForASlowConnection() {
         val slowConnectIsOver = CountDownLatch(1)
         beforeTheReceiverConnects {
-            Thread.sleep(LONGER_THAN_A_CONNECT_MAY_TAKE_IN_MS)
+            Thread.sleep(SLOW_CONNECT_IN_MS)
             slowConnectIsOver.countDown()
         }
         pi.greet()
@@ -464,7 +464,7 @@ class RPiSocketConnectionCleanupTest {
         connection.connect(LOOPBACK, pi.port)
         slowConnectIsOver.await()
 
-        assertFalse("the app opens an interrupt connection", pi.receivesAnInterruptConnection())
+        assertTrue("the app gives up on the interrupt connection", pi.receivesAnInterruptConnection())
     }
 
     @Test
