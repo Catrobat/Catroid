@@ -47,6 +47,7 @@ import org.catrobat.catroid.io.asynctask.renameProject
 import org.catrobat.catroid.io.asynctask.saveProjectSerial
 import org.catrobat.catroid.ui.ProjectRenameHelper
 import org.catrobat.catroid.ui.shortcut.ShortcutHelper
+import org.catrobat.catroid.utils.ProjectIdUtils
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -265,6 +266,28 @@ class ProjectRenameHelperTest {
         assertEquals(oldDir, uploadProject.directory)
         assertEquals("UploadOld", XstreamSerializer.getInstance().loadProject(oldDir, activity).name)
         assertFalse(newDir.exists())
+    }
+
+    @Test
+    fun `a project reload waits for the upload to save its share URL`() {
+        val project = createSavedProject("ReloadAfterUpload")
+        openProject(project)
+        val projectManager = ProjectManager.getInstance()
+        val uploadId = "8a87925d-8feb-4e71-8c6b-5b9ef6c685cb"
+        val directoryKey = checkNotNull(ProjectIdUtils.projectDirectoryKey(project.directory))
+        val loader: Thread
+
+        synchronized(XstreamSerializer.getSaveLock()) {
+            loader = thread { projectManager.loadProject(project.directory) }
+            awaitBlocked(loader)
+            assertTrue(ProjectIdUtils.saveServerProjectId(project.directory, uploadId, directoryKey))
+        }
+        loader.join(TimeUnit.SECONDS.toMillis(TIMEOUT_SECONDS))
+
+        assertFalse(loader.isAlive)
+        val reloaded = projectManager.currentProject
+        assertNotSame(project, reloaded)
+        assertEquals(Constants.SHARE_PROJECT_URL + uploadId, reloaded.xmlHeader.remixParentsUrlString)
     }
 
     @Test

@@ -178,6 +178,28 @@ public class ProjectOptionsTest {
 		uploadAndSaveInProjectOptions(NEW_PROJECT_NAME, false, true);
 	}
 
+	@Test
+	public void projectOptionsKeepsEditingItsProjectAfterAnUnrelatedLoad() throws Exception {
+		ProjectUploadTestActivity coveringActivity = launchSimulatedUpload(
+				"8a87925d-8feb-4e71-8c6b-5b9ef6c685cb", false);
+		File otherDirectory = new File(DEFAULT_ROOT_DIRECTORY, EXISTING_PROJECT_NAME);
+		Project otherProject = XstreamSerializer.getInstance().loadProject(otherDirectory, context);
+		String otherDescription = otherProject.getDescription();
+		InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+			ProjectManager.getInstance().setCurrentProject(otherProject);
+			coveringActivity.finish();
+		});
+
+		onView(withId(R.id.project_options_name)).check(matches(withText(PROJECT_NAME)));
+		onView(withId(R.id.project_options_description)).perform(replaceText(DESCRIPTION));
+		closeSoftKeyboard();
+		pressBack();
+
+		File editingDirectory = new File(DEFAULT_ROOT_DIRECTORY, PROJECT_NAME);
+		assertEquals(DESCRIPTION, XstreamSerializer.getInstance().loadProject(editingDirectory, context).getDescription());
+		assertEquals(otherDescription, XstreamSerializer.getInstance().loadProject(otherDirectory, context).getDescription());
+	}
+
 	private void uploadAndSaveInProjectOptions(String uploadName, boolean finishUploadAfterDone,
 			boolean switchProjectsBeforeRename) throws Exception {
 		String uploadId = "8a87925d-8feb-4e71-8c6b-5b9ef6c685cb";

@@ -58,10 +58,11 @@ class ProjectUploadTestActivity : ProjectUploadActivity() {
             return
         }
 
-        val projectPath = requireNotNull(intent?.getStringExtra(Constants.EXTRA_PROJECT_PATH))
+        val projectDirectory = File(requireNotNull(intent?.getStringExtra(Constants.EXTRA_PROJECT_PATH)))
+        val directoryKey = checkNotNull(ProjectIdUtils.projectDirectoryKey(projectDirectory))
         showUploadDialog()
         pendingUploadCompletion = {
-            check(ProjectIdUtils.saveServerProjectId(File(projectPath), id))
+            check(ProjectIdUtils.saveServerProjectId(projectDirectory, id, directoryKey))
             if (!isFinishing && !isDestroyed) {
                 val result = Bundle().apply { putString(Constants.EXTRA_PROJECT_ID, id) }
                 onReceiveResult(Constants.UPLOAD_RESULT_RECEIVER_RESULT_CODE, result)

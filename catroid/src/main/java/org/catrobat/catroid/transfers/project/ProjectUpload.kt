@@ -63,8 +63,13 @@ class ProjectUpload(
         errorCallback: UploadProjectErrorCallback,
         progressCallback: ((percent: Int) -> Unit)? = null
     ) {
-        val projectArchive = zipProjectToArchive(projectDirectory, archiveDirectory)
-        if (projectArchive == null) {
+        val directoryKey = ProjectIdUtils.projectDirectoryKey(projectDirectory)
+        val serverProjectId = ProjectIdUtils.readServerProjectId(projectDirectory)
+        val projectArchive = directoryKey?.let { zipProjectToArchive(projectDirectory, archiveDirectory) }
+        if (projectArchive == null || directoryKey == null ||
+            ProjectIdUtils.projectDirectoryKey(projectDirectory) != directoryKey
+        ) {
+            projectArchive?.delete()
             errorCallback(UPLOAD_ZIP_ERROR, UPLOAD_ZIP_ERROR_MESSAGE)
             return
         }
@@ -76,13 +81,13 @@ class ProjectUpload(
                 fileSize = projectArchive.length(),
                 checksum = Utils.md5Checksum(projectArchive),
                 flavor = FlavoredConstants.FLAVOR_NAME,
-                projectId = ProjectIdUtils.readServerProjectId(projectDirectory)
+                projectId = serverProjectId
             )
             val response = ResumableProjectUpload(webService).upload(projectArchive, request, progressCallback)
 
             if (response.isSuccessful) {
                 val returnedProjectId = response.body()?.id ?: ""
-                if (!ProjectIdUtils.saveServerProjectId(projectDirectory, returnedProjectId)) {
+                if (!ProjectIdUtils.saveServerProjectId(projectDirectory, returnedProjectId, directoryKey)) {
                     Log.w(TAG, "Could not remember the server id of the uploaded project")
                 }
                 successCallback(returnedProjectId)

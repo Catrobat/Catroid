@@ -236,10 +236,11 @@ class ProjectOptionsFragment : Fragment() {
     override fun onResume() {
         super.onResume()
 
-        // Upload can reload this project from disk, with a new directory or share URL.
-        if (project !== projectManager.currentProject) {
-            project = projectManager.currentProject
-            project?.getSceneByName(sceneName)?.let { projectManager.currentlyEditedScene = it }
+        // A rename also updates the retained project's directory.
+        val currentProject = projectManager.currentProject
+        if (currentProject != null && currentProject !== project && currentProject.directory == project?.directory) {
+            project = currentProject
+            currentProject.getSceneByName(sceneName)?.let { projectManager.currentlyEditedScene = it }
         }
         binding.projectOptionsNameLayout.editText?.setText(project?.name)
         setupDescriptionInputLayout()
@@ -251,19 +252,23 @@ class ProjectOptionsFragment : Fragment() {
 
     private fun setProjectName() {
         val name = binding.projectOptionsNameLayout.editText?.text.toString().trim()
-        project ?: return
+        val editingProject = project ?: return
 
-        if (project!!.name != name) {
+        if (editingProject.name != name) {
             val renamedDirectory = ProjectRenameHelper.renameProject(
-                requireContext(), project!!.directory, project!!.name, name
+                requireContext(), editingProject.directory, editingProject.name, name,
+                projectToOpen = editingProject
             )
-            if (renamedDirectory == null) {
+            val renamedProject = renamedDirectory?.let { directory ->
+                projectManager.currentProject?.takeIf { it.directory == directory }
+            }
+            if (renamedProject == null) {
                 Log.e(TAG, "Renaming project failed!")
                 ToastUtil.showError(requireContext(), R.string.error_rename_project)
                 return
             }
-            project = projectManager.currentProject
-            projectManager.currentlyEditedScene = project!!.getSceneByName(sceneName)
+            project = renamedProject
+            projectManager.currentlyEditedScene = renamedProject.getSceneByName(sceneName)
         }
     }
 

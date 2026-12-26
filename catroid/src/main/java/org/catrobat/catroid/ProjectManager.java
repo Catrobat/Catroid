@@ -120,7 +120,12 @@ public final class ProjectManager {
 	 */
 	@Deprecated
 	public void loadProject(File projectDir, Context context) throws ProjectException {
+		synchronized (XstreamSerializer.getSaveLock()) {
+			loadProjectUnderSaveLock(projectDir, context);
+		}
+	}
 
+	private void loadProjectUnderSaveLock(File projectDir, Context context) throws ProjectException {
 		Project previousProject = project;
 
 		try {

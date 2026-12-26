@@ -160,6 +160,16 @@ open class ProjectUploadActivity : BaseActivity(),
         notesAndCreditsScreen = false
         setShowProgressBar(true)
 
+        val requestedDirectory = intent.getStringExtra(PROJECT_DIR)?.let(::File)
+        if (requestedDirectory != null && requestedDirectory != projectManager.currentProject?.directory) {
+            try {
+                projectManager.loadProject(requestedDirectory)
+            } catch (exception: ProjectException) {
+                Log.e(TAG, "Cannot load the project selected for upload", exception)
+                onLoadFinished(false)
+                return
+            }
+        }
         loadProjectActivity()
     }
 
@@ -177,8 +187,16 @@ open class ProjectUploadActivity : BaseActivity(),
     }
 
     private fun loadProjectActivity() {
+        val requestedDirectory = intent.getStringExtra(PROJECT_DIR)?.let(::File)
+        val selectedProject = projectManager.currentProject
+        if (selectedProject == null ||
+            (requestedDirectory != null && selectedProject.directory != requestedDirectory)
+        ) {
+            onLoadFinished(false)
+            return
+        }
         loadTags { tags = it }
-        project = projectManager.currentProject
+        project = selectedProject
         projectUploadController = createProjectUploadController()
         verifyUserIdentity()
     }
@@ -485,7 +503,7 @@ open class ProjectUploadActivity : BaseActivity(),
     }
 
     private fun startUpload(checkedTags: List<String>) {
-        val name = binding.inputProjectName.editText?.text.toString().trim { it <= ' ' }
+        val name = binding.inputProjectName.editText?.text.toString().trim()
         if (project.name != name) {
             val renamedDirectory = ProjectRenameHelper.renameProject(
                 this, project.directory, project.name, name, projectToOpen = project

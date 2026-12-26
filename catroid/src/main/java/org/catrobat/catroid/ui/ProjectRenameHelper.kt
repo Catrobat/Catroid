@@ -124,18 +124,14 @@ object ProjectRenameHelper {
         }
 
         val renamedDirectory = renameProjectOnDisk(projectDirectory, newName) ?: return null
-        if (openProject == null && projectToOpen == null) {
-            return renamedDirectory
-        }
+        val retainedProject = openProject ?: projectToOpen ?: return renamedDirectory
 
         if (!loadProject(renamedDirectory, context)) {
             Log.e(TAG, "Cannot reload renamed project, moving it back to $oldName")
             if (renameProjectOnDisk(renamedDirectory, oldName) == null) {
                 Log.e(TAG, "Rollback of ${renamedDirectory.name} failed")
                 if (renamedDirectory.isDirectory) {
-                    (openProject ?: projectToOpen)?.let {
-                        recoverMovedProject(it, projectDirectory, renamedDirectory, newName)
-                    }
+                    recoverMovedProject(retainedProject, projectDirectory, renamedDirectory, newName)
                 }
             }
             projectManager.currentProject = previousProject
@@ -148,10 +144,8 @@ object ProjectRenameHelper {
         }
 
         // A save that still holds the old object must write to the renamed folder.
-        (openProject ?: projectToOpen)?.let {
-            it.name = newName
-            it.directory = renamedDirectory
-        }
+        retainedProject.name = newName
+        retainedProject.directory = renamedDirectory
         return renamedDirectory
     }
 
@@ -167,11 +161,9 @@ object ProjectRenameHelper {
             return if (path.startsWith(oldPath)) newPath.resolve(oldPath.relativize(path)).toFile() else null
         }
 
-        for (scene in project.sceneList) {
-            for (sprite in scene.spriteList) {
-                sprite.lookList.forEach { look -> movedFile(look.file)?.let { look.file = it } }
-                sprite.soundList.forEach { sound -> movedFile(sound.file)?.let { sound.file = it } }
-            }
+        for (sprite in project.sceneList.flatMap { it.spriteList }) {
+            sprite.lookList.forEach { look -> movedFile(look.file)?.let { look.file = it } }
+            sprite.soundList.forEach { sound -> movedFile(sound.file)?.let { sound.file = it } }
         }
     }
 
