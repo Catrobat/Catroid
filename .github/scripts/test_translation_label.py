@@ -384,6 +384,23 @@ class LocaleStringsTest(unittest.TestCase):
 
 
 class GitHubTest(unittest.TestCase):
+    def test_rejects_a_file_list_at_the_github_limit(self):
+        github = translation_label.GitHub("Catrobat/Catroid", "token")
+        batch = [{"filename": f"file-{number}", "status": "modified"} for number in range(100)]
+        with mock.patch.object(github, "_get_json", side_effect=[batch] * 30 + [[]]) as request:
+            with self.assertRaisesRegex(RuntimeError, "3000"):
+                github.changed_files(7)
+        self.assertEqual(30, request.call_count)
+
+    def test_reads_all_pages_below_the_file_limit(self):
+        github = translation_label.GitHub("Catrobat/Catroid", "token")
+        batch = [{"filename": f"file-{number}", "status": "modified"} for number in range(100)]
+        with mock.patch.object(github, "_get_json", side_effect=[batch, [
+            {"filename": DEFAULT_STRINGS, "status": "modified"},
+            {"filename": "deleted", "status": "removed"},
+        ]]):
+            self.assertEqual({entry["filename"] for entry in batch} | {DEFAULT_STRINGS}, github.changed_files(7))
+
     def test_accepts_a_label_another_run_created_in_the_meantime(self):
         github = translation_label.GitHub("Catrobat/Catroid", "token")
         responses = [http_error(404), http_error(422), b"{}"]
