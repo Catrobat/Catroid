@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">सभी का चयन हटाएँ</string>
     <string formatted="false" name="skip">छोड़ें</string>
     <string formatted="false" name="warning">चेतावनी</string>
-    <string formatted="false" name="error">त्रुटि</string>
     <string formatted="false" name="loading">लोड हो रहा है…</string>
-    <string formatted="false" name="please_wait">कृपया इंतज़ार करें</string>
     <string formatted="false" name="search_hint">खोजें</string>
     <string formatted="false" name="backpack_add">बैकपैक में डालें</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">API कुंजी यहाँ डालें</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">लॉग इन डेटा जाँचा जा रहा है…</string>
-    <string formatted="false" name="loading_google_exchange_code">Google लॉग इन डेटा का आदान-प्रदान हो रहा है…</string>
-    <string formatted="false" name="loading_google_login">हमारे सर्वर पर Google लॉग इन पूरा हुआ…</string>
     <string formatted="false" name="logout_successful">लॉग आउट हो गया</string>
     <string formatted="false" name="degrees">डिग्री</string>
     <string formatted="false" name="background">पृष्ठभूमि</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">नया प्रोजेक्ट</string>
     <string formatted="false" name="main_menu_programs">प्रोजेक्ट</string>
     <string formatted="false" name="main_menu_help">सहायता</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">हमारी कम्युनिटी देखें</string>
     <string formatted="false" name="main_menu_upload">प्रोजेक्ट अपलोड करें</string>
     <string formatted="false" name="main_menu_play">प्रोजेक्ट चलाएँ</string>
     <string formatted="false" name="main_menu_rate_app">हमें रेटिंग दें!</string>
@@ -681,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">वर्तमान दृश्य (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">साइन इन करें</string>
     <string formatted="false" name="username">उपयोगकर्ता नाम</string>
     <string formatted="false" name="password">पासवर्ड</string>
     <string formatted="false" name="reset_password">पासवर्ड रीसेट करें</string>
-    <string formatted="false" name="new_user_registered">नया खाता बनाया गया</string>
-    <string formatted="false" name="user_logged_in">लॉग इन हो गया</string>
-    <string formatted="false" name="register_error">लॉग इन अमान्य है</string>
     <string formatted="false" name="register_terms">रजिस्टर करके आप इनसे सहमत होते हैं:</string>
     <string formatted="false" name="register_code_terms_of_use_text">उपयोग और सेवा की शर्तें</string>
     <string formatted="false" name="login">लॉग इन करें</string>
     <string formatted="false" name="register">रजिस्टर करें</string>
-    <string formatted="false" name="password_confirm">पासवर्ड की पुष्टि करें</string>
-    <string formatted="false" name="accountName">ईमेल</string>
-    <string formatted="false" name="signin_thanks">साइन अप करने के लिए धन्यवाद!</string>
-    <string formatted="false" name="signin_choose_username">कृपया अपना उपयोगकर्ता नाम चुनें:</string>
-    <string formatted="false" name="signin_choose_username_empty">कृपया उपयोगकर्ता नाम डालें।</string>
-    <string formatted="false" name="signin_choose_username_hint">उपयोगकर्ता नाम आपका असली नाम या ईमेल पता नहीं होना चाहिए।</string>
-    <string formatted="false" name="oauth_username_taken">यह नाम कोई और पहले से इस्तेमाल कर रहा है। कृपया कोई दूसरा नाम चुनें!</string>
+    <string formatted="false" name="sign_in_or">या</string>
     <string formatted="false" name="show_password">पासवर्ड दिखाएँ</string>
     <string formatted="false" name="sign_in_error">साइन इन करने के दौरान कुछ गड़बड़ हो गई।</string>
+    <string formatted="false" name="sign_in_wrong_credentials">उपयोगकर्ता नाम या पासवर्ड गलत है।</string>
+    <string formatted="false" name="sign_in_account_suspended">आपका खाता निलंबित कर दिया गया है, इसलिए आप अभी साइन इन नहीं कर सकते।</string>
     <string formatted="false" name="error_google_plus_sign_in">Google साइन इन में त्रुटि। स्थिति: %s</string>
-    <string formatted="false" name="error_session_expired">सत्र खत्म हो गया है, कृपया लॉग इन करें।</string>
     <string formatted="false" name="error_register_empty_username">उपयोगकर्ता नाम खाली है</string>
-    <string formatted="false" name="error_register_username_as_email">ईमेल पते को उपयोगकर्ता नाम के रूप में इस्तेमाल नहीं किया जा सकता</string>
     <string formatted="false" name="error_register_invalid_username">उपयोगकर्ता नाम में केवल अक्षर (a–z), अंक (0–9), डैश (-), अंडरस्कोर (_) और पूर्ण विराम (.) हो सकते हैं।</string>
-    <string formatted="false" name="error_register_username_start_with">उपयोगकर्ता नाम डैश (-), अंडरस्कोर (_) या पूर्ण विराम (.) से शुरू नहीं होना चाहिए।</string>
-    <string formatted="false" name="error_register_invalid_email_format">ईमेल का फ़ॉर्मेट अमान्य है</string>
     <string formatted="false" name="error_register_empty_password">पासवर्ड फ़ील्ड खाली है</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">पासवर्ड में कम से कम 6 वर्ण होने चाहिए</string>
-    <string formatted="false" name="error_register_passwords_mismatch">पासवर्ड मेल नहीं खाते</string>
-    <string formatted="false" name="error_register_empty_confirm_password">पासवर्ड की पुष्टि वाला फ़ील्ड खाली है</string>
-    <string formatted="false" name="error_register_username_already_exists">यह उपयोगकर्ता नाम पहले से मौजूद है</string>
-    <string formatted="false" name="error_register_email_exists">यह ईमेल पता पहले से मौजूद है</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">प्रोजेक्ट मौजूद है।</string>
@@ -978,6 +957,8 @@
     <string formatted="false" name="brick_open">खोलें</string>
     <string formatted="false" name="brick_in_browser">ब्राउज़र में</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">दबाया जाए</string>
+    <string formatted="false" name="brick_show_toast">संदेश दिखाएँ</string>
+    <string formatted="false" name="brick_show_toast_default_value">नमस्ते दुनिया!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">जब दृश्य शुरू हो</string>
     <string formatted="false" name="brick_when">जब टैप किया जाए</string>
@@ -1251,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">ठीक से काम करने के लिए इस ऐप को माँगी गई अनुमतियाँ चाहिए। उदाहरण के लिए, कैमरा ब्लॉक को डिवाइस के कैमरे तक पहुँच चाहिए, \"जगह\" सूत्र तत्व को डिवाइस के जियोलोकेशन सेंसर तक पहुँच चाहिए, और डिवाइस की मेमोरी से प्रोजेक्ट आयात और उसमें निर्यात करने के लिए ऐप को उसे पढ़ने और उसमें लिखने की अनुमति चाहिए। आप अपने डिवाइस की सेटिंग में जाकर अनुमतियाँ कभी भी बदल सकते हैं।</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">प्रोजेक्ट अपलोड करते समय कुछ गड़बड़ हो गई।</string>
+    <string formatted="false" name="error_project_upload_rate_limit">बहुत ज़्यादा अपलोड हो गए। कृपया कुछ मिनट रुकें और फिर से कोशिश करें।</string>
+    <string formatted="false" name="error_project_upload_verify_email">प्रोजेक्ट साझा करने से पहले कृपया अपने ईमेल पते की पुष्टि करें। हमने आपको पुष्टि का एक लिंक भेजा है।</string>
+    <string formatted="false" name="error_project_upload_account_suspended">आपका खाता निलंबित कर दिया गया है, इसलिए आप अभी प्रोजेक्ट साझा नहीं कर सकते।</string>
+    <string formatted="false" name="error_project_upload_parental_consent">प्रोजेक्ट साझा करने से पहले आपके माता-पिता को अभी आपके खाते की पुष्टि करनी होगी।</string>
+    <string formatted="false" name="error_project_upload_complete_registration">प्रोजेक्ट साझा करने से पहले कृपया अपना रजिस्ट्रेशन पूरा करें।</string>
+    <string formatted="false" name="error_project_upload_login_required">आपका सेशन समाप्त हो गया है। कृपया फिर से लॉग इन करें और अपलोड दोबारा करने की कोशिश करें।</string>
+    <string formatted="false" name="error_project_too_large_for_upload">प्रोजेक्ट का आकार %1$s है, जो %2$s MB की अपलोड सीमा से ज़्यादा है। साझा करने से पहले कृपया प्रोजेक्ट का आकार कम करें।</string>
     <string formatted="false" name="error_project_download">प्रोजेक्ट डाउनलोड करते समय कुछ गड़बड़ हो गई।</string>
     <string formatted="false" name="error_project_already_in_queue">"प्रोजेक्ट %s पहले से कतार में है।"</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"आपका डाउनलोड शुरू नहीं हो सका, लगता है हमारे सर्वर में कोई समस्या है।"</string>
@@ -1992,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">अभी इस्तेमाल हो रहे चर या सूची को हटाने से त्रुटियाँ हो सकती हैं। आप इसे पहले जैसा नहीं कर सकते!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">आपका प्रोजेक्ट ऐप की साझा करने वाली साइट पर अपलोड होता है, जहाँ दूसरे लोग इसे इस्तेमाल और डाउनलोड कर सकते हैं। आप अपने प्रोजेक्ट को एक अलग ऐप के रूप में भी डाउनलोड कर सकते हैं।</string>
+    <string formatted="false" name="progress_upload_dialog_processing">सर्वर पर प्रोसेस हो रहा है…</string>
     <string formatted="false" name="progress_upload_dialog_failed">अपलोड नहीं हो सका। अपलोड की सुविधा अभी उपलब्ध नहीं है। कृपया बाद में फिर से कोशिश करें।</string>
     <string formatted="false" name="progress_upload_dialog_show_program">प्रोजेक्ट दिखाएँ</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">जो प्रोजेक्ट आप अपलोड करना चाहते हैं, वह समुदाय प्लैटफ़ॉर्म पर ठीक इसी रूप में पहले से मौजूद है। अपना रीमिक्स किया हुआ प्रोजेक्ट अपलोड करने से पहले कृपया उसमें बदलाव करें, अच्छा हो कि उसे बेहतर बनाकर।</string>

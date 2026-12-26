@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">Ondoa uteuzi wote</string>
     <string formatted="false" name="skip">ruka</string>
     <string formatted="false" name="warning">Onyo</string>
-    <string formatted="false" name="error">Hitilafu</string>
     <string formatted="false" name="loading">Inapakia…</string>
-    <string formatted="false" name="please_wait">Tafadhali subiri</string>
     <string formatted="false" name="search_hint">Tafuta</string>
     <string formatted="false" name="backpack_add">Ongeza kwenye mkoba</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">weka funguo ya API hapa</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">Inakagua data ya kuingia…</string>
-    <string formatted="false" name="loading_google_exchange_code">Inabadilishana data ya kuingia ya Google…</string>
-    <string formatted="false" name="loading_google_login">Kuingia kwa Google kwenye seva yetu kumekamilika…</string>
     <string formatted="false" name="logout_successful">Umetoka kwa mafanikio</string>
     <string formatted="false" name="degrees">nyuzi</string>
     <string formatted="false" name="background">Mandharinyuma</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">Mradi mpya</string>
     <string formatted="false" name="main_menu_programs">Miradi</string>
     <string formatted="false" name="main_menu_help">Msaada</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">Gundua jumuiya yetu</string>
     <string formatted="false" name="main_menu_upload">Pakia mradi</string>
     <string formatted="false" name="main_menu_play">Cheza mradi</string>
     <string formatted="false" name="main_menu_rate_app">Tupe alama!</string>
@@ -681,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">Onyesho la sasa (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">Ingia</string>
     <string formatted="false" name="username">Jina la mtumiaji</string>
     <string formatted="false" name="password">Nenosiri</string>
     <string formatted="false" name="reset_password">Weka upya nenosiri</string>
-    <string formatted="false" name="new_user_registered">Akaunti mpya imeundwa</string>
-    <string formatted="false" name="user_logged_in">Umeingia kwa mafanikio</string>
-    <string formatted="false" name="register_error">Data ya kuingia si sahihi</string>
     <string formatted="false" name="register_terms">Kwa kujisajili unakubali</string>
     <string formatted="false" name="register_code_terms_of_use_text">Masharti ya Matumizi na Huduma</string>
     <string formatted="false" name="login">Ingia</string>
     <string formatted="false" name="register">Jisajili</string>
-    <string formatted="false" name="password_confirm">Thibitisha nenosiri</string>
-    <string formatted="false" name="accountName">Barua pepe</string>
-    <string formatted="false" name="signin_thanks">Asante kwa kujisajili!</string>
-    <string formatted="false" name="signin_choose_username">Tafadhali chagua jina lako la mtumiaji:</string>
-    <string formatted="false" name="signin_choose_username_empty">Tafadhali andika jina la mtumiaji.</string>
-    <string formatted="false" name="signin_choose_username_hint">Jina la mtumiaji lisiwe jina lako halisi wala anwani ya barua pepe.</string>
-    <string formatted="false" name="oauth_username_taken">Mtu mwingine tayari anatumia jina hili. Tafadhali chagua jingine!</string>
+    <string formatted="false" name="sign_in_or">au</string>
     <string formatted="false" name="show_password">Onyesha nenosiri</string>
     <string formatted="false" name="sign_in_error">Kuna kitu kimeharibika wakati wa kuingia.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">Jina la mtumiaji au nenosiri si sahihi.</string>
+    <string formatted="false" name="sign_in_account_suspended">Akaunti yako imesimamishwa, kwa hivyo huwezi kuingia kwa sasa.</string>
     <string formatted="false" name="error_google_plus_sign_in">Hitilafu ya kuingia kwa Google. Hali: %s</string>
-    <string formatted="false" name="error_session_expired">Muda wa kipindi umeisha, tafadhali ingia.</string>
     <string formatted="false" name="error_register_empty_username">Jina la mtumiaji ni tupu</string>
-    <string formatted="false" name="error_register_username_as_email">Anwani ya barua pepe haiwezi kutumika kama jina la mtumiaji</string>
     <string formatted="false" name="error_register_invalid_username">Jina la mtumiaji linapaswa kuwa na herufi (a–z), nambari (0–9), vistari (-), mistari ya chini (_) na nukta (.) tu.</string>
-    <string formatted="false" name="error_register_username_start_with">Jina la mtumiaji halipaswi kuanza na kistari (-), mstari wa chini (_) au nukta (.).</string>
-    <string formatted="false" name="error_register_invalid_email_format">Muundo wa barua pepe si sahihi</string>
     <string formatted="false" name="error_register_empty_password">Sehemu ya nenosiri ni tupu</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">Nenosiri linapaswa kuwa na angalau herufi 6</string>
-    <string formatted="false" name="error_register_passwords_mismatch">Manenosiri hayalingani</string>
-    <string formatted="false" name="error_register_empty_confirm_password">Sehemu ya kuthibitisha nenosiri ni tupu</string>
-    <string formatted="false" name="error_register_username_already_exists">Jina la mtumiaji tayari lipo</string>
-    <string formatted="false" name="error_register_email_exists">Anwani ya barua pepe tayari ipo</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">Mradi upo.</string>
@@ -978,6 +957,8 @@
     <string formatted="false" name="brick_open">Fungua</string>
     <string formatted="false" name="brick_in_browser">kwenye kivinjari</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">kinapobonyezwa</string>
+    <string formatted="false" name="brick_show_toast">Onyesha ujumbe</string>
+    <string formatted="false" name="brick_show_toast_default_value">Habari Dunia!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">Onyesho linapoanza</string>
     <string formatted="false" name="brick_when">Unapoguswa</string>
@@ -1251,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">Programu hii inahitaji ruhusa zilizoombwa ili ifanye kazi ipasavyo. Kwa mfano, kipande cha Kamera kinahitaji ufikiaji wa kamera ya kifaa, kipengele cha fomula \"mahali\" kinahitaji ufikiaji wa kihisi cha mahali cha kifaa, na ili kuleta na kuhamisha miradi kutoka na kwenda kwenye kumbukumbu ya kifaa, programu inahitaji ruhusa ya kuisoma na kuiandikia. Unaweza kubadilisha ruhusa wakati wowote katika mipangilio ya kifaa chako.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">Kuna kitu kimeharibika wakati wa kupakia mradi.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">Upakiaji umezidi. Tafadhali subiri dakika chache kisha ujaribu tena.</string>
+    <string formatted="false" name="error_project_upload_verify_email">Tafadhali thibitisha anwani yako ya barua pepe kabla ya kushiriki mradi. Tumekutumia kiungo cha uthibitisho.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">Akaunti yako imesimamishwa, kwa hivyo huwezi kushiriki miradi kwa sasa.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">Wazazi wako bado wanahitaji kuthibitisha akaunti yako kabla hujaweza kushiriki miradi.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">Tafadhali kamilisha usajili wako kabla ya kushiriki mradi.</string>
+    <string formatted="false" name="error_project_upload_login_required">Muda wa kipindi chako umeisha. Tafadhali ingia tena kisha ujaribu kupakia tena.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">Ukubwa wa mradi wa %1$s unazidi kikomo cha kupakia cha MB %2$s. Tafadhali punguza ukubwa wa mradi kabla ya kuushiriki.</string>
     <string formatted="false" name="error_project_download">Kuna kitu kimeharibika wakati wa kupakua mradi.</string>
     <string formatted="false" name="error_project_already_in_queue">"Mradi %s tayari uko kwenye foleni."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"Upakuaji wako haukuweza kuanzishwa, inaonekana kuna tatizo kwenye seva yetu."</string>
@@ -1992,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">Kufuta kigeu au orodha ambayo bado inatumika kunaweza kusababisha hitilafu. Huwezi kutengua hili!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">Mradi wako unapakiwa kwenye tovuti ya kushiriki ya programu, ambapo wengine wanaweza kuutumia na kuupakua. Unaweza pia kupakua mradi wako kama programu inayojitegemea.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">Inachakatwa kwenye seva…</string>
     <string formatted="false" name="progress_upload_dialog_failed">Kupakia kumeshindikana. Kipengele cha kupakia hakipatikani kwa sasa. Tafadhali jaribu tena baadaye.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">Onyesha mradi</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">Mradi unaojaribu kupakia tayari upo kwenye jukwaa la jumuiya katika hali ileile kabisa. Tafadhali badilisha mradi wako, ikiwezekana kwa kuuboresha, kabla ya kupakia mchanganyiko wako.</string>

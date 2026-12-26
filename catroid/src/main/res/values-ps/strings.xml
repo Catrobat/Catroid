@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">ټول ناټاکلي کړئ</string>
     <string formatted="false" name="skip">تېرېدل</string>
     <string formatted="false" name="warning">خبرداری</string>
-    <string formatted="false" name="error">تېروتنه</string>
     <string formatted="false" name="loading">لوډ کېږي…</string>
-    <string formatted="false" name="please_wait">مهرباني وکړئ انتظار وکړئ</string>
     <string formatted="false" name="search_hint">لټون</string>
     <string formatted="false" name="backpack_add">کڅوړې ته یې ورزیات کړئ</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">API کیلي دلته ولیکئ</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">د ننوتلو معلومات کتل کېږي…</string>
-    <string formatted="false" name="loading_google_exchange_code">د Google د ننوتلو معلومات بدلېږي…</string>
-    <string formatted="false" name="loading_google_login">زموږ پر سرور د Google له لارې ننوتل بشپړ شول…</string>
     <string formatted="false" name="logout_successful">په بریالیتوب سره ووتلئ</string>
     <string formatted="false" name="degrees">درجې</string>
     <string formatted="false" name="background">شالید</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">نوې پروژه</string>
     <string formatted="false" name="main_menu_programs">پروژې</string>
     <string formatted="false" name="main_menu_help">مرسته</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">زموږ ټولنه وپلټئ</string>
     <string formatted="false" name="main_menu_upload">پروژه اپلوډ کړئ</string>
     <string formatted="false" name="main_menu_play">پروژه وچلوئ</string>
     <string formatted="false" name="main_menu_rate_app">موږ ته نمره راکړئ!</string>
@@ -681,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">اوسنۍ صحنه (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">ننوتل</string>
     <string formatted="false" name="username">کارن نوم</string>
     <string formatted="false" name="password">پټنوم</string>
     <string formatted="false" name="reset_password">پټنوم بیا جوړ کړئ</string>
-    <string formatted="false" name="new_user_registered">نوی حساب جوړ شو</string>
-    <string formatted="false" name="user_logged_in">ننوتل بریالي شول</string>
-    <string formatted="false" name="register_error">ننوتل ناسم دي</string>
     <string formatted="false" name="register_terms">په نوم لیکنه سره تاسو زموږ دا شرایط منئ:</string>
     <string formatted="false" name="register_code_terms_of_use_text">د کارونې او خدماتو شرایط</string>
     <string formatted="false" name="login">ننوتل</string>
     <string formatted="false" name="register">نوم لیکنه</string>
-    <string formatted="false" name="password_confirm">پټنوم تایید کړئ</string>
-    <string formatted="false" name="accountName">برېښنالیک</string>
-    <string formatted="false" name="signin_thanks">د نوم لیکنې مننه!</string>
-    <string formatted="false" name="signin_choose_username">مهرباني وکړئ خپل کارن نوم وټاکئ:</string>
-    <string formatted="false" name="signin_choose_username_empty">مهرباني وکړئ یو کارن نوم ولیکئ.</string>
-    <string formatted="false" name="signin_choose_username_hint">کارن نوم باید نه ستاسو اصلي نوم وي او نه برېښنالیک پته.</string>
-    <string formatted="false" name="oauth_username_taken">دا نوم بل څوک دمخه کاروي. مهرباني وکړئ بل نوم وټاکئ!</string>
+    <string formatted="false" name="sign_in_or">یا</string>
     <string formatted="false" name="show_password">پټنوم ښکاره کړئ</string>
     <string formatted="false" name="sign_in_error">د ننوتلو پر مهال یوه ستونزه پېښه شوه.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">کارن نوم یا پټنوم ناسم دی.</string>
+    <string formatted="false" name="sign_in_account_suspended">ستاسو حساب ځنډول شوی، نو اوس مهال نه شئ ننوتلی.</string>
     <string formatted="false" name="error_google_plus_sign_in">د Google د ننوتلو تېروتنه. حالت: %s</string>
-    <string formatted="false" name="error_session_expired">ناسته پای ته ورسېده، مهرباني وکړئ بیا ننوځئ.</string>
     <string formatted="false" name="error_register_empty_username">کارن نوم تش دی</string>
-    <string formatted="false" name="error_register_username_as_email">برېښنالیک پته د کارن نوم په توګه نه شي کارول کېدای</string>
     <string formatted="false" name="error_register_invalid_username">کارن نوم باید یوازې توري (a–z)، شمېرې (0–9)، ډش (-)، انډرسکور (_) او ټکي (.) ولري.</string>
-    <string formatted="false" name="error_register_username_start_with">کارن نوم باید په ډش (-)، انډرسکور (_) یا ټکي (.) پیل نه شي.</string>
-    <string formatted="false" name="error_register_invalid_email_format">د برېښنالیک بڼه ناسمه ده</string>
     <string formatted="false" name="error_register_empty_password">د پټنوم ځای تش دی</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">پټنوم باید لږ تر لږه 6 توري ولري</string>
-    <string formatted="false" name="error_register_passwords_mismatch">پټنومونه سره سمون نه خوري</string>
-    <string formatted="false" name="error_register_empty_confirm_password">د پټنوم د تایید ځای تش دی</string>
-    <string formatted="false" name="error_register_username_already_exists">دا کارن نوم دمخه شته</string>
-    <string formatted="false" name="error_register_email_exists">دا برېښنالیک پته دمخه شته</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">پروژه شته.</string>
@@ -978,6 +957,8 @@
     <string formatted="false" name="brick_open">خلاص کړئ</string>
     <string formatted="false" name="brick_in_browser">په براوزر کې</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">کېکاږل شي</string>
+    <string formatted="false" name="brick_show_toast">پیغام ښکاره کړئ</string>
+    <string formatted="false" name="brick_show_toast_default_value">سلام نړۍ!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">کله چې صحنه پیل شي</string>
     <string formatted="false" name="brick_when">کله چې ټک پرې وشي</string>
@@ -1251,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">دا اپلیکیشن د سم کار لپاره غوښتل شویو اجازو ته اړتیا لري. د بېلګې په توګه، د کمرې بلاک د وسیلې کمرې ته لاسرسي ته اړتیا لري، د \"ځای\" فورمول عنصر د وسیلې د جغرافیایي ځای سینسر ته لاسرسي ته اړتیا لري، او د پروژو په محلي حافظه کې د راوړلو او صادرولو لپاره اپلیکیشن هغې ته د لوستلو او لیکلو لاسرسي ته اړتیا لري. تاسو تل کولی شئ اجازې د خپلې وسیلې له ترتیباتو بدلې کړئ.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">د پروژې د اپلوډ پر مهال یوه ستونزه پېښه شوه.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">ډېر زیات اپلوډونه. مهرباني وکړئ څو دقیقې انتظار وکړئ او بیا هڅه وکړئ.</string>
+    <string formatted="false" name="error_project_upload_verify_email">مهرباني وکړئ د پروژې له شریکولو مخکې خپل برېښنالیک پته تایید کړئ. موږ تاسو ته د تایید لینک لېږلی دی.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">ستاسو حساب ځنډول شوی، نو اوس مهال پروژې نه شئ شریکولی.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">مخکې له دې چې پروژې شریکې کړئ، ستاسو مور او پلار باید لا هم ستاسو حساب تایید کړي.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">مهرباني وکړئ د پروژې له شریکولو مخکې خپل نوم لیکنه بشپړه کړئ.</string>
+    <string formatted="false" name="error_project_upload_login_required">ستاسو ناسته پای ته رسېدلې. مهرباني وکړئ بیا ننوځئ او اپلوډ بیا هڅه وکړئ.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">د پروژې اندازه %1$s ده، چې د %2$s MB د اپلوډ له حد څخه زیاته ده. مهرباني وکړئ له شریکولو مخکې د پروژې اندازه کمه کړئ.</string>
     <string formatted="false" name="error_project_download">د پروژې د ډاونلوډ پر مهال یوه ستونزه پېښه شوه.</string>
     <string formatted="false" name="error_project_already_in_queue">"پروژه %s دمخه په کتار کې ده."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"ستاسو ډاونلوډ پیل نه شو، داسې ښکاري چې زموږ سرور ستونزه لري."</string>
@@ -1992,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">د داسې متغیر یا لیست ړنګول چې لا هم کارېږي، کېدای شي تېروتنې رامنځته کړي. دا کار بېرته نه شي کېدای!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">ستاسو پروژه د اپلیکیشن د شریکولو ویب‌پاڼې ته اپلوډ کېږي، چې نور یې هلته کارولی او ډاونلوډ کولی شي. تاسو کولی شئ خپله پروژه د یوه خپلواک اپلیکیشن په توګه هم ډاونلوډ کړئ.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">په سرور کې پروسس کېږي…</string>
     <string formatted="false" name="progress_upload_dialog_failed">اپلوډ ناکام شو. د اپلوډ اسانتیا اوس مهال نه کار کوي. مهرباني وکړئ وروسته بیا هڅه وکړئ.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">پروژه وښایئ</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">هغه پروژه چې غواړئ اپلوډ یې کړئ، د ټولنې په پلېټفارم کې په همدې بڼه دمخه شته. مهرباني وکړئ د خپلې ریمکس شوې پروژې تر اپلوډ مخکې پروژه بدله کړئ، غوره دا ده چې ښه یې کړئ.</string>

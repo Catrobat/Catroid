@@ -192,6 +192,7 @@ import org.catrobat.catroid.content.bricks.SharePlotBrick;
 import org.catrobat.catroid.content.bricks.ShowBrick;
 import org.catrobat.catroid.content.bricks.ShowTextBrick;
 import org.catrobat.catroid.content.bricks.ShowTextColorSizeAlignmentBrick;
+import org.catrobat.catroid.content.bricks.ShowToastBrick;
 import org.catrobat.catroid.content.bricks.SimulateGamepadButtonBrick;
 import org.catrobat.catroid.content.bricks.SimulateGamepadStickBrick;
 import org.catrobat.catroid.content.bricks.SpeakAndWaitBrick;
@@ -383,6 +384,7 @@ public class BrickCategoryTest {
 						ThinkForBubbleBrick.class,
 						ShowTextBrick.class,
 						ShowTextColorSizeAlignmentBrick.class,
+						ShowToastBrick.class,
 						SetTransparencyBrick.class,
 						ChangeTransparencyByNBrick.class,
 						SetBrightnessBrick.class,
@@ -479,7 +481,9 @@ public class BrickCategoryTest {
 						AskBrick.class,
 						AskSpeechBrick.class,
 						StartListeningBrick.class)},
-				{"Device", Arrays.asList(ResetTimerBrick.class,
+				{"Device", Arrays.asList(
+						ResetTimerBrick.class,
+						ShowToastBrick.class,
 						WhenBrick.class,
 						WhenTouchDownBrick.class,
 						WhenGamepadButtonPressedBrick.class,

@@ -53,9 +53,7 @@
     <string formatted="false" name="deselect_all">ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆ ರದ್ದುಮಾಡಿ</string>
     <string formatted="false" name="skip">ಸ್ಕಿಪ್ ಮಾಡಿ</string>
     <string formatted="false" name="warning">ಎಚ್ಚರಿಕೆ</string>
-    <string formatted="false" name="error">ದೋಷ</string>
     <string formatted="false" name="loading">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</string>
-    <string formatted="false" name="please_wait">ದಯವಿಟ್ಟು ನಿರೀಕ್ಷಿಸಿ</string>
     <string formatted="false" name="search_hint">ಹುಡುಕಿ</string>
     <string formatted="false" name="backpack_add">ಬ್ಯಾಕ್‌ಪ್ಯಾಕ್‌ಗೆ ಸೇರಿಸಿ</string>
     <string formatted="false" name="share_website_text">share.catrobat.org</string>
@@ -68,9 +66,6 @@
     <string formatted="false" name="api_replacement">API ಕೀಯನ್ನು ಇಲ್ಲಿ ಸೇರಿಸಿ</string>
     <!-- -->
     <!-- Login/Logout Mechanism -->
-    <string formatted="false" name="loading_check_oauth_token">ಲಾಗಿನ್ ಡೇಟಾವನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…</string>
-    <string formatted="false" name="loading_google_exchange_code">Google ಲಾಗಿನ್ ಡೇಟಾವನ್ನು ವಿನಿಮಯ ಮಾಡಲಾಗುತ್ತಿದೆ…</string>
-    <string formatted="false" name="loading_google_login">ನಮ್ಮ ಸರ್ವರ್‌ನಲ್ಲಿ Google ಲಾಗಿನ್ ಪೂರ್ಣಗೊಂಡಿದೆ…</string>
     <string formatted="false" name="logout_successful">ಲಾಗ್ ಔಟ್ ಯಶಸ್ವಿಯಾಗಿದೆ</string>
     <string formatted="false" name="degrees">ಡಿಗ್ರಿ</string>
     <string formatted="false" name="background">ಹಿನ್ನೆಲೆ</string>
@@ -84,7 +79,7 @@
     <string formatted="false" name="main_menu_new">ಹೊಸ ಪ್ರಾಜೆಕ್ಟ್</string>
     <string formatted="false" name="main_menu_programs">ಪ್ರಾಜೆಕ್ಟ್‌ಗಳು</string>
     <string formatted="false" name="main_menu_help">ಸಹಾಯ</string>
-    <string formatted="false" name="main_menu_web">Catrobat</string>
+    <string formatted="false" name="explore_share">ನಮ್ಮ ಸಮುದಾಯವನ್ನು ಅನ್ವೇಷಿಸಿ</string>
     <string formatted="false" name="main_menu_upload">ಪ್ರಾಜೆಕ್ಟ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ</string>
     <string formatted="false" name="main_menu_play">ಪ್ರಾಜೆಕ್ಟ್ ಪ್ಲೇ ಮಾಡಿ</string>
     <string formatted="false" name="main_menu_rate_app">ನಮ್ಮನ್ನು ರೇಟ್ ಮಾಡಿ!</string>
@@ -681,39 +676,23 @@
     <string formatted="false" name="play_scene_dialog_current">ಪ್ರಸ್ತುತ ದೃಶ್ಯ (%1$s)</string>
     <!--  -->
     <!-- Sign In dialogs -->
-    <string formatted="false" name="sign_in_dialog_title">ಲಾಗ್ ಇನ್ ಮಾಡಿ</string>
     <string formatted="false" name="username">ಬಳಕೆದಾರ ಹೆಸರು</string>
     <string formatted="false" name="password">ಪಾಸ್‌ವರ್ಡ್</string>
     <string formatted="false" name="reset_password">ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸಿ</string>
-    <string formatted="false" name="new_user_registered">ಹೊಸ ಖಾತೆಯನ್ನು ರಚಿಸಲಾಗಿದೆ</string>
-    <string formatted="false" name="user_logged_in">ಲಾಗ್ ಇನ್ ಯಶಸ್ವಿಯಾಗಿದೆ</string>
-    <string formatted="false" name="register_error">ಲಾಗಿನ್ ಅಮಾನ್ಯವಾಗಿದೆ</string>
     <string formatted="false" name="register_terms">ನೋಂದಾಯಿಸುವ ಮೂಲಕ ನೀವು ಇದಕ್ಕೆ ಒಪ್ಪುತ್ತೀರಿ:</string>
     <string formatted="false" name="register_code_terms_of_use_text">ಬಳಕೆ ಮತ್ತು ಸೇವೆಯ ನಿಯಮಗಳು</string>
     <string formatted="false" name="login">ಲಾಗ್ ಇನ್</string>
     <string formatted="false" name="register">ನೋಂದಾಯಿಸಿ</string>
-    <string formatted="false" name="password_confirm">ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ</string>
-    <string formatted="false" name="accountName">ಇಮೇಲ್</string>
-    <string formatted="false" name="signin_thanks">ನೋಂದಾಯಿಸಿದ್ದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು!</string>
-    <string formatted="false" name="signin_choose_username">ದಯವಿಟ್ಟು ನಿಮ್ಮ ಬಳಕೆದಾರ ಹೆಸರನ್ನು ಆರಿಸಿ:</string>
-    <string formatted="false" name="signin_choose_username_empty">ದಯವಿಟ್ಟು ಬಳಕೆದಾರ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.</string>
-    <string formatted="false" name="signin_choose_username_hint">ಬಳಕೆದಾರ ಹೆಸರು ನಿಮ್ಮ ನಿಜವಾದ ಹೆಸರಾಗಿರಬಾರದು ಮತ್ತು ಇಮೇಲ್ ವಿಳಾಸವೂ ಆಗಿರಬಾರದು.</string>
-    <string formatted="false" name="oauth_username_taken">ಈ ಹೆಸರನ್ನು ಈಗಾಗಲೇ ಬೇರೊಬ್ಬರು ಬಳಸುತ್ತಿದ್ದಾರೆ. ದಯವಿಟ್ಟು ಬೇರೆ ಹೆಸರನ್ನು ಆರಿಸಿ!</string>
+    <string formatted="false" name="sign_in_or">ಅಥವಾ</string>
     <string formatted="false" name="show_password">ಪಾಸ್‌ವರ್ಡ್ ತೋರಿಸಿ</string>
     <string formatted="false" name="sign_in_error">ಲಾಗ್ ಇನ್ ಮಾಡುವಾಗ ಏನೋ ತಪ್ಪಾಗಿದೆ.</string>
+    <string formatted="false" name="sign_in_wrong_credentials">ತಪ್ಪಾದ ಬಳಕೆದಾರ ಹೆಸರು ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್.</string>
+    <string formatted="false" name="sign_in_account_suspended">ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಅಮಾನತುಗೊಳಿಸಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಸದ್ಯಕ್ಕೆ ನೀವು ಲಾಗ್ ಇನ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
     <string formatted="false" name="error_google_plus_sign_in">Google ಲಾಗ್ ಇನ್ ದೋಷ. ಸ್ಥಿತಿ: %s</string>
-    <string formatted="false" name="error_session_expired">ಸೆಷನ್ ಅವಧಿ ಮುಗಿದಿದೆ, ದಯವಿಟ್ಟು ಲಾಗ್ ಇನ್ ಮಾಡಿ.</string>
     <string formatted="false" name="error_register_empty_username">ಬಳಕೆದಾರ ಹೆಸರು ಖಾಲಿಯಾಗಿದೆ</string>
-    <string formatted="false" name="error_register_username_as_email">ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ಬಳಕೆದಾರ ಹೆಸರಾಗಿ ಬಳಸಲು ಸಾಧ್ಯವಿಲ್ಲ</string>
     <string formatted="false" name="error_register_invalid_username">ಬಳಕೆದಾರ ಹೆಸರಿನಲ್ಲಿ ಅಕ್ಷರಗಳು (a–z), ಸಂಖ್ಯೆಗಳು (0–9), ಡ್ಯಾಶ್‌ಗಳು (-), ಅಂಡರ್‌ಸ್ಕೋರ್‌ಗಳು (_) ಮತ್ತು ಪೂರ್ಣವಿರಾಮಗಳು (.) ಮಾತ್ರ ಇರಬೇಕು.</string>
-    <string formatted="false" name="error_register_username_start_with">ಬಳಕೆದಾರ ಹೆಸರು ಡ್ಯಾಶ್ (-), ಅಂಡರ್‌ಸ್ಕೋರ್ (_) ಅಥವಾ ಪೂರ್ಣವಿರಾಮದಿಂದ (.) ಪ್ರಾರಂಭವಾಗಬಾರದು.</string>
-    <string formatted="false" name="error_register_invalid_email_format">ಇಮೇಲ್ ಫಾರ್ಮ್ಯಾಟ್ ಅಮಾನ್ಯವಾಗಿದೆ</string>
     <string formatted="false" name="error_register_empty_password">ಪಾಸ್‌ವರ್ಡ್ ಕ್ಷೇತ್ರ ಖಾಲಿಯಾಗಿದೆ</string>
     <string formatted="false" name="error_register_password_at_least_6_characters">ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳಿರಬೇಕು</string>
-    <string formatted="false" name="error_register_passwords_mismatch">ಪಾಸ್‌ವರ್ಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ</string>
-    <string formatted="false" name="error_register_empty_confirm_password">ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಣ ಕ್ಷೇತ್ರ ಖಾಲಿಯಾಗಿದೆ</string>
-    <string formatted="false" name="error_register_username_already_exists">ಬಳಕೆದಾರ ಹೆಸರು ಈಗಾಗಲೇ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ</string>
-    <string formatted="false" name="error_register_email_exists">ಇಮೇಲ್ ವಿಳಾಸ ಈಗಾಗಲೇ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ</string>
     <!--  -->
     <!-- OverwriteRenameDialog Strings -->
     <string formatted="false" name="overwrite_title">ಪ್ರಾಜೆಕ್ಟ್ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ.</string>
@@ -978,6 +957,8 @@
     <string formatted="false" name="brick_open">ತೆರೆಯಿರಿ:</string>
     <string formatted="false" name="brick_in_browser">ಬ್ರೌಸರ್‌ನಲ್ಲಿ</string>
     <string formatted="false" name="brick_when_gamepad_button_pressed">ಒತ್ತಿದಾಗ</string>
+    <string formatted="false" name="brick_show_toast">ಸಂದೇಶ ತೋರಿಸಿ</string>
+    <string formatted="false" name="brick_show_toast_default_value">ನಮಸ್ಕಾರ ಜಗತ್ತು!</string>
     <!-- Control bricks -->
     <string formatted="false" name="brick_when_started">ದೃಶ್ಯ ಪ್ರಾರಂಭವಾದಾಗ</string>
     <string formatted="false" name="brick_when">ಟ್ಯಾಪ್ ಮಾಡಿದಾಗ</string>
@@ -1251,6 +1232,13 @@
     <string formatted="false" name="runtime_permission_general">ಈ ಆ್ಯಪ್ ಸರಿಯಾಗಿ ಕೆಲಸ ಮಾಡಲು ಕೇಳಲಾದ ಅನುಮತಿಗಳು ಅಗತ್ಯವಿವೆ. ಉದಾಹರಣೆಗೆ, ಕ್ಯಾಮರಾ ಬ್ಲಾಕ್‌ಗೆ ಸಾಧನದ ಕ್ಯಾಮರಾದ ಪ್ರವೇಶ ಬೇಕು, \"ಸ್ಥಳ\" ಸೂತ್ರ ಅಂಶಕ್ಕೆ ಸಾಧನದ ಭೌಗೋಳಿಕ ಸ್ಥಳ ಸೆನ್ಸರ್‌ನ ಪ್ರವೇಶ ಬೇಕು, ಮತ್ತು ಸ್ಥಳೀಯ ಮೆಮೊರಿಗೆ ಪ್ರಾಜೆಕ್ಟ್‌ಗಳನ್ನು ಆಮದು ಮತ್ತು ರಫ್ತು ಮಾಡಲು ಆ್ಯಪ್‌ಗೆ ಅದನ್ನು ಓದುವ ಮತ್ತು ಬರೆಯುವ ಪ್ರವೇಶ ಬೇಕು. ನಿಮ್ಮ ಸಾಧನದ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ನೀವು ಯಾವಾಗ ಬೇಕಾದರೂ ಅನುಮತಿಗಳನ್ನು ಬದಲಾಯಿಸಬಹುದು.</string>
     <!-- Error messages -->
     <string formatted="false" name="error_project_upload">ಪ್ರಾಜೆಕ್ಟ್ ಅನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡುವಾಗ ಏನೋ ತಪ್ಪಾಗಿದೆ.</string>
+    <string formatted="false" name="error_project_upload_rate_limit">ಹಲವಾರು ಅಪ್‌ಲೋಡ್‌ಗಳು. ದಯವಿಟ್ಟು ಕೆಲವು ನಿಮಿಷ ಕಾಯಿರಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string formatted="false" name="error_project_upload_verify_email">ಪ್ರಾಜೆಕ್ಟ್ ಹಂಚಿಕೊಳ್ಳುವ ಮೊದಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ದೃಢೀಕರಿಸಿ. ನಾವು ನಿಮಗೆ ದೃಢೀಕರಣ ಲಿಂಕ್ ಕಳುಹಿಸಿದ್ದೇವೆ.</string>
+    <string formatted="false" name="error_project_upload_account_suspended">ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಅಮಾನತುಗೊಳಿಸಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಸದ್ಯಕ್ಕೆ ನೀವು ಪ್ರಾಜೆಕ್ಟ್‌ಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string formatted="false" name="error_project_upload_parental_consent">ನೀವು ಪ್ರಾಜೆಕ್ಟ್‌ಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳುವ ಮೊದಲು ನಿಮ್ಮ ಪೋಷಕರು ಇನ್ನೂ ನಿಮ್ಮ ಖಾತೆಯನ್ನು ದೃಢೀಕರಿಸಬೇಕು.</string>
+    <string formatted="false" name="error_project_upload_complete_registration">ಪ್ರಾಜೆಕ್ಟ್ ಹಂಚಿಕೊಳ್ಳುವ ಮೊದಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ನೋಂದಣಿಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ.</string>
+    <string formatted="false" name="error_project_upload_login_required">ನಿಮ್ಮ ಸೆಷನ್ ಅವಧಿ ಮುಗಿದಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಲಾಗ್ ಇನ್ ಮಾಡಿ ಮತ್ತು ಅಪ್‌ಲೋಡ್ ಅನ್ನು ಮರುಪ್ರಯತ್ನಿಸಿ.</string>
+    <string formatted="false" name="error_project_too_large_for_upload">ಪ್ರಾಜೆಕ್ಟ್ ಗಾತ್ರ %1$s, ಇದು %2$s MB ಅಪ್‌ಲೋಡ್ ಮಿತಿಯನ್ನು ಮೀರಿದೆ. ಹಂಚಿಕೊಳ್ಳುವ ಮೊದಲು ದಯವಿಟ್ಟು ಪ್ರಾಜೆಕ್ಟ್ ಗಾತ್ರವನ್ನು ಕಡಿಮೆ ಮಾಡಿ.</string>
     <string formatted="false" name="error_project_download">ಪ್ರಾಜೆಕ್ಟ್ ಅನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡುವಾಗ ಏನೋ ತಪ್ಪಾಗಿದೆ.</string>
     <string formatted="false" name="error_project_already_in_queue">"ಪ್ರಾಜೆಕ್ಟ್ %s ಈಗಾಗಲೇ ಸರತಿಯಲ್ಲಿದೆ."</string>
     <string formatted="false" name="error_could_not_decode_project_name_from_url">"ನಿಮ್ಮ ಡೌನ್‌ಲೋಡ್ ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ನಮ್ಮ ಸರ್ವರ್‌ನಲ್ಲಿ ಸಮಸ್ಯೆ ಇರುವಂತೆ ತೋರುತ್ತದೆ."</string>
@@ -1992,8 +1980,10 @@
     <string formatted="false" name="deletion_alert_text">ಇನ್ನೂ ಬಳಕೆಯಲ್ಲಿರುವ ವೇರಿಯೇಬಲ್ ಅಥವಾ ಪಟ್ಟಿಯನ್ನು ಅಳಿಸುವುದರಿಂದ ದೋಷಗಳು ಉಂಟಾಗಬಹುದು. ಇದನ್ನು ಹಿಂತೆಗೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ!</string>
     <!-- Upload progress dialog -->
     <string formatted="false" name="progress_upload_dialog_message">ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್ ಅನ್ನು ಆ್ಯಪ್‌ನ ಹಂಚಿಕೆ ವೆಬ್‌ಸೈಟ್‌ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತದೆ, ಅಲ್ಲಿ ಇತರರು ಅದನ್ನು ಬಳಸಬಹುದು ಮತ್ತು ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು. ನಿಮ್ಮ ಪ್ರಾಜೆಕ್ಟ್ ಅನ್ನು ಸ್ವತಂತ್ರ ಆ್ಯಪ್ ಆಗಿಯೂ ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು.</string>
+    <string formatted="false" name="progress_upload_dialog_processing">ಸರ್ವರ್‌ನಲ್ಲಿ ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಲಾಗುತ್ತಿದೆ…</string>
     <string formatted="false" name="progress_upload_dialog_failed">ಅಪ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ. ಅಪ್‌ಲೋಡ್ ವೈಶಿಷ್ಟ್ಯ ಸದ್ಯಕ್ಕೆ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string formatted="false" name="progress_upload_dialog_show_program">ಪ್ರಾಜೆಕ್ಟ್ ತೋರಿಸಿ</string>
+    <string name="upload_progress_percent">%1$d%%</string>
     <!--  -->
     <!-- unchanged upload dialog -->
     <string formatted="false" name="unchanged_upload_warning">ನೀವು ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಪ್ರಯತ್ನಿಸುತ್ತಿರುವ ಪ್ರಾಜೆಕ್ಟ್ ಸಮುದಾಯ ವೇದಿಕೆಯಲ್ಲಿ ಇದೇ ರೂಪದಲ್ಲಿ ಈಗಾಗಲೇ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ. ನಿಮ್ಮ ರೀಮಿಕ್ಸ್ ಪ್ರಾಜೆಕ್ಟ್ ಅನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡುವ ಮೊದಲು ದಯವಿಟ್ಟು ಅದನ್ನು ಬದಲಾಯಿಸಿ, ಸಾಧ್ಯವಾದರೆ ಸುಧಾರಿಸಿ.</string>

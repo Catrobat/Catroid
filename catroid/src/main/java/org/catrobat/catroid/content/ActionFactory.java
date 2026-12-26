@@ -154,6 +154,7 @@ import org.catrobat.catroid.content.actions.ShareLaserAction;
 import org.catrobat.catroid.content.actions.SharePlotAction;
 import org.catrobat.catroid.content.actions.ShowTextAction;
 import org.catrobat.catroid.content.actions.ShowTextColorSizeAlignmentAction;
+import org.catrobat.catroid.content.actions.ShowToastAction;
 import org.catrobat.catroid.content.actions.SimulateGamepadButtonAction;
 import org.catrobat.catroid.content.actions.SimulateGamepadStickAction;
 import org.catrobat.catroid.content.actions.SpeakAction;
@@ -227,6 +228,7 @@ import java.io.File;
 import java.util.List;
 import java.util.UUID;
 
+import androidx.annotation.Nullable;
 import kotlin.Pair;
 
 import static org.koin.java.KoinJavaComponent.get;
@@ -1740,9 +1742,9 @@ public class ActionFactory extends Actions {
 		}
 	}
 
-	public Action createSetListeningLanguageAction(String listeningLanguageTag) {
+	public Action createSetListeningLanguageAction(@Nullable String listeningLanguageTag) {
 		SetListeningLanguageAction action = action(SetListeningLanguageAction.class);
-		action.listeningLanguageTag = listeningLanguageTag;
+		action.setListeningLanguageTag(listeningLanguageTag);
 		return action;
 	}
 
@@ -1772,6 +1774,16 @@ public class ActionFactory extends Actions {
 		Scope scope = new Scope(ProjectManager.getInstance().getCurrentProject(), sprite, sequence);
 		action.setScope(scope);
 		action.nextLookAction(nextLookAction);
+		return action;
+	}
+
+	public Action createShowToastAction(Sprite sprite, ScriptSequenceAction sequence,
+			Formula message) {
+		// Not from the pool: a stopped script returns its actions, but its scene still uses them (CATROID-1736).
+		ShowToastAction action = new ShowToastAction();
+		Scope scope = new Scope(ProjectManager.getInstance().getCurrentProject(), sprite, sequence);
+		action.setScope(scope);
+		action.setMessage(message);
 		return action;
 	}
 }

@@ -63,12 +63,13 @@ class ThreadScheduler(private val actor: Actor) {
 
     /**
      * Removes the started and the queued threads of the script at once, so none of them acts
-     * again, not even in the next tick.
+     * again, not even in the next tick. Like finished threads, they do not go back to the action
+     * pool, because the scene keeps their actions for the next run of the script.
      */
     fun removeThreadsWithScript(script: Script) {
         removeThreadsWithEqualScriptFromStartQueue(script)
         actor.actions.filter { it.isThreadOf(script) }.forEach { thread ->
-            actor.removeAction(thread)
+            actor.actions.removeValue(thread, true)
             thread.notifyWaiterIfAny()
         }
     }

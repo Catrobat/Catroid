@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -32,7 +32,6 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch
 import com.badlogic.gdx.math.Matrix4
 import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.content.Look
-import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.Scope
 import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.formulaeditor.common.Conversions.convertArgumentToDouble
@@ -118,9 +117,8 @@ class ColorAtXYDetection(
         val lookList: MutableList<Look> = getLooksOfRelevantSprites() ?: return HEX_COLOR_BLACK
 
         val batch = SpriteBatch()
-        val projectionMatrix = scope.project?.let { createProjectionMatrix(it) }
-        val stagePixmap = projectionMatrix?.let { createPicture(lookList, it, batch) }
-        val color = stagePixmap?.let { Color(stagePixmap.getPixel(0, 0)) } ?: return HEX_COLOR_BLACK
+        val stagePixmap = createPicture(lookList, createProjectionMatrix(), batch)
+        val color = Color(stagePixmap.getPixel(0, 0))
         return tryRgbaColorToRGBHexString(color, batch, stagePixmap)
     }
 
@@ -225,15 +223,8 @@ class ColorAtXYDetection(
     override fun isParameterInvalid(parameter: Any?): Boolean =
         convertArgumentToDouble(parameter) == null
 
-    override fun createProjectionMatrix(project: Project): Matrix4 {
+    override fun createProjectionMatrix(): Matrix4 {
         val camera = OrthographicCamera(bufferWidth.toFloat(), bufferHeight.toFloat())
-        val viewPort = createViewport(
-            project,
-            bufferWidth.toFloat(),
-            bufferHeight.toFloat(),
-            camera
-        )
-        viewPort.apply()
         camera.position.set(xPosition.toFloat(), yPosition.toFloat(), 0f)
         camera.rotate(-look.rotation)
         camera.update()
