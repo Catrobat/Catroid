@@ -23,7 +23,10 @@
 package org.catrobat.catroid.test.robolectric
 
 import android.os.Build
+import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentFactory
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Runnable
@@ -60,7 +63,7 @@ class ProjectListFragmentLoadingTest {
     private val projectDirectory = File(FlavoredConstants.DEFAULT_ROOT_DIRECTORY, PROJECT_NAME)
     private val heldBackResults = HeldBackDispatcher()
     private val fragment = ProjectListFragment(heldBackResults)
-    private lateinit var controller: ActivityController<AppCompatActivity>
+    private lateinit var controller: ActivityController<ListActivity>
 
     @Before
     fun setUp() {
@@ -69,7 +72,7 @@ class ProjectListFragmentLoadingTest {
         project.directory = projectDirectory
         assertTrue(XstreamSerializer.getInstance().saveProject(project))
 
-        controller = Robolectric.buildActivity(AppCompatActivity::class.java).setup()
+        controller = Robolectric.buildActivity(ListActivity::class.java).setup()
         controller.get().supportFragmentManager.beginTransaction()
             .add(android.R.id.content, fragment)
             .commitNow()
@@ -77,8 +80,13 @@ class ProjectListFragmentLoadingTest {
 
     @After
     fun tearDown() {
-        controller.pause().stop().destroy()
-        projectDirectory.deleteRecursively()
+        try {
+            if (::controller.isInitialized) {
+                controller.pause().stop().destroy()
+            }
+        } finally {
+            assertTrue("The project is still in use", projectDirectory.deleteRecursively())
+        }
     }
 
     @Test
@@ -96,6 +104,7 @@ class ProjectListFragmentLoadingTest {
         val results = heldBackResults.take(LOADS_WHEN_OPENED)
 
         controller.recreate()
+        controller.get().showProjectsOfRestoredList()
         results.forEach(Runnable::run)
 
         assertNull(adapterOfFragment())
@@ -117,6 +126,26 @@ class ProjectListFragmentLoadingTest {
 
     private fun adapterOfFragment(): Any? =
         Reflection.getPrivateField(RecyclerViewFragment::class.java, fragment, "adapter")
+
+    /** Holds back the projects of a list that it restores, too, so that no load outlives its test. */
+    class ListActivity : AppCompatActivity() {
+        private val restoredResults = HeldBackDispatcher()
+
+        override fun onCreate(savedInstanceState: Bundle?) {
+            supportFragmentManager.fragmentFactory = object : FragmentFactory() {
+                override fun instantiate(classLoader: ClassLoader, className: String): Fragment =
+                    if (className == ProjectListFragment::class.java.name) {
+                        ProjectListFragment(restoredResults)
+                    } else {
+                        super.instantiate(classLoader, className)
+                    }
+            }
+            super.onCreate(savedInstanceState)
+        }
+
+        fun showProjectsOfRestoredList() =
+            restoredResults.take(LOADS_WHEN_OPENED).forEach(Runnable::run)
+    }
 
     /** Stands in for the main thread and keeps the loaded projects back until a test delivers them. */
     private class HeldBackDispatcher : CoroutineDispatcher() {
