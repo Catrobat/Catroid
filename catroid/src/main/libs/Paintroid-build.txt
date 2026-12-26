@@ -1,34 +1,22 @@
-Paintroid libraries for the Catroid 1.4.2 photo-permission hotfix
+Paintroid libraries for CATROID-1728
 
-Source: https://github.com/wslany/Paintroid/tree/hotfix/catroid-1.4.2-media-picker
-Commit: f91712c414d4d796b644623d359421fa8e1afb1b
-Upstream PR: https://github.com/Catrobat/Paintroid/pull/1373
-             (merge commit 15ed2e8f6cc4e4252710e00eaac60de38dee103d)
-Base: Paintroid v2.13.0, f4e4b32de800e8565582e97044e019b32366d686
+Source: https://github.com/Catrobat/Paintroid/commit/ae7adddf02c7a80a0f12176cfc2a87e30cbd6e6a
+Upstream PR: https://github.com/Catrobat/Paintroid/pull/1378
+Base: release-2.13.1, 15ed2e8f6cc4e4252710e00eaac60de38dee103d
 
-The previously bundled AAR has no Git commit ID. v2.13.0 was the correct base
-based on release date, shipped bugfixes/commits and internal documentation.
+The base tree is identical to f91712c414d4d796b644623d359421fa8e1afb1b
+from https://github.com/Catrobat/Paintroid/pull/1373, bundled for the
+Catroid 1.4.2 photo-permission hotfix. This update skips temporary recovery
+saves when the editor is opened from Catroid.
 
-Built with Java 11 and the checked-in Gradle wrapper:
+Built with Java 11 and the checked-in Gradle wrapper (7.4.2):
   ./gradlew --no-daemon -Dorg.gradle.jvmargs=-Xmx2g :Paintroid:assembleSignedRelease :colorpicker:assembleSignedRelease
 
-Both AARs come from the same source checkout. The colorpicker source is unchanged.
 The signedRelease filename refers to the Gradle library variant.
+The rebuilt colorpicker AAR is byte-for-byte identical to the bundled file.
 
 SHA-256:
   Paintroid-signedRelease.aar
-    3963946bea78ffb4c4efc34296139d5ee5ab27705a3e90a782c21fb3ce58f9eb
+    11c14ecfc953cd23091c7fd4bf9f06f7fe389e10db015663df2f78ce9c229ff0
   colorpicker-signedRelease.aar
     31c79e95fcde7d53abe8f55ce0eb88aa4df6041a068988b596034bb5b24f5fcb
-
-Paintroid removes READ_MEDIA_IMAGES from its manifests and runtime gate.
-System-picker imports/replacements and modern saves need no broad photo access.
-Legacy READ_EXTERNAL_STORAGE and WRITE_EXTERNAL_STORAGE are capped at API 28.
-
-This refresh includes the tested PR's image-stream lifetime correction:
-bitmap decoding closes its input stream before EXIF reads open another one.
-
-Build and test tasks passed for this revision (267 unit tests, 601 instrumented tests).
-The AAR manifests contain neither rejected photo/video permission.
-Instrumentation and quality checks were not repeated for this artifact refresh;
-see the tested Paintroid PR and the Catroid integration pull request.
