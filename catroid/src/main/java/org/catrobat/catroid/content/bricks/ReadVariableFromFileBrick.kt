@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,6 +23,7 @@
 package org.catrobat.catroid.content.bricks
 
 import android.content.Context
+import android.os.Build
 import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.Spinner
@@ -93,7 +94,10 @@ class ReadVariableFromFileBrick constructor() : UserVariableBrickWithFormula() {
     }
 
     override fun addRequiredResources(requiredResourcesSet: ResourcesSet) {
-        requiredResourcesSet.add(STORAGE_READ)
+        // From Android 10 on, the system file picker needs no storage permission.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            requiredResourcesSet.add(STORAGE_READ)
+        }
         super.addRequiredResources(requiredResourcesSet)
     }
 }

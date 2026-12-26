@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -95,10 +95,10 @@ class AskSpeechAction : Action(), IntentListener {
         return createRecognitionIntent(question)
     }
 
-    override fun onIntentResult(resultCode: Int, data: Intent) {
+    override fun onIntentResult(resultCode: Int, data: Intent?) {
         when (resultCode) {
             Activity.RESULT_OK -> {
-                val matches = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+                val matches = data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
                 Log.d(TAG, "Speech recognition results: $matches")
                 setAnswerText(matches?.elementAtOrNull(0) ?: "")
             }

@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -52,30 +52,26 @@ class WriteEmbroideryToFileAction : Action(), IntentListener {
     var scope: Scope? = null
     var formula: Formula? = null
     val context: Context = CatroidApplication.getAppContext()
+    private val filePicker = FilePickerRequest(this)
 
     override fun act(delta: Float): Boolean {
         if (formula == null) {
             return true
         }
-        if (stageListener.embroideryPatternManager.validPatternExists()) {
-            writeEmbroideryToFile()
-        } else {
+        if (!stageListener.embroideryPatternManager.validPatternExists()) {
             showMessageEmbroideryIsMissing()
+            return true
         }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            return filePicker.isAnswered()
+        }
+        writeUsingLegacyExternalStorage()
         return true
     }
 
-    private fun writeEmbroideryToFile() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            writeUsingSystemFilePicker()
-        } else {
-            writeUsingLegacyExternalStorage()
-        }
-    }
-
-    private fun writeUsingSystemFilePicker() {
-        StageActivity.messageHandler?.obtainMessage(
-            StageActivity.REGISTER_INTENT, arrayListOf(this))?.sendToTarget()
+    override fun restart() {
+        filePicker.reset()
+        super.restart()
     }
 
     private fun writeUsingLegacyExternalStorage() {
@@ -123,12 +119,18 @@ class WriteEmbroideryToFileAction : Action(), IntentListener {
         val fileName = StorageOperations.resolveFileName(contentResolver, uri) ?: return
         var message = context.getString(R.string.brick_write_variable_to_file_success, fileName)
         try {
-            val cacheFile = File(Constants.CACHE_DIRECTORY, fileName)
-            if (!cacheFile.exists()) {
-                cacheFile.createNewFile()
+            // The document provider names the document, so the name must not decide the path.
+            val stagingFile = File.createTempFile(
+                STAGING_FILE_PREFIX, Constants.EMBROIDERY_FILE_EXTENSION, Constants.CACHE_DIRECTORY
+            )
+            try {
+                writeEmbroideryDataToFile(stagingFile)
+                StorageOperations.copyFileContentToUri(contentResolver, uri, stagingFile)
+            } finally {
+                if (!stagingFile.delete()) {
+                    Log.e(StageActivity.TAG, "Could not delete the embroidery staging file")
+                }
             }
-            writeEmbroideryDataToFile(cacheFile)
-            StorageOperations.copyFileContentToUri(contentResolver, uri, cacheFile)
         } catch (e: IOException) {
             message = context.getString(R.string.error_embroidery_file_write)
             Log.e(StageActivity.TAG, "Writing embroidery data to file failed")
@@ -173,5 +175,9 @@ class WriteEmbroideryToFileAction : Action(), IntentListener {
                 writeEmbroideryDataToUri(it)
             }
         }
+    }
+
+    private companion object {
+        const val STAGING_FILE_PREFIX = "embroidery"
     }
 }

@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -121,7 +121,8 @@ open class SharePlotAction : Action(), IntentListener {
     }
 
     override fun onIntentResult(resultCode: Int, data: Intent?) {
-        if (resultCode != Activity.RESULT_OK) {
+        // The share sheet answers without data whether something was shared or not.
+        if (data != null && resultCode != Activity.RESULT_OK) {
             showMessagePlotDataIsMissing()
         }
     }
