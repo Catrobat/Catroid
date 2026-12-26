@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2027 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -122,7 +122,7 @@ class NewSpriteDialogFragment(
     private fun handlePositiveButton(textInput: String?, currentScene: Scene) {
         if (isObject) {
             sprite = importProjectHelper?.addObjectDataToNewSprite(null)
-            sprite?.rename(textInput)
+            sprite?.name = textInput
             currentScene.addSprite(sprite)
         } else {
             sprite = Sprite(textInput)
