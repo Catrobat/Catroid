@@ -157,8 +157,14 @@ class DownloadedProjectChangeTest {
     private fun String.asSavedByAnotherDeviceAndTheWebsite() = withLanguageVersion(OLDER_VERSION)
         .replaceExisting("standalone=\"yes\" ?>", "standalone=\"yes\"?>")
         .replaceExisting("<tags></tags>", "<tags/>")
-        .replaceExisting("<applicationBuildType>debug<", "<applicationBuildType>signedRelease<")
+        .withAnotherBuildType()
         .replaceExisting("name=\"Background\"", "name=\"Hintergrund\"")
+
+    private fun String.withAnotherBuildType(): String {
+        val buildType = substringAfter("<applicationBuildType>").substringBefore("<")
+        val anotherBuildType = if (buildType == "signedRelease") "debug" else "signedRelease"
+        return replaceExisting(buildTypeTag(buildType), buildTypeTag(anotherBuildType))
+    }
 
     private fun String.replaceExisting(old: String, new: String): String {
         assertThat(this, containsString(old))
@@ -166,6 +172,8 @@ class DownloadedProjectChangeTest {
     }
 
     private fun versionTag(version: String) = "<catrobatLanguageVersion>$version</catrobatLanguageVersion>"
+
+    private fun buildTypeTag(buildType: String) = "<applicationBuildType>$buildType</applicationBuildType>"
 
     private companion object {
         const val PROJECT_NAME = "DownloadedProject"
