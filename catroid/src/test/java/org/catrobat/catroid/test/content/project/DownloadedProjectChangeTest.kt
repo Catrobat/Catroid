@@ -29,6 +29,7 @@ import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.common.Constants
 import org.catrobat.catroid.common.FlavoredConstants
 import org.catrobat.catroid.content.Project
+import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.formulaeditor.UserVariable
 import org.catrobat.catroid.io.XstreamSerializer
 import org.catrobat.catroid.io.XstreamSerializer.SaveResult
@@ -94,6 +95,24 @@ class DownloadedProjectChangeTest {
     }
 
     @Test
+    fun `an unedited project with an object named like the translated background is unchanged`() {
+        val project = openDownloadedProject { it.withObjectNamedLikeTheTranslatedBackground() }
+
+        project.checkIfSpriteNameEqualBackground(context) // ProjectActivity does this when it opens
+
+        assertFalse(isChangedAfterSaving(project))
+    }
+
+    @Test
+    fun `an edited project with an object named like the translated background is changed`() {
+        val project = openDownloadedProject { it.withObjectNamedLikeTheTranslatedBackground() }
+
+        project.checkIfSpriteNameEqualBackground(context)
+
+        assertTrue(isChangedAfterSaving(project.apply { addUserVariable(UserVariable("score")) }))
+    }
+
+    @Test
     fun `an edited project of the current language version is changed`() {
         val project = openDownloadedProject { it }
 
@@ -140,6 +159,7 @@ class DownloadedProjectChangeTest {
         directory.mkdirs()
         val project = Project(context, PROJECT_NAME)
         project.directory = directory
+        project.defaultScene.addSprite(Sprite(OBJECT_NAME))
         assertTrue(XstreamSerializer.getInstance().saveProject(project))
         codeXml.writeText(codeXmlContent(codeXml.readText()))
     }
@@ -160,6 +180,10 @@ class DownloadedProjectChangeTest {
         .withAnotherBuildType()
         .replaceExisting("name=\"Background\"", "name=\"Hintergrund\"")
 
+    private fun String.withObjectNamedLikeTheTranslatedBackground() = withLanguageVersion(OLDER_VERSION)
+        .replaceExisting("name=\"Background\"", "name=\"Hintergrund\"")
+        .replaceExisting("name=\"$OBJECT_NAME\"", "name=\"Background\"")
+
     private fun String.withAnotherBuildType(): String {
         val buildType = substringAfter("<applicationBuildType>").substringBefore("<")
         val anotherBuildType = if (buildType == "signedRelease") "debug" else "signedRelease"
@@ -177,6 +201,7 @@ class DownloadedProjectChangeTest {
 
     private companion object {
         const val PROJECT_NAME = "DownloadedProject"
+        const val OBJECT_NAME = "Cloud"
         const val OLDER_VERSION = "1.16"
     }
 }
