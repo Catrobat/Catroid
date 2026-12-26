@@ -68,7 +68,7 @@ public class HorizontalProjectsAdapter extends RecyclerView.Adapter<HorizontalPr
 		ProjectAndSceneScreenshotLoader loader =
 				new ProjectAndSceneScreenshotLoader(THUMBNAIL_SIZE, THUMBNAIL_SIZE);
 
-		loader.loadAndShowScreenshot(project.getName(),
+		loader.loadAndShowScreenshot(project.getDirectory().getName(),
 				loader.getScreenshotSceneName(project.getDirectory()), false,
 				holder.image);
 	}
