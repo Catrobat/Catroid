@@ -84,6 +84,7 @@ import java.util.List;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
 import static org.catrobat.catroid.common.Constants.DEFAULT_IMAGE_EXTENSION;
 import static org.catrobat.catroid.common.Constants.DEFAULT_SOUND_EXTENSION;
@@ -958,6 +959,11 @@ public class SpriteActivity extends BaseActivity {
 	}
 
 	public void handlePlayButton(View view) {
+		FragmentManager fragmentManager = getSupportFragmentManager();
+		if (fragmentManager.isStateSaved() || fragmentManager.isDestroyed()) {
+			return;
+		}
+
 		Fragment currentFragment = getCurrentFragment();
 		if (currentFragment instanceof ScriptFragment) {
 			if (((ScriptFragment) currentFragment).isCurrentlyHighlighted()) {
@@ -969,9 +975,8 @@ public class SpriteActivity extends BaseActivity {
 			}
 		}
 
-		while (getSupportFragmentManager().getBackStackEntryCount() > 0) {
-			getSupportFragmentManager().popBackStack();
-		}
+		// A queued pop cannot run until this click returns. Clear the whole stack, including pending additions.
+		fragmentManager.popBackStackImmediate(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
 		StageActivity.handlePlayButton(projectManager, this);
 	}
 
