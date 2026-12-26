@@ -109,7 +109,7 @@ class ProjectOptionsFragment : Fragment() {
             setText(project?.name)
             addTextChangedListener(object : NewProjectNameTextWatcher<Nameable>() {
                 override fun afterTextChanged(s: Editable?) {
-                    val error = if (s.toString() != project!!.name) {
+                    val error = if (s.toString() != project?.name) {
                         validateInput(s.toString(), getContext())
                     } else {
                         null
@@ -130,9 +130,9 @@ class ProjectOptionsFragment : Fragment() {
 
     private fun addTags() {
         binding.chipGroupTags.removeAllViews()
-        val tags = project!!.tags
+        val tags = project?.tags.orEmpty()
 
-        if (tags.size == 1 && tags[0].isEmpty()) {
+        if (tags.isEmpty() || (tags.size == 1 && tags[0].isEmpty())) {
             binding.tags.visibility = View.GONE
             return
         }
@@ -236,7 +236,12 @@ class ProjectOptionsFragment : Fragment() {
     override fun onResume() {
         super.onResume()
 
-        projectManager.currentProject = project
+        // A rename also updates the retained project's directory.
+        val currentProject = projectManager.currentProject
+        if (currentProject != null && currentProject !== project && currentProject.directory == project?.directory) {
+            project = currentProject
+            currentProject.getSceneByName(sceneName)?.let { projectManager.currentlyEditedScene = it }
+        }
         binding.projectOptionsNameLayout.editText?.setText(project?.name)
         setupDescriptionInputLayout()
         setupNotesAndCreditsInputLayout()
@@ -247,19 +252,23 @@ class ProjectOptionsFragment : Fragment() {
 
     private fun setProjectName() {
         val name = binding.projectOptionsNameLayout.editText?.text.toString().trim()
-        project ?: return
+        val editingProject = project ?: return
 
-        if (project!!.name != name) {
+        if (editingProject.name != name) {
             val renamedDirectory = ProjectRenameHelper.renameProject(
-                requireContext(), project!!.directory, project!!.name, name
+                requireContext(), editingProject.directory, editingProject.name, name,
+                projectToOpen = editingProject
             )
-            if (renamedDirectory == null) {
+            val renamedProject = renamedDirectory?.let { directory ->
+                projectManager.currentProject?.takeIf { it.directory == directory }
+            }
+            if (renamedProject == null) {
                 Log.e(TAG, "Renaming project failed!")
                 ToastUtil.showError(requireContext(), R.string.error_rename_project)
                 return
             }
-            project = projectManager.currentProject
-            projectManager.currentlyEditedScene = project!!.getSceneByName(sceneName)
+            project = renamedProject
+            projectManager.currentlyEditedScene = renamedProject.getSceneByName(sceneName)
         }
     }
 

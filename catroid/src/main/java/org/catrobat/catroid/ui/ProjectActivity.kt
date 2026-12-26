@@ -244,7 +244,12 @@ class ProjectActivity : BaseCastActivity() {
 
     override fun onPause() {
         super.onPause()
-        saveProject(projectManager.currentProject)
+        if (supportFragmentManager.findFragmentById(R.id.fragment_container) is ProjectOptionsFragment) {
+            // Project Options already saves on pause. Avoid queuing a save that can race an upload.
+            Utils.setLastUsedProjectName(applicationContext, projectManager.currentProject?.name)
+        } else {
+            saveProject(projectManager.currentProject)
+        }
     }
 
     override fun onBackPressed() {

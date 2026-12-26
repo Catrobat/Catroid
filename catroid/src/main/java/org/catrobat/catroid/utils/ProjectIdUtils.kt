@@ -23,12 +23,16 @@
 
 package org.catrobat.catroid.utils
 
+import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.common.Constants
+import org.catrobat.catroid.io.XstreamSerializer
 import java.io.File
 import java.io.IOException
 import java.nio.file.Files
+import java.nio.file.LinkOption.NOFOLLOW_LINKS
 import java.nio.file.StandardCopyOption.ATOMIC_MOVE
 import java.nio.file.StandardCopyOption.REPLACE_EXISTING
+import java.nio.file.attribute.BasicFileAttributes
 
 object ProjectIdUtils {
     val UUID_REGEX = Regex("[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}")
@@ -58,16 +62,32 @@ object ProjectIdUtils {
         }
     }
 
-    /** Remembers [projectId] after the user's own upload, in the id file and the share URL. */
-    fun saveServerProjectId(projectDir: File, projectId: String): Boolean {
+    fun projectDirectoryKey(projectDir: File): Any? = try {
+        Files.readAttributes(projectDir.toPath(), BasicFileAttributes::class.java, NOFOLLOW_LINKS)
+            .takeIf { it.isDirectory }?.fileKey()
+    } catch (_: IOException) {
+        null
+    }
+
+    /** Persists [projectId] only while the uploaded directory is still at this path. */
+    fun saveServerProjectId(projectDir: File, projectId: String, uploadedDirectoryKey: Any): Boolean {
         if (!UUID_REGEX.matches(projectId)) {
             return false
         }
-        return try {
-            File(projectDir, Constants.SERVER_PROJECT_ID_FILE_NAME).writeText(projectId)
-            writeShareUrl(projectDir, Constants.SHARE_PROJECT_URL + projectId)
-        } catch (_: IOException) {
-            false
+        return synchronized(XstreamSerializer.getSaveLock()) {
+            if (projectDirectoryKey(projectDir) != uploadedDirectoryKey) {
+                return@synchronized false
+            }
+            try {
+                val shareUrl = Constants.SHARE_PROJECT_URL + projectId
+                File(projectDir, Constants.SERVER_PROJECT_ID_FILE_NAME).writeText(projectId)
+                ProjectManager.getInstance()?.currentProject
+                    ?.takeIf { it.directory?.absolutePath == projectDir.absolutePath }
+                    ?.xmlHeader?.remixParentsUrlString = shareUrl
+                writeShareUrl(projectDir, shareUrl)
+            } catch (_: IOException) {
+                false
+            }
         }
     }
 

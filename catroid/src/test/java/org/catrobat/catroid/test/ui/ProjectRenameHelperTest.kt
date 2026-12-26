@@ -42,10 +42,12 @@ import org.catrobat.catroid.content.Scene
 import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.io.XstreamSerializer
 import org.catrobat.catroid.io.XstreamSerializer.SaveResult
+import org.catrobat.catroid.io.asynctask.loadProject
 import org.catrobat.catroid.io.asynctask.renameProject
 import org.catrobat.catroid.io.asynctask.saveProjectSerial
 import org.catrobat.catroid.ui.ProjectRenameHelper
 import org.catrobat.catroid.ui.shortcut.ShortcutHelper
+import org.catrobat.catroid.utils.ProjectIdUtils
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -136,6 +138,31 @@ class ProjectRenameHelperTest {
     }
 
     @Test
+    fun `failed reload and rollback keep subsequent saves in the moved project folder`() {
+        val oldName = "RollbackFailOld"
+        val newName = "RollbackFailNew"
+        val project = createSavedProject(oldName)
+        val oldDir = project.directory
+        val newDir = projectDir(newName)
+        addLook(project, "look1.png")
+        openProject(project)
+        mockkStatic(::loadProject, ::renameProject)
+        every { loadProject(newDir, any()) } returns false
+        every { renameProject(newDir, oldName) } returns null
+
+        assertNull(ProjectRenameHelper.renameProject(activity, oldDir, oldName, newName))
+
+        assertSame(project, ProjectManager.getInstance().currentProject)
+        assertEquals(newName, project.name)
+        assertEquals(newDir, project.directory)
+        assertTrue(lookFile(project).isFile)
+        assertTrue(saveProjectSerial(project.apply { description = "Edit after failed rollback" }, activity))
+        assertFalse(oldDir.exists())
+        val saved = XstreamSerializer.getInstance().loadProject(newDir, activity)
+        assertEquals("Edit after failed rollback", saved.description)
+    }
+
+    @Test
     fun `failed save of the open project aborts the rename and keeps unsaved edits`() {
         val project = createSavedProject("SaveFailOld")
         val oldDir = project.directory
@@ -218,6 +245,49 @@ class ProjectRenameHelperTest {
         assertNotNull(result)
         assertTrue(projectDir("ClosedNew").exists())
         assertSame(openProject, ProjectManager.getInstance().currentProject)
+    }
+
+    @Test
+    fun `a failed upload rename reload rolls back without replacing the unrelated open project`() {
+        val openProject = createSavedProject("UnrelatedOpen")
+        openProject(openProject)
+        val uploadProject = createSavedProject("UploadOld")
+        val oldDir = uploadProject.directory
+        val newDir = projectDir("UploadNew")
+        mockkStatic(::loadProject)
+        every { loadProject(newDir, any()) } returns false
+
+        val result = ProjectRenameHelper.renameProject(
+            activity, oldDir, "UploadOld", "UploadNew", projectToOpen = uploadProject
+        )
+
+        assertNull(result)
+        assertSame(openProject, ProjectManager.getInstance().currentProject)
+        assertEquals(oldDir, uploadProject.directory)
+        assertEquals("UploadOld", XstreamSerializer.getInstance().loadProject(oldDir, activity).name)
+        assertFalse(newDir.exists())
+    }
+
+    @Test
+    fun `a project reload waits for the upload to save its share URL`() {
+        val project = createSavedProject("ReloadAfterUpload")
+        openProject(project)
+        val projectManager = ProjectManager.getInstance()
+        val uploadId = "8a87925d-8feb-4e71-8c6b-5b9ef6c685cb"
+        val directoryKey = checkNotNull(ProjectIdUtils.projectDirectoryKey(project.directory))
+        val loader: Thread
+
+        synchronized(XstreamSerializer.getSaveLock()) {
+            loader = thread { projectManager.loadProject(project.directory) }
+            awaitBlocked(loader)
+            assertTrue(ProjectIdUtils.saveServerProjectId(project.directory, uploadId, directoryKey))
+        }
+        loader.join(TimeUnit.SECONDS.toMillis(TIMEOUT_SECONDS))
+
+        assertFalse(loader.isAlive)
+        val reloaded = projectManager.currentProject
+        assertNotSame(project, reloaded)
+        assertEquals(Constants.SHARE_PROJECT_URL + uploadId, reloaded.xmlHeader.remixParentsUrlString)
     }
 
     @Test
