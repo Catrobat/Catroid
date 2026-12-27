@@ -1641,6 +1641,7 @@
     <string formatted="false" name="formula_editor_function_touched">саусақ тиіп тұр</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">түске тиіп тұр</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">түс түске тиіп тұр</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">камераға дейінгі қашықтық</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">x y нүктесіндегі түс</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">түс түске % ауытқумен тең</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">үдеу x</string>

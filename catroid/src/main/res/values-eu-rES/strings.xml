@@ -1641,6 +1641,7 @@
     <string formatted="false" name="formula_editor_function_touched">hatza ukitzen du</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">kolorea ukitzen du</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">koloreak kolorea ukitzen du</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">kamerarekiko distantzia puntuan</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">kolorea x y posizioan</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">kolorea kolorearen berdina da, % tolerantziarekin</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">azelerazioa x</string>

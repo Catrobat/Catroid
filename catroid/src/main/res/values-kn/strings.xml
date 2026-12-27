@@ -1641,6 +1641,7 @@
     <string formatted="false" name="formula_editor_function_touched">ಬೆರಳನ್ನು ಸ್ಪರ್ಶಿಸುತ್ತದೆ</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">ಬಣ್ಣವನ್ನು ಸ್ಪರ್ಶಿಸುತ್ತದೆ</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">ಬಣ್ಣವು ಬಣ್ಣವನ್ನು ಸ್ಪರ್ಶಿಸುತ್ತದೆ</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">ಕ್ಯಾಮೆರಾದಿಂದ ದೂರ</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">x y ನಲ್ಲಿರುವ ಬಣ್ಣ</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">% ಸಹಿಷ್ಣುತೆಯೊಂದಿಗೆ ಬಣ್ಣವು ಬಣ್ಣಕ್ಕೆ ಸಮ</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">ವೇಗೋತ್ಕರ್ಷ x</string>

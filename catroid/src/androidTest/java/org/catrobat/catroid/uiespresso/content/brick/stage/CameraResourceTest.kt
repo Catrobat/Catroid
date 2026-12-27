@@ -29,8 +29,13 @@ import androidx.test.espresso.action.ViewActions
 import androidx.test.espresso.matcher.ViewMatchers
 import androidx.test.rule.GrantPermissionRule
 import org.catrobat.catroid.R
+import org.catrobat.catroid.content.bricks.Brick
 import org.catrobat.catroid.content.bricks.CameraBrick
 import org.catrobat.catroid.content.bricks.ChooseCameraBrick
+import org.catrobat.catroid.content.bricks.SayBubbleBrick
+import org.catrobat.catroid.formulaeditor.Formula
+import org.catrobat.catroid.formulaeditor.FormulaElement
+import org.catrobat.catroid.formulaeditor.Functions
 import org.catrobat.catroid.stage.StageActivity
 import org.catrobat.catroid.testsuites.annotations.Cat.AppUi
 import org.catrobat.catroid.testsuites.annotations.Cat.Quarantine
@@ -149,6 +154,36 @@ class CameraResourceTest {
 
         assertTrue(StageActivity.getActiveCameraManager().isCameraActive)
         assertFalse(StageActivity.getActiveCameraManager().isCameraFacingFront)
+    }
+
+    @Category(AppUi::class, Functional::class)
+    @Test
+    fun cameraDistanceFollowsTheVisiblePreviewAndStopsWithIt() {
+        val script = UiTestUtils.createProjectAndGetStartScript("cameraDistance")
+        val distance = FormulaElement(FormulaElement.ElementType.FUNCTION, Functions.CAMERA_DISTANCE_AT_XY.name, null)
+        distance.setLeftChild(FormulaElement(FormulaElement.ElementType.NUMBER, "0", null))
+        distance.setRightChild(FormulaElement(FormulaElement.ElementType.NUMBER, "0", null))
+        script.addBrick(CameraBrick(ON))
+        script.addBrick(SayBubbleBrick().apply {
+            setFormulaWithBrickField(Brick.BrickField.STRING, Formula(distance))
+        })
+        val gate = ScriptEvaluationGateBrick.appendToScript(script)
+        baseActivityTestRule.launchActivity()
+        onView(ViewMatchers.withId(R.id.button_play)).perform(ViewActions.click())
+        gate.waitUntilEvaluated(10_000)
+
+        val manager = checkNotNull(StageActivity.getActiveCameraManager())
+        assertTrue(manager.previewVisible)
+        assertTrue(manager.isCameraActive)
+        Assert.assertEquals(-1.0, manager.distanceAt(Double.NaN, 0.0), 0.0)
+        if (manager.hasBackCamera && manager.hasFrontCamera) {
+            manager.switchToBackCamera()
+            assertFalse(manager.isCameraFacingFront)
+            Assert.assertEquals(-1.0, manager.distanceAt(0.0, 0.0), 0.0)
+        }
+        manager.stopPreview()
+        assertFalse(manager.previewVisible)
+        Assert.assertEquals(-1.0, manager.distanceAt(0.0, 0.0), 0.0)
     }
 
     companion object {

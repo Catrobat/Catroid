@@ -23,6 +23,7 @@
 package org.catrobat.catroid.formulaeditor;
 
 import org.catrobat.catroid.ProjectManager;
+import org.catrobat.catroid.camera.CameraManager;
 import org.catrobat.catroid.content.Project;
 import org.catrobat.catroid.content.Scene;
 import org.catrobat.catroid.content.Scope;
@@ -163,6 +164,11 @@ public class FormulaElement implements Serializable {
 			functionProvider.addFunctionsToMap(formulaFunctions);
 		}
 
+		formulaFunctions.put(Functions.CAMERA_DISTANCE_AT_XY, args -> {
+			CameraManager camera = StageActivity.getActiveCameraManager();
+			return camera == null || args.length != 2 || args[0] == null || args[1] == null
+					? -1.0 : camera.distanceAt(args[0], args[1]);
+		});
 		formulaFunctions.put(Functions.RAND, new BinaryFunction(this::interpretFunctionRand));
 		formulaFunctions.put(Functions.IF_THEN_ELSE, new TernaryFunction(this::interpretFunctionIfThenElse));
 	}

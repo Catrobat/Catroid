@@ -111,6 +111,8 @@ public class InternToExternGenerator {
 		INTERN_EXTERN_LANGUAGE_CONVERTER_MAP.put(Functions.LIST_ITEM.name(), R.string.formula_editor_function_list_item);
 		INTERN_EXTERN_LANGUAGE_CONVERTER_MAP.put(Functions.CONTAINS.name(), R.string.formula_editor_function_contains);
 		INTERN_EXTERN_LANGUAGE_CONVERTER_MAP.put(Functions.INDEX_OF_ITEM.name(), R.string.formula_editor_function_index_of_item);
+		INTERN_EXTERN_LANGUAGE_CONVERTER_MAP.put(Functions.CAMERA_DISTANCE_AT_XY.name(),
+				R.string.formula_editor_sensor_camera_distance_at_x_y);
 		INTERN_EXTERN_LANGUAGE_CONVERTER_MAP.put(Functions.COLOR_AT_XY.name(), R.string.formula_editor_sensor_color_at_x_y);
 		INTERN_EXTERN_LANGUAGE_CONVERTER_MAP.put(Functions.COLOR_EQUALS_COLOR.name(),
 				R.string.formula_editor_sensor_color_equals_color);

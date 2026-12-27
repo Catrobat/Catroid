@@ -1,0 +1,119 @@
+/*
+ * Catroid: An on-device visual programming system for Android devices
+ * Copyright (C) 2010-2026 The Catrobat Team
+ * (<http://developer.catrobat.org/credits>)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as
+ * published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * An additional term exception under section 7 of the GNU Affero
+ * General Public License, version 3, is available at
+ * http://developer.catrobat.org/license_additional_term
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+package org.catrobat.catroid.camera
+
+import org.catrobat.catroid.utils.Resolution
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class CameraDistanceTest {
+    private val stage = CameraStage(400f, 200f, Resolution(800, 400, 0, 100), Resolution(800, 600))
+    private val preview = PreviewGeometry(0.0, 0.0, 1.0, 1.0, 0, false, 4.0 / 3)
+    private val point = CameraPoint(0.25, 0.75)
+
+    @Test
+    fun stagePixelsRespectLetterboxingAndCenterCrop() {
+        val cropped = preview.copy(left = -0.5, width = 2.0)
+        assertEquals(CameraPoint(0.5, 0.5), stage.point(0.0, 0.0, cropped))
+        assertEquals(CameraPoint(0.625, 0.25), stage.point(100.0, 75.0, cropped))
+        assertEquals(point, stage.point(-100.0, -75.0, preview))
+    }
+
+    @Test
+    fun undoesDisplayMirrorBeforeSensorRotation() {
+        fun map(rotation: Int, mirror: Boolean = false) =
+            stage.point(-100.0, -75.0, preview.copy(rotation = rotation, mirrored = mirror))
+
+        assertEquals(CameraPoint(0.75, 0.75), map(90))
+        assertEquals(CameraPoint(0.75, 0.25), map(180))
+        assertEquals(CameraPoint(0.25, 0.25), map(270))
+        assertEquals(CameraPoint(0.75, 0.25), map(90, true))
+        assertEquals(point, map(270, true))
+    }
+
+    @Test
+    fun rejectsInvalidCoordinatesAndUncoveredPixels() {
+        for (x in listOf(Double.NaN, Double.POSITIVE_INFINITY, -201.0, 200.01)) {
+            assertNull(stage.point(x, 0.0, preview))
+        }
+        assertNull(stage.point(0.0, -101.0, preview))
+        assertNull(stage.point(180.0, 0.0, preview.copy(width = 0.8)))
+        assertNull(stage.point(0.0, 0.0, preview.copy(width = 0.0)))
+        assertNull(stage.point(0.0, 0.0, preview.copy(rotation = 45)))
+    }
+
+    @Test
+    fun verifiesReportedRegionAgainstPreviewCropWithinSensorCrop() {
+        val crop = SensorRect(100, 200, 4100, 3200)
+        // 16:9 preview discards 375 sensor rows at both top and bottom.
+        val expected = SensorRect(1040, 2200, 1160, 2320)
+        assertEquals(true, point.matches(16.0 / 9, crop, expected))
+        assertEquals(false, point.matches(4.0 / 3, crop, expected))
+        assertEquals(false, point.matches(16.0 / 9, crop, crop))
+        assertEquals(false, point.matches(16.0 / 9, crop, SensorRect(0, 0, 100, 100)))
+    }
+
+    @Test
+    fun onlyAConfirmedRequestCanSupplyOneFreshReadingForItsOwnPoint() {
+        val readings = DistanceReadings()
+        val request = checkNotNull(readings.begin(point, 1000))
+        assertNull(readings.begin(point, 1100))
+        readings.complete(request, 4f, 1200)
+        assertEquals(-1.0, readings.read(point, 1200), 0.0)
+        readings.focused(request)
+        readings.complete(request, 4f, 1250)
+        assertEquals(25.0, readings.read(point, 1300), 0.0)
+        assertEquals(-1.0, readings.read(CameraPoint(0.75, 0.25), 1300), 0.0)
+        readings.complete(request, 4f, 1800)
+        assertEquals(-1.0, readings.read(point, 1800), 0.0)
+    }
+
+    @Test
+    fun resettingDiscardsLateFramesEvenForTheSameCoordinate() {
+        val readings = DistanceReadings()
+        val old = checkNotNull(readings.begin(point, 1000))
+        readings.reset()
+        val current = checkNotNull(readings.begin(point, 1100))
+        readings.focused(old)
+        readings.complete(old, 2f, 1150)
+        assertEquals(-1.0, readings.read(point, 1150), 0.0)
+        readings.focused(current)
+        readings.complete(current, 2f, 1200)
+        assertEquals(50.0, readings.read(point, 1200), 0.0)
+        readings.reset()
+        assertEquals(-1.0, readings.read(point, 1201), 0.0)
+    }
+
+    @Test
+    fun infinityInvalidLensValuesAndOldFramesGiveNoEstimate() {
+        for (value in listOf(0f, -1f, Float.NaN, Float.POSITIVE_INFINITY, 2f)) {
+            val readings = DistanceReadings()
+            val request = checkNotNull(readings.begin(point, 1000))
+            readings.focused(request)
+            val time = if (value == 2f) 5000L else 1200L
+            readings.complete(request, value, time)
+            assertEquals(-1.0, readings.read(point, time), 0.0)
+        }
+    }
+}

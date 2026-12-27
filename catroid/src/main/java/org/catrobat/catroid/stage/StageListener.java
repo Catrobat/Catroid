@@ -52,6 +52,7 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 
 import org.catrobat.catroid.ProjectManager;
 import org.catrobat.catroid.camera.CameraManager;
+import org.catrobat.catroid.camera.CameraStage;
 import org.catrobat.catroid.common.LookData;
 import org.catrobat.catroid.common.ScreenModes;
 import org.catrobat.catroid.common.ScreenValues;
@@ -120,6 +121,7 @@ public class StageListener implements ApplicationListener {
 	public boolean firstFrameDrawn = false;
 
 	private boolean makeScreenshot = false;
+	private CameraStage cameraStage;
 	private int screenshotWidth;
 	private int screenshotHeight;
 	private int screenshotX;
@@ -818,6 +820,10 @@ public class StageListener implements ApplicationListener {
 		plotActor.reset();
 	}
 
+	public CameraStage getCameraStage() {
+		return cameraStage;
+	}
+
 	private void initScreenMode() {
 		screenshotWidth = ScreenValues.getResolutionForProject(project).getWidth();
 		screenshotHeight = ScreenValues.getResolutionForProject(project).getHeight();
@@ -850,6 +856,10 @@ public class StageListener implements ApplicationListener {
 			default:
 				break;
 		}
+		// The video stays fixed on screen when the virtual camera follows a sprite.
+		cameraStage = project.isCastProject() ? null : new CameraStage(virtualWidth, virtualHeight,
+				new Resolution(screenshotWidth, screenshotHeight, screenshotX, screenshotY),
+				ScreenValues.currentScreenResolution);
 		viewPort.update(ScreenValues.currentScreenResolution.getWidth(),
 				ScreenValues.currentScreenResolution.getHeight(),
 				false);

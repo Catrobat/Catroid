@@ -105,6 +105,10 @@ public class StageResourceHolder implements GatherCollisionInformationTask.OnPol
 		failedResources = new HashSet<>();
 		requiredResourcesSet = ProjectManager.getInstance().getCurrentProject().getRequiredResources();
 		requiredResourceCounter = requiredResourcesSet.size();
+		// Distance only observes an existing preview. The video brick owns permission and hardware setup.
+		if (requiredResourcesSet.contains(Brick.CAMERA_DISTANCE)) {
+			requiredResourceCounter--;
+		}
 
 		SensorHandler sensorHandler = SensorHandler.getInstance(stageActivity);
 		if (requiredResourcesSet.contains(Brick.SENSOR_ACCELERATION)) {
@@ -398,7 +402,8 @@ public class StageResourceHolder implements GatherCollisionInformationTask.OnPol
 
 	private CameraManager getCameraManager() {
 		if (stageActivity.cameraManager == null) {
-			stageActivity.cameraManager = new CameraManager(stageActivity);
+			stageActivity.cameraManager = new CameraManager(stageActivity,
+					requiredResourcesSet.contains(Brick.CAMERA_DISTANCE) ? stageActivity.getGdxGraphics().getView() : null);
 		}
 		return stageActivity.cameraManager;
 	}

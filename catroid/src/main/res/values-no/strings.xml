@@ -1641,6 +1641,7 @@
     <string formatted="false" name="formula_editor_function_touched">berøres av finger</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">berører farge</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">farge berører farge</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">kameraavstand ved</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">farge ved x y</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">farge er lik farge med % toleranse</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">akselerasjon x</string>

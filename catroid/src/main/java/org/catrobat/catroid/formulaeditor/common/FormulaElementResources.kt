@@ -221,6 +221,7 @@ object FormulaElementResources {
         when (functions) {
             Functions.ARDUINOANALOG, Functions.ARDUINODIGITAL -> Brick.BLUETOOTH_SENSORS_ARDUINO
             Functions.RASPIDIGITAL -> Brick.SOCKET_RASPI
+            Functions.CAMERA_DISTANCE_AT_XY -> Brick.CAMERA_DISTANCE
             else -> return
         }.let { resources.add(it) }
     }

@@ -1641,6 +1641,7 @@
     <string formatted="false" name="formula_editor_function_touched">ਉਂਗਲ ਨੂੰ ਛੂੰਹਦਾ ਹੈ</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">ਰੰਗ ਨੂੰ ਛੂੰਹਦਾ ਹੈ</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">ਰੰਗ ਰੰਗ ਨੂੰ ਛੂੰਹਦਾ ਹੈ</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">ਕੈਮਰੇ ਤੋਂ ਦੂਰੀ</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">x y \'ਤੇ ਰੰਗ</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">ਰੰਗ ਰੰਗ ਦੇ ਬਰਾਬਰ ਹੈ, % ਛੋਟ ਨਾਲ</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">ਪ੍ਰਵੇਗ x</string>

@@ -242,7 +242,7 @@ class CategoryListItems {
         val sensorHandler = SensorHandler.getInstance(activity)
         deviceSensorItems.addAll(
             toCategoryListItems(
-                activity, SENSORS_COLOR_AT_XY, SENSORS_COLOR_AT_XY_PARAMS
+                activity, POINT_SENSORS, POINT_SENSOR_PARAMS
             )
         )
         deviceSensorItems.addAll(
@@ -587,9 +587,14 @@ class CategoryListItems {
             R.string.formula_editor_function_color_touches_color_parameter
         )
 
-        private val SENSORS_COLOR_AT_XY = listOf(R.string.formula_editor_sensor_color_at_x_y)
-        private val SENSORS_COLOR_AT_XY_PARAMS =
-            listOf(R.string.formula_editor_sensor_color_at_x_y_parameter)
+        private val POINT_SENSORS = listOf(
+            R.string.formula_editor_sensor_color_at_x_y,
+            R.string.formula_editor_sensor_camera_distance_at_x_y
+        )
+        private val POINT_SENSOR_PARAMS = listOf(
+            R.string.formula_editor_sensor_color_at_x_y_parameter,
+            R.string.formula_editor_sensor_camera_distance_at_x_y_parameter
+        )
 
         private val SENSORS_COLOR_EQUALS_COLOR =
             listOf(R.string.formula_editor_sensor_color_equals_color)

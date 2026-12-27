@@ -24,11 +24,12 @@ package org.catrobat.catroid.camera
 
 import android.content.Context
 import android.os.Build
+import android.view.SurfaceHolder
 import android.view.SurfaceView
+import android.view.View
 import android.widget.FrameLayout
 import androidx.camera.core.Preview.SurfaceProvider
-import androidx.core.util.Consumer
-import java.util.concurrent.Executors
+import androidx.camera.core.SurfaceRequest
 import kotlin.math.roundToInt
 
 class PreviewView(context: Context) : FrameLayout(context) {
@@ -38,16 +39,75 @@ class PreviewView(context: Context) : FrameLayout(context) {
         addView(surfaceView)
     }
 
+    private var stageView: View? = null
+    private var onGeometry: ((PreviewGeometry?) -> Unit)? = null
+    private var currentRequest: SurfaceRequest? = null
+    private var transform: SurfaceRequest.TransformationInfo? = null
+
+    internal fun trackGeometry(stage: View, listener: (PreviewGeometry?) -> Unit) {
+        stageView = stage
+        onGeometry = listener
+        stage.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> updateGeometry() }
+        surfaceView.holder.addCallback(object : SurfaceHolder.Callback {
+            override fun surfaceCreated(holder: SurfaceHolder) = updateGeometry()
+            override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) =
+                updateGeometry()
+            override fun surfaceDestroyed(holder: SurfaceHolder) = listener(null)
+        })
+    }
+
+    internal fun clearGeometry() {
+        currentRequest = null
+        transform = null
+        onGeometry?.invoke(null)
+    }
+
+    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+        super.onLayout(changed, left, top, right, bottom)
+        updateGeometry()
+    }
+
+    private fun updateGeometry() {
+        val stage = stageView ?: return
+        val size = currentRequest?.resolution ?: return
+        val info = transform ?: return
+        val visible = surfaceView.isShown && surfaceView.holder.surface.isValid && info.hasCameraTransform()
+        if (!visible || stage.width <= 0 || stage.height <= 0) {
+            onGeometry?.invoke(null)
+            return
+        }
+        // getLocationInWindow includes the center-pivot scale applied by scaleView.
+        val origin = IntArray(2)
+        val surface = IntArray(2)
+        stage.getLocationInWindow(origin)
+        surfaceView.getLocationInWindow(surface)
+        onGeometry?.invoke(PreviewGeometry(
+            (surface[0] - origin[0]).toDouble() / stage.width,
+            (surface[1] - origin[1]).toDouble() / stage.height,
+            surfaceView.width * surfaceView.scaleX.toDouble() / stage.width,
+            surfaceView.height * surfaceView.scaleY.toDouble() / stage.height,
+            info.rotationDegrees, info.isMirroring, size.width.toDouble() / size.height
+        ))
+    }
+
     fun createSurfaceProvider() = SurfaceProvider { request ->
+        clearGeometry()
+        currentRequest = request
         with(request.resolution) {
             surfaceView.holder.setFixedSize(width, height)
             scaleView(width, height)
         }
-        request.provideSurface(
-            surfaceView.holder.surface,
-            Executors.newSingleThreadExecutor(),
-            Consumer { }
-        )
+        if (onGeometry != null) {
+            request.setTransformationInfoListener(context.mainExecutor) { info ->
+                if (request === currentRequest) {
+                    transform = info
+                    updateGeometry()
+                }
+            }
+        }
+        request.provideSurface(surfaceView.holder.surface, context.mainExecutor) {
+            if (request === currentRequest) clearGeometry()
+        }
     }
 
     private fun scaleView(imageWidth: Int, imageHeight: Int) {
