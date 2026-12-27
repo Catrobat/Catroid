@@ -23,7 +23,6 @@
 
 package org.catrobat.catroid.uiespresso.ui.fragment;
 
-import android.app.Instrumentation;
 import android.app.Activity;
 import android.app.Instrumentation;
 import android.content.Context;
@@ -42,6 +41,8 @@ import org.catrobat.catroid.common.ScreenModes;
 import org.catrobat.catroid.common.SoundInfo;
 import org.catrobat.catroid.content.Project;
 import org.catrobat.catroid.content.Sprite;
+import org.catrobat.catroid.content.bricks.Brick.BrickField;
+import org.catrobat.catroid.content.bricks.OpenUrlBrick;
 import org.catrobat.catroid.io.ResourceImporter;
 import org.catrobat.catroid.io.StorageOperations;
 import org.catrobat.catroid.io.XstreamSerializer;
@@ -92,6 +93,7 @@ import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.instanceOf;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.assertFalse;
 
@@ -123,6 +125,7 @@ public class ProjectOptionsTest {
 	private static final String PROJECT_NAME = "projectName";
 	private static final String NEW_PROJECT_NAME = "newProjectName";
 	private static final String EXISTING_PROJECT_NAME = "existingProjectName";
+	private static final String UPLOAD_ID = "8a87925d-8feb-4e71-8c6b-5b9ef6c685cb";
 	private static final String DESCRIPTION = "myDescription";
 	private static final String NOTES_AND_CREDITS = "myNotesAndCredits";
 	private static final Integer DURATION_WAIT_FOR_ZIP_FILE_IN_MILLISECONDS = 3000;
@@ -180,8 +183,7 @@ public class ProjectOptionsTest {
 
 	@Test
 	public void projectOptionsKeepsEditingItsProjectAfterAnUnrelatedLoad() throws Exception {
-		ProjectUploadTestActivity coveringActivity = launchSimulatedUpload(
-				"8a87925d-8feb-4e71-8c6b-5b9ef6c685cb", false);
+		ProjectUploadTestActivity coveringActivity = launchSimulatedUpload(UPLOAD_ID, false);
 		File otherDirectory = new File(DEFAULT_ROOT_DIRECTORY, EXISTING_PROJECT_NAME);
 		Project otherProject = XstreamSerializer.getInstance().loadProject(otherDirectory, context);
 		String otherDescription = otherProject.getDescription();
@@ -200,12 +202,63 @@ public class ProjectOptionsTest {
 		assertEquals(otherDescription, XstreamSerializer.getInstance().loadProject(otherDirectory, context).getDescription());
 	}
 
+	@Test
+	public void saveAfterApiKeyReplacementAndUploadRenameKeepsProjectAndMedia() throws Exception {
+		String url = "https://example.test/?key=TestToken12345678901234567890";
+		Sprite sprite = project.getDefaultScene().getSprite(TestUtils.DEFAULT_TEST_SPRITE_NAME);
+		sprite.getScript(0).addBrick(new OpenUrlBrick(url));
+		addMedia(project);
+
+		SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
+		int originalUploadCount = preferences.getInt(NUMBER_OF_UPLOADED_PROJECTS, 0);
+		preferences.edit().putInt(NUMBER_OF_UPLOADED_PROJECTS, 0).apply();
+		try {
+			launchSimulatedUpload(UPLOAD_ID, false);
+			onView(withText(R.string.api_replacement_dialog_accept)).inRoot(isDialog()).perform(click());
+			onView(withId(R.id.project_upload_name)).perform(replaceText(NEW_PROJECT_NAME));
+			closeSoftKeyboard();
+			selectUploadTag();
+			onView(withText(R.string.next)).inRoot(isDialog()).perform(click());
+			onView(withText(R.string.done)).inRoot(isDialog()).perform(click());
+
+			onView(withId(R.id.project_options_name)).check(matches(withText(NEW_PROJECT_NAME)));
+			saveDescriptionInProjectOptions();
+			Project saved = assertSavedUpload(NEW_PROJECT_NAME);
+			Sprite savedSprite = saved.getDefaultScene().getSprite(TestUtils.DEFAULT_TEST_SPRITE_NAME);
+			OpenUrlBrick savedBrick = (OpenUrlBrick) savedSprite.getScript(0).getBrick(0);
+			assertEquals(url, savedBrick.getFormulaWithBrickField(BrickField.OPEN_URL).getRoot().getValue());
+		} finally {
+			preferences.edit().putInt(NUMBER_OF_UPLOADED_PROJECTS, originalUploadCount).apply();
+		}
+	}
+
+	@Test
+	public void uploadCompletingAfterRenameInProjectOptionsKeepsShareUrl() throws Exception {
+		addMedia(project);
+		ProjectUploadTestActivity uploadActivity = launchSimulatedUpload(UPLOAD_ID, true);
+		selectUploadTag();
+		onView(withText(R.string.next)).inRoot(isDialog()).perform(click());
+		onView(withText(R.string.done)).inRoot(isDialog()).perform(click());
+
+		onView(withId(R.id.project_options_name)).perform(replaceText(NEW_PROJECT_NAME));
+		closeSoftKeyboard();
+		pressBack();
+
+		File renamedDirectory = new File(DEFAULT_ROOT_DIRECTORY, NEW_PROJECT_NAME);
+		assertTrue(renamedDirectory.isDirectory());
+		assertNull(ProjectIdUtils.INSTANCE.readServerProjectId(renamedDirectory));
+		uploadActivity.completeSimulatedUpload();
+
+		openContextualActionModeOverflowMenu();
+		onView(withText(R.string.project_options)).perform(click());
+		saveDescriptionInProjectOptions();
+		assertSavedUpload(NEW_PROJECT_NAME);
+	}
+
 	private void uploadAndSaveInProjectOptions(String uploadName, boolean finishUploadAfterDone,
 			boolean switchProjectsBeforeRename) throws Exception {
-		String uploadId = "8a87925d-8feb-4e71-8c6b-5b9ef6c685cb";
 		ProjectManager projectManager = ProjectManager.getInstance();
 		Project originalProject = projectManager.getCurrentProject();
-		File originalDirectory = originalProject.getDirectory();
 		addMedia(originalProject);
 
 		Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
@@ -213,15 +266,13 @@ public class ProjectOptionsTest {
 		int originalUploadCount = preferences.getInt(NUMBER_OF_UPLOADED_PROJECTS, 0);
 		preferences.edit().putInt(NUMBER_OF_UPLOADED_PROJECTS, 0).apply();
 		try {
-			ProjectUploadTestActivity uploadActivity = launchSimulatedUpload(uploadId, finishUploadAfterDone);
+			ProjectUploadTestActivity uploadActivity = launchSimulatedUpload(UPLOAD_ID, finishUploadAfterDone);
 
 			if (!PROJECT_NAME.equals(uploadName)) {
 				onView(withId(R.id.project_upload_name)).perform(replaceText(uploadName));
 				closeSoftKeyboard();
 			}
-			onView(withId(R.id.next)).perform(click());
-			onView(withId(R.id.next)).perform(click());
-			onView(withText("Game")).inRoot(isDialog()).perform(click());
+			selectUploadTag();
 			File otherDirectory = new File(DEFAULT_ROOT_DIRECTORY, EXISTING_PROJECT_NAME);
 			Project otherProject = switchProjectsBeforeRename
 					? XstreamSerializer.getInstance().loadProject(otherDirectory, context) : null;
@@ -238,26 +289,12 @@ public class ProjectOptionsTest {
 			onView(withId(R.id.project_options_name)).check(matches(withText(uploadName)));
 			onView(withText("Game")).check(matches(isDisplayed()));
 			if (finishUploadAfterDone) {
-				assertFalse((Constants.SHARE_PROJECT_URL + uploadId).equals(
+				assertFalse((Constants.SHARE_PROJECT_URL + UPLOAD_ID).equals(
 						projectManager.getCurrentProject().getXmlHeader().getRemixParentsUrlString()));
 				uploadActivity.completeSimulatedUpload();
 			}
-			onView(withId(R.id.project_options_description)).perform(replaceText(DESCRIPTION));
-			closeSoftKeyboard();
-			pressBack();
-
-			File uploadDirectory = new File(DEFAULT_ROOT_DIRECTORY, uploadName);
-			assertEquals(PROJECT_NAME.equals(uploadName), originalDirectory.exists());
-			Project saved = XstreamSerializer.getInstance().loadProject(uploadDirectory, context);
-			assertEquals(uploadName, saved.getName());
-			assertEquals(DESCRIPTION, saved.getDescription());
-			assertEquals(Collections.singletonList("Game"), saved.getTags());
-			assertEquals(Constants.SHARE_PROJECT_URL + uploadId,
-					saved.getXmlHeader().getRemixParentsUrlString());
-			assertEquals(uploadId, ProjectIdUtils.INSTANCE.readServerProjectId(uploadDirectory));
-			Sprite sprite = saved.getDefaultScene().getSprite(TestUtils.DEFAULT_TEST_SPRITE_NAME);
-			assertTrue(sprite.getLookList().get(0).getFile().isFile());
-			assertTrue(sprite.getSoundList().get(0).getFile().isFile());
+			saveDescriptionInProjectOptions();
+			assertSavedUpload(uploadName);
 			if (otherProject != null) {
 				Project untouched = XstreamSerializer.getInstance().loadProject(otherDirectory, context);
 				assertEquals(EXISTING_PROJECT_NAME, untouched.getName());
@@ -268,6 +305,33 @@ public class ProjectOptionsTest {
 		} finally {
 			preferences.edit().putInt(NUMBER_OF_UPLOADED_PROJECTS, originalUploadCount).apply();
 		}
+	}
+
+	private void selectUploadTag() {
+		onView(withId(R.id.next)).perform(click());
+		onView(withId(R.id.next)).perform(click());
+		onView(withText("Game")).inRoot(isDialog()).perform(click());
+	}
+
+	private void saveDescriptionInProjectOptions() {
+		onView(withId(R.id.project_options_description)).perform(replaceText(DESCRIPTION));
+		closeSoftKeyboard();
+		pressBack();
+	}
+
+	private Project assertSavedUpload(String uploadName) throws Exception {
+		File uploadDirectory = new File(DEFAULT_ROOT_DIRECTORY, uploadName);
+		assertEquals(PROJECT_NAME.equals(uploadName), new File(DEFAULT_ROOT_DIRECTORY, PROJECT_NAME).exists());
+		Project saved = XstreamSerializer.getInstance().loadProject(uploadDirectory, context);
+		assertEquals(uploadName, saved.getName());
+		assertEquals(DESCRIPTION, saved.getDescription());
+		assertEquals(Collections.singletonList("Game"), saved.getTags());
+		assertEquals(Constants.SHARE_PROJECT_URL + UPLOAD_ID, saved.getXmlHeader().getRemixParentsUrlString());
+		assertEquals(UPLOAD_ID, ProjectIdUtils.INSTANCE.readServerProjectId(uploadDirectory));
+		Sprite sprite = saved.getDefaultScene().getSprite(TestUtils.DEFAULT_TEST_SPRITE_NAME);
+		assertTrue(sprite.getLookList().get(0).getFile().isFile());
+		assertTrue(sprite.getSoundList().get(0).getFile().isFile());
+		return saved;
 	}
 
 	private ProjectUploadTestActivity launchSimulatedUpload(String uploadId, boolean deferCompletion) {

@@ -69,22 +69,25 @@ object ProjectIdUtils {
         null
     }
 
-    /** Persists [projectId] only while the uploaded directory is still at this path. */
+    /** Persists [projectId] to the uploaded directory, including after a project rename. */
     fun saveServerProjectId(projectDir: File, projectId: String, uploadedDirectoryKey: Any): Boolean {
         if (!UUID_REGEX.matches(projectId)) {
             return false
         }
         return synchronized(XstreamSerializer.getSaveLock()) {
-            if (projectDirectoryKey(projectDir) != uploadedDirectoryKey) {
-                return@synchronized false
-            }
+            val uploadedDirectory = projectDir.takeIf { projectDirectoryKey(it) == uploadedDirectoryKey }
+                // A local rename moves the project directory within the same projects folder.
+                ?: projectDir.absoluteFile.parentFile?.listFiles()?.firstOrNull {
+                    projectDirectoryKey(it) == uploadedDirectoryKey
+                }
+                ?: return@synchronized false
             try {
                 val shareUrl = Constants.SHARE_PROJECT_URL + projectId
-                File(projectDir, Constants.SERVER_PROJECT_ID_FILE_NAME).writeText(projectId)
+                File(uploadedDirectory, Constants.SERVER_PROJECT_ID_FILE_NAME).writeText(projectId)
                 ProjectManager.getInstance()?.currentProject
-                    ?.takeIf { it.directory?.absolutePath == projectDir.absolutePath }
+                    ?.takeIf { it.directory?.absolutePath == uploadedDirectory.absolutePath }
                     ?.xmlHeader?.remixParentsUrlString = shareUrl
-                writeShareUrl(projectDir, shareUrl)
+                writeShareUrl(uploadedDirectory, shareUrl)
             } catch (_: IOException) {
                 false
             }

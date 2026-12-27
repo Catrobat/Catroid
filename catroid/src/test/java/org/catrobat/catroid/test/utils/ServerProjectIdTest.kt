@@ -91,15 +91,21 @@ class ServerProjectIdTest {
     }
 
     @Test
-    fun `an upload completing after a directory move leaves the project that reused its path alone`() {
+    fun `an upload completing after a rename updates the moved project only`() {
         val codeXml = "<header><url></url></header>"
         val upload = project(codeXml)
         val directoryKey = directoryKey(upload)
-        assertTrue(upload.renameTo(File(folder.root, "moved")))
+        val moved = File(folder.root, "moved")
+        assertTrue(upload.renameTo(moved))
         assertTrue(upload.mkdir())
         val replacementXml = File(upload, Constants.CODE_XML_FILE_NAME).apply { writeText(codeXml) }
 
-        assertFalse(ProjectIdUtils.saveServerProjectId(upload, ownId, directoryKey))
+        assertTrue(ProjectIdUtils.saveServerProjectId(upload, ownId, directoryKey))
+        assertEquals(ownId, ProjectIdUtils.readServerProjectId(moved))
+        assertEquals(
+            "<header><url>${Constants.SHARE_PROJECT_URL}$ownId</url></header>",
+            File(moved, Constants.CODE_XML_FILE_NAME).readText()
+        )
         assertEquals(codeXml, replacementXml.readText())
         assertNull(ProjectIdUtils.readServerProjectId(upload))
     }

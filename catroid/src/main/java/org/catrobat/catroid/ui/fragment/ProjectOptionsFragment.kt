@@ -60,6 +60,7 @@ import org.catrobat.catroid.ui.PROJECT_DIR
 import org.catrobat.catroid.ui.ProjectRenameHelper
 import org.catrobat.catroid.ui.ProjectUploadActivity
 import org.catrobat.catroid.ui.runtimepermissions.RequiresPermissionTask
+import org.catrobat.catroid.utils.ProjectIdUtils
 import org.catrobat.catroid.utils.ToastUtil
 import org.catrobat.catroid.utils.notifications.StatusBarNotificationManager
 import org.koin.android.ext.android.inject
@@ -72,6 +73,7 @@ class ProjectOptionsFragment : Fragment() {
     private var _binding: FragmentProjectOptionsBinding? = null
     private val binding get() = _binding!!
     private var project: Project? = null
+    private var editingDirectoryKey: Any? = null
     private var sceneName: String? = null
 
     override fun onCreateView(
@@ -89,6 +91,7 @@ class ProjectOptionsFragment : Fragment() {
         (requireActivity() as AppCompatActivity).supportActionBar?.setTitle(R.string.project_options)
 
         project = projectManager.currentProject
+        editingDirectoryKey = project?.directory?.let(ProjectIdUtils::projectDirectoryKey)
         sceneName = projectManager.currentlyEditedScene.name
 
         setupNameInputLayout()
@@ -236,9 +239,12 @@ class ProjectOptionsFragment : Fragment() {
     override fun onResume() {
         super.onResume()
 
-        // A rename also updates the retained project's directory.
-        val currentProject = projectManager.currentProject
-        if (currentProject != null && currentProject !== project && currentProject.directory == project?.directory) {
+        // Upload can reload the project before renaming its directory.
+        val currentProject = projectManager.currentProject?.takeUnless { it === project }
+        val directoryKey = editingDirectoryKey
+        if (currentProject != null && directoryKey != null &&
+            currentProject.directory?.let(ProjectIdUtils::projectDirectoryKey) == directoryKey
+        ) {
             project = currentProject
             currentProject.getSceneByName(sceneName)?.let { projectManager.currentlyEditedScene = it }
         }
