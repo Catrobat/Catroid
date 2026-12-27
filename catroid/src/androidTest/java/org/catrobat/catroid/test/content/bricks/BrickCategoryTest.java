@@ -226,6 +226,7 @@ import org.catrobat.catroid.content.bricks.WaitBrick;
 import org.catrobat.catroid.content.bricks.WaitTillIdleBrick;
 import org.catrobat.catroid.content.bricks.WaitUntilBrick;
 import org.catrobat.catroid.content.bricks.WebRequestBrick;
+import org.catrobat.catroid.content.bricks.WebRequestWithHeadersBrick;
 import org.catrobat.catroid.content.bricks.WhenBackgroundChangesBrick;
 import org.catrobat.catroid.content.bricks.WhenBounceOffBrick;
 import org.catrobat.catroid.content.bricks.WhenBrick;
@@ -477,6 +478,7 @@ public class BrickCategoryTest {
 						ReadListFromDeviceBrick.class,
 						StoreCSVIntoUserListBrick.class,
 						WebRequestBrick.class,
+						WebRequestWithHeadersBrick.class,
 						LookRequestBrick.class,
 						AskBrick.class,
 						AskSpeechBrick.class,
@@ -488,6 +490,7 @@ public class BrickCategoryTest {
 						WhenTouchDownBrick.class,
 						WhenGamepadButtonPressedBrick.class,
 						WebRequestBrick.class,
+						WebRequestWithHeadersBrick.class,
 						LookRequestBrick.class,
 						OpenUrlBrick.class,
 						VibrationBrick.class,
