@@ -67,6 +67,8 @@ open class FormulaEditorComputeDialog(
         super.onCreate(savedInstanceState)
         val projectManager = ProjectManager.getInstance()
         if (needsCamera) {
+            // The camera surface also shows through transparent window insets when center-cropped.
+            window?.setBackgroundDrawableResource(R.color.app_background)
             setContentView(R.layout.dialog_formulaeditor_distance)
             val header = scope.project?.xmlHeader
             if (header != null && header.virtualScreenWidth > header.virtualScreenHeight) {

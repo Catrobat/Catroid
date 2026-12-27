@@ -34,6 +34,7 @@ import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions
+import androidx.test.espresso.matcher.RootMatchers.isDialog
 import androidx.test.espresso.matcher.ViewMatchers
 import androidx.test.rule.GrantPermissionRule
 import org.catrobat.catroid.R
@@ -258,11 +259,11 @@ class CameraResourceTest {
         }
         try {
             awaitState(provider, selected, CameraState.Type.OPEN)
-            onView(ViewMatchers.withId(R.id.compute_camera_preview)).check { view, error ->
+            onView(ViewMatchers.withId(R.id.compute_camera_preview)).inRoot(isDialog()).check { view, error ->
                 if (error != null) throw error
                 Assert.assertEquals(9.0 / 16, view.width.toDouble() / view.height, 0.01)
             }
-            onView(ViewMatchers.withId(R.id.formula_editor_compute_dialog_textview))
+            onView(ViewMatchers.withId(R.id.formula_editor_compute_dialog_textview)).inRoot(isDialog())
                 .check(matches(ViewMatchers.isDisplayed()))
         } finally {
             instrumentation.runOnMainSync { dialog.dismiss() }

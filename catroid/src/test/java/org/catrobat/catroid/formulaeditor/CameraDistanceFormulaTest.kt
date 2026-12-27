@@ -23,6 +23,7 @@
 package org.catrobat.catroid.formulaeditor
 
 import android.app.Activity
+import android.graphics.drawable.ColorDrawable
 import androidx.appcompat.app.AppCompatActivity
 import org.catrobat.catroid.ui.dialogs.FormulaEditorComputeDialog
 import org.robolectric.shadows.ShadowLooper
@@ -63,6 +64,11 @@ class CameraDistanceFormulaTest {
         checkComputePreview(1920, 1080)
     }
 
+    @Test
+    fun squareComputeKeepsTheCroppedSurfaceInsideTheDialog() {
+        checkComputePreview(1080, 1080)
+    }
+
     private fun checkComputePreview(width: Int, height: Int) {
         val activity = Robolectric.buildActivity(AppCompatActivity::class.java).setup().get()
         activity.setTheme(R.style.Catroid)
@@ -90,7 +96,13 @@ class CameraDistanceFormulaTest {
                 val preview = dialog.findViewById<android.view.View>(R.id.compute_camera_preview)
                 assertTrue(checkNotNull(preview).isShown)
                 val params = preview.layoutParams
-                assertEquals(9.0 / 16, params.width.toDouble() / params.height, 0.01)
+                val ratio = minOf(width, height).toDouble() / maxOf(width, height)
+                assertEquals(ratio, params.width.toDouble() / params.height, 0.01)
+                // A scaled SurfaceView is visible through transparent dialog background insets.
+                val background = checkNotNull(dialog.window?.decorView?.background)
+                assertTrue(background is ColorDrawable)
+                assertEquals(255, background.alpha)
+                assertEquals(false, background.getPadding(android.graphics.Rect()))
                 val controls = checkNotNull(dialog.findViewById<android.view.ViewGroup>(R.id.compute_camera_controls))
                 assertEquals(if (width > height) 90f else 0f, controls.getChildAt(0).rotation, 0f)
                 Mockito.verifyNoInteractions(stageCamera)
