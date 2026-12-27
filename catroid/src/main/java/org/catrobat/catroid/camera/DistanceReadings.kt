@@ -26,10 +26,12 @@ package org.catrobat.catroid.camera
 internal class DistanceReadings {
     data class Request(val point: CameraPoint, val started: Long)
     private data class Sample(val cm: Double, val time: Long, val region: FocusRegion?)
-    private class Target(var point: CameraPoint, var lastRead: Long) {
-        var previousRead = -1L
-        var lastScan = -1L
-    }
+    private data class Target(
+        var point: CameraPoint,
+        var lastRead: Long,
+        var lastScan: Long = -1L,
+        var previousRead: Long = -1L
+    )
     private data class Frame(val number: Long, val time: Long)
 
     private val targets = ArrayDeque<Target>()
