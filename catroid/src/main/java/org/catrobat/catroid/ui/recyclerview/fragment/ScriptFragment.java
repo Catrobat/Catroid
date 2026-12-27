@@ -25,7 +25,6 @@ package org.catrobat.catroid.ui.recyclerview.fragment;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import android.os.Parcelable;
 import android.util.Log;
@@ -74,7 +73,6 @@ import org.catrobat.catroid.ui.fragment.AddBrickFragment;
 import org.catrobat.catroid.ui.fragment.BrickCategoryFragment;
 import org.catrobat.catroid.ui.fragment.BrickCategoryFragment.OnCategorySelectedListener;
 import org.catrobat.catroid.ui.fragment.BrickSearchFragment;
-import org.catrobat.catroid.ui.fragment.CategoryBricksFactory;
 import org.catrobat.catroid.ui.fragment.UserDefinedBrickListFragment;
 import org.catrobat.catroid.ui.recyclerview.adapter.BrickAdapter;
 import org.catrobat.catroid.ui.recyclerview.backpack.BackpackActivity;
@@ -86,6 +84,7 @@ import org.catrobat.catroid.ui.recyclerview.util.UniqueNameProvider;
 import org.catrobat.catroid.ui.settingsfragments.SettingsFragment;
 import org.catrobat.catroid.utils.SnackbarUtil;
 import org.catrobat.catroid.utils.ToastUtil;
+import org.catrobat.catroid.web.WebpageUtils;
 
 import java.io.File;
 import java.io.IOException;
@@ -766,7 +765,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 				onBrickLongClick(brick, position);
 				break;
 			case R.string.brick_context_dialog_help:
-				openWebViewWithHelpPage(brick);
+				WebpageUtils.openDocumentationPage(requireContext(), brick.getHelpUrl());
 				break;
 			case R.string.brick_context_dialog_highlight_brick_parts:
 				List<Brick> bricksOfControlStructure = brick.getAllParts();
@@ -777,16 +776,6 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 				listView.highlightControlStructureBricks(positions);
 				break;
 		}
-	}
-
-	private void openWebViewWithHelpPage(Brick brick) {
-		Sprite sprite = ProjectManager.getInstance().getCurrentSprite();
-		Sprite backgroundSprite = ProjectManager.getInstance().getCurrentlyEditedScene().getBackgroundSprite();
-		String category = new CategoryBricksFactory().getBrickCategory(brick, sprite == backgroundSprite, getContext());
-
-		String brickHelpUrl = brick.getHelpUrl(category);
-		Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(brickHelpUrl));
-		startActivity(intent);
 	}
 
 	@Override

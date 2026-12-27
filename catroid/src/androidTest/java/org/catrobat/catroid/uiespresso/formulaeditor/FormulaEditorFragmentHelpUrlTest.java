@@ -23,10 +23,14 @@
 
 package org.catrobat.catroid.uiespresso.formulaeditor;
 
-import android.content.SharedPreferences;
-import android.preference.PreferenceManager;
+import android.app.Activity;
+import android.app.Instrumentation;
+import android.content.Intent;
+import android.net.Uri;
+import android.view.View;
 
 import org.catrobat.catroid.R;
+import org.catrobat.catroid.common.Constants;
 import org.catrobat.catroid.content.Project;
 import org.catrobat.catroid.content.Script;
 import org.catrobat.catroid.content.Sprite;
@@ -37,31 +41,31 @@ import org.catrobat.catroid.test.utils.TestUtils;
 import org.catrobat.catroid.testsuites.annotations.Cat;
 import org.catrobat.catroid.testsuites.annotations.Level;
 import org.catrobat.catroid.ui.SpriteActivity;
-import org.catrobat.catroid.ui.recyclerview.fragment.CategoryListFragment;
 import org.catrobat.catroid.uiespresso.formulaeditor.utils.FormulaEditorWrapper;
 import org.catrobat.catroid.uiespresso.util.UiTestUtils;
 import org.catrobat.catroid.uiespresso.util.rules.FragmentActivityTestRule;
+import org.hamcrest.Matcher;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.experimental.categories.Category;
 import org.junit.runner.RunWith;
 
-import java.util.Arrays;
-import java.util.Locale;
-
-import androidx.test.core.app.ApplicationProvider;
+import androidx.test.espresso.intent.Intents;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
-import static org.catrobat.catroid.CatroidApplication.defaultSystemLanguage;
-import static org.catrobat.catroid.common.SharedPreferenceKeys.DEVICE_LANGUAGE;
-import static org.catrobat.catroid.common.SharedPreferenceKeys.LANGUAGE_TAGS;
-import static org.catrobat.catroid.common.SharedPreferenceKeys.LANGUAGE_TAG_KEY;
 import static org.catrobat.catroid.uiespresso.content.brick.utils.BrickDataInteractionWrapper.onBrickAtPosition;
 import static org.catrobat.catroid.uiespresso.formulaeditor.utils.FormulaEditorWrapper.onFormulaEditor;
-import static org.junit.Assert.assertEquals;
 
+import static org.hamcrest.Matchers.allOf;
+
+import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.intent.Intents.intended;
+import static androidx.test.espresso.intent.Intents.intending;
+import static androidx.test.espresso.intent.matcher.IntentMatchers.hasAction;
+import static androidx.test.espresso.intent.matcher.IntentMatchers.hasData;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 
 @Category({Cat.AppUi.class, Level.Smoke.class})
@@ -71,16 +75,6 @@ public class FormulaEditorFragmentHelpUrlTest {
 	@Rule
 	public FragmentActivityTestRule<SpriteActivity> baseActivityTestRule = new
 			FragmentActivityTestRule<>(SpriteActivity.class, SpriteActivity.EXTRA_FRAGMENT_POSITION, SpriteActivity.FRAGMENT_SCRIPTS);
-
-	static String language = getLanguage();
-	static String functionsHelpUrl = "https://wiki.catrobat"
-			+ ".org/bin/view/Documentation/FormulaEditor/Functions/" + language;
-	static String logicHelpUrl = "https://wiki.catrobat.org/bin/view/Documentation/FormulaEditor"
-			+ "/Logic/" + language;
-	static String sensorsHelpUrl = "https://wiki.catrobat"
-			+ ".org/bin/view/Documentation/FormulaEditor/Sensors/" + language;
-	static String objectHelpUrl = "https://wiki.catrobat.org/bin/view/Documentation/FormulaEditor"
-			+ "/Properties/" + language;
 
 	@Before
 	public void setUp() throws Exception {
@@ -98,62 +92,43 @@ public class FormulaEditorFragmentHelpUrlTest {
 		project.getDefaultScene().addSprite(sprite);
 
 		baseActivityTestRule.launchActivity();
+		Intents.init();
+		intending(hasAction(Intent.ACTION_VIEW)).respondWith(new Instrumentation.ActivityResult(Activity.RESULT_OK, null));
+	}
+
+	@After
+	public void releaseIntents() {
+		Intents.release();
 	}
 
 	@Test
 	public void testFunctionsHelpUrl() {
-		onBrickAtPosition(1).onChildView(withId(R.id.brick_set_variable_edit_text))
-				.perform(click());
-		String helpUrl = onFormulaEditor()
-				.performOpenCategory(FormulaEditorWrapper.Category.FUNCTIONS)
-				.getHelpUrl(CategoryListFragment.FUNCTION_TAG, baseActivityTestRule.getActivity());
-		assertEquals(functionsHelpUrl, helpUrl);
+		checkHelpOpensFormulaReference(FormulaEditorWrapper.Category.FUNCTIONS);
 	}
 
 	@Test
 	public void testLogicHelpUrl() {
-		onBrickAtPosition(1).onChildView(withId(R.id.brick_set_variable_edit_text))
-				.perform(click());
-		String helpUrl = onFormulaEditor()
-				.performOpenCategory(FormulaEditorWrapper.Category.LOGIC)
-				.getHelpUrl(CategoryListFragment.LOGIC_TAG, baseActivityTestRule.getActivity());
-		assertEquals(logicHelpUrl, helpUrl);
+		checkHelpOpensFormulaReference(FormulaEditorWrapper.Category.LOGIC);
 	}
 
 	@Test
 	public void testSensorsHelpUrl() {
-		onBrickAtPosition(1).onChildView(withId(R.id.brick_set_variable_edit_text))
-				.perform(click());
-		String helpUrl = onFormulaEditor()
-				.performOpenCategory(FormulaEditorWrapper.Category.DEVICE)
-				.getHelpUrl(CategoryListFragment.SENSOR_TAG, baseActivityTestRule.getActivity());
-		assertEquals(sensorsHelpUrl, helpUrl);
+		checkHelpOpensFormulaReference(FormulaEditorWrapper.Category.DEVICE);
 	}
 
 	@Test
 	public void testObjectHelpUrl() {
-		onBrickAtPosition(1).onChildView(withId(R.id.brick_set_variable_edit_text))
-				.perform(click());
-		String helpUrl = onFormulaEditor()
-				.performOpenCategory(FormulaEditorWrapper.Category.OBJECT)
-				.getHelpUrl(CategoryListFragment.OBJECT_TAG, baseActivityTestRule.getActivity());
-		assertEquals(objectHelpUrl, helpUrl);
+		checkHelpOpensFormulaReference(FormulaEditorWrapper.Category.OBJECT);
 	}
 
-	public static String getLanguage() {
-		String language = "?language=";
-		SharedPreferences sharedPreferences = PreferenceManager
-				.getDefaultSharedPreferences(ApplicationProvider.getApplicationContext());
-		String languageTag = sharedPreferences.getString(LANGUAGE_TAG_KEY, "");
-		Locale locale;
+	private void checkHelpOpensFormulaReference(Matcher<View> category) {
+		onBrickAtPosition(1).onChildView(withId(R.id.brick_set_variable_edit_text)).perform(click());
+		onFormulaEditor().performOpenCategory(category);
+		onView(withId(R.id.wiki_help)).perform(click());
 
-		if (languageTag.equals(DEVICE_LANGUAGE)) {
-			locale = Locale.forLanguageTag(defaultSystemLanguage);
-		} else {
-			locale = Arrays.asList(LANGUAGE_TAGS).contains(languageTag)
-					? Locale.forLanguageTag(languageTag)
-					: Locale.forLanguageTag(defaultSystemLanguage);
-		}
-		return language + locale.getLanguage();
+		String locale = baseActivityTestRule.getActivity().getResources().getConfiguration()
+				.getLocales().get(0).toLanguageTag();
+		Uri expected = Uri.parse(Constants.MAIN_URL_HTTPS + "/app/docs/reference?locale=" + locale + "#formula");
+		intended(allOf(hasAction(Intent.ACTION_VIEW), hasData(expected)));
 	}
 }

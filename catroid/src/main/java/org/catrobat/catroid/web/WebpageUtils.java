@@ -40,6 +40,12 @@ public final class WebpageUtils {
 				Uri.parse(REGEX_WIKI)), null);
 	}
 
+	public static void openDocumentationPage(Context context, String url) {
+		String locale = context.getResources().getConfiguration().getLocales().get(0).toLanguageTag();
+		Uri localizedUrl = Uri.parse(url).buildUpon().appendQueryParameter("locale", locale).build();
+		startActivity(context, new Intent(Intent.ACTION_VIEW, localizedUrl), null);
+	}
+
 	public static void openWebPage(Context context, String url) {
 		startActivity(context, new Intent(Intent.ACTION_VIEW,
 				Uri.parse(url)), null);

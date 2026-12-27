@@ -218,7 +218,7 @@ public interface Brick extends Serializable, Cloneable {
 
 	boolean hasHelpPage();
 
-	String getHelpUrl(String category);
+	String getHelpUrl();
 
 	UUID getBrickID();
 
