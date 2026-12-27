@@ -23,6 +23,7 @@
 
 package org.catrobat.catroid.test.content.bricks
 
+import com.badlogic.gdx.scenes.scene2d.actions.SequenceAction
 import com.badlogic.gdx.utils.Pool
 import com.badlogic.gdx.utils.Pools
 import com.badlogic.gdx.utils.ReflectionPool
@@ -41,8 +42,12 @@ import org.catrobat.catroid.content.bricks.WebRequestWithHeadersBrick
 import org.catrobat.catroid.formulaeditor.Formula
 import org.catrobat.catroid.formulaeditor.FormulaElement
 import org.catrobat.catroid.formulaeditor.FormulaElement.ElementType
+import org.catrobat.catroid.formulaeditor.Operators
 import org.catrobat.catroid.formulaeditor.UserVariable
 import org.catrobat.catroid.io.XstreamSerializer
+import org.catrobat.catroid.stage.StageActivity
+import org.catrobat.catroid.stage.StageListener
+import org.catrobat.catroid.web.WebConnectionHolder
 import org.hamcrest.CoreMatchers.containsString
 import org.hamcrest.CoreMatchers.startsWith
 import org.hamcrest.MatcherAssert.assertThat
@@ -53,6 +58,8 @@ import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.Mockito.mock
+import org.mockito.Mockito.verifyNoInteractions
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
@@ -66,6 +73,31 @@ class WebRequestWithHeadersBrickTest {
     @After
     fun tearDown() {
         Pools.set(WebRequestAction::class.java, ReflectionPool(WebRequestAction::class.java))
+        StageActivity.stageListener = null
+    }
+
+    @Test
+    fun headersThatCannotBeInterpretedAreABadRequestAndNothingIsSent() {
+        val webConnectionHolder = mock(WebConnectionHolder::class.java)
+        StageActivity.stageListener = mock(StageListener::class.java)
+        StageActivity.stageListener.webConnectionHolder = webConnectionHolder
+        val answer = UserVariable("answer")
+        val action = WebRequestAction()
+        action.scope = Scope(Project(), Sprite("sprite"), SequenceAction())
+        action.formula = Formula(URL)
+        action.headersFormula = Formula(
+            FormulaElement(
+                ElementType.OPERATOR, Operators.DIVIDE.name, null,
+                FormulaElement(ElementType.NUMBER, "0", null),
+                FormulaElement(ElementType.NUMBER, "0", null)
+            )
+        )
+        action.userVariable = answer
+        action.grantPermission()
+
+        assertTrue(action.act(0f))
+        assertEquals(Constants.ERROR_BAD_REQUEST.toString(), answer.value)
+        verifyNoInteractions(webConnectionHolder)
     }
 
     @Test

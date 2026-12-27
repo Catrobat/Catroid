@@ -33,6 +33,7 @@ import org.catrobat.catroid.web.WebConnection
 import org.catrobat.catroid.web.WebConnection.WebRequestListener
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -50,6 +51,7 @@ class WebConnectionHeadersTest {
 
     companion object {
         private const val TIMEOUT_SECONDS = 5L
+        private const val HTTP_FOUND = 302
     }
 
     @Before
@@ -112,6 +114,59 @@ class WebConnectionHeadersTest {
 
         assertEquals(Constants.ERROR_BAD_REQUEST.toString(), listener.error)
         assertEquals(0, server.requestCount)
+    }
+
+    @Test
+    fun aRedirectToAnotherOriginGetsNoneOfTheHeaders() {
+        val otherOrigin = MockWebServer()
+        otherOrigin.enqueue(MockResponse().setBody("answer"))
+        otherOrigin.start()
+        val redirectingServer = startServerRedirectingTo(otherOrigin.url("/").toString())
+
+        try {
+            sendTo(redirectingServer, "X-Api-Key:secret\nUser-Agent:TestBot/2.0")
+
+            val firstRequest = redirectingServer.takeRequest(TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            val redirectedRequest = otherOrigin.takeRequest(TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            assertEquals("secret", firstRequest.getHeader("X-Api-Key"))
+            assertFalse(redirectedRequest.headers.names().contains("X-Api-Key"))
+            assertEquals(listOf(Constants.USER_AGENT), redirectedRequest.headers.values("User-Agent"))
+        } finally {
+            redirectingServer.shutdown()
+            otherOrigin.shutdown()
+        }
+    }
+
+    @Test
+    fun aRedirectWithinTheSameOriginKeepsTheHeaders() {
+        val redirectingServer = MockWebServer()
+        redirectingServer.enqueue(MockResponse().setResponseCode(HTTP_FOUND).setHeader("Location", "/next"))
+        redirectingServer.enqueue(MockResponse().setBody("answer"))
+        redirectingServer.start()
+
+        try {
+            sendTo(redirectingServer, "X-Api-Key:secret")
+
+            redirectingServer.takeRequest(TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            val redirectedRequest = redirectingServer.takeRequest(TIMEOUT_SECONDS, TimeUnit.SECONDS)
+            assertEquals("/next", redirectedRequest.path)
+            assertEquals("secret", redirectedRequest.getHeader("X-Api-Key"))
+        } finally {
+            redirectingServer.shutdown()
+        }
+    }
+
+    private fun startServerRedirectingTo(location: String): MockWebServer {
+        val redirectingServer = MockWebServer()
+        redirectingServer.enqueue(MockResponse().setResponseCode(HTTP_FOUND).setHeader("Location", location))
+        redirectingServer.start()
+        return redirectingServer
+    }
+
+    private fun sendTo(target: MockWebServer, headerLines: String) {
+        WebConnection(okHttpClient, listener, target.url("/").toString(), headerLines).sendWebRequest()
+        assertTrue(listener.finished.await(TIMEOUT_SECONDS, TimeUnit.SECONDS))
+        assertNull(listener.error)
     }
 
     private fun send(headerLines: String): RecordedRequest {
