@@ -1641,6 +1641,7 @@
     <string formatted="false" name="formula_editor_function_touched">انگلی کو چھوتا ہے</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">رنگ کو چھوتا ہے</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">رنگ، رنگ کو چھوتا ہے</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">x y پر کیمرے سے فاصلہ</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">x y پر رنگ</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">رنگ، رنگ کے برابر ہے، % رواداری کے ساتھ</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">اسراع x</string>

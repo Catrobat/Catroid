@@ -1641,6 +1641,7 @@
     <string formatted="false" name="formula_editor_function_touched">допира прст</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">допира боја</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">боја допира боја</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">растојание од камерата во x y</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">боја на x y</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">боја е еднаква на боја со % толеранција</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">забрзување x</string>

@@ -743,6 +743,10 @@ class FormulaEditorSensorListTest(
                 str(R.string.formula_editor_sensor_color_at_x_y_parameter), ""
             ),
             listOf(
+                str(R.string.formula_editor_sensor_camera_distance_at_x_y),
+                str(R.string.formula_editor_sensor_camera_distance_at_x_y_parameter), ""
+            ),
+            listOf(
                 str(R.string.formula_editor_sensor_color_equals_color),
                 str(R.string.formula_editor_sensor_color_equals_color_parameter), ""
             ),

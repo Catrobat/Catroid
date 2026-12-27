@@ -1641,6 +1641,7 @@
     <string formatted="false" name="formula_editor_function_touched">barmaqla toxunulur</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">rəngə toxunur</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">rəng rəngə toxunur</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">x y nöqtəsində kameraya qədər məsafə</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">x y nöqtəsindəki rəng</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">rəng rəngə % dözümlülüklə bərabərdir</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">təcil x</string>

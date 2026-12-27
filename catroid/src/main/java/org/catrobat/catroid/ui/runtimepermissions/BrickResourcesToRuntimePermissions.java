@@ -58,6 +58,14 @@ public final class BrickResourcesToRuntimePermissions {
 		throw new AssertionError("No.");
 	}
 
+	public static List<String> forComputeDialog(Brick.ResourcesSet resources, int apiLevel) {
+		List<String> permissions = translate(resources, apiLevel);
+		if (resources.contains(Brick.CAMERA_DISTANCE) && !permissions.contains(CAMERA)) {
+			permissions.add(CAMERA);
+		}
+		return permissions;
+	}
+
 	@SuppressLint({"UseSparseArrays", "InlinedApi"})
 	public static List<String> translate(Brick.ResourcesSet brickResources, int apiLevel) {
 		Map<Integer, List<String>> brickResourcesToPermissions = new HashMap<>();

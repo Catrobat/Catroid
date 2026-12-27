@@ -1641,6 +1641,7 @@
     <string formatted="false" name="formula_editor_function_touched">వేలిని తాకుతోందా</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">రంగును తాకుతోందా</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">రంగు రంగును తాకుతోందా</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">x y వద్ద కెమెరా నుండి దూరం</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">x y వద్ద రంగు</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">% సహనంతో రంగు రంగుకు సమానమా</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">త్వరణం x</string>
