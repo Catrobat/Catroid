@@ -96,7 +96,9 @@ class CameraDistanceFormulaTest {
                 val preview = dialog.findViewById<android.view.View>(R.id.compute_camera_preview)
                 assertTrue(checkNotNull(preview).isShown)
                 val params = preview.layoutParams
-                val ratio = minOf(width, height).toDouble() / maxOf(width, height)
+                // The video fills the screen on stage, including when a shared project has another shape.
+                val display = activity.resources.displayMetrics
+                val ratio = display.widthPixels.toDouble() / display.heightPixels
                 assertEquals(ratio, params.width.toDouble() / params.height, 0.01)
                 // A scaled SurfaceView is visible through transparent dialog background insets.
                 val background = checkNotNull(dialog.window?.decorView?.background)

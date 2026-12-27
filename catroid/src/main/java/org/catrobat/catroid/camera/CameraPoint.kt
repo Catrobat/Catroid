@@ -22,6 +22,7 @@
  */
 package org.catrobat.catroid.camera
 
+import org.catrobat.catroid.common.ScreenModes
 import org.catrobat.catroid.utils.Resolution
 import kotlin.math.abs
 import kotlin.math.min
@@ -48,10 +49,14 @@ class CameraStage @JvmOverloads constructor(
     }
 
     internal companion object {
-        // Compute stays in portrait. Turn the project clockwise before undoing the camera transform.
-        fun forCompute(size: Resolution) = CameraStage(
-            size.width.toFloat(), size.height.toFloat(), size, size, rotateClockwise = size.width > size.height
-        )
+        // Match the stage viewport before turning landscape coordinates into the portrait editor.
+        fun forCompute(size: Resolution, display: Resolution, mode: ScreenModes): CameraStage {
+            val screen = display.flipToFit(size)
+            val viewport = if (mode == ScreenModes.MAXIMIZE) size.resizeToFit(screen) else screen
+            return CameraStage(
+                size.width.toFloat(), size.height.toFloat(), viewport, screen, rotateClockwise = size.width > size.height
+            )
+        }
     }
 }
 

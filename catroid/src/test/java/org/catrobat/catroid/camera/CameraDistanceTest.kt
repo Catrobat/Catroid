@@ -22,6 +22,7 @@
  */
 package org.catrobat.catroid.camera
 
+import org.catrobat.catroid.common.ScreenModes
 import org.catrobat.catroid.utils.Resolution
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -66,7 +67,7 @@ class CameraDistanceTest {
     fun landscapeComputeMatchesTheStageForCroppedRearAndMirroredFrontCameras() {
         val size = Resolution(1920, 1080)
         val playing = CameraStage(1920f, 1080f, size, size)
-        val dialog = CameraStage.forCompute(size)
+        val dialog = CameraStage.forCompute(size, size.flipToPortrait(), ScreenModes.STRETCH)
         val landscape = preview.copy(top = -0.125, height = 1.25)
         val portrait = preview.copy(left = -0.125, width = 1.25)
         for (front in listOf(false, true)) {
@@ -77,7 +78,40 @@ class CameraDistanceTest {
             assertEquals(expected.y, actual.y, 0.00001)
         }
         assertNull(dialog.point(0.0, 541.0, portrait))
-        assertEquals(point, CameraStage.forCompute(Resolution(1080, 1920)).point(-270.0, -480.0, preview))
+        val screen = Resolution(1080, 1920)
+        val upright = CameraStage.forCompute(screen, screen, ScreenModes.STRETCH)
+        assertEquals(point, upright.point(-270.0, -480.0, preview))
+    }
+
+    @Test
+    fun computeMatchesTheFittedViewportOnALongerScreen() {
+        val size = Resolution(1080, 1920)
+        val screen = Resolution(1080, 2340)
+        val playing = CameraStage(1080f, 1920f, Resolution(1080, 1920, 0, 210), screen)
+        val dialog = CameraStage.forCompute(size, screen, ScreenModes.MAXIMIZE)
+        val upright = preview.copy(rotation = 90, left = -0.3125, width = 1.625)
+        assertEquals(playing.point(360.0, 480.0, upright), dialog.point(360.0, 480.0, upright))
+    }
+
+    @Test
+    fun landscapeComputeMatchesBothScreenModesWithDifferentScreenAndProjectAspects() {
+        val project = Resolution(1920, 1080)
+        val screen = Resolution(2340, 1080)
+        val fitted = Resolution(1920, 1080, 210, 0)
+        val landscape = preview.copy(top = -0.3125, height = 1.625)
+        val portrait = preview.copy(left = -0.3125, width = 1.625)
+        for (mode in ScreenModes.values()) {
+            val viewport = if (mode == ScreenModes.MAXIMIZE) fitted else screen
+            val playing = CameraStage(1920f, 1080f, viewport, screen)
+            val dialog = CameraStage.forCompute(project, screen.flipToPortrait(), mode)
+            for (front in listOf(false, true)) {
+                val upright = portrait.copy(rotation = if (front) 270 else 90, mirrored = front)
+                val actual = checkNotNull(dialog.point(480.0, -360.0, upright))
+                val expected = checkNotNull(playing.point(480.0, -360.0, landscape.copy(mirrored = front)))
+                assertEquals(expected.x, actual.x, 0.00001)
+                assertEquals(expected.y, actual.y, 0.00001)
+            }
+        }
     }
 
     @Test
@@ -200,6 +234,25 @@ class CameraDistanceTest {
             readings.pending?.takeIf { it.started == now }?.let { scans.add(it.point) }
         }
         assertEquals(points + points, scans.take(12))
+    }
+
+    @Test
+    fun aStreamOfNewPointsCannotStarveAContinuouslyRequestedPoint() {
+        // Also cover a swipe that loops back to old positions before they expire.
+        for (positions in listOf(30, 16)) {
+            val readings = DistanceReadings()
+            val fixedScans = mutableListOf<Long>()
+            for (now in 0L..10_000L step 100L) {
+                finishScan(readings, now)
+                readings.poll(point, now) {}
+                val moving = CameraPoint(0.05 + (now / 100 % positions) * 0.03, 0.25)
+                readings.poll(moving, now) {}
+                val scan = readings.pending
+                if (scan?.started == now && scan.point == point) fixedScans.add(now)
+            }
+            // Each scan takes four polling intervals. The fixed point should get every other turn.
+            assertEquals((0L..10_000L step 800L).toList(), fixedScans)
+        }
     }
 
     @Test

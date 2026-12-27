@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,6 +24,8 @@ package org.catrobat.catroid.camera
 
 import android.content.Context
 import android.util.AttributeSet
+import android.util.Size
+import android.view.Surface
 import android.view.SurfaceHolder
 import android.view.SurfaceView
 import android.view.View
@@ -38,10 +40,34 @@ class PreviewView @JvmOverloads constructor(context: Context, attrs: AttributeSe
 
     init {
         addView(surfaceView)
+        surfaceView.holder.addCallback(object : SurfaceHolder.Callback {
+            override fun surfaceCreated(holder: SurfaceHolder) = Unit
+
+            override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
+                surface = holder.surface
+                surfaceSize = Size(width, height)
+                provideIfReady()
+                updateGeometry()
+            }
+
+            override fun surfaceDestroyed(holder: SurfaceHolder) {
+                surface = null
+                surfaceSize = null
+                if (provided) {
+                    val request = currentRequest
+                    releaseRequest()
+                    request?.invalidate()
+                }
+            }
+        })
     }
 
     private var stageView: View? = null
     private var onGeometry: ((PreviewGeometry?) -> Unit)? = null
+    private var surface: Surface? = null
+    private var surfaceSize: Size? = null
+    private var provided = false
+    private var providerGeneration = 0
     private var currentRequest: SurfaceRequest? = null
     private var transform: SurfaceRequest.TransformationInfo? = null
 
@@ -49,17 +75,20 @@ class PreviewView @JvmOverloads constructor(context: Context, attrs: AttributeSe
         stageView = stage
         onGeometry = listener
         stage.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> updateGeometry() }
-        surfaceView.holder.addCallback(object : SurfaceHolder.Callback {
-            override fun surfaceCreated(holder: SurfaceHolder) = updateGeometry()
-            override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) =
-                updateGeometry()
-            override fun surfaceDestroyed(holder: SurfaceHolder) = listener(null)
-        })
     }
 
     internal fun clearGeometry() {
+        providerGeneration++
+        releaseRequest()
+    }
+
+    private fun releaseRequest() {
+        val request = currentRequest
         currentRequest = null
         transform = null
+        request?.clearTransformationInfoListener()
+        if (!provided) request?.willNotProvideSurface()
+        provided = false
         onGeometry?.invoke(null)
     }
 
@@ -84,7 +113,7 @@ class PreviewView @JvmOverloads constructor(context: Context, attrs: AttributeSe
         surfaceView.scaleX = scale.first
         surfaceView.scaleY = scale.second
         val stage = stageView ?: return
-        val visible = surfaceView.isShown && surfaceView.holder.surface.isValid && info.hasCameraTransform()
+        val visible = provided && surfaceView.isShown && surface?.isValid == true && info.hasCameraTransform()
         if (!visible || stage.width <= 0 || stage.height <= 0) {
             onGeometry?.invoke(null)
             return
@@ -103,18 +132,42 @@ class PreviewView @JvmOverloads constructor(context: Context, attrs: AttributeSe
         ))
     }
 
-    fun createSurfaceProvider() = SurfaceProvider { request ->
+    fun createSurfaceProvider(): SurfaceProvider {
         clearGeometry()
+        val generation = providerGeneration
+        return SurfaceProvider { request ->
+            if (generation == providerGeneration) {
+                acceptRequest(request)
+            } else {
+                request.willNotProvideSurface()
+            }
+        }
+    }
+
+    private fun acceptRequest(request: SurfaceRequest) {
+        releaseRequest()
         currentRequest = request
         surfaceView.holder.setFixedSize(request.resolution.width, request.resolution.height)
+        request.addRequestCancellationListener(context.mainExecutor) {
+            if (request === currentRequest) releaseRequest()
+        }
         request.setTransformationInfoListener(context.mainExecutor) { info ->
             if (request === currentRequest) {
                 transform = info
                 updateGeometry()
             }
         }
-        request.provideSurface(surfaceView.holder.surface, context.mainExecutor) {
-            if (request === currentRequest) clearGeometry()
+        provideIfReady()
+    }
+
+    // CameraX and SurfaceHolder callbacks can arrive in either order. setFixedSize is asynchronous.
+    private fun provideIfReady() {
+        val request = currentRequest ?: return
+        val ready = surface ?: return
+        if (provided || request.resolution != surfaceSize || !ready.isValid) return
+        provided = true
+        request.provideSurface(ready, context.mainExecutor) {
+            if (request === currentRequest) releaseRequest()
         }
     }
 }

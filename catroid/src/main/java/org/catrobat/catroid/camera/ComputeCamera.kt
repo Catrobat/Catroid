@@ -38,9 +38,9 @@ import org.catrobat.catroid.R
 import org.catrobat.catroid.content.CameraDistanceSource
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.utils.Resolution
+import org.catrobat.catroid.utils.ScreenValueHandler
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.Future
-import kotlin.math.min
 import kotlin.math.roundToInt
 
 /** A preview owned only by the Compute dialog. The stage never uses this camera or its readings. */
@@ -53,30 +53,24 @@ internal class ComputeCamera(
 ) : CameraDistanceSource, LifecycleEventObserver, Runnable {
     private val owner = generateSequence(context) { (it as? ContextWrapper)?.baseContext }
         .filterIsInstance<LifecycleOwner>().firstOrNull()
-    private val size = project?.xmlHeader?.run {
+    private val display = ScreenValueHandler.getScreenResolution(context)
+    private val stage = project?.xmlHeader?.run {
         if (virtualScreenWidth > 0 && virtualScreenHeight > 0) {
-            Resolution(virtualScreenWidth, virtualScreenHeight)
+            CameraStage.forCompute(Resolution(virtualScreenWidth, virtualScreenHeight), display, screenMode)
         } else {
             null
         }
     }
-    private val stage = size?.let { CameraStage.forCompute(it) }
     private var provider: ProcessCameraProvider? = null
     private var distance: CameraDistance? = null
     private var selector = DEFAULT_BACK_CAMERA
     private var generation = 0
 
     init {
-        size?.flipToPortrait()?.let { box ->
-            val screen = context.resources.displayMetrics
-            val scale = min(
-                screen.widthPixels * WIDTH_FRACTION / box.width,
-                screen.heightPixels * HEIGHT_FRACTION / box.height
-            )
-            view.layoutParams = view.layoutParams.apply {
-                width = (box.width * scale).roundToInt().coerceAtLeast(1)
-                height = (box.height * scale).roundToInt().coerceAtLeast(1)
-            }
+        // The stage video fills the display, even for projects with a different aspect ratio.
+        view.layoutParams = view.layoutParams.apply {
+            width = (display.width * PREVIEW_FRACTION).roundToInt().coerceAtLeast(1)
+            height = (display.height * PREVIEW_FRACTION).roundToInt().coerceAtLeast(1)
         }
         view.trackGeometry(view) { distance?.setGeometry(it) }
         switch.setOnClickListener {
@@ -176,8 +170,7 @@ internal class ComputeCamera(
     }
 
     private companion object {
-        const val WIDTH_FRACTION = 0.75f
-        const val HEIGHT_FRACTION = 0.5f
+        const val PREVIEW_FRACTION = 0.5f
         const val UPDATE_MS = 100L
     }
 }

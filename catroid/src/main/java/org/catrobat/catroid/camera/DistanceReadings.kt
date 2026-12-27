@@ -26,10 +26,13 @@ package org.catrobat.catroid.camera
 internal class DistanceReadings {
     data class Request(val point: CameraPoint, val started: Long)
     private data class Sample(val cm: Double, val time: Long, val region: FocusRegion?)
-    private data class Target(var point: CameraPoint, var lastRead: Long, var lastScan: Long = -1)
+    private class Target(var point: CameraPoint, var lastRead: Long) {
+        var previousRead = -1L
+        var lastScan = -1L
+    }
     private data class Frame(val number: Long, val time: Long)
 
-    private val targets = mutableListOf<Target>()
+    private val targets = ArrayDeque<Target>()
     private val samples = linkedMapOf<CameraPoint, Sample>()
     @Volatile
     var pending: Request? = null
@@ -62,6 +65,7 @@ internal class DistanceReadings {
         val target = targets.firstOrNull { it.point.near(point) }
         if (target != null) {
             target.point = point
+            if (target.lastRead != now) target.previousRead = target.lastRead
             target.lastRead = now
         } else {
             targets.add(Target(point, now))
@@ -73,12 +77,26 @@ internal class DistanceReadings {
     fun next(now: Long): Request? {
         if (pending != null) return null
         targets.removeAll { now - it.lastRead >= INTEREST_MS }
-        // The small sample cache must not evict a waiting target or erase its scan order.
-        val target = targets.minByOrNull { it.lastScan } ?: return null
-        if (target.lastScan >= 0 && now - target.lastScan < RETRY_MS) return null
-        samples[target.point]?.let { if (now - it.time in 0 until REFRESH_AFTER_MS) return null }
-        target.lastScan = now
-        return Request(target.point, now).also { pending = it }
+        // New positions join the tail. Keep the active point at the head until its scan finishes.
+        repeat(targets.size) {
+            val target = targets.first()
+            if (target.ready(now)) {
+                target.lastScan = now
+                return Request(target.point, now).also { pending = it }
+            }
+            rotateTargets()
+        }
+        return null
+    }
+
+    private fun Target.ready(now: Long): Boolean {
+        if (lastScan >= 0 && now - lastScan < RETRY_MS) return false
+        val sample = samples[point] ?: return true
+        return now - sample.time !in 0 until REFRESH_AFTER_MS
+    }
+
+    private fun rotateTargets() {
+        targets.addLast(targets.removeFirst())
     }
 
     @Synchronized
@@ -87,6 +105,14 @@ internal class DistanceReadings {
     @Synchronized
     fun finish(request: Request) {
         if (pending !== request) return
+        val scanned = targets.first()
+        rotateTargets()
+        // A swipe can queue many transient positions, even revisiting old ones. After one
+        // such scan, let the first point polled twice during that scan take its turn.
+        if (scanned.previousRead <= request.started) {
+            val waiting = targets.indexOfFirst { it.previousRead > request.started }
+            if (waiting > 0) targets.addFirst(targets.removeAt(waiting))
+        }
         pending = null
         focused = null
         firstFrame = null

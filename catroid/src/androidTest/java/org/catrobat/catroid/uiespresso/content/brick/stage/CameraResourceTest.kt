@@ -23,7 +23,13 @@
 package org.catrobat.catroid.uiespresso.content.brick.stage
 
 import android.Manifest
+import android.graphics.Bitmap
+import android.os.Handler
+import android.os.Looper
 import android.view.ContextThemeWrapper
+import android.view.PixelCopy
+import android.view.SurfaceView
+import android.view.View
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.CameraState
 import androidx.camera.lifecycle.ProcessCameraProvider
@@ -38,6 +44,7 @@ import androidx.test.espresso.matcher.RootMatchers.isDialog
 import androidx.test.espresso.matcher.ViewMatchers
 import androidx.test.rule.GrantPermissionRule
 import org.catrobat.catroid.R
+import org.catrobat.catroid.camera.PreviewView
 import org.catrobat.catroid.content.Scope
 import org.catrobat.catroid.content.bricks.Brick
 import org.catrobat.catroid.content.bricks.CameraBrick
@@ -248,6 +255,7 @@ class CameraResourceTest {
         val selected = if (provider.hasCamera(rear)) rear else CameraSelector.DEFAULT_FRONT_CAMERA
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         lateinit var dialog: FormulaEditorComputeDialog
+        lateinit var surface: SurfaceView
         instrumentation.runOnMainSync {
             val context = ContextThemeWrapper(baseActivityTestRule.activity, R.style.Catroid)
             dialog = FormulaEditorComputeDialog(context, scope)
@@ -255,13 +263,21 @@ class CameraResourceTest {
             element.setLeftChild(FormulaElement(FormulaElement.ElementType.NUMBER, "480", null))
             element.setRightChild(FormulaElement(FormulaElement.ElementType.NUMBER, "-270", null))
             dialog.setFormula(Formula(element))
+            dialog.create()
+            // Delay the drawing surface until CameraX has opened the camera.
+            surface = checkNotNull(dialog.findViewById<PreviewView>(R.id.compute_camera_preview)).surfaceView
+            surface.visibility = View.INVISIBLE
             dialog.show()
         }
         try {
             awaitState(provider, selected, CameraState.Type.OPEN)
+            instrumentation.runOnMainSync { surface.visibility = View.VISIBLE }
+            awaitPreviewFrame(surface)
             onView(ViewMatchers.withId(R.id.compute_camera_preview)).inRoot(isDialog()).check { view, error ->
                 if (error != null) throw error
-                Assert.assertEquals(9.0 / 16, view.width.toDouble() / view.height, 0.01)
+                val display = view.resources.displayMetrics
+                val screenAspect = display.widthPixels.toDouble() / display.heightPixels
+                Assert.assertEquals(screenAspect, view.width.toDouble() / view.height, 0.01)
             }
             onView(ViewMatchers.withId(R.id.formula_editor_compute_dialog_textview)).inRoot(isDialog())
                 .check(matches(ViewMatchers.isDisplayed()))
@@ -269,6 +285,37 @@ class CameraResourceTest {
             instrumentation.runOnMainSync { dialog.dismiss() }
         }
         awaitState(provider, selected, CameraState.Type.CLOSED)
+    }
+
+    // An open camera or a visible view alone does not mean the preview has received a frame.
+    private fun awaitPreviewFrame(surface: SurfaceView) {
+        val frame = CountDownLatch(1)
+        val pixel = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)
+        val handler = Handler(Looper.getMainLooper())
+        val probe = object : Runnable, PixelCopy.OnPixelCopyFinishedListener {
+            override fun run() {
+                if (!surface.isAttachedToWindow) return
+                if (surface.holder.surface.isValid) {
+                    PixelCopy.request(surface, pixel, this, handler)
+                } else {
+                    handler.postDelayed(this, FRAME_RETRY_MS)
+                }
+            }
+
+            override fun onPixelCopyFinished(result: Int) {
+                if (result == PixelCopy.SUCCESS) {
+                    frame.countDown()
+                } else {
+                    handler.postDelayed(this, FRAME_RETRY_MS)
+                }
+            }
+        }
+        handler.post(probe)
+        try {
+            assertTrue("No camera frame on the delayed surface", frame.await(10, TimeUnit.SECONDS))
+        } finally {
+            handler.removeCallbacks(probe)
+        }
     }
 
     private fun awaitState(provider: ProcessCameraProvider, selector: CameraSelector, expected: CameraState.Type) {
@@ -285,6 +332,7 @@ class CameraResourceTest {
     }
 
     companion object {
+        private const val FRAME_RETRY_MS = 100L
         private const val FRONT = true
         private const val ON = true
     }
