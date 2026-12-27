@@ -22,6 +22,7 @@
  */
 package org.catrobat.catroid.test.content.bricks
 
+import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.content.StartScript
@@ -109,10 +110,54 @@ class CopyUserDataBrickTest {
         assertNull(copiedBrick.getUserVariableWithBrickData(BrickData.FOR_ITEM_IN_USERLIST_VARIABLE))
     }
 
-    private fun copySpriteWith(brick: UserDataBrick): Sprite {
+    @Test
+    fun cloneOfAnObjectKeepsTheListsAndVariableOfItsForItemInListBrick() {
+        val brick = ForItemInUserListBrick()
+        brick.userDataMap[BrickData.FOR_ITEM_IN_USERLIST_LIST] = spriteList
+        brick.userDataMap[BrickData.FOR_ITEM_IN_USERLIST_VARIABLE] = spriteVariable
+        addScriptWith(brick)
+        ProjectManager.getInstance().currentProject = project
+
+        val clone = SpriteController().copyForCloneBrick(sprite)
+        val clonedBrick = firstBrickOf(clone)
+
+        val clonedList = clone.getUserList(SPRITE_LIST_NAME)
+        val clonedVariable = clone.getUserVariable(SPRITE_VARIABLE_NAME)
+        assertNotNull(clonedList)
+        assertNotNull(clonedVariable)
+        assertSame(clonedList, clonedBrick.getUserListWithBrickData(BrickData.FOR_ITEM_IN_USERLIST_LIST))
+        assertSame(
+            clonedVariable,
+            clonedBrick.getUserVariableWithBrickData(BrickData.FOR_ITEM_IN_USERLIST_VARIABLE)
+        )
+    }
+
+    @Test
+    fun cloneOfAnObjectKeepsTheProjectListOfItsAssertListsBrick() {
+        val brick = AssertUserListsBrick()
+        brick.userDataMap[BrickData.ASSERT_LISTS_ACTUAL] = projectList
+        brick.userDataMap[BrickData.ASSERT_LISTS_EXPECTED] = spriteList
+        addScriptWith(brick)
+        ProjectManager.getInstance().currentProject = project
+
+        val clone = SpriteController().copyForCloneBrick(sprite)
+        val clonedBrick = firstBrickOf(clone)
+
+        assertSame(projectList, clonedBrick.getUserListWithBrickData(BrickData.ASSERT_LISTS_ACTUAL))
+        assertSame(
+            clone.getUserList(SPRITE_LIST_NAME),
+            clonedBrick.getUserListWithBrickData(BrickData.ASSERT_LISTS_EXPECTED)
+        )
+    }
+
+    private fun addScriptWith(brick: UserDataBrick) {
         val script = StartScript()
         script.addBrick(brick)
         sprite.addScript(script)
+    }
+
+    private fun copySpriteWith(brick: UserDataBrick): Sprite {
+        addScriptWith(brick)
         return SpriteController().copy(sprite, project, project.defaultScene)
     }
 

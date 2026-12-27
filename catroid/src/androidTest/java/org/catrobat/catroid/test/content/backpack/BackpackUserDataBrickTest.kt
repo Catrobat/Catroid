@@ -28,12 +28,15 @@ import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.content.StartScript
+import org.catrobat.catroid.content.UserDefinedScript
 import org.catrobat.catroid.content.bricks.AssertUserListsBrick
 import org.catrobat.catroid.content.bricks.Brick
 import org.catrobat.catroid.content.bricks.Brick.BrickData
 import org.catrobat.catroid.content.bricks.ForItemInUserListBrick
 import org.catrobat.catroid.content.bricks.ForeverBrick
 import org.catrobat.catroid.content.bricks.UserDataBrick
+import org.catrobat.catroid.content.bricks.UserDefinedBrick
+import org.catrobat.catroid.content.bricks.UserDefinedReceiverBrick
 import org.catrobat.catroid.formulaeditor.UserList
 import org.catrobat.catroid.formulaeditor.UserVariable
 import org.catrobat.catroid.io.XstreamSerializer
@@ -43,10 +46,12 @@ import org.catrobat.catroid.ui.recyclerview.controller.SceneController
 import org.catrobat.catroid.ui.recyclerview.controller.ScriptController
 import org.catrobat.catroid.ui.recyclerview.controller.SpriteController
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -186,6 +191,90 @@ class BackpackUserDataBrickTest {
         )
     }
 
+    @Test
+    fun unpackedScriptWithoutStoredScopeUsesTheListOfTheProject() {
+        val brick = ForItemInUserListBrick()
+        brick.userDataMap[BrickData.FOR_ITEM_IN_USERLIST_LIST] = projectList
+        addScriptWith(brick)
+
+        packScript()
+        forgetStoredScopes()
+        unpackScriptInto(secondSprite)
+        val unpackedBrick = firstBrickOf(secondSprite)
+
+        assertSame(projectList, unpackedBrick.getUserListWithBrickData(BrickData.FOR_ITEM_IN_USERLIST_LIST))
+        assertTrue(secondSprite.userLists.isEmpty())
+    }
+
+    @Test
+    fun unpackedScriptWithoutStoredScopeUsesTheListOfTheObject() {
+        val brick = AssertUserListsBrick()
+        brick.userDataMap[BrickData.ASSERT_LISTS_ACTUAL] = firstSprite.getUserList(SPRITE_LIST_NAME)
+        addScriptWith(brick)
+        val existingList = UserList(SPRITE_LIST_NAME)
+        secondSprite.addUserList(existingList)
+
+        packScript()
+        forgetStoredScopes()
+        unpackScriptInto(secondSprite)
+        val unpackedBrick = firstBrickOf(secondSprite)
+
+        assertSame(existingList, unpackedBrick.getUserListWithBrickData(BrickData.ASSERT_LISTS_ACTUAL))
+        assertEquals(1, secondSprite.userLists.size)
+    }
+
+    @Test
+    fun unpackedDefinitionOfAPackedUserDefinedBrickUsesTheListOfTheProject() {
+        val forItemInListBrick = ForItemInUserListBrick()
+        forItemInListBrick.userDataMap[BrickData.FOR_ITEM_IN_USERLIST_LIST] = projectList
+        val userDefinedBrick = UserDefinedBrick()
+        val definition = UserDefinedScript(userDefinedBrick.userDefinedBrickID)
+        definition.scriptBrick = UserDefinedReceiverBrick(userDefinedBrick)
+        definition.addBrick(forItemInListBrick)
+        firstSprite.addScript(definition)
+        firstSprite.addUserDefinedBrick(userDefinedBrick)
+        val script = StartScript()
+        script.addBrick(userDefinedBrick)
+        firstSprite.addScript(script)
+
+        val bricksToPack = ArrayList<Brick>()
+        script.addToFlatList(bricksToPack)
+        ScriptController().pack(BACKPACK_GROUP_NAME, bricksToPack)
+        unpackScriptInto(secondSprite)
+
+        val unpackedDefinition = secondSprite.getUserDefinedScript(userDefinedBrick.userDefinedBrickID)
+        val unpackedBrick = unpackedDefinition.getBrick(0) as UserDataBrick
+        assertSame(projectList, unpackedBrick.getUserListWithBrickData(BrickData.FOR_ITEM_IN_USERLIST_LIST))
+        assertTrue(secondSprite.userLists.isEmpty())
+    }
+
+    @Test
+    fun unpackedScriptKeepsTheListsOfAllBricksApartWhenAnEarlierBrickRenamesOne() {
+        val firstBrick = ForItemInUserListBrick()
+        firstBrick.userDataMap[BrickData.FOR_ITEM_IN_USERLIST_LIST] = UserList(TAKEN_NAME)
+        val secondBrick = AssertUserListsBrick()
+        secondBrick.userDataMap[BrickData.ASSERT_LISTS_ACTUAL] = UserList(TAKEN_NAME)
+        secondBrick.userDataMap[BrickData.ASSERT_LISTS_EXPECTED] = UserList(RENAMED_NAME)
+        val script = StartScript()
+        script.addBrick(firstBrick)
+        script.addBrick(secondBrick)
+        firstSprite.addScript(script)
+        secondSprite.addUserVariable(UserVariable(TAKEN_NAME))
+
+        packAndUnpackScriptInto(secondSprite)
+        val unpackedSecondBrick = secondSprite.getScript(0).getBrick(1) as UserDataBrick
+
+        assertNotSame(
+            unpackedSecondBrick.getUserListWithBrickData(BrickData.ASSERT_LISTS_ACTUAL),
+            unpackedSecondBrick.getUserListWithBrickData(BrickData.ASSERT_LISTS_EXPECTED)
+        )
+    }
+
+    private fun forgetStoredScopes() {
+        backpackListManager.backpack.backpackedUserLists.remove(BACKPACK_GROUP_NAME)
+        backpackListManager.backpack.backpackedUserVariables.remove(BACKPACK_GROUP_NAME)
+    }
+
     private fun addScriptWith(brick: Brick) {
         val script = StartScript()
         script.addBrick(brick)
@@ -193,11 +282,18 @@ class BackpackUserDataBrickTest {
     }
 
     private fun packAndUnpackScriptInto(destinationSprite: Sprite) {
-        val scriptController = ScriptController()
+        packScript()
+        unpackScriptInto(destinationSprite)
+    }
+
+    private fun packScript() {
         val bricksToPack = ArrayList<Brick>()
         firstSprite.getScript(0).addToFlatList(bricksToPack)
-        scriptController.pack(BACKPACK_GROUP_NAME, bricksToPack)
+        ScriptController().pack(BACKPACK_GROUP_NAME, bricksToPack)
+    }
 
+    private fun unpackScriptInto(destinationSprite: Sprite) {
+        val scriptController = ScriptController()
         projectManager.currentSprite = destinationSprite
         backpackListManager.backpackedScripts[BACKPACK_GROUP_NAME]?.forEach { script ->
             scriptController.unpack(BACKPACK_GROUP_NAME, script, destinationSprite)
