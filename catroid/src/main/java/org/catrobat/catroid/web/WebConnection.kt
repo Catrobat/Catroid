@@ -26,6 +26,8 @@ import android.util.Log
 import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.Headers
+import okhttp3.HttpUrl
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
@@ -84,7 +86,14 @@ class WebConnection @JvmOverloads constructor(
                 requestBuilder.addHeader(headers.name(index), headers.value(index))
             }
             val request = requestBuilder.build()
-            call = okHttpClient.newCall(request)
+            val client = if (headers.size() == 0) {
+                okHttpClient
+            } else {
+                okHttpClient.newBuilder()
+                    .addNetworkInterceptor(CrossOriginHeaderFilter(request.url(), headers.names()))
+                    .build()
+            }
+            call = client.newCall(request)
             call?.enqueue(createCallback())
         } catch (exception: IllegalArgumentException) {
             weakListenerReference?.get()?.onRequestError(Constants.ERROR_BAD_REQUEST.toString())
@@ -119,6 +128,29 @@ class WebConnection @JvmOverloads constructor(
     fun cancelCall() {
         okHttpClient.dispatcher()?.executorService()?.execute {
             call?.cancel()
+        }
+    }
+
+    /**
+     * Removes the headers of the user from requests that a redirect sends to another origin,
+     * so a key for a trusted server is not passed on to a server the user did not approve.
+     */
+    private class CrossOriginHeaderFilter(
+        private val origin: HttpUrl,
+        private val headerNames: Set<String>
+    ) : Interceptor {
+        override fun intercept(chain: Interceptor.Chain): Response {
+            val request = chain.request()
+            val url = request.url()
+            val isSameOrigin = url.scheme() == origin.scheme() && url.host() == origin.host() &&
+                url.port() == origin.port()
+            if (isSameOrigin) {
+                return chain.proceed(request)
+            }
+            val requestBuilder = request.newBuilder()
+            headerNames.forEach { requestBuilder.removeHeader(it) }
+            requestBuilder.header(USER_AGENT_HEADER, Constants.USER_AGENT)
+            return chain.proceed(requestBuilder.build())
         }
     }
 

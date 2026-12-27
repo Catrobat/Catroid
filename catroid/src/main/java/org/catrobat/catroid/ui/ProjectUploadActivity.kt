@@ -351,7 +351,7 @@ open class ProjectUploadActivity : BaseActivity(),
     }
 
     private fun checkApiPattern() {
-        val regex = "<value>.*?((?=[A-Za-z]+[0-9]|[0-9]+[A-Za-z])[A-Za-z0-9]{24,45})"
+        val regex = "<value>[^<]*?((?=[A-Za-z]+[0-9]|[0-9]+[A-Za-z])[A-Za-z0-9]{24,45})"
         val apiPattern = Pattern.compile(regex, Pattern.CASE_INSENSITIVE)
         apiMatcher = apiPattern.matcher(xml)
         if (apiMatcher.find()) {

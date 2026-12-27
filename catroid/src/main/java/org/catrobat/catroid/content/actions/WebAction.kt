@@ -107,9 +107,16 @@ abstract class WebAction : Action(), WebRequestListener {
             return false
         }
 
-        if (requestStatus == RequestStatus.NOT_SENT && !sendRequest()) {
-            handleError(Constants.ERROR_TOO_MANY_REQUESTS.toString())
-            return true
+        if (requestStatus == RequestStatus.NOT_SENT) {
+            val headerLines = interpretHeaders()
+            if (headerLines == null) {
+                handleError(Constants.ERROR_BAD_REQUEST.toString())
+                return true
+            }
+            if (!sendRequest(headerLines)) {
+                handleError(Constants.ERROR_TOO_MANY_REQUESTS.toString())
+                return true
+            }
         }
         if (requestStatus == RequestStatus.WAITING) {
             return false
@@ -127,9 +134,9 @@ abstract class WebAction : Action(), WebRequestListener {
             askForPermission()
         }
 
-    private fun sendRequest(): Boolean {
+    private fun sendRequest(headerLines: String): Boolean {
         requestStatus = RequestStatus.WAITING
-        webConnection = WebConnection(this, url!!, interpretHeaders())
+        webConnection = WebConnection(this, url!!, headerLines)
 
         return if (stageListener.webConnectionHolder.addConnection(webConnection!!)) {
             webConnection!!.sendWebRequest()
@@ -137,7 +144,10 @@ abstract class WebAction : Action(), WebRequestListener {
         } else false
     }
 
-    open fun interpretHeaders(): String = ""
+    /**
+     * Returns the header lines to send, or null if they can't be interpreted.
+     */
+    open fun interpretHeaders(): String? = ""
 
     abstract fun handleResponse()
     abstract fun handleError(error: String)

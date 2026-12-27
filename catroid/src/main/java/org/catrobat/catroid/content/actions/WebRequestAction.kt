@@ -41,12 +41,13 @@ class WebRequestAction : WebAction() {
         } else super.act(delta)
     }
 
-    override fun interpretHeaders(): String {
+    override fun interpretHeaders(): String? {
+        val headers = headersFormula ?: return ""
         return try {
-            headersFormula?.interpretString(scope) ?: ""
+            headers.interpretString(scope)
         } catch (exception: InterpretationException) {
             Log.d(javaClass.simpleName, "Couldn't interpret the headers formula", exception)
-            ""
+            null
         }
     }
 
