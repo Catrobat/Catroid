@@ -82,6 +82,7 @@ import java.util.regex.Matcher
 import java.util.regex.Pattern
 
 private const val WEB_REQUEST_BRICK = "WebRequestBrick"
+private const val WEB_REQUEST_WITH_HEADERS_BRICK = "WebRequestWithHeadersBrick"
 private const val BACKGROUND_REQUEST_BRICK = "BackgroundRequestBrick"
 private const val LOOK_REQUEST_BRICK = "LookRequestBrick"
 private const val OPEN_URL_BRICK = "OpenUrlBrick"
@@ -341,7 +342,7 @@ open class ProjectUploadActivity : BaseActivity(),
 
         xml.findAnyOf(
             listOf(
-                WEB_REQUEST_BRICK, BACKGROUND_REQUEST_BRICK,
+                WEB_REQUEST_BRICK, WEB_REQUEST_WITH_HEADERS_BRICK, BACKGROUND_REQUEST_BRICK,
                 LOOK_REQUEST_BRICK, OPEN_URL_BRICK
             )
         )?.let {

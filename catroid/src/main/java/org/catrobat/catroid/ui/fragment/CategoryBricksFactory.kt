@@ -234,6 +234,7 @@ import org.catrobat.catroid.content.bricks.WaitBrick
 import org.catrobat.catroid.content.bricks.WaitTillIdleBrick
 import org.catrobat.catroid.content.bricks.WaitUntilBrick
 import org.catrobat.catroid.content.bricks.WebRequestBrick
+import org.catrobat.catroid.content.bricks.WebRequestWithHeadersBrick
 import org.catrobat.catroid.content.bricks.WhenBackgroundChangesBrick
 import org.catrobat.catroid.content.bricks.WhenBounceOffBrick
 import org.catrobat.catroid.content.bricks.WhenBrick
@@ -715,6 +716,7 @@ open class CategoryBricksFactory {
             )
         )
         dataBrickList.add(WebRequestBrick(context.getString(R.string.brick_web_request_default_value)))
+        dataBrickList.add(createWebRequestWithHeadersBrick(context))
         when {
             !isBackgroundSprite -> dataBrickList.add(LookRequestBrick(BrickValues.LOOK_REQUEST))
             ProjectManager.getInstance().currentProject.xmlHeader.islandscapeMode() -> dataBrickList.add(
@@ -738,6 +740,11 @@ open class CategoryBricksFactory {
         }
         return dataBrickList
     }
+
+    private fun createWebRequestWithHeadersBrick(context: Context) = WebRequestWithHeadersBrick(
+        context.getString(R.string.brick_web_request_with_headers_default_value),
+        WebRequestWithHeadersBrick.DEFAULT_HEADERS
+    )
 
     private fun createLookOrBackgroundRequestBrick(isBackgroundSprite: Boolean): Brick = when {
         !isBackgroundSprite -> LookRequestBrick(BrickValues.LOOK_REQUEST)
@@ -765,6 +772,7 @@ open class CategoryBricksFactory {
             deviceBrickList.add(SetNfcTagBrick(context.getString(R.string.brick_set_nfc_tag_default_value)))
         }
         deviceBrickList.add(WebRequestBrick(context.getString(R.string.brick_web_request_default_value)))
+        deviceBrickList.add(createWebRequestWithHeadersBrick(context))
         deviceBrickList.add(createLookOrBackgroundRequestBrick(isBackgroundSprite))
         deviceBrickList.add(OpenUrlBrick(BrickValues.OPEN_IN_BROWSER))
         deviceBrickList.add(VibrationBrick(BrickValues.VIBRATE_SECONDS))
@@ -1252,6 +1260,7 @@ open class CategoryBricksFactory {
             is WhenBackgroundChangesBrick -> category = res.getString(R.string.category_event)
             is SetVariableBrick -> category = res.getString(R.string.category_data)
             is WebRequestBrick -> category = res.getString(R.string.category_data)
+            is WebRequestWithHeadersBrick -> category = res.getString(R.string.category_data)
             is StoreCSVIntoUserListBrick -> category = res.getString(R.string.category_data)
             is UserDefinedBrick -> category = res.getString(R.string.category_user_bricks)
             is UserDefinedReceiverBrick -> category = res.getString(R.string.category_user_bricks)

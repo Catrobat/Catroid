@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -24,18 +24,30 @@ package org.catrobat.catroid.content.actions
 
 import android.util.Log
 import okhttp3.Response
+import org.catrobat.catroid.formulaeditor.Formula
+import org.catrobat.catroid.formulaeditor.InterpretationException
 import org.catrobat.catroid.formulaeditor.UserVariable
 import java.io.IOException
 
 class WebRequestAction : WebAction() {
     var userVariable: UserVariable? = null
     var response: String? = null
+    var headersFormula: Formula? = null
 
     override fun act(delta: Float): Boolean {
         val scopeInitialized = scope?.sprite != null && scope?.sequence != null
         return if (userVariable == null || formula == null || !scopeInitialized) {
             true
         } else super.act(delta)
+    }
+
+    override fun interpretHeaders(): String {
+        return try {
+            headersFormula?.interpretString(scope) ?: ""
+        } catch (exception: InterpretationException) {
+            Log.d(javaClass.simpleName, "Couldn't interpret the headers formula", exception)
+            ""
+        }
     }
 
     override fun handleResponse() {

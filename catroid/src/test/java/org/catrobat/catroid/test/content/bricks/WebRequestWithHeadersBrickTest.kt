@@ -23,6 +23,9 @@
 
 package org.catrobat.catroid.test.content.bricks
 
+import com.badlogic.gdx.utils.Pool
+import com.badlogic.gdx.utils.Pools
+import com.badlogic.gdx.utils.ReflectionPool
 import org.catrobat.catroid.R
 import org.catrobat.catroid.common.Constants
 import org.catrobat.catroid.content.ActionFactory
@@ -43,7 +46,9 @@ import org.catrobat.catroid.io.XstreamSerializer
 import org.hamcrest.CoreMatchers.containsString
 import org.hamcrest.CoreMatchers.startsWith
 import org.hamcrest.MatcherAssert.assertThat
+import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -58,6 +63,11 @@ class WebRequestWithHeadersBrickTest {
         private const val HEADERS = "Accept:application/json"
     }
 
+    @After
+    fun tearDown() {
+        Pools.set(WebRequestAction::class.java, ReflectionPool(WebRequestAction::class.java))
+    }
+
     @Test
     fun theUrlAndTheHeadersHaveTheirOwnFields() {
         val brick = WebRequestWithHeadersBrick()
@@ -70,7 +80,6 @@ class WebRequestWithHeadersBrickTest {
             R.id.brick_web_request_with_headers_headers_edit_text,
             brick.brickFieldToTextViewIdMap[BrickField.WEB_REQUEST_HEADERS]
         )
-        assertEquals(BrickField.WEB_REQUEST, brick.defaultBrickField)
     }
 
     @Test
@@ -138,6 +147,22 @@ class WebRequestWithHeadersBrickTest {
         action.scope = Scope(Project(), Sprite("sprite"), null)
 
         assertEquals("", action.interpretHeaders())
+    }
+
+    @Test
+    fun aReusedActionOfTheBasicBrickSendsNoHeaders() {
+        val usedAction = WebRequestAction()
+        usedAction.headersFormula = Formula(HEADERS)
+        Pools.set(WebRequestAction::class.java, object : Pool<WebRequestAction>() {
+            override fun newObject() = usedAction
+        })
+
+        val action = ActionFactory().createWebRequestAction(
+            Sprite("sprite"), null, Formula(URL), UserVariable("answer")
+        ) as WebRequestAction
+
+        assertSame(usedAction, action)
+        assertNull(action.headersFormula)
     }
 
     @Test

@@ -1290,6 +1290,8 @@
     <string formatted="false" name="brick_web_request">Send web request to</string>
     <string formatted="false" name="brick_web_request_default_value">https://share.catrobat.org/brick-defaults/joke.txt</string>
     <string formatted="false" name="brick_web_request_result">and store answer in</string>
+    <string formatted="false" name="brick_web_request_headers">with headers</string>
+    <string formatted="false" name="brick_web_request_with_headers_default_value" translatable="false">https://icanhazdadjoke.com/</string>
     <string formatted="false" name="web_request_warning_title">Allow web access?</string>
     <string formatted="false" name="web_request_warning_message">Be very careful before allowing access, since the
         link may expose your personal information, such as your precise geographical location or any text

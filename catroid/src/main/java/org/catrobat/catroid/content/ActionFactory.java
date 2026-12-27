@@ -1706,7 +1706,16 @@ public class ActionFactory extends Actions {
 		Scope scope = new Scope(ProjectManager.getInstance().getCurrentProject(), sprite, sequence);
 		action.setScope(scope);
 		action.setFormula(variableFormula);
+		action.setHeadersFormula(null);
 		action.setUserVariable(userVariable);
+		return action;
+	}
+
+	public Action createWebRequestAction(Sprite sprite, SequenceAction sequence, Formula urlFormula,
+			Formula headersFormula, UserVariable userVariable) {
+		WebRequestAction action = (WebRequestAction) createWebRequestAction(sprite, sequence, urlFormula,
+				userVariable);
+		action.setHeadersFormula(headersFormula);
 		return action;
 	}
 
