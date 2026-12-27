@@ -602,7 +602,8 @@ class ProjectListFragment(
     }
 
     private fun getLocalProjectListAsync(callback: LoadProjectsListener) {
-        coroutineScope.launch {
+        // The scope of the view: once the view is destroyed, the callback must not run anymore.
+        viewLifecycleOwnerLiveData.value?.lifecycleScope?.launch(Dispatchers.IO) {
             val newItems: MutableList<ProjectData> = ArrayList()
 
             lock.lock()
