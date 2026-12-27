@@ -1596,6 +1596,7 @@
     <string formatted="false" name="formula_editor_function_touched">碰到手指</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">碰到颜色</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">颜色碰到颜色</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">x y 处到相机的距离</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">x y 处的颜色</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">颜色等于颜色（容差 %）</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">x 方向加速度</string>

@@ -1686,6 +1686,7 @@
     <string formatted="false" name="formula_editor_function_touched">atinge degetul</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">atinge culoarea</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">culoarea atinge culoarea</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">distanța față de cameră la x y</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">culoarea la x y</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">culoarea este egală cu culoarea cu toleranța %</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">accelerație x</string>

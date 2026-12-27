@@ -28,15 +28,18 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.input.InputManager
 import android.os.Bundle
+import android.util.AttributeSet
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.R
 import org.catrobat.catroid.bluetooth.base.BluetoothDevice
 import org.catrobat.catroid.bluetooth.base.BluetoothDeviceService
+import org.catrobat.catroid.camera.ComputeCamera
 import org.catrobat.catroid.common.CatroidService
 import org.catrobat.catroid.common.ServiceProvider
 import org.catrobat.catroid.content.Scope
@@ -54,6 +57,8 @@ open class FormulaEditorComputeDialog(
     private val context: Context,
     private val scope: Scope
 ) : AlertDialog(context), SensorEventListener {
+    private var needsCamera = false
+    private var camera: ComputeCamera? = null
     private var formulaToCompute: Formula? = null
     private var computeTextView: TextView? = null
     private var gamepadInput: FormulaEditorGamepadInput? = null
@@ -61,7 +66,20 @@ open class FormulaEditorComputeDialog(
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val projectManager = ProjectManager.getInstance()
-        if (projectManager.isCurrentProjectLandscapeMode) {
+        if (needsCamera) {
+            // The camera surface also shows through transparent window insets when center-cropped.
+            window?.setBackgroundDrawableResource(R.color.app_background)
+            setContentView(R.layout.dialog_formulaeditor_distance)
+            val header = scope.project?.xmlHeader
+            if (header != null && header.virtualScreenWidth > header.virtualScreenHeight) {
+                findViewById<ComputeCameraControls>(R.id.compute_camera_controls)?.turnForLandscape()
+            }
+            computeTextView = findViewById(R.id.formula_editor_compute_dialog_textview)
+            camera = ComputeCamera(
+                context, scope.project, checkNotNull(findViewById(R.id.compute_camera_preview)),
+                checkNotNull(findViewById(R.id.compute_camera_switch))
+            ) { showFormulaResult(scope, AndroidStringProvider(context)) }
+        } else if (projectManager.isCurrentProjectLandscapeMode) {
             setContentView(R.layout.dialog_formulaeditor_compute_landscape)
             computeTextView = findViewById(R.id.formula_editor_compute_dialog_textview_landscape_mode)
         } else {
@@ -76,6 +94,7 @@ open class FormulaEditorComputeDialog(
 
         val resourcesSet = Brick.ResourcesSet()
         formula.addRequiredResources(resourcesSet)
+        needsCamera = resourcesSet.contains(Brick.CAMERA_DISTANCE)
 
         if (resourcesSet.contains(Brick.MICROPHONE)) {
             SensorHandler.getInstance(context).setSensorLoudness(SensorLoudness())
@@ -123,6 +142,7 @@ open class FormulaEditorComputeDialog(
 
     override fun onStart() {
         super.onStart()
+        camera?.start()
         gamepadInput?.start(context.getSystemService(InputManager::class.java))
     }
 
@@ -140,6 +160,7 @@ open class FormulaEditorComputeDialog(
         gamepadInput?.dispatchGenericMotionEvent(event) == true || super.dispatchGenericMotionEvent(event)
 
     override fun onStop() {
+        camera?.stop()
         gamepadInput?.stop()
         SensorHandler.unregisterListener(this)
         SensorHandler.stopSensorListeners()
@@ -155,8 +176,14 @@ open class FormulaEditorComputeDialog(
     private fun showFormulaResult(scope: Scope, stringProvider: Formula.StringProvider) {
         val textView = computeTextView ?: return
         val formula = formulaToCompute ?: return
-        val result = formula.getUserFriendlyString(stringProvider, scope)
-        setDialogTextView(textView, NumberFormats.trimTrailingCharacters(result))
+        val evaluation = camera?.let { scope.copy(cameraDistance = it) } ?: scope
+        val result = formula.getUserFriendlyString(stringProvider, evaluation)
+        val text = NumberFormats.trimTrailingCharacters(result)
+        if (camera == null) {
+            setDialogTextView(textView, text)
+        } else if (textView.text.toString() != text) {
+            textView.text = text
+        }
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
@@ -180,5 +207,27 @@ open class FormulaEditorComputeDialog(
 
     companion object {
         private const val TEXT_HEIGHT_MARGIN_FACTOR = 0.5
+    }
+}
+
+/** Rotate the result and camera switch together, leaving the camera surface upright. */
+class ComputeCameraControls(context: Context, attrs: AttributeSet) : FrameLayout(context, attrs) {
+    fun turnForLandscape() {
+        getChildAt(0).rotation = CLOCKWISE
+        requestLayout()
+    }
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val controls = getChildAt(0)
+        if (controls.rotation == CLOCKWISE) {
+            controls.measure(heightMeasureSpec, widthMeasureSpec)
+            setMeasuredDimension(controls.measuredHeight, controls.measuredWidth)
+        } else {
+            super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+        }
+    }
+
+    private companion object {
+        const val CLOCKWISE = 90f
     }
 }

@@ -1641,6 +1641,7 @@
     <string formatted="false" name="formula_editor_function_touched">inagusa kidole</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">inagusa rangi</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">rangi inagusa rangi</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">umbali kutoka kwa kamera katika x y</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">rangi kwenye x y</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">rangi ni sawa na rangi kwa uvumilivu wa %</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">mchapuko x</string>

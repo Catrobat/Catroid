@@ -25,8 +25,13 @@ package org.catrobat.catroid.content
 
 import com.badlogic.gdx.scenes.scene2d.actions.SequenceAction
 
-data class Scope(
+fun interface CameraDistanceSource {
+    fun distanceAt(x: Double, y: Double): Double
+}
+
+data class Scope @JvmOverloads constructor(
     val project: Project?,
     val sprite: Sprite,
-    val sequence: SequenceAction?
+    val sequence: SequenceAction?,
+    val cameraDistance: CameraDistanceSource? = null
 )

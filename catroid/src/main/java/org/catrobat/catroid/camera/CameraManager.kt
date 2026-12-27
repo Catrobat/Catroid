@@ -38,6 +38,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
 import org.catrobat.catroid.R
+import org.catrobat.catroid.content.CameraDistanceSource
 import org.catrobat.catroid.stage.StageActivity
 import org.catrobat.catroid.ui.settingsfragments.SettingsFragment.isAIFaceNameDetectionSharedPreferenceEnabled
 import org.catrobat.catroid.utils.MobileServiceAvailability
@@ -47,14 +48,16 @@ import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import org.koin.java.KoinJavaComponent.get
 
-class CameraManager(private val stageActivity: StageActivity) : LifecycleOwner {
+class CameraManager(private val stageActivity: StageActivity, stageView: View?) : LifecycleOwner, CameraDistanceSource {
+    private val distance = stageView?.let { CameraDistance(stageActivity.mainExecutor) }
     private val cameraProvider = ProcessCameraProvider.getInstance(stageActivity).get()
     private val lifecycle = LifecycleRegistry(this)
     val previewView = PreviewView(stageActivity).apply {
+        if (stageView != null && distance != null) trackGeometry(stageView, distance::setGeometry)
         visibility = View.INVISIBLE
     }
 
-    private val previewUseCase = Preview.Builder().build()
+    private val previewUseCase = distance?.preview ?: Preview.Builder().build()
     private val analysisUseCase = ImageAnalysis.Builder().build()
 
     private var currentCamera: Camera? = null
@@ -65,6 +68,7 @@ class CameraManager(private val stageActivity: StageActivity) : LifecycleOwner {
     val hasBackCamera = cameraProvider.hasCamera(CameraSelector.DEFAULT_BACK_CAMERA)
     val hasFlash = stageActivity.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)
 
+    @Volatile
     var previewVisible = false
         private set
 
@@ -102,6 +106,12 @@ class CameraManager(private val stageActivity: StageActivity) : LifecycleOwner {
         get() = lifecycle.currentState in listOf(Lifecycle.State.STARTED, Lifecycle.State.RESUMED) &&
             (cameraProvider.isBound(previewUseCase) || cameraProvider.isBound(analysisUseCase))
 
+    override fun distanceAt(x: Double, y: Double): Double {
+        val stage = StageActivity.stageListener?.cameraStage
+        if (!previewVisible || stage == null) return DistanceReadings.UNKNOWN
+        return distance?.distanceAt(stage, x, y) ?: DistanceReadings.UNKNOWN
+    }
+
     @Synchronized
     fun reset() {
         flashOn = false
@@ -113,18 +123,21 @@ class CameraManager(private val stageActivity: StageActivity) : LifecycleOwner {
 
     @Synchronized
     fun destroy() {
+        distance?.bind(null)
         lifecycle.currentState = Lifecycle.State.DESTROYED
         analysisExecutor.shutdown()
     }
 
     @Synchronized
     fun pause() {
+        distance?.bind(null)
         lifecycle.currentState = Lifecycle.State.CREATED
     }
 
     @Synchronized
     fun resume() {
         lifecycle.currentState = Lifecycle.State.RESUMED
+        if (previewVisible) distance?.bind(currentCamera)
         currentCamera?.cameraControl?.enableTorch(flashOn)
     }
 
@@ -146,11 +159,14 @@ class CameraManager(private val stageActivity: StageActivity) : LifecycleOwner {
 
     private fun switchCamera(cameraSelector: CameraSelector): Boolean {
         if (currentCameraSelector != cameraSelector) {
+            distance?.bind(null)
+            previewView.clearGeometry()
             currentCameraSelector = cameraSelector
             currentCamera = null
-            cameraProvider.unbindAll()
-            bindPreview()
-            bindFaceAndTextDetector()
+            val analysisBound = cameraProvider.isBound(analysisUseCase)
+            cameraProvider.unbind(previewUseCase, analysisUseCase)
+            if (previewVisible || flashOn) bindPreview()
+            if (analysisBound) bindFaceAndTextDetector()
             return true
         }
         return false
@@ -164,6 +180,8 @@ class CameraManager(private val stageActivity: StageActivity) : LifecycleOwner {
                 previewView.visibility = View.VISIBLE
                 if (cameraProvider.isBound(previewUseCase).not()) {
                     bindPreview()
+                } else {
+                    distance?.bind(currentCamera)
                 }
             })
         }
@@ -176,6 +194,8 @@ class CameraManager(private val stageActivity: StageActivity) : LifecycleOwner {
             runInMainThreadAndWait(Runnable {
                 if (flashOn.not()) {
                     unbindPreview()
+                } else {
+                    distance?.bind(null)
                 }
                 previewView.visibility = View.INVISIBLE
             })
@@ -220,7 +240,9 @@ class CameraManager(private val stageActivity: StageActivity) : LifecycleOwner {
     private fun bindPreview(): Boolean {
         previewView.visibility = View.VISIBLE
         return bindUseCase(previewUseCase).also {
+            previewView.clearGeometry()
             previewUseCase.setSurfaceProvider(previewView.createSurfaceProvider())
+            if (it && previewVisible) distance?.bind(currentCamera)
             if (previewVisible.not()) {
                 previewView.visibility = View.INVISIBLE
             }
@@ -229,6 +251,8 @@ class CameraManager(private val stageActivity: StageActivity) : LifecycleOwner {
 
     @UiThread
     private fun unbindPreview() {
+        distance?.bind(null)
+        previewView.clearGeometry()
         cameraProvider.unbind(previewUseCase)
         if (cameraProvider.isBound(analysisUseCase).not()) {
             currentCamera = null
@@ -284,8 +308,11 @@ class CameraManager(private val stageActivity: StageActivity) : LifecycleOwner {
     private fun runInMainThreadAndWait(runnable: Runnable) {
         val executionLatch = CountDownLatch(1)
         stageActivity.runOnUiThread {
-            runnable.run()
-            executionLatch.countDown()
+            try {
+                runnable.run()
+            } finally {
+                executionLatch.countDown()
+            }
         }
         executionLatch.await()
     }

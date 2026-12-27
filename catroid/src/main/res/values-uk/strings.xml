@@ -1731,6 +1731,7 @@
     <string formatted="false" name="formula_editor_function_touched">торкається пальця</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">торкається кольору</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">колір торкається кольору</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">відстань до камери в точці x y</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">колір у точці x y</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">колір дорівнює кольору з допуском у %</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">прискорення x</string>

@@ -23,6 +23,7 @@
 package org.catrobat.catroid.formulaeditor;
 
 import org.catrobat.catroid.ProjectManager;
+import org.catrobat.catroid.content.CameraDistanceSource;
 import org.catrobat.catroid.content.Project;
 import org.catrobat.catroid.content.Scene;
 import org.catrobat.catroid.content.Scope;
@@ -483,6 +484,8 @@ public class FormulaElement implements Serializable {
 			case COLOR_TOUCHES_COLOR:
 				return booleanToDouble(new ColorCollisionDetection(scope, StageActivity.stageListener)
 						.tryInterpretFunctionColorTouchesColor(arguments.get(0), arguments.get(1)));
+			case CAMERA_DISTANCE_AT_XY:
+				return cameraDistanceAt(scope, arguments);
 			case COLOR_AT_XY:
 				return new ColorAtXYDetection(scope, StageActivity.stageListener)
 						.tryInterpretFunctionColorAtXY(arguments.get(0), arguments.get(1));
@@ -504,6 +507,22 @@ public class FormulaElement implements Serializable {
 			return null;
 		}
 		return element.interpretRecursive(scope);
+	}
+
+	private double cameraDistanceAt(Scope scope, List<Object> arguments) {
+		if (arguments.size() != 2) {
+			return -1.0;
+		}
+		Double x = convertArgumentToDouble(arguments.get(0));
+		Double y = convertArgumentToDouble(arguments.get(1));
+		if (x == null || y == null || !Double.isFinite(x) || !Double.isFinite(y)) {
+			return -1.0;
+		}
+		CameraDistanceSource source = scope.getCameraDistance();
+		if (source == null) {
+			source = StageActivity.getActiveCameraManager();
+		}
+		return source == null ? -1.0 : source.distanceAt(x, y);
 	}
 
 	private Object interpretFormulaFunction(Functions function, List<Object> arguments) {

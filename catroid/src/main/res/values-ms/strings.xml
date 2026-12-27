@@ -1596,6 +1596,7 @@
     <string formatted="false" name="formula_editor_function_touched">menyentuh jari</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">menyentuh warna</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">warna menyentuh warna</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">jarak dari kamera pada x y</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">warna pada x y</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">warna sama dengan warna dengan toleransi %</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">pecutan x</string>
