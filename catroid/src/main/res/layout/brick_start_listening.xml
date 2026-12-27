@@ -43,7 +43,7 @@
         <include layout="@layout/icon_brick_category_sound" />
 
         <TextView
-            style="@style/BrickText.MultipleLines"
+            style="@style/BrickText.SingleLine"
             android:text="@string/brick_start_listening_to_voice" />
 
         <Spinner

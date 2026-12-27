@@ -71,8 +71,8 @@ public class JumpingSumoSoundBrick extends FormulaBrick {
 		super.getView(context);
 
 		ArrayAdapter<CharSequence> spinnerAdapter = ArrayAdapter.createFromResource(context,
-				R.array.brick_jumping_sumo_select_sound_spinner, android.R.layout.simple_spinner_item);
-		spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+				R.array.brick_jumping_sumo_select_sound_spinner, R.layout.spinner_item_multiline);
+		spinnerAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item_multiline);
 
 		Spinner spinner = view.findViewById(R.id.brick_jumping_sumo_sound_spinner);
 		spinner.setAdapter(spinnerAdapter);

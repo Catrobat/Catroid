@@ -64,8 +64,8 @@ public class LegoEv3SetLedBrick extends BrickBaseType {
 		super.getView(context);
 
 		ArrayAdapter<CharSequence> spinnerAdapter = ArrayAdapter
-				.createFromResource(context, R.array.ev3_led_status_chooser, android.R.layout.simple_spinner_item);
-		spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+				.createFromResource(context, R.array.ev3_led_status_chooser, R.layout.spinner_item_multiline);
+		spinnerAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item_multiline);
 
 		Spinner spinner = view.findViewById(R.id.brick_ev3_set_led_spinner);
 		spinner.setAdapter(spinnerAdapter);

@@ -65,8 +65,8 @@ class FadeParticleEffectBrick(fadeType: Int = FADE_IN) : BrickBaseType() {
         spinnerValues[FADE_OUT] = context.getString(R.string.particle_effects_fade_out)
         spinnerValues[FADE_IN] = context.getString(R.string.particle_effects_fade_in)
         val spinnerAdapter =
-            ArrayAdapter(context, android.R.layout.simple_spinner_item, spinnerValues)
-        spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            ArrayAdapter(context, R.layout.spinner_item_multiline, spinnerValues)
+        spinnerAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item_multiline)
         return spinnerAdapter
     }
 

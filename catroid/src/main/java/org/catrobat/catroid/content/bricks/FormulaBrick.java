@@ -116,7 +116,7 @@ public abstract class FormulaBrick extends BrickBaseType implements View.OnClick
 					getFormulaWithBrickField(entry.getKey()).clone().getTrimmedFormulaString(context);
 			formulaFieldView.setText(
 					FormulaSpannableStringBuilder.buildSpannableFormulaString(view.getContext(), text,
-							formulaFieldView.getTextSize()), TextView.BufferType.SPANNABLE);
+							formulaFieldView.getTextSize()));
 		}
 		return view;
 	}

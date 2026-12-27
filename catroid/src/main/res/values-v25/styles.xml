@@ -167,17 +167,11 @@
         <item name="android:textSize">?attr/large</item>
         <item name="android:textColor">@color/solid_white</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:singleLine">true</item>
         <item name="layout_horizontalSpacing">@dimen/material_design_spacing_small</item>
     </style>
 
-    <style name="BrickText.SingleLine">
-        <item name="android:maxLines">1</item>
-    </style>
-
-    <style name="BrickText.MultipleLines">
-        <item name="android:singleLine">false</item>
-    </style>
+    <!-- Most brick labels use this style. They stay on a single line only while they fit on it. -->
+    <style name="BrickText.SingleLine" />
 
     <style name="BrickText.SingleLine.UserDefinedScript">
         <item name="android:textColor">@color/dark_blue</item>
@@ -562,6 +556,10 @@
         <item name="android:layout_height">match_parent</item>
         <item name="android:layout_width">0dp</item>
         <item name="android:textSize">?attr/large</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">10sp</item>
+        <item name="android:autoSizeMaxTextSize">?attr/large</item>
+        <item name="android:autoSizeStepGranularity">1sp</item>
         <item name="android:ellipsize">end</item>
         <item name="android:layout_marginTop">@dimen/key_margin</item>
         <item name="android:layout_marginStart">@dimen/key_margin</item>

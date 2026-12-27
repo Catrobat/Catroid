@@ -178,6 +178,7 @@ public class BrickLayout extends ViewGroup {
 
 		int childSpacing = 0;
 		int combinedLengthOfPreviousLines = 0;
+		int requiredLineLength = 0;
 		for (int i = 0; i < count; i++) {
 			final View child = getChildAt(i);
 			if (child.getVisibility() == GONE) {
@@ -194,6 +195,7 @@ public class BrickLayout extends ViewGroup {
 				childWidth = preLayoutMeasureWidth(child, sizeWidth, sizeHeight, modeWidth, modeHeight);
 			}
 
+			int requiredWidth = getRequiredWidth(child);
 			childWidth += childSpacing;
 			lineLength = lineLengthWithHorizontalSpacing + childWidth;
 			lineLengthWithHorizontalSpacing = lineLength + horizontalSpacing;
@@ -203,6 +205,8 @@ public class BrickLayout extends ViewGroup {
 				newLine = lineLengthWithHorizontalSpacing >= sizeWidth;
 			} else {
 				newLine = layoutParams.newLine && (totalLengthOfContent - combinedLengthOfPreviousLines) > sizeWidth;
+				newLine = newLine || (elementInLineIndex > 0
+						&& requiredLineLength + getRequiredWidthWithField(i, sizeWidth) > sizeWidth);
 			}
 
 			newLine = newLine || layoutParams.forceNewLine;
@@ -226,8 +230,10 @@ public class BrickLayout extends ViewGroup {
 				lineLengthWithHorizontalSpacing = lineLength + horizontalSpacing;
 
 				elementInLineIndex = 0;
+				requiredLineLength = 0;
 			}
 
+			requiredLineLength += requiredWidth + childSpacing;
 			getElement(currentLine, elementInLineIndex).view = child;
 			elementInLineIndex++;
 
@@ -368,6 +374,32 @@ public class BrickLayout extends ViewGroup {
 				}
 			}
 		}
+	}
+
+	/** Text fields can shrink to their minimum width, everything else needs the width it was measured with. */
+	private int getRequiredWidth(View child) {
+		if (isTextField(child)) {
+			return Math.max(0, ((TextView) child).getMinWidth());
+		}
+		return child.getMeasuredWidth();
+	}
+
+	/** A label stays on the same line as the text field that follows it, unless one line is too short for both. */
+	private int getRequiredWidthWithField(int index, int sizeWidth) {
+		View child = getChildAt(index);
+		int requiredWidth = getRequiredWidth(child);
+		View nextChild = getChildAt(index + 1);
+		if (isTextField(child) || !isTextField(nextChild)) {
+			return requiredWidth;
+		}
+		int requiredWidthWithField = requiredWidth
+				+ getHorizontalSpacing((LayoutParams) child.getLayoutParams()) + getRequiredWidth(nextChild);
+		return requiredWidthWithField > sizeWidth ? requiredWidth : requiredWidthWithField;
+	}
+
+	private boolean isTextField(View child) {
+		return child instanceof TextView && child.getVisibility() != GONE
+				&& ((LayoutParams) child.getLayoutParams()).editText;
 	}
 
 	private int preLayoutMeasureWidth(View child, int sizeWidth, int sizeHeight, int modeWidth, int modeHeight) {

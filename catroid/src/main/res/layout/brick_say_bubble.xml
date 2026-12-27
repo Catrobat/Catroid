@@ -47,13 +47,13 @@
             android:text="@string/brick_say_bubble">
         </TextView>
 
-        <EditText
+        <TextView
             android:id="@+id/brick_bubble_edit_text"
             style="@style/BrickEditText"
-            android:importantForAutofill="no"
             android:layout_width="match_parent"
             android:layout_gravity="center_vertical"
             android:gravity="start"
+            android:singleLine="false"
             android:maxLines="3"
             android:minLines="1" />
     </org.catrobat.catroid.ui.BrickLayout>

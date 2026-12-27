@@ -56,8 +56,8 @@ class CameraBrick(private var spinnerSelectionON: Boolean = true) : BrickBaseTyp
             context.getString(R.string.video_brick_camera_on)
         )
         val spinnerAdapter =
-            ArrayAdapter(context, android.R.layout.simple_spinner_item, spinnerValues)
-        spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            ArrayAdapter(context, R.layout.spinner_item_multiline, spinnerValues)
+        spinnerAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item_multiline)
         return spinnerAdapter
     }
 

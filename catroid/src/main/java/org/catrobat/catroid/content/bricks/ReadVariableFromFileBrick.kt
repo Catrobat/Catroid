@@ -73,8 +73,8 @@ class ReadVariableFromFileBrick constructor() : UserVariableBrickWithFormula() {
         spinnerValues[KEEP] = context.getString(R.string.brick_read_variable_from_file_keep)
         spinnerValues[DELETE] = context.getString(R.string.brick_read_variable_from_file_delete)
 
-        ArrayAdapter(context, android.R.layout.simple_spinner_item, spinnerValues).apply {
-            setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        ArrayAdapter(context, R.layout.spinner_item_multiline, spinnerValues).apply {
+            setDropDownViewResource(R.layout.spinner_dropdown_item_multiline)
             return this
         }
     }

@@ -48,13 +48,13 @@
             style="@style/BrickText.SingleLine"
             android:text="@string/brick_set_nfc_tag" />
 
-        <EditText
+        <TextView
             android:id="@+id/brick_set_nfc_tag_edit_text"
             style="@style/BrickEditText"
-            android:importantForAutofill="no"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="start"
+            android:singleLine="false"
             android:maxLines="3"
             android:minLines="1"
             app:layout_newLine="true" />

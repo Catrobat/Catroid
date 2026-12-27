@@ -73,8 +73,8 @@ public class StopScriptBrick extends BrickBaseType {
 		values[BrickValues.STOP_ALL_SCRIPTS] = context.getString(R.string.brick_stop_all_scripts);
 		values[BrickValues.STOP_OTHER_SCRIPTS] = context.getString(R.string.brick_stop_other_scripts);
 
-		ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(context, android.R.layout.simple_spinner_item, values);
-		spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+		ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(context, R.layout.spinner_item_multiline, values);
+		spinnerAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item_multiline);
 
 		return spinnerAdapter;
 	}

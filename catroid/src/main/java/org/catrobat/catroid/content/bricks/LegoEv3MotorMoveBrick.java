@@ -70,8 +70,8 @@ public class LegoEv3MotorMoveBrick extends FormulaBrick {
 		super.getView(context);
 
 		ArrayAdapter<CharSequence> spinnerAdapter = ArrayAdapter
-				.createFromResource(context, R.array.ev3_motor_chooser, android.R.layout.simple_spinner_item);
-		spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+				.createFromResource(context, R.array.ev3_motor_chooser, R.layout.spinner_item_multiline);
+		spinnerAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item_multiline);
 
 		Spinner spinner = view.findViewById(R.id.brick_ev3_motor_move_spinner);
 		spinner.setAdapter(spinnerAdapter);

@@ -76,8 +76,8 @@ public class SetPhysicsObjectTypeBrick extends BrickBaseType {
 	}
 
 	private ArrayAdapter<String> createAdapter(Context context) {
-		ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(context, android.R.layout.simple_spinner_item);
-		arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+		ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(context, R.layout.spinner_item_multiline);
+		arrayAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item_multiline);
 
 		for (String type : context.getResources().getStringArray(R.array.physics_object_types)) {
 			arrayAdapter.add(type);

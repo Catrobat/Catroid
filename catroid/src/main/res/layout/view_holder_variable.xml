@@ -49,27 +49,25 @@
 
         <TextView
             android:id="@+id/title_view"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:paddingEnd="@dimen/details_spacing"
+            android:paddingTop="@dimen/material_design_spacing_small"
+            android:paddingBottom="@dimen/material_design_spacing_small"
+            android:paddingEnd="@dimen/material_design_spacing_small"
             android:paddingStart="@dimen/details_spacing"
             android:textColor="@color/view_holder_item_title"
-            android:textSize="?attr/large"
-            android:minWidth="@dimen/data_view_space"
-            android:ellipsize="end"
-            android:maxLines="1"/>
+            android:textSize="?attr/large"/>
 
         <TextView
             android:id="@+id/value_view"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:minWidth="@dimen/data_view_space"
-            android:layout_weight="1"
+            android:maxWidth="@dimen/data_view_value_max_width"
             android:textColor="@color/solid_white"
             android:textSize="?attr/large"
             android:ellipsize="end"
-            android:maxLines="1"/>
+            android:maxLines="2"/>
 
            <ImageButton
                android:id="@+id/settings_button"
