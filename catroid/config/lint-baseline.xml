@@ -366,28 +366,6 @@
 
     <issue
         id="StaticFieldLeak"
-        message="This `AsyncTask` class should be static or leaks might occur (org.catrobat.catroid.content.actions.ReadListFromDeviceAction.ReadTask)"
-        errorLine1=" private class ReadTask extends AsyncTask&lt;UserList, Void, Void> {"
-        errorLine2="               ~~~~~~~~">
-        <location
-            file="src\main\java\org\catrobat\catroid\content\actions\ReadListFromDeviceAction.java"
-            line="62"
-            column="16"/>
-    </issue>
-
-    <issue
-        id="StaticFieldLeak"
-        message="This `AsyncTask` class should be static or leaks might occur (org.catrobat.catroid.content.actions.ReadVariableFromDeviceAction.ReadTask)"
-        errorLine1=" private class ReadTask extends AsyncTask&lt;UserVariable, Void, Void> {"
-        errorLine2="               ~~~~~~~~">
-        <location
-            file="src\main\java\org\catrobat\catroid\content\actions\ReadVariableFromDeviceAction.java"
-            line="61"
-            column="16"/>
-    </issue>
-
-    <issue
-        id="StaticFieldLeak"
         message="This `AsyncTask` class should be static or leaks might occur (org.catrobat.catroid.ui.dialogs.StageDialog.FinishThreadAndDisposeTexturesTask)"
         errorLine1=" private class FinishThreadAndDisposeTexturesTask extends AsyncTask&lt;Void, Void, Void> {"
         errorLine2="               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
