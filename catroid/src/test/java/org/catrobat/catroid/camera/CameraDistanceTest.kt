@@ -101,14 +101,13 @@ class CameraDistanceTest {
         // The script polls every 100 ms. Each successful scan takes 350 ms.
         var expected = -1.0
         for (now in 100L..3000L step 100L) {
-            scan?.let { request ->
-                if (now - request.started >= 350) {
-                    val diopters = if (expected == 25.0) 2f else 4f
-                    readings.focused(request)
-                    readings.complete(request, diopters, request.started + 350)
-                    expected = 100.0 / diopters
-                    scan = null
-                }
+            val request = scan
+            if (request != null && now - request.started >= 350) {
+                val diopters = if (expected == 25.0) 2f else 4f
+                readings.focused(request)
+                readings.complete(request, diopters, request.started + 350)
+                expected = 100.0 / diopters
+                scan = null
             }
             assertEquals("Reading at $now ms", expected, poll(now), 0.0)
         }
