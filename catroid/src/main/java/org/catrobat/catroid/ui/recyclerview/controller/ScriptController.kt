@@ -142,6 +142,11 @@ class ScriptController {
                 if (!checkIfUserDefinedBrickDefinitionIsInBricksToPack(bricksToPack, brick)) {
                     scriptsToPack.add(userDefinedScript)
                     userDefinedBrickListToPack.add(brick.clone() as UserDefinedBrick)
+                    val definitionBricks = ArrayList<Brick>()
+                    userDefinedScript.addToFlatList(definitionBricks)
+                    definitionBricks.forEach { definitionBrick ->
+                        checkForUserData(projectManager.currentSprite, groupName, definitionBrick)
+                    }
                 }
             }
             checkForUserData(projectManager.currentSprite, groupName, brick)
@@ -365,17 +370,18 @@ class ScriptController {
     private fun unpackUserDataBricks(sprite: Sprite, groupName: String, script: Script) {
         val flatBrickList = ArrayList<Brick>()
         script.addToFlatList(flatBrickList)
-        flatBrickList.filterIsInstance<UserDataBrick>().forEach { brick ->
+        val userDataBricks = flatBrickList.filterIsInstance<UserDataBrick>()
+        val reservedNames = userDataBricks
+            .flatMap { brick -> brick.userDataMap.values.mapNotNull { userData -> userData?.name } }
+            .distinct()
+        userDataBricks.forEach { brick ->
             val selectedNames = brick.userDataMap.mapValues { entry -> entry.value?.name }
-            val reservedNames = selectedNames.values.filterNotNull()
             for ((brickData, name) in selectedNames) {
                 name ?: continue
                 brick.userDataMap[brickData] = if (BrickData.isUserList(brickData)) {
-                    val destinationList = getUserListDestination(sprite, groupName, name)
-                    findOrCreateUserList(sprite, name, destinationList, reservedNames)
+                    findOrCreateUserList(sprite, groupName, name, reservedNames)
                 } else {
-                    val destinationList = getUserVariableDestination(sprite, groupName, name)
-                    findOrCreateUserVariable(sprite, name, destinationList, reservedNames)
+                    findOrCreateUserVariable(sprite, groupName, name, reservedNames)
                 }
             }
         }
@@ -383,22 +389,40 @@ class ScriptController {
 
     private fun findOrCreateUserVariable(
         sprite: Sprite,
+        groupName: String,
         name: String,
-        destinationList: MutableList<UserVariable>,
         reservedNames: List<String>
     ): UserVariable {
         val currentName = renamedUserVariables[name] ?: name
+        val hasStoredScope = backpackListManager.backpack.backpackedUserVariables[groupName]?.containsKey(name) == true
+        if (!hasStoredScope) {
+            val existingVariable = sequenceOf(
+                sprite.userVariables,
+                projectManager.currentProject.userVariables,
+                projectManager.currentProject.multiplayerVariables
+            ).flatten().find { variable -> variable.name == currentName }
+            existingVariable?.let { return it }
+        }
+        val destinationList = getUserVariableDestination(sprite, groupName, name)
         return destinationList.find { variable -> variable.name == currentName }
             ?: createUserVariable(sprite, name, destinationList, reservedNames)
     }
 
     private fun findOrCreateUserList(
         sprite: Sprite,
+        groupName: String,
         name: String,
-        destinationList: MutableList<UserList>,
         reservedNames: List<String>
     ): UserList {
         val currentName = renamedUserLists[name] ?: name
+        val hasStoredScope = backpackListManager.backpack.backpackedUserLists[groupName]?.containsKey(name) == true
+        if (!hasStoredScope) {
+            val existingList = sequenceOf(sprite.userLists, projectManager.currentProject.userLists)
+                .flatten()
+                .find { list -> list.name == currentName }
+            existingList?.let { return it }
+        }
+        val destinationList = getUserListDestination(sprite, groupName, name)
         return destinationList.find { list -> list.name == currentName }
             ?: createUserList(sprite, name, destinationList, reservedNames)
     }
