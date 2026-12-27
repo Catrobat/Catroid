@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025  The Catrobat Team
+ * Copyright (C) 2010-2026  The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -175,8 +175,10 @@ class ScriptController {
         val userDataNameList = ArrayList<String>()
 
         when {
-            brick is UserVariableBrickInterface && type == USER_VARIABLE -> userDataNameList.add(brick.userVariable.name)
-            brick is UserListBrick && type == USER_LIST -> userDataNameList.add(brick.userList.name)
+            brick is UserVariableBrickInterface && type == USER_VARIABLE ->
+                brick.userVariable?.let { userVariable -> userDataNameList.add(userVariable.name) }
+            brick is UserListBrick && type == USER_LIST ->
+                brick.userList?.let { userList -> userDataNameList.add(userList.name) }
             brick is FormulaBrick ->
                 for (formula in brick.formulas) {
                     userDataNameList.addAll(formula.formulaTree.getUserDataRecursive(type))
@@ -308,8 +310,9 @@ class ScriptController {
     @Throws(CloneNotSupportedException::class)
     fun unpack(scriptName: String, scriptToUnpack: Script, destinationSprite: Sprite) {
         val script = scriptToUnpack.clone()
-        copyBroadcastMessages(script.scriptBrick)
-        for (brick in script.brickList) {
+        val scriptFlatBrickList: List<Brick> = ArrayList()
+        script.addToFlatList(scriptFlatBrickList)
+        for (brick in scriptFlatBrickList) {
             if (projectManager.currentProject.isCastProject &&
                 CastManager.unsupportedBricks.contains(brick.javaClass)
             ) {
@@ -471,7 +474,9 @@ class ScriptController {
         destinationSprite: Sprite
     ) {
         val script = scriptToUnpack.clone()
-        for (brick in script.brickList) {
+        val scriptFlatBrickList: List<Brick> = ArrayList()
+        script.addToFlatList(scriptFlatBrickList)
+        for (brick in scriptFlatBrickList) {
             when {
                 projectManager.currentProject.isCastProject && CastManager.unsupportedBricks.contains(
                     brick.javaClass
