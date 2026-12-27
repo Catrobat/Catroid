@@ -37,6 +37,7 @@ import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.R
 import org.catrobat.catroid.bluetooth.base.BluetoothDevice
 import org.catrobat.catroid.bluetooth.base.BluetoothDeviceService
+import org.catrobat.catroid.camera.ComputeCamera
 import org.catrobat.catroid.common.CatroidService
 import org.catrobat.catroid.common.ServiceProvider
 import org.catrobat.catroid.content.Scope
@@ -54,6 +55,8 @@ open class FormulaEditorComputeDialog(
     private val context: Context,
     private val scope: Scope
 ) : AlertDialog(context), SensorEventListener {
+    private var needsCamera = false
+    private var camera: ComputeCamera? = null
     private var formulaToCompute: Formula? = null
     private var computeTextView: TextView? = null
     private var gamepadInput: FormulaEditorGamepadInput? = null
@@ -61,7 +64,14 @@ open class FormulaEditorComputeDialog(
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val projectManager = ProjectManager.getInstance()
-        if (projectManager.isCurrentProjectLandscapeMode) {
+        if (needsCamera) {
+            setContentView(R.layout.dialog_formulaeditor_distance)
+            computeTextView = findViewById(R.id.formula_editor_compute_dialog_textview)
+            camera = ComputeCamera(
+                context, scope.project, checkNotNull(findViewById(R.id.compute_camera_preview)),
+                checkNotNull(findViewById(R.id.compute_camera_switch))
+            ) { showFormulaResult(scope, AndroidStringProvider(context)) }
+        } else if (projectManager.isCurrentProjectLandscapeMode) {
             setContentView(R.layout.dialog_formulaeditor_compute_landscape)
             computeTextView = findViewById(R.id.formula_editor_compute_dialog_textview_landscape_mode)
         } else {
@@ -76,6 +86,7 @@ open class FormulaEditorComputeDialog(
 
         val resourcesSet = Brick.ResourcesSet()
         formula.addRequiredResources(resourcesSet)
+        needsCamera = resourcesSet.contains(Brick.CAMERA_DISTANCE)
 
         if (resourcesSet.contains(Brick.MICROPHONE)) {
             SensorHandler.getInstance(context).setSensorLoudness(SensorLoudness())
@@ -123,6 +134,7 @@ open class FormulaEditorComputeDialog(
 
     override fun onStart() {
         super.onStart()
+        camera?.start()
         gamepadInput?.start(context.getSystemService(InputManager::class.java))
     }
 
@@ -140,6 +152,7 @@ open class FormulaEditorComputeDialog(
         gamepadInput?.dispatchGenericMotionEvent(event) == true || super.dispatchGenericMotionEvent(event)
 
     override fun onStop() {
+        camera?.stop()
         gamepadInput?.stop()
         SensorHandler.unregisterListener(this)
         SensorHandler.stopSensorListeners()
@@ -155,8 +168,14 @@ open class FormulaEditorComputeDialog(
     private fun showFormulaResult(scope: Scope, stringProvider: Formula.StringProvider) {
         val textView = computeTextView ?: return
         val formula = formulaToCompute ?: return
-        val result = formula.getUserFriendlyString(stringProvider, scope)
-        setDialogTextView(textView, NumberFormats.trimTrailingCharacters(result))
+        val evaluation = camera?.let { scope.copy(cameraDistance = it) } ?: scope
+        val result = formula.getUserFriendlyString(stringProvider, evaluation)
+        val text = NumberFormats.trimTrailingCharacters(result)
+        if (camera == null) {
+            setDialogTextView(textView, text)
+        } else if (textView.text.toString() != text) {
+            textView.text = text
+        }
     }
 
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit

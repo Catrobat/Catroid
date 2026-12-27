@@ -689,7 +689,7 @@ public class FormulaEditorFragment extends Fragment implements ViewTreeObserver.
 		}
 		final Brick.ResourcesSet resourcesSet = new Brick.ResourcesSet();
 		formulaElement.addRequiredResources(resourcesSet);
-		List<String> requiredRuntimePermissions = BrickResourcesToRuntimePermissions.translate(
+		List<String> requiredRuntimePermissions = BrickResourcesToRuntimePermissions.forComputeDialog(
 				resourcesSet, Build.VERSION.SDK_INT);
 
 		new RequiresPermissionTask(REQUEST_PERMISSIONS_COMPUTE_DIALOG, requiredRuntimePermissions, R.string.runtime_permission_general) {

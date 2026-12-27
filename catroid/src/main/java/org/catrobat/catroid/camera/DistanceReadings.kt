@@ -25,9 +25,11 @@ package org.catrobat.catroid.camera
 /** One AF scan at a time. Never refresh a reading from later frames of the same locked lens. */
 internal class DistanceReadings {
     data class Request(val point: CameraPoint, val started: Long)
-    private data class Sample(val cm: Double, val time: Long)
+    private data class Sample(val cm: Double, val time: Long, val region: FocusRegion?)
+    private data class Target(var point: CameraPoint, var lastRead: Long, var lastScan: Long = -1)
     private data class Frame(val number: Long, val time: Long)
 
+    private val targets = mutableListOf<Target>()
     private val samples = linkedMapOf<CameraPoint, Sample>()
     @Volatile
     var pending: Request? = null
@@ -41,22 +43,49 @@ internal class DistanceReadings {
         focused = null
         firstFrame = null
         samples.clear()
+        targets.clear()
     }
 
     fun poll(point: CameraPoint, now: Long, schedule: (Request) -> Unit): Double {
-        val cm = read(point, now)
+        val value = read(point, now)
         begin(point, now)?.let(schedule)
-        return cm
+        return value
     }
 
     @Synchronized
     fun begin(point: CameraPoint, now: Long): Request? {
-        pending?.let { if (now - it.started < TIMEOUT_MS) return null }
-        // Give other points a turn, but leave time for autofocus before this sample expires.
-        samples[point]?.let { if (now - it.time in 0 until REFRESH_AFTER_MS) return null }
+        // Nearby motion updates the scan target. Only a verified region permits sharing a result.
+        val target = targets.firstOrNull { it.point.near(point) }
+        if (target != null) {
+            target.point = point
+            target.lastRead = now
+        } else {
+            if (targets.size == MAX_POINTS) targets.removeAt(targets.indices.minBy { targets[it].lastRead })
+            targets.add(Target(point, now))
+        }
+        return next(now)
+    }
+
+    @Synchronized
+    fun next(now: Long): Request? {
+        targets.removeAll { now - it.lastRead >= INTEREST_MS }
+        if (pending != null) return null
+        val target = targets.minByOrNull { it.lastScan } ?: return null
+        if (target.lastScan >= 0 && now - target.lastScan < RETRY_MS) return null
+        samples[target.point]?.let { if (now - it.time in 0 until REFRESH_AFTER_MS) return null }
+        target.lastScan = now
+        return Request(target.point, now).also { pending = it }
+    }
+
+    @Synchronized
+    fun hasWork() = targets.isNotEmpty() || pending != null
+
+    @Synchronized
+    fun finish(request: Request) {
+        if (pending !== request) return
+        pending = null
         focused = null
         firstFrame = null
-        return Request(point, now).also { pending = it }
     }
 
     @Synchronized
@@ -75,27 +104,31 @@ internal class DistanceReadings {
         firstFrame?.takeIf { focused === request && number >= it.number }?.time
 
     @Synchronized
-    fun complete(request: Request, diopters: Float, time: Long): Boolean {
+    fun complete(request: Request, diopters: Float, time: Long, region: FocusRegion? = null): Boolean {
         if (request !== focused || time - request.started !in 0..TIMEOUT_MS) return false
         if (!diopters.isFinite() || diopters <= 0f) return false
-        samples[request.point] = Sample(CM_PER_METRE / diopters, time)
+        if (region != null && request.point !in region) return false
+        samples.remove(request.point)
+        samples[request.point] = Sample(CM_PER_METRE / diopters, time, region)
         if (samples.size > MAX_POINTS) samples.remove(samples.keys.first())
-        pending = null
-        focused = null
+        finish(request)
         return true
     }
 
     @Synchronized
     fun read(point: CameraPoint, now: Long): Double {
-        val sample = samples[point] ?: return UNKNOWN
-        return if (now - sample.time in 0..MAX_AGE_MS) sample.cm else UNKNOWN
+        return samples.entries.lastOrNull { (target, sample) ->
+            now - sample.time in 0..MAX_AGE_MS && (target == point || sample.region?.contains(point) == true)
+        }?.value?.cm ?: UNKNOWN
     }
 
     companion object {
         private const val CM_PER_METRE = 100.0
         const val UNKNOWN = -1.0
         const val TIMEOUT_MS = 1500L
-        private const val REFRESH_AFTER_MS = 50L
+        const val REFRESH_AFTER_MS = 50L
+        private const val RETRY_MS = 150L
+        private const val INTEREST_MS = 2000L
         const val MAX_AGE_MS = 500L
         private const val MAX_POINTS = 4
     }

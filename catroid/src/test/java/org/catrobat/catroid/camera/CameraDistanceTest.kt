@@ -68,10 +68,10 @@ class CameraDistanceTest {
         val crop = SensorRect(100, 200, 4100, 3200)
         // 16:9 preview discards 375 sensor rows at both top and bottom.
         val expected = SensorRect(1040, 2200, 1160, 2320)
-        assertEquals(true, point.matches(16.0 / 9, crop, expected))
-        assertEquals(false, point.matches(4.0 / 3, crop, expected))
-        assertEquals(false, point.matches(16.0 / 9, crop, crop))
-        assertEquals(false, point.matches(16.0 / 9, crop, SensorRect(0, 0, 100, 100)))
+        assertEquals(true, point in FocusRegion(16.0 / 9, crop, expected))
+        assertEquals(false, point in FocusRegion(4.0 / 3, crop, expected))
+        assertEquals(false, point in FocusRegion(16.0 / 9, crop, crop))
+        assertEquals(false, point in FocusRegion(16.0 / 9, crop, SensorRect(0, 0, 100, 100)))
     }
 
     @Test
@@ -144,6 +144,78 @@ class CameraDistanceTest {
         assertEquals(25.0, readings.read(point, 800), 0.0)
         assertEquals(-1.0, readings.read(point, 901), 0.0)
         assertNull(readings.frameTime(request, 3))
+    }
+
+    @Test
+    fun twoPointsReadInTheSameOrderBothReceiveMeasurements() {
+        val readings = DistanceReadings()
+        val other = CameraPoint(0.75, 0.25)
+        val measured = mutableSetOf<CameraPoint>()
+        for (now in 0L..3000L step 100L) {
+            finishScan(readings, now)
+            for (p in listOf(point, other)) {
+                if (readings.poll(p, now) {} >= 0) measured += p
+            }
+        }
+        assertEquals(setOf(point, other), measured)
+    }
+
+    private fun finishScan(readings: DistanceReadings, now: Long) {
+        val scan = readings.pending ?: return
+        if (now - scan.started >= 350) {
+            readings.focused(scan)
+            readings.complete(scan, 4f, scan.started + 350)
+        }
+    }
+
+    @Test
+    fun glViewportOffsetIsMeasuredFromTheBottom() {
+        val asymmetric = CameraStage(400f, 200f, Resolution(800, 400, 0, 50), Resolution(800, 800))
+        assertEquals(CameraPoint(0.5, 0.6875), asymmetric.point(0.0, 0.0, preview))
+    }
+
+    @Test
+    fun oncePerSecondStillGetsFreshResultsAndIdleScanningEnds() {
+        val readings = DistanceReadings()
+        assertEquals(-1.0, readings.poll(point, 0) {}, 0.0)
+        for (now in 50L..5000L step 50L) {
+            finishScan(readings, now)
+            readings.next(now)
+            if (now == 1000L || now == 2000L) {
+                assertEquals(25.0, readings.poll(point, now) {}, 0.0)
+            }
+        }
+        assertEquals(false, readings.hasWork())
+        assertEquals(-1.0, readings.read(point, 5000), 0.0)
+    }
+
+    @Test
+    fun failedFocusYieldsToTheWaitingPointAndLateFailureCannotCancelIt() {
+        val readings = DistanceReadings()
+        val other = CameraPoint(0.75, 0.25)
+        val failed = checkNotNull(readings.begin(point, 0))
+        assertNull(readings.begin(other, 10))
+        readings.finish(failed)
+        val second = checkNotNull(readings.next(50))
+        assertEquals(other, second.point)
+        readings.finish(failed)
+        assertEquals(second, readings.pending)
+        readings.reset()
+        assertNull(readings.next(100))
+    }
+
+    @Test
+    fun movingPointMustStayWithinTheReportedMeteringRegion() {
+        val readings = DistanceReadings()
+        val request = checkNotNull(readings.begin(point, 0))
+        val crop = SensorRect(0, 0, 1000, 1000)
+        val region = SensorRect(730, 730, 770, 770)
+        readings.focused(request)
+        assertEquals(false, readings.complete(request, 4f, 300, FocusRegion(1.0, crop, region)))
+        assertEquals(true, readings.complete(request, 4f, 300, FocusRegion(1.0, crop, region, flipX = true)))
+        assertEquals(25.0, readings.read(point.copy(x = 0.251), 310), 0.0)
+        assertEquals(-1.0, readings.read(point.copy(x = 0.271), 310), 0.0)
+        assertEquals(-1.0, readings.read(point.copy(x = 0.251), 801), 0.0)
     }
 
     @Test

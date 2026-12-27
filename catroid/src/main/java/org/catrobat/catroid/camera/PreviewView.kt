@@ -24,6 +24,7 @@ package org.catrobat.catroid.camera
 
 import android.content.Context
 import android.os.Build
+import android.util.AttributeSet
 import android.view.SurfaceHolder
 import android.view.SurfaceView
 import android.view.View
@@ -32,7 +33,7 @@ import androidx.camera.core.Preview.SurfaceProvider
 import androidx.camera.core.SurfaceRequest
 import kotlin.math.roundToInt
 
-class PreviewView(context: Context) : FrameLayout(context) {
+class PreviewView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : FrameLayout(context, attrs) {
     val surfaceView = SurfaceView(context)
 
     init {
@@ -60,6 +61,11 @@ class PreviewView(context: Context) : FrameLayout(context) {
         currentRequest = null
         transform = null
         onGeometry?.invoke(null)
+    }
+
+    override fun onVisibilityChanged(changedView: View, visibility: Int) {
+        super.onVisibilityChanged(changedView, visibility)
+        updateGeometry()
     }
 
     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {

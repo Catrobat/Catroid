@@ -23,7 +23,14 @@
 package org.catrobat.catroid.uiespresso.content.brick.stage
 
 import android.Manifest
+import androidx.camera.core.CameraSelector
+import androidx.camera.core.CameraState
+import androidx.camera.lifecycle.ProcessCameraProvider
+import androidx.lifecycle.Observer
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.Espresso
+import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions
 import androidx.test.espresso.matcher.ViewMatchers
@@ -32,6 +39,7 @@ import org.catrobat.catroid.R
 import org.catrobat.catroid.content.bricks.Brick
 import org.catrobat.catroid.content.bricks.CameraBrick
 import org.catrobat.catroid.content.bricks.ChooseCameraBrick
+import org.catrobat.catroid.content.bricks.NoteBrick
 import org.catrobat.catroid.content.bricks.SayBubbleBrick
 import org.catrobat.catroid.formulaeditor.Formula
 import org.catrobat.catroid.formulaeditor.FormulaElement
@@ -41,6 +49,7 @@ import org.catrobat.catroid.testsuites.annotations.Cat.AppUi
 import org.catrobat.catroid.testsuites.annotations.Cat.Quarantine
 import org.catrobat.catroid.testsuites.annotations.Level.Functional
 import org.catrobat.catroid.ui.SpriteActivity
+import org.catrobat.catroid.uiespresso.formulaeditor.utils.FormulaEditorWrapper
 import org.catrobat.catroid.uiespresso.stage.utils.ScriptEvaluationGateBrick
 import org.catrobat.catroid.uiespresso.util.UiTestUtils
 import org.catrobat.catroid.uiespresso.util.rules.FragmentActivityTestRule
@@ -50,6 +59,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.experimental.categories.Category
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 class CameraResourceTest {
     @get:Rule
@@ -183,7 +194,52 @@ class CameraResourceTest {
         }
         manager.stopPreview()
         assertFalse(manager.previewVisible)
+        if (manager.hasFrontCamera) manager.switchToFrontCamera()
+        assertFalse(manager.isCameraActive)
+        assertFalse(manager.detectionOn)
         Assert.assertEquals(-1.0, manager.distanceAt(0.0, 0.0), 0.0)
+    }
+
+    @Category(AppUi::class, Functional::class)
+    @Test
+    fun computeDialogOpensSwitchesAndReleasesItsCamera() {
+        val script = UiTestUtils.createProjectAndGetStartScript("computeCameraDistance")
+        val element = FormulaElement(FormulaElement.ElementType.FUNCTION, Functions.CAMERA_DISTANCE_AT_XY.name, null)
+        element.setLeftChild(FormulaElement(FormulaElement.ElementType.NUMBER, "0", null))
+        element.setRightChild(FormulaElement(FormulaElement.ElementType.NUMBER, "0", null))
+        script.addBrick(NoteBrick(Formula(element)))
+        baseActivityTestRule.launchActivity()
+        val provider = ProcessCameraProvider.getInstance(ApplicationProvider.getApplicationContext())
+            .get(10, TimeUnit.SECONDS)
+        val rear = CameraSelector.DEFAULT_BACK_CAMERA
+        val front = CameraSelector.DEFAULT_FRONT_CAMERA
+        var selected = if (provider.hasCamera(rear)) rear else front
+        onView(ViewMatchers.withId(R.id.brick_note_edit_text)).perform(ViewActions.click())
+        FormulaEditorWrapper.onFormulaEditor().performClickOn(FormulaEditorWrapper.Control.COMPUTE)
+        onView(ViewMatchers.withId(R.id.compute_camera_preview)).check(matches(ViewMatchers.isDisplayed()))
+        awaitState(provider, selected, CameraState.Type.OPEN)
+        if (provider.hasCamera(rear) && provider.hasCamera(front)) {
+            onView(ViewMatchers.withId(R.id.compute_camera_switch)).perform(ViewActions.click())
+            awaitState(provider, rear, CameraState.Type.CLOSED)
+            selected = front
+            awaitState(provider, selected, CameraState.Type.OPEN)
+        }
+        Espresso.pressBack()
+        awaitState(provider, selected, CameraState.Type.CLOSED)
+        Assert.assertNull(StageActivity.getActiveCameraManager())
+    }
+
+    private fun awaitState(provider: ProcessCameraProvider, selector: CameraSelector, expected: CameraState.Type) {
+        val state = selector.filter(provider.availableCameraInfos).first().cameraState
+        val latch = CountDownLatch(1)
+        val observer = Observer<CameraState> { if (it.type == expected) latch.countDown() }
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        instrumentation.runOnMainSync { state.observeForever(observer) }
+        try {
+            assertTrue("Camera never reached $expected", latch.await(10, TimeUnit.SECONDS))
+        } finally {
+            instrumentation.runOnMainSync { state.removeObserver(observer) }
+        }
     }
 
     companion object {

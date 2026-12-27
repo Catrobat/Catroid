@@ -28,6 +28,9 @@ import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CaptureRequest
 import android.hardware.camera2.CaptureResult
 import android.hardware.camera2.TotalCaptureResult
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import androidx.camera.camera2.interop.Camera2CameraInfo
 import androidx.camera.camera2.interop.Camera2Interop
@@ -45,6 +48,7 @@ import java.util.concurrent.TimeUnit
 /** Observes the same CameraX use case that supplies the stage. Never opens a camera. */
 @androidx.annotation.OptIn(ExperimentalCamera2Interop::class)
 internal class CameraDistance(private val main: Executor) : CameraCaptureSession.CaptureCallback() {
+    private val handler = Handler(Looper.getMainLooper())
     private var camera: Camera? = null
     private var geometry: PreviewGeometry? = null
     val preview: Preview = Preview.Builder().also {
@@ -87,7 +91,11 @@ internal class CameraDistance(private val main: Executor) : CameraCaptureSession
         }
         val realtime = info.getCameraCharacteristic(CameraCharacteristics.SENSOR_INFO_TIMESTAMP_SOURCE) ==
             CameraCharacteristics.SENSOR_INFO_TIMESTAMP_SOURCE_REALTIME
-        session = FocusSession(active, mapping, info.cameraId, limit, realtime)
+        // CameraX 1.4 AfRegionFlipHorizontallyQuirk changes only the requested AF rectangle.
+        val flipX = Build.BRAND.equals("samsung", ignoreCase = true) &&
+            Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU &&
+            info.getCameraCharacteristic(CameraCharacteristics.LENS_FACING) == CameraCharacteristics.LENS_FACING_FRONT
+        session = FocusSession(active, mapping, Lens(info.cameraId, limit, realtime, flipX))
     }
 
     fun distanceAt(stage: CameraStage, x: Double, y: Double): Double =
@@ -100,7 +108,9 @@ internal class CameraDistance(private val main: Executor) : CameraCaptureSession
         frameNumber: Long
     ) {
         val active = session ?: return
-        if (!active.realtime && active.readings.pending != null && captureSession.device.id == active.cameraId) {
+        if (!active.lens.realtime && active.readings.pending != null &&
+            captureSession.device.id == active.lens.cameraId
+        ) {
             active.readings.frameStarted(frameNumber, SystemClock.elapsedRealtime())
         }
     }
@@ -112,21 +122,43 @@ internal class CameraDistance(private val main: Executor) : CameraCaptureSession
     ) {
         val active = session ?: return
         val pending = active.readings.pending ?: return
-        if (captureSession.device.id != active.cameraId) return
+        if (captureSession.device.id != active.lens.cameraId) return
         active.capture(pending, result)
     }
+
+    private class Lens(val cameraId: String, val limit: Float, val realtime: Boolean, val flipX: Boolean)
 
     private inner class FocusSession(
         val active: Camera,
         val mapping: PreviewGeometry,
-        val cameraId: String,
-        val limit: Float,
-        val realtime: Boolean
-    ) {
+        val lens: Lens
+    ) : Runnable {
         val readings = DistanceReadings()
         private var metering: DistanceReadings.Request? = null
 
+        // While a script is interested, refresh independently of its polling interval.
+        override fun run() {
+            if (session !== this) return
+            val now = SystemClock.elapsedRealtime()
+            readings.pending?.let {
+                if (now - it.started >= DistanceReadings.TIMEOUT_MS) fail(it)
+            }
+            readings.next(now)?.let { start(it) }
+            if (readings.hasWork()) scheduleTick()
+        }
+
+        private fun scheduleTick() {
+            handler.removeCallbacks(this)
+            handler.postDelayed(this, DistanceReadings.REFRESH_AFTER_MS)
+        }
+
+        private fun fail(request: DistanceReadings.Request) {
+            readings.finish(request)
+            if (metering === request) releaseFocus()
+        }
+
         fun close() {
+            handler.removeCallbacks(this)
             readings.reset()
             releaseFocus()
         }
@@ -140,7 +172,12 @@ internal class CameraDistance(private val main: Executor) : CameraCaptureSession
             if (active.cameraInfo.cameraState.value?.type != CameraState.Type.OPEN) return DistanceReadings.UNKNOWN
             val point = stage.point(x, y, mapping) ?: return DistanceReadings.UNKNOWN
             val cm = readings.poll(point, SystemClock.elapsedRealtime()) { request ->
-                main.execute { start(request) }
+                main.execute {
+                    if (session === this) {
+                        start(request)
+                        scheduleTick()
+                    }
+                }
             }
             return if (session === this) cm else DistanceReadings.UNKNOWN
         }
@@ -154,20 +191,27 @@ internal class CameraDistance(private val main: Executor) : CameraCaptureSession
             val action = FocusMeteringAction.Builder(point, FocusMeteringAction.FLAG_AF)
                 .setAutoCancelDuration(DistanceReadings.TIMEOUT_MS, TimeUnit.MILLISECONDS)
                 .build()
-            if (!active.cameraInfo.isFocusMeteringSupported(action)) return
+            if (active.cameraInfo.cameraState.value?.type != CameraState.Type.OPEN ||
+                !active.cameraInfo.isFocusMeteringSupported(action)
+            ) {
+                fail(request)
+                return
+            }
             releaseFocus()
             metering = request
             val future = active.cameraControl.startFocusAndMetering(action)
             future.addListener({
-                try {
-                    if (session === this && future.get().isFocusSuccessful) readings.focused(request)
+                val success = try {
+                    future.get().isFocusSuccessful
                 } catch (_: CancellationException) {
-                    // Camera was closed or the request was superseded.
+                    false
                 } catch (_: ExecutionException) {
-                    // No estimate for a failed scan.
+                    false
                 } catch (_: InterruptedException) {
                     Thread.currentThread().interrupt()
+                    false
                 }
+                if (success) readings.focused(request) else fail(request)
             }, main)
         }
 
@@ -177,22 +221,18 @@ internal class CameraDistance(private val main: Executor) : CameraCaptureSession
             ) {
                 return
             }
-            val region = result[CaptureResult.CONTROL_AF_REGIONS]?.singleOrNull() ?: return
+            val region = result[CaptureResult.CONTROL_AF_REGIONS]?.singleOrNull { it.meteringWeight > 0 } ?: return
             val crop = result[CaptureResult.SCALER_CROP_REGION] ?: return
-            if (region.meteringWeight <= 0 ||
-                !request.point.matches(mapping.bufferAspect, crop.bounds(), region.rect.bounds())
-            ) {
-                return
-            }
+            val area = FocusRegion(mapping.bufferAspect, crop.bounds(), region.rect.bounds(), lens.flipX)
             val diopters = result[CaptureResult.LENS_FOCUS_DISTANCE] ?: return
-            if (diopters > limit) return
-            val time = if (realtime) {
+            if (diopters > lens.limit) return
+            val time = if (lens.realtime) {
                 val stamp = result[CaptureResult.SENSOR_TIMESTAMP] ?: return
                 TimeUnit.NANOSECONDS.toMillis(stamp)
             } else {
                 readings.frameTime(request, result.frameNumber) ?: return
             }
-            if (readings.complete(request, diopters, time)) {
+            if (readings.complete(request, diopters, time, area)) {
                 // Release the lock between scans, even when the script keeps polling the same point.
                 main.execute { if (metering === request) releaseFocus() }
             }

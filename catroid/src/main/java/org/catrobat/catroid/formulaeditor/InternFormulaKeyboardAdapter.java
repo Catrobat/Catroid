@@ -81,6 +81,9 @@ public class InternFormulaKeyboardAdapter {
 			return buildSensor(gamepadStickSensor);
 		}
 		// Resource IDs are not constants with non-final R classes: new entries are checked before the switch.
+		if (resource == R.string.formula_editor_sensor_camera_distance_at_x_y) {
+			return buildDoubleParameterFunction(Functions.CAMERA_DISTANCE_AT_XY, NUMBER, "0", NUMBER, "0");
+		}
 		if (resource == R.string.formula_editor_function_face_name_with_threshold) {
 			return buildSingleParameterFunction(Functions.FACE_NAME_WITH_THRESHOLD, NUMBER, "0.53");
 		}
@@ -228,8 +231,6 @@ public class InternFormulaKeyboardAdapter {
 				return buildSensor(Sensors.NUMBER_CURRENT_TOUCHES);
 			case R.string.formula_editor_function_index_of_current_touch:
 				return buildSingleParameterFunction(Functions.INDEX_CURRENT_TOUCH, NUMBER, "1");
-			case R.string.formula_editor_sensor_camera_distance_at_x_y:
-				return buildDoubleParameterFunction(Functions.CAMERA_DISTANCE_AT_XY, NUMBER, "0", NUMBER, "0");
 			case R.string.formula_editor_sensor_color_at_x_y:
 				return buildDoubleParameterFunction(Functions.COLOR_AT_XY, NUMBER, "100", NUMBER, "200");
 			case R.string.formula_editor_sensor_color_equals_color:

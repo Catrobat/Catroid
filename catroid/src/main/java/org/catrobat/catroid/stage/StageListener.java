@@ -121,7 +121,7 @@ public class StageListener implements ApplicationListener {
 	public boolean firstFrameDrawn = false;
 
 	private boolean makeScreenshot = false;
-	private CameraStage cameraStage;
+	private volatile CameraStage cameraStage;
 	private int screenshotWidth;
 	private int screenshotHeight;
 	private int screenshotX;

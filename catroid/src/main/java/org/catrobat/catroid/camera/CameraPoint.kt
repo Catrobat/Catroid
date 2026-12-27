@@ -42,7 +42,7 @@ class CameraStage(
         if (virtualWidth <= 0 || virtualHeight <= 0) return null
         if (abs(x) > virtualWidth / 2 || abs(y) > virtualHeight / 2) return null
         val u = (viewport.offsetX + (CENTER + x / virtualWidth) * viewport.width) / screen.width
-        val v = (viewport.offsetY + (CENTER - y / virtualHeight) * viewport.height) / screen.height
+        val v = 1.0 - (viewport.offsetY + (CENTER + y / virtualHeight) * viewport.height) / screen.height
         return preview.toBuffer(u, v)
     }
 }
@@ -85,14 +85,25 @@ internal data class CameraPoint(val x: Double, val y: Double) {
     }
 }
 
-// Camera2 applies a second, centered crop when the output aspect differs from the sensor crop.
-internal fun CameraPoint.matches(aspect: Double, crop: SensorRect, region: SensorRect): Boolean {
-    val width = min(crop.width.toDouble(), crop.height * aspect)
-    val height = min(crop.height.toDouble(), crop.width / aspect)
-    val sensorX = crop.left + crop.width / 2.0 + (x - CENTER) * width
-    val sensorY = crop.top + crop.height / 2.0 + (y - CENTER) * height
-    return region.width in 1..(crop.width * MAX_REGION).toInt() &&
-        region.height in 1..(crop.height * MAX_REGION).toInt() &&
-        sensorX in region.left.toDouble()..region.right.toDouble() &&
-        sensorY in region.top.toDouble()..region.bottom.toDouble()
+internal fun CameraPoint.near(other: CameraPoint) =
+    abs(x - other.x) < CameraPoint.REGION_SIZE / 2 && abs(y - other.y) < CameraPoint.REGION_SIZE / 2
+
+// The reported AF region lives in sensor coordinates, including CameraX's Samsung correction.
+internal class FocusRegion(
+    aspect: Double,
+    private val crop: SensorRect,
+    private val region: SensorRect,
+    private val flipX: Boolean = false
+) {
+    private val width = min(crop.width.toDouble(), crop.height * aspect)
+    private val height = min(crop.height.toDouble(), crop.width / aspect)
+
+    operator fun contains(point: CameraPoint): Boolean {
+        val x = if (flipX) 1 - point.x else point.x
+        val sensorX = crop.left + crop.width / 2.0 + (x - CENTER) * width
+        val sensorY = crop.top + crop.height / 2.0 + (point.y - CENTER) * height
+        return region.width in 1..(crop.width * MAX_REGION).toInt() &&
+            region.height in 1..(crop.height * MAX_REGION).toInt() &&
+            sensorX >= region.left && sensorX < region.right && sensorY >= region.top && sensorY < region.bottom
+    }
 }

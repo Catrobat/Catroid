@@ -38,6 +38,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
 import org.catrobat.catroid.R
+import org.catrobat.catroid.content.CameraDistanceSource
 import org.catrobat.catroid.stage.StageActivity
 import org.catrobat.catroid.ui.settingsfragments.SettingsFragment.isAIFaceNameDetectionSharedPreferenceEnabled
 import org.catrobat.catroid.utils.MobileServiceAvailability
@@ -47,7 +48,7 @@ import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import org.koin.java.KoinJavaComponent.get
 
-class CameraManager(private val stageActivity: StageActivity, stageView: View?) : LifecycleOwner {
+class CameraManager(private val stageActivity: StageActivity, stageView: View?) : LifecycleOwner, CameraDistanceSource {
     private val distance = stageView?.let { CameraDistance(stageActivity.mainExecutor) }
     private val cameraProvider = ProcessCameraProvider.getInstance(stageActivity).get()
     private val lifecycle = LifecycleRegistry(this)
@@ -105,7 +106,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         get() = lifecycle.currentState in listOf(Lifecycle.State.STARTED, Lifecycle.State.RESUMED) &&
             (cameraProvider.isBound(previewUseCase) || cameraProvider.isBound(analysisUseCase))
 
-    fun distanceAt(x: Double, y: Double): Double {
+    override fun distanceAt(x: Double, y: Double): Double {
         val stage = StageActivity.stageListener?.cameraStage
         if (!previewVisible || stage == null) return DistanceReadings.UNKNOWN
         return distance?.distanceAt(stage, x, y) ?: DistanceReadings.UNKNOWN
@@ -163,7 +164,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
             currentCameraSelector = cameraSelector
             currentCamera = null
             val analysisBound = cameraProvider.isBound(analysisUseCase)
-            cameraProvider.unbindAll()
+            cameraProvider.unbind(previewUseCase, analysisUseCase)
             if (previewVisible || flashOn) bindPreview()
             if (analysisBound) bindFaceAndTextDetector()
             return true
@@ -307,8 +308,11 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     private fun runInMainThreadAndWait(runnable: Runnable) {
         val executionLatch = CountDownLatch(1)
         stageActivity.runOnUiThread {
-            runnable.run()
-            executionLatch.countDown()
+            try {
+                runnable.run()
+            } finally {
+                executionLatch.countDown()
+            }
         }
         executionLatch.await()
     }

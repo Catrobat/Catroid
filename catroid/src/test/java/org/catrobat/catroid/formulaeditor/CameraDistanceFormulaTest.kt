@@ -23,6 +23,9 @@
 package org.catrobat.catroid.formulaeditor
 
 import android.app.Activity
+import androidx.appcompat.app.AppCompatActivity
+import org.catrobat.catroid.ui.dialogs.FormulaEditorComputeDialog
+import org.robolectric.shadows.ShadowLooper
 import android.os.Build
 import com.badlogic.gdx.scenes.scene2d.actions.SequenceAction
 import org.catrobat.catroid.ProjectManager
@@ -50,6 +53,40 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [Build.VERSION_CODES.P], qualifiers = "de")
 class CameraDistanceFormulaTest {
+    @Test
+    fun computeDistanceHasItsOwnVisiblePreviewAndNeverReadsFromTheStage() {
+        val activity = Robolectric.buildActivity(AppCompatActivity::class.java).setup().get()
+        activity.setTheme(R.style.Catroid)
+        val project = Project(activity, "Camera compute")
+        val sprite = Sprite("Robot")
+        project.defaultScene.addSprite(sprite)
+        val manager = ProjectManager.getInstance()
+        manager.currentProject = project
+        manager.currentSprite = sprite
+        manager.currentlyEditedScene = project.defaultScene
+        val scope = Scope(project, sprite, SequenceAction())
+        val dialog = FormulaEditorComputeDialog(activity, scope)
+        val element = FormulaElement(FormulaElement.ElementType.FUNCTION, Functions.CAMERA_DISTANCE_AT_XY.name, null)
+        element.setLeftChild(FormulaElement(FormulaElement.ElementType.NUMBER, "0", null))
+        element.setRightChild(FormulaElement(FormulaElement.ElementType.NUMBER, "0", null))
+        val stageCamera = Mockito.mock(CameraManager::class.java)
+        try {
+            Mockito.mockStatic(StageActivity::class.java).use { stage ->
+                stage.`when`<CameraManager> { StageActivity.getActiveCameraManager() }.thenReturn(stageCamera)
+                dialog.setFormula(Formula(element))
+                dialog.show()
+                ShadowLooper.shadowMainLooper().idle()
+                val preview = dialog.findViewById<android.view.View>(R.id.compute_camera_preview)
+                assertTrue(checkNotNull(preview).isShown)
+                Mockito.verifyNoInteractions(stageCamera)
+            }
+        } finally {
+            dialog.dismiss()
+            manager.resetProjectManager()
+            activity.finish()
+        }
+    }
+
     @Test
     fun forwardsBothCoordinatesAndSkipsTheCameraForInvalidInput() {
         val camera = Mockito.mock(CameraManager::class.java)
@@ -82,6 +119,7 @@ class CameraDistanceFormulaTest {
                 instance.currentSprite = sprite
             }
             val id = R.string.formula_editor_sensor_camera_distance_at_x_y
+            assertTrue(activity.resources.getStringArray(R.array.formulas_with_params).contains(activity.getString(id)))
             val entry = CategoryListItems().getSensorItems(activity).single { it.nameResId == id }
             assertEquals("Kameraabstandbeixy(0,0)", entry.text.filterNot { it.isWhitespace() })
             val tokens = InternFormulaKeyboardAdapter().createInternTokenListByResourceId(id, "")
@@ -99,10 +137,14 @@ class CameraDistanceFormulaTest {
             assertEquals("12", result.root.internTokenList[2].tokenStringValue)
             assertEquals("34", result.root.internTokenList[4].tokenStringValue)
             assertTrue(result.getTrimmedFormulaString(activity).contains("Kameraabstand bei x y"))
+            val computeScope = scope.copy(cameraDistance = { x, y -> x + y })
+            assertEquals(46.0, result.root.interpretRecursive(computeScope))
             val resources = Brick.ResourcesSet()
             result.addRequiredResources(resources)
             assertEquals(setOf(Brick.CAMERA_DISTANCE), resources)
             assertTrue(BrickResourcesToRuntimePermissions.translate(resources, Build.VERSION.SDK_INT).isEmpty())
+            val permissions = BrickResourcesToRuntimePermissions.forComputeDialog(resources, Build.VERSION.SDK_INT)
+            assertEquals(listOf(android.Manifest.permission.CAMERA), permissions)
         } finally {
             manager.resetProjectManager()
             ProjectManager.getInstance().resetProjectManager()
