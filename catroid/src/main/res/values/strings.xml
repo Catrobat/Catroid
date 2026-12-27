@@ -1937,7 +1937,7 @@ needs read and write access to it. You can always change permissions through you
     <string formatted="false" name="formula_editor_function_collides_with_color_parameter" translatable="false">(\'#ff0000\')</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">color touches color</string>
     <string formatted="false" name="formula_editor_function_color_touches_color_parameter" translatable="false">(\'#ff0000\',\'#00ff00\')</string>
-    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">camera distance at</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">camera distance at x y</string>
     <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y_parameter" translatable="false">(0,0)</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">color at x y</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y_parameter" translatable="false">(100,200)</string>

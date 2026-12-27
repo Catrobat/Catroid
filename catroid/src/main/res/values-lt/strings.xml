@@ -1731,7 +1731,7 @@
     <string formatted="false" name="formula_editor_function_touched">liečiamas pirštu</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">liečia spalvą</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">spalva liečia spalvą</string>
-    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">atstumas iki kameros taške</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">atstumas iki kameros taške x y</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">spalva ties x y</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">spalva lygi spalvai su % paklaida</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">pagreitis x</string>

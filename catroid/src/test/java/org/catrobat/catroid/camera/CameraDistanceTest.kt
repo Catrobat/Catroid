@@ -90,6 +90,64 @@ class CameraDistanceTest {
     }
 
     @Test
+    fun pollingDuringRepeatedScansKeepsReturningFreshMeasurements() {
+        val readings = DistanceReadings()
+        var scan: DistanceReadings.Request? = null
+        fun poll(now: Long) = readings.poll(point, now) {
+            assertNull("Only one scan may run", scan)
+            scan = it
+        }
+        assertEquals(-1.0, poll(0), 0.0)
+        // The script polls every 100 ms. Each successful scan takes 350 ms.
+        var expected = -1.0
+        for (now in 100L..3000L step 100L) {
+            scan?.let { request ->
+                if (now - request.started >= 350) {
+                    val diopters = if (expected == 25.0) 2f else 4f
+                    readings.focused(request)
+                    readings.complete(request, diopters, request.started + 350)
+                    expected = 100.0 / diopters
+                    scan = null
+                }
+            }
+            assertEquals("Reading at $now ms", expected, poll(now), 0.0)
+        }
+    }
+
+    @Test
+    fun anUnfinishedRefreshCannotExtendThePreviousMeasurement() {
+        val readings = DistanceReadings()
+        val request = checkNotNull(readings.begin(point, 0))
+        readings.focused(request)
+        readings.complete(request, 4f, 300)
+        val scans = mutableListOf<DistanceReadings.Request>()
+        for (now in listOf(300L, 400L, 800L)) {
+            assertEquals(25.0, readings.poll(point, now) { scans.add(it) }, 0.0)
+        }
+        assertEquals(400L, scans.single().started)
+        assertEquals(-1.0, readings.poll(point, 801) { scans.add(it) }, 0.0)
+        assertEquals(1, scans.size)
+    }
+
+    @Test
+    fun independentCameraClockUsesFirstFrameAfterFocusWithoutRenewingIt() {
+        val readings = DistanceReadings()
+        val request = checkNotNull(readings.begin(point, 0))
+        readings.frameStarted(1, 200)
+        readings.focused(request)
+        assertNull(readings.frameTime(request, 1))
+        readings.frameStarted(2, 400)
+        readings.frameStarted(3, 440)
+        assertNull(readings.frameTime(request, 1))
+        val time = checkNotNull(readings.frameTime(request, 3))
+        assertEquals(400L, time)
+        readings.complete(request, 4f, time)
+        assertEquals(25.0, readings.read(point, 800), 0.0)
+        assertEquals(-1.0, readings.read(point, 901), 0.0)
+        assertNull(readings.frameTime(request, 3))
+    }
+
+    @Test
     fun resettingDiscardsLateFramesEvenForTheSameCoordinate() {
         val readings = DistanceReadings()
         val old = checkNotNull(readings.begin(point, 1000))

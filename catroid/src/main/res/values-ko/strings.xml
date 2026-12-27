@@ -1596,7 +1596,7 @@
     <string formatted="false" name="formula_editor_function_touched">손가락에 닿음</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">색상에 닿음</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">색상이 색상에 닿음</string>
-    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">카메라로부터의 거리</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">x y 위치의 카메라로부터의 거리</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">x y 위치의 색상</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">색상이 색상과 같음(허용 오차 %)</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">x축 가속도</string>

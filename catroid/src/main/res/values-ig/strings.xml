@@ -1596,7 +1596,7 @@
     <string formatted="false" name="formula_editor_function_touched">na-emetụ mkpịsị aka</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">na-emetụ agba</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">agba na-emetụ agba</string>
-    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">ebe dị anya na igwefoto na</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">ebe dị anya na igwefoto na x y</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">agba dị na x y</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">agba hà na agba nwere % ndidi</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">mmụba ọsọ x</string>

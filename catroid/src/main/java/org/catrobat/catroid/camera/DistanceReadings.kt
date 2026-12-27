@@ -26,24 +26,36 @@ package org.catrobat.catroid.camera
 internal class DistanceReadings {
     data class Request(val point: CameraPoint, val started: Long)
     private data class Sample(val cm: Double, val time: Long)
+    private data class Frame(val number: Long, val time: Long)
 
     private val samples = linkedMapOf<CameraPoint, Sample>()
     @Volatile
     var pending: Request? = null
         private set
     private var focused: Request? = null
+    private var firstFrame: Frame? = null
 
     @Synchronized
     fun reset() {
         pending = null
         focused = null
+        firstFrame = null
         samples.clear()
+    }
+
+    fun poll(point: CameraPoint, now: Long, schedule: (Request) -> Unit): Double {
+        val cm = read(point, now)
+        begin(point, now)?.let(schedule)
+        return cm
     }
 
     @Synchronized
     fun begin(point: CameraPoint, now: Long): Request? {
         pending?.let { if (now - it.started < TIMEOUT_MS) return null }
+        // Give other points a turn, but leave time for autofocus before this sample expires.
+        samples[point]?.let { if (now - it.time in 0 until REFRESH_AFTER_MS) return null }
         focused = null
+        firstFrame = null
         return Request(point, now).also { pending = it }
     }
 
@@ -51,6 +63,16 @@ internal class DistanceReadings {
     fun focused(request: Request) {
         if (request === pending) focused = request
     }
+
+    // For cameras whose sensor clock cannot be compared to elapsedRealtime.
+    @Synchronized
+    fun frameStarted(number: Long, now: Long) {
+        if (focused != null && firstFrame == null) firstFrame = Frame(number, now)
+    }
+
+    @Synchronized
+    fun frameTime(request: Request, number: Long): Long? =
+        firstFrame?.takeIf { focused === request && number >= it.number }?.time
 
     @Synchronized
     fun complete(request: Request, diopters: Float, time: Long): Boolean {
@@ -73,6 +95,7 @@ internal class DistanceReadings {
         private const val CM_PER_METRE = 100.0
         const val UNKNOWN = -1.0
         const val TIMEOUT_MS = 1500L
+        private const val REFRESH_AFTER_MS = 50L
         const val MAX_AGE_MS = 500L
         private const val MAX_POINTS = 4
     }

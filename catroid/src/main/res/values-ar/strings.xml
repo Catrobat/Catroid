@@ -1821,7 +1821,7 @@
     <string formatted="false" name="formula_editor_function_touched">يلمسه إصبع</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">يلمس اللون</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">اللون يلمس اللون</string>
-    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">مسافة الكاميرا عند</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">مسافة الكاميرا عند س ص</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">اللون عند س ص</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">اللون يساوي اللون بنسبة تفاوت %</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">التسارع س</string>

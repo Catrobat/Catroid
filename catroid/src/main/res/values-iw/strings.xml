@@ -1686,7 +1686,7 @@
     <string formatted="false" name="formula_editor_function_touched">נוגע באצבע</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">נוגע בצבע</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">צבע נוגע בצבע</string>
-    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">מרחק מהמצלמה בנקודה</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">מרחק מהמצלמה בנקודה x y</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">צבע בנקודה x y</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">צבע שווה לצבע עם % סטייה</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">תאוצה x</string>

@@ -1641,7 +1641,7 @@
     <string formatted="false" name="formula_editor_function_touched">toca o dedo</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">toca a cor</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">cor toca a cor</string>
-    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">distância até a câmera em</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">distância até a câmera em x y</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">cor em x y</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">cor é igual a cor com % de tolerância</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">aceleração x</string>

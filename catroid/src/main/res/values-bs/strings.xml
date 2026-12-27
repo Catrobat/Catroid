@@ -1686,7 +1686,7 @@
     <string formatted="false" name="formula_editor_function_touched">dodiruje prst</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">dodiruje boju</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">boja dodiruje boju</string>
-    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">udaljenost od kamere na</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">udaljenost od kamere na x y</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">boja na x y</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">boja jednaka boji uz % tolerancije</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">ubrzanje x</string>

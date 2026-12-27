@@ -83,7 +83,7 @@ class CameraDistanceFormulaTest {
             }
             val id = R.string.formula_editor_sensor_camera_distance_at_x_y
             val entry = CategoryListItems().getSensorItems(activity).single { it.nameResId == id }
-            assertEquals("Kameraabstandbei(0,0)", entry.text.filterNot { it.isWhitespace() })
+            assertEquals("Kameraabstandbeixy(0,0)", entry.text.filterNot { it.isWhitespace() })
             val tokens = InternFormulaKeyboardAdapter().createInternTokenListByResourceId(id, "")
             val formula = Formula(InternFormulaParser(tokens).parseFormula(scope))
             assertEquals("0", formula.root.internTokenList[2].tokenStringValue)
@@ -98,7 +98,7 @@ class CameraDistanceFormulaTest {
             assertEquals("CAMERA_DISTANCE_AT_XY", result.root.value)
             assertEquals("12", result.root.internTokenList[2].tokenStringValue)
             assertEquals("34", result.root.internTokenList[4].tokenStringValue)
-            assertTrue(result.getTrimmedFormulaString(activity).contains("Kameraabstand bei"))
+            assertTrue(result.getTrimmedFormulaString(activity).contains("Kameraabstand bei x y"))
             val resources = Brick.ResourcesSet()
             result.addRequiredResources(resources)
             assertEquals(setOf(Brick.CAMERA_DISTANCE), resources)

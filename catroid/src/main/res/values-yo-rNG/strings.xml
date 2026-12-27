@@ -1596,7 +1596,7 @@
     <string formatted="false" name="formula_editor_function_touched">ìka kàn án</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">kan àwọ̀</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">àwọ̀ kan àwọ̀</string>
-    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">ìjìnnà sí kámẹ́rà ní</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">ìjìnnà sí kámẹ́rà ní x y</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">àwọ̀ ní x y</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">àwọ̀ dọ́gba pẹ̀lú àwọ̀ pẹ̀lú % ìfaradà</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">ìmúyára x</string>

@@ -1596,7 +1596,7 @@
     <string formatted="false" name="formula_editor_function_touched">指に触れた</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">色に触れた</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">色が色に触れた</string>
-    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">カメラからの距離</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">x y の位置のカメラからの距離</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">x y の位置の色</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">色が色と等しい（許容差 %）</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">加速度 x</string>

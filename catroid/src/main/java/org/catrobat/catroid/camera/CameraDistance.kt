@@ -93,6 +93,18 @@ internal class CameraDistance(private val main: Executor) : CameraCaptureSession
     fun distanceAt(stage: CameraStage, x: Double, y: Double): Double =
         session?.read(stage, x, y) ?: DistanceReadings.UNKNOWN
 
+    override fun onCaptureStarted(
+        captureSession: CameraCaptureSession,
+        request: CaptureRequest,
+        timestamp: Long,
+        frameNumber: Long
+    ) {
+        val active = session ?: return
+        if (!active.realtime && active.readings.pending != null && captureSession.device.id == active.cameraId) {
+            active.readings.frameStarted(frameNumber, SystemClock.elapsedRealtime())
+        }
+    }
+
     override fun onCaptureCompleted(
         captureSession: CameraCaptureSession,
         request: CaptureRequest,
@@ -127,10 +139,8 @@ internal class CameraDistance(private val main: Executor) : CameraCaptureSession
         fun read(stage: CameraStage, x: Double, y: Double): Double {
             if (active.cameraInfo.cameraState.value?.type != CameraState.Type.OPEN) return DistanceReadings.UNKNOWN
             val point = stage.point(x, y, mapping) ?: return DistanceReadings.UNKNOWN
-            val now = SystemClock.elapsedRealtime()
-            val cm = readings.read(point, now)
-            if (cm == DistanceReadings.UNKNOWN) {
-                readings.begin(point, now)?.let { request -> main.execute { start(request) } }
+            val cm = readings.poll(point, SystemClock.elapsedRealtime()) { request ->
+                main.execute { start(request) }
             }
             return if (session === this) cm else DistanceReadings.UNKNOWN
         }
@@ -176,12 +186,11 @@ internal class CameraDistance(private val main: Executor) : CameraCaptureSession
             }
             val diopters = result[CaptureResult.LENS_FOCUS_DISTANCE] ?: return
             if (diopters > limit) return
-            // Without a shared clock, use the start of this confirmed scan as a conservative lower bound.
             val time = if (realtime) {
                 val stamp = result[CaptureResult.SENSOR_TIMESTAMP] ?: return
                 TimeUnit.NANOSECONDS.toMillis(stamp)
             } else {
-                request.started
+                readings.frameTime(request, result.frameNumber) ?: return
             }
             if (readings.complete(request, diopters, time)) {
                 // Release the lock between scans, even when the script keeps polling the same point.

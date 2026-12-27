@@ -1641,7 +1641,7 @@
     <string formatted="false" name="formula_editor_function_touched">parmakla dokunuluyor</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">renge dokunuyor</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">renk renge dokunuyor</string>
-    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">noktadaki kamera uzaklığı</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">x y noktasındaki kamera uzaklığı</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">x y konumundaki renk</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">renk, % toleransla renge eşit</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">x ivmesi</string>

@@ -1596,7 +1596,7 @@
     <string formatted="false" name="formula_editor_function_touched">ถูกนิ้วแตะ</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">แตะสี</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">สีแตะสี</string>
-    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">ระยะห่างจากกล้องที่</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">ระยะห่างจากกล้องที่ x y</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">สีที่ x y</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">สีเท่ากับสีโดยมีความคลาดเคลื่อน %</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">ความเร่ง x</string>

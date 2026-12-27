@@ -1596,7 +1596,7 @@
     <string formatted="false" name="formula_editor_function_touched">chạm ngón tay</string>
     <string formatted="false" name="formula_editor_function_collides_with_color">chạm màu</string>
     <string formatted="false" name="formula_editor_function_color_touches_color">màu chạm màu</string>
-    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">khoảng cách từ máy ảnh tại</string>
+    <string formatted="false" name="formula_editor_sensor_camera_distance_at_x_y">khoảng cách từ máy ảnh tại x y</string>
     <string formatted="false" name="formula_editor_sensor_color_at_x_y">màu tại x y</string>
     <string formatted="false" name="formula_editor_sensor_color_equals_color">màu bằng màu với dung sai %</string>
     <string formatted="false" name="formula_editor_sensor_x_acceleration">gia tốc x</string>
