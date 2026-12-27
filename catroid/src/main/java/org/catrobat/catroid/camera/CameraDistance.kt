@@ -126,7 +126,7 @@ internal class CameraDistance(private val main: Executor) : CameraCaptureSession
         active.capture(pending, result)
     }
 
-    private class Lens(val cameraId: String, val limit: Float, val realtime: Boolean, val flipX: Boolean)
+    private data class Lens(val cameraId: String, val limit: Float, val realtime: Boolean, val flipX: Boolean)
 
     private inner class FocusSession(
         val active: Camera,
