@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,15 +28,21 @@ import android.view.View
 import androidx.fragment.app.Fragment
 import org.catrobat.catroid.BuildConfig
 import org.catrobat.catroid.R
+import org.catrobat.catroid.common.ScreenValues
 import org.catrobat.catroid.databinding.ActivityRecyclerBinding
 import org.catrobat.catroid.ui.dialogs.NewProjectDialogFragment
 import org.catrobat.catroid.ui.recyclerview.fragment.ProjectListFragment
+import org.catrobat.catroid.utils.ScreenValueHandler
 
 class ProjectListActivity : BaseCastActivity() {
     private lateinit var binding: ActivityRecyclerBinding
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Opening a project file can start this activity before MainMenuActivity measures the screen.
+        if (ScreenValues.currentScreenResolution == null) {
+            ScreenValueHandler.updateScreenWidthAndHeight(this)
+        }
         binding = ActivityRecyclerBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar.toolbar)
