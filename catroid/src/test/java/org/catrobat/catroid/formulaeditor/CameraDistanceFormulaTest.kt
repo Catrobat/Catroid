@@ -55,9 +55,20 @@ import org.robolectric.annotation.Config
 class CameraDistanceFormulaTest {
     @Test
     fun computeDistanceHasItsOwnVisiblePreviewAndNeverReadsFromTheStage() {
+        checkComputePreview(1080, 1920)
+    }
+
+    @Test
+    fun landscapeComputeKeepsTheCameraUprightInThePortraitEditor() {
+        checkComputePreview(1920, 1080)
+    }
+
+    private fun checkComputePreview(width: Int, height: Int) {
         val activity = Robolectric.buildActivity(AppCompatActivity::class.java).setup().get()
         activity.setTheme(R.style.Catroid)
         val project = Project(activity, "Camera compute")
+        project.xmlHeader.virtualScreenWidth = width
+        project.xmlHeader.virtualScreenHeight = height
         val sprite = Sprite("Robot")
         project.defaultScene.addSprite(sprite)
         val manager = ProjectManager.getInstance()
@@ -78,6 +89,10 @@ class CameraDistanceFormulaTest {
                 ShadowLooper.shadowMainLooper().idle()
                 val preview = dialog.findViewById<android.view.View>(R.id.compute_camera_preview)
                 assertTrue(checkNotNull(preview).isShown)
+                val params = preview.layoutParams
+                assertEquals(9.0 / 16, params.width.toDouble() / params.height, 0.01)
+                val controls = checkNotNull(dialog.findViewById<android.view.ViewGroup>(R.id.compute_camera_controls))
+                assertEquals(if (width > height) 90f else 0f, controls.getChildAt(0).rotation, 0f)
                 Mockito.verifyNoInteractions(stageCamera)
             }
         } finally {
@@ -93,12 +108,15 @@ class CameraDistanceFormulaTest {
         Mockito.`when`(camera.distanceAt(-12.5, 37.0)).thenReturn(25.0)
         val element = FormulaElement(FormulaElement.ElementType.FUNCTION, Functions.CAMERA_DISTANCE_AT_XY.name, null)
         element.setLeftChild(FormulaElement(FormulaElement.ElementType.NUMBER, "-12.5", null))
-        element.setRightChild(FormulaElement(FormulaElement.ElementType.NUMBER, "37", null))
         val scope = Scope(null, Sprite("Robot"), SequenceAction())
         Mockito.mockStatic(StageActivity::class.java).use { stage ->
             stage.`when`<CameraManager> { StageActivity.getActiveCameraManager() }.thenReturn(camera)
-            assertEquals(25.0, element.interpretRecursive(scope))
+            assertEquals(-1.0, element.interpretRecursive(scope))
             element.setRightChild(FormulaElement(FormulaElement.ElementType.STRING, "invalid", null))
+            assertEquals(-1.0, element.interpretRecursive(scope))
+            element.setRightChild(FormulaElement(FormulaElement.ElementType.NUMBER, "37", null))
+            assertEquals(25.0, element.interpretRecursive(scope))
+            element.addAdditionalChild(FormulaElement(FormulaElement.ElementType.NUMBER, "1", null))
             assertEquals(-1.0, element.interpretRecursive(scope))
             Mockito.verify(camera).distanceAt(-12.5, 37.0)
             Mockito.verifyNoMoreInteractions(camera)

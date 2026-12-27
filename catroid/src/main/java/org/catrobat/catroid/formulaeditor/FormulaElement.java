@@ -510,9 +510,12 @@ public class FormulaElement implements Serializable {
 	}
 
 	private double cameraDistanceAt(Scope scope, List<Object> arguments) {
+		if (arguments.size() != 2) {
+			return -1.0;
+		}
 		Double x = convertArgumentToDouble(arguments.get(0));
 		Double y = convertArgumentToDouble(arguments.get(1));
-		if (arguments.size() != 2 || x == null || y == null || !Double.isFinite(x) || !Double.isFinite(y)) {
+		if (x == null || y == null || !Double.isFinite(x) || !Double.isFinite(y)) {
 			return -1.0;
 		}
 		CameraDistanceSource source = scope.getCameraDistance();

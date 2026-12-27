@@ -28,9 +28,11 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.input.InputManager
 import android.os.Bundle
+import android.util.AttributeSet
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import org.catrobat.catroid.ProjectManager
@@ -66,6 +68,10 @@ open class FormulaEditorComputeDialog(
         val projectManager = ProjectManager.getInstance()
         if (needsCamera) {
             setContentView(R.layout.dialog_formulaeditor_distance)
+            val header = scope.project?.xmlHeader
+            if (header != null && header.virtualScreenWidth > header.virtualScreenHeight) {
+                findViewById<ComputeCameraControls>(R.id.compute_camera_controls)?.turnForLandscape()
+            }
             computeTextView = findViewById(R.id.formula_editor_compute_dialog_textview)
             camera = ComputeCamera(
                 context, scope.project, checkNotNull(findViewById(R.id.compute_camera_preview)),
@@ -199,5 +205,27 @@ open class FormulaEditorComputeDialog(
 
     companion object {
         private const val TEXT_HEIGHT_MARGIN_FACTOR = 0.5
+    }
+}
+
+/** Rotate the result and camera switch together, leaving the camera surface upright. */
+class ComputeCameraControls(context: Context, attrs: AttributeSet) : FrameLayout(context, attrs) {
+    fun turnForLandscape() {
+        getChildAt(0).rotation = CLOCKWISE
+        requestLayout()
+    }
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val controls = getChildAt(0)
+        if (controls.rotation == CLOCKWISE) {
+            controls.measure(heightMeasureSpec, widthMeasureSpec)
+            setMeasuredDimension(controls.measuredHeight, controls.measuredWidth)
+        } else {
+            super.onMeasure(widthMeasureSpec, heightMeasureSpec)
+        }
+    }
+
+    private companion object {
+        const val CLOCKWISE = 90f
     }
 }

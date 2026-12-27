@@ -46,9 +46,13 @@ internal class DistanceReadings {
         targets.clear()
     }
 
-    fun poll(point: CameraPoint, now: Long, schedule: (Request) -> Unit): Double {
+    @Synchronized
+    fun poll(point: CameraPoint, now: Long, schedule: (Request?) -> Unit): Double {
         val value = read(point, now)
-        begin(point, now)?.let(schedule)
+        val idle = !hasWork()
+        val request = begin(point, now)
+        // The last frame can still be fresh after the refresh loop stopped.
+        if (idle || request != null) schedule(request)
         return value
     }
 
@@ -60,7 +64,6 @@ internal class DistanceReadings {
             target.point = point
             target.lastRead = now
         } else {
-            if (targets.size == MAX_POINTS) targets.removeAt(targets.indices.minBy { targets[it].lastRead })
             targets.add(Target(point, now))
         }
         return next(now)
@@ -68,8 +71,9 @@ internal class DistanceReadings {
 
     @Synchronized
     fun next(now: Long): Request? {
-        targets.removeAll { now - it.lastRead >= INTEREST_MS }
         if (pending != null) return null
+        targets.removeAll { now - it.lastRead >= INTEREST_MS }
+        // The small sample cache must not evict a waiting target or erase its scan order.
         val target = targets.minByOrNull { it.lastScan } ?: return null
         if (target.lastScan >= 0 && now - target.lastScan < RETRY_MS) return null
         samples[target.point]?.let { if (now - it.time in 0 until REFRESH_AFTER_MS) return null }
@@ -110,7 +114,7 @@ internal class DistanceReadings {
         if (region != null && request.point !in region) return false
         samples.remove(request.point)
         samples[request.point] = Sample(CM_PER_METRE / diopters, time, region)
-        if (samples.size > MAX_POINTS) samples.remove(samples.keys.first())
+        if (samples.size > MAX_SAMPLES) samples.remove(samples.keys.first())
         finish(request)
         return true
     }
@@ -130,6 +134,6 @@ internal class DistanceReadings {
         private const val RETRY_MS = 150L
         private const val INTEREST_MS = 2000L
         const val MAX_AGE_MS = 500L
-        private const val MAX_POINTS = 4
+        private const val MAX_SAMPLES = 4
     }
 }

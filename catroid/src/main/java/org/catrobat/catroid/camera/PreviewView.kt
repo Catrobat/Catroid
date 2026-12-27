@@ -23,7 +23,6 @@
 package org.catrobat.catroid.camera
 
 import android.content.Context
-import android.os.Build
 import android.util.AttributeSet
 import android.view.SurfaceHolder
 import android.view.SurfaceView
@@ -31,7 +30,8 @@ import android.view.View
 import android.widget.FrameLayout
 import androidx.camera.core.Preview.SurfaceProvider
 import androidx.camera.core.SurfaceRequest
-import kotlin.math.roundToInt
+
+private const val HALF_TURN = 180
 
 class PreviewView @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : FrameLayout(context, attrs) {
     val surfaceView = SurfaceView(context)
@@ -74,15 +74,22 @@ class PreviewView @JvmOverloads constructor(context: Context, attrs: AttributeSe
     }
 
     private fun updateGeometry() {
-        val stage = stageView ?: return
         val size = currentRequest?.resolution ?: return
         val info = transform ?: return
+        if (width <= 0 || height <= 0) {
+            onGeometry?.invoke(null)
+            return
+        }
+        val scale = previewScale(size.width, size.height, info.rotationDegrees, width, height)
+        surfaceView.scaleX = scale.first
+        surfaceView.scaleY = scale.second
+        val stage = stageView ?: return
         val visible = surfaceView.isShown && surfaceView.holder.surface.isValid && info.hasCameraTransform()
         if (!visible || stage.width <= 0 || stage.height <= 0) {
             onGeometry?.invoke(null)
             return
         }
-        // getLocationInWindow includes the center-pivot scale applied by scaleView.
+        // getLocationInWindow includes the center-pivot scale of the surface.
         val origin = IntArray(2)
         val surface = IntArray(2)
         stage.getLocationInWindow(origin)
@@ -99,39 +106,28 @@ class PreviewView @JvmOverloads constructor(context: Context, attrs: AttributeSe
     fun createSurfaceProvider() = SurfaceProvider { request ->
         clearGeometry()
         currentRequest = request
-        with(request.resolution) {
-            surfaceView.holder.setFixedSize(width, height)
-            scaleView(width, height)
-        }
-        if (onGeometry != null) {
-            request.setTransformationInfoListener(context.mainExecutor) { info ->
-                if (request === currentRequest) {
-                    transform = info
-                    updateGeometry()
-                }
+        surfaceView.holder.setFixedSize(request.resolution.width, request.resolution.height)
+        request.setTransformationInfoListener(context.mainExecutor) { info ->
+            if (request === currentRequest) {
+                transform = info
+                updateGeometry()
             }
         }
         request.provideSurface(surfaceView.holder.surface, context.mainExecutor) {
             if (request === currentRequest) clearGeometry()
         }
     }
+}
 
-    private fun scaleView(imageWidth: Int, imageHeight: Int) {
-        val imageAspectRatio = imageHeight.toFloat() / imageWidth
-        val screenAspectRatio = this.width.toFloat() / this.height
-
-        if (screenAspectRatio < 1) { // portrait mode
-            val scalingFactor = imageAspectRatio / screenAspectRatio
-            if (Build.VERSION.SDK_INT == Build.VERSION_CODES.M) {
-                surfaceView.layoutParams.width = (this.width * scalingFactor).roundToInt()
-            }
-            surfaceView.scaleX = scalingFactor
-        } else { // landscape mode
-            val scalingFactor = imageAspectRatio * screenAspectRatio
-            if (Build.VERSION.SDK_INT == Build.VERSION_CODES.M) {
-                surfaceView.layoutParams.height = (this.height * scalingFactor).roundToInt()
-            }
-            surfaceView.scaleY = scalingFactor
-        }
-    }
+// SurfaceView handles the camera rotation. Center-crop the resulting image, even in a square view.
+internal fun previewScale(
+    imageWidth: Int,
+    imageHeight: Int,
+    rotation: Int,
+    viewWidth: Int,
+    viewHeight: Int
+): Pair<Float, Float> {
+    val aspect = if (rotation % HALF_TURN == 0) imageWidth.toFloat() / imageHeight else imageHeight.toFloat() / imageWidth
+    val scale = aspect * viewHeight / viewWidth
+    return scale.coerceAtLeast(1f) to (1f / scale).coerceAtLeast(1f)
 }

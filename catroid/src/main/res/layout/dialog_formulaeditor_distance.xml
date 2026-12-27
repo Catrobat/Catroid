@@ -32,16 +32,30 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
-    <TextView
-        android:id="@+id/formula_editor_compute_dialog_textview"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:textSize="@dimen/dialog_text_view_text_size_large" />
-
-    <Button
-        android:id="@+id/compute_camera_switch"
+    <org.catrobat.catroid.ui.dialogs.ComputeCameraControls
+        android:id="@+id/compute_camera_controls"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:visibility="gone" />
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/formula_editor_compute_dialog_textview"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textSize="@dimen/dialog_text_view_text_size_large" />
+
+            <Button
+                android:id="@+id/compute_camera_switch"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+        </LinearLayout>
+    </org.catrobat.catroid.ui.dialogs.ComputeCameraControls>
 </LinearLayout>

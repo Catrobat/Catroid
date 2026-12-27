@@ -32,18 +32,26 @@ private const val QUARTER_TURN = 90
 private const val MAX_REGION = 0.10
 
 /** The visible stage rectangle in GL pixels, including any letterboxing. */
-class CameraStage(
+class CameraStage @JvmOverloads constructor(
     private val virtualWidth: Float,
     private val virtualHeight: Float,
     private val viewport: Resolution,
-    private val screen: Resolution
+    private val screen: Resolution,
+    private val rotateClockwise: Boolean = false
 ) {
     internal fun point(x: Double, y: Double, preview: PreviewGeometry): CameraPoint? {
         if (virtualWidth <= 0 || virtualHeight <= 0) return null
         if (abs(x) > virtualWidth / 2 || abs(y) > virtualHeight / 2) return null
         val u = (viewport.offsetX + (CENTER + x / virtualWidth) * viewport.width) / screen.width
         val v = 1.0 - (viewport.offsetY + (CENTER + y / virtualHeight) * viewport.height) / screen.height
-        return preview.toBuffer(u, v)
+        return if (rotateClockwise) preview.toBuffer(1 - v, u) else preview.toBuffer(u, v)
+    }
+
+    internal companion object {
+        // Compute stays in portrait. Turn the project clockwise before undoing the camera transform.
+        fun forCompute(size: Resolution) = CameraStage(
+            size.width.toFloat(), size.height.toFloat(), size, size, rotateClockwise = size.width > size.height
+        )
     }
 }
 

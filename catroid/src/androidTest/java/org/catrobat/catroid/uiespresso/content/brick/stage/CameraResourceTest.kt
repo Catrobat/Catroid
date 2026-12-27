@@ -23,6 +23,7 @@
 package org.catrobat.catroid.uiespresso.content.brick.stage
 
 import android.Manifest
+import android.view.ContextThemeWrapper
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.CameraState
 import androidx.camera.lifecycle.ProcessCameraProvider
@@ -36,6 +37,7 @@ import androidx.test.espresso.action.ViewActions
 import androidx.test.espresso.matcher.ViewMatchers
 import androidx.test.rule.GrantPermissionRule
 import org.catrobat.catroid.R
+import org.catrobat.catroid.content.Scope
 import org.catrobat.catroid.content.bricks.Brick
 import org.catrobat.catroid.content.bricks.CameraBrick
 import org.catrobat.catroid.content.bricks.ChooseCameraBrick
@@ -49,6 +51,7 @@ import org.catrobat.catroid.testsuites.annotations.Cat.AppUi
 import org.catrobat.catroid.testsuites.annotations.Cat.Quarantine
 import org.catrobat.catroid.testsuites.annotations.Level.Functional
 import org.catrobat.catroid.ui.SpriteActivity
+import org.catrobat.catroid.ui.dialogs.FormulaEditorComputeDialog
 import org.catrobat.catroid.uiespresso.formulaeditor.utils.FormulaEditorWrapper
 import org.catrobat.catroid.uiespresso.stage.utils.ScriptEvaluationGateBrick
 import org.catrobat.catroid.uiespresso.util.UiTestUtils
@@ -227,6 +230,44 @@ class CameraResourceTest {
         Espresso.pressBack()
         awaitState(provider, selected, CameraState.Type.CLOSED)
         Assert.assertNull(StageActivity.getActiveCameraManager())
+    }
+
+    @Category(AppUi::class, Functional::class)
+    @Test
+    fun landscapeComputeUsesTheWrappedHostAndKeepsThePreviewUpright() {
+        val project = UiTestUtils.createDefaultTestProject("landscapeCameraDistance")
+        project.xmlHeader.virtualScreenWidth = 1920
+        project.xmlHeader.virtualScreenHeight = 1080
+        project.xmlHeader.setlandscapeMode(true)
+        val scope = Scope(project, UiTestUtils.getDefaultTestSprite(project), null)
+        baseActivityTestRule.launchActivity()
+        val provider = ProcessCameraProvider.getInstance(ApplicationProvider.getApplicationContext())
+            .get(10, TimeUnit.SECONDS)
+        val rear = CameraSelector.DEFAULT_BACK_CAMERA
+        val selected = if (provider.hasCamera(rear)) rear else CameraSelector.DEFAULT_FRONT_CAMERA
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        lateinit var dialog: FormulaEditorComputeDialog
+        instrumentation.runOnMainSync {
+            val context = ContextThemeWrapper(baseActivityTestRule.activity, R.style.Catroid)
+            dialog = FormulaEditorComputeDialog(context, scope)
+            val element = FormulaElement(FormulaElement.ElementType.FUNCTION, Functions.CAMERA_DISTANCE_AT_XY.name, null)
+            element.setLeftChild(FormulaElement(FormulaElement.ElementType.NUMBER, "480", null))
+            element.setRightChild(FormulaElement(FormulaElement.ElementType.NUMBER, "-270", null))
+            dialog.setFormula(Formula(element))
+            dialog.show()
+        }
+        try {
+            awaitState(provider, selected, CameraState.Type.OPEN)
+            onView(ViewMatchers.withId(R.id.compute_camera_preview)).check { view, error ->
+                if (error != null) throw error
+                Assert.assertEquals(9.0 / 16, view.width.toDouble() / view.height, 0.01)
+            }
+            onView(ViewMatchers.withId(R.id.formula_editor_compute_dialog_textview))
+                .check(matches(ViewMatchers.isDisplayed()))
+        } finally {
+            instrumentation.runOnMainSync { dialog.dismiss() }
+        }
+        awaitState(provider, selected, CameraState.Type.CLOSED)
     }
 
     private fun awaitState(provider: ProcessCameraProvider, selector: CameraSelector, expected: CameraState.Type) {

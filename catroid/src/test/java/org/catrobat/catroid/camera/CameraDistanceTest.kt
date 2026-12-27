@@ -53,6 +53,34 @@ class CameraDistanceTest {
     }
 
     @Test
+    fun centerCropUsesTheRotatedBufferAndNeverShrinksEitherAxis() {
+        for (rotation in listOf(90, 270)) {
+            assertEquals(4f / 3 to 1f, previewScale(640, 480, rotation, 270, 480))
+            assertEquals(1f to 4f / 3, previewScale(640, 480, rotation, 300, 300))
+        }
+        assertEquals(1f to 4f / 3, previewScale(640, 480, 0, 480, 270))
+        assertEquals(1f to 1f, previewScale(640, 480, 180, 400, 300))
+    }
+
+    @Test
+    fun landscapeComputeMatchesTheStageForCroppedRearAndMirroredFrontCameras() {
+        val size = Resolution(1920, 1080)
+        val playing = CameraStage(1920f, 1080f, size, size)
+        val dialog = CameraStage.forCompute(size)
+        val landscape = preview.copy(top = -0.125, height = 1.25)
+        val portrait = preview.copy(left = -0.125, width = 1.25)
+        for (front in listOf(false, true)) {
+            val upright = portrait.copy(rotation = if (front) 270 else 90, mirrored = front)
+            val actual = checkNotNull(dialog.point(480.0, -270.0, upright))
+            val expected = checkNotNull(playing.point(480.0, -270.0, landscape.copy(mirrored = front)))
+            assertEquals(expected.x, actual.x, 0.00001)
+            assertEquals(expected.y, actual.y, 0.00001)
+        }
+        assertNull(dialog.point(0.0, 541.0, portrait))
+        assertEquals(point, CameraStage.forCompute(Resolution(1080, 1920)).point(-270.0, -480.0, preview))
+    }
+
+    @Test
     fun rejectsInvalidCoordinatesAndUncoveredPixels() {
         for (x in listOf(Double.NaN, Double.POSITIVE_INFINITY, -201.0, 200.01)) {
             assertNull(stage.point(x, 0.0, preview))
@@ -121,10 +149,10 @@ class CameraDistanceTest {
         readings.complete(request, 4f, 300)
         val scans = mutableListOf<DistanceReadings.Request>()
         for (now in listOf(300L, 400L, 800L)) {
-            assertEquals(25.0, readings.poll(point, now) { scans.add(it) }, 0.0)
+            assertEquals(25.0, readings.poll(point, now) { it?.let(scans::add) }, 0.0)
         }
         assertEquals(400L, scans.single().started)
-        assertEquals(-1.0, readings.poll(point, 801) { scans.add(it) }, 0.0)
+        assertEquals(-1.0, readings.poll(point, 801) { it?.let(scans::add) }, 0.0)
         assertEquals(1, scans.size)
     }
 
@@ -158,6 +186,37 @@ class CameraDistanceTest {
             }
         }
         assertEquals(setOf(point, other), measured)
+    }
+
+    @Test
+    fun sixContinuouslyPolledPointsTakeTurnsEvenWithIdenticalReadTimes() {
+        val readings = DistanceReadings()
+        val points = (1..6).map { CameraPoint(it / 8.0, 0.5) }
+        val scans = mutableListOf<CameraPoint>()
+        for (now in 0L..4800L step 100L) {
+            finishScan(readings, now)
+            points.forEach { readings.poll(it, now) {} }
+            readings.next(now)
+            readings.pending?.takeIf { it.started == now }?.let { scans.add(it.point) }
+        }
+        assertEquals(points + points, scans.take(12))
+    }
+
+    @Test
+    fun aFreshFinalFrameDoesNotPreventRestartAfterIdle() {
+        val readings = DistanceReadings()
+        readings.finish(checkNotNull(readings.begin(point, 0)))
+        val last = checkNotNull(readings.next(1800))
+        readings.focused(last)
+        readings.complete(last, 4f, 2020)
+        assertNull(readings.next(2030))
+        assertEquals(false, readings.hasWork())
+
+        var restarts = 0
+        assertEquals(25.0, readings.poll(point, 2040) { restarts++ }, 0.0)
+        readings.poll(point, 2050) { restarts++ }
+        assertEquals(1, restarts)
+        assertEquals(point, readings.next(2090)?.point)
     }
 
     private fun finishScan(readings: DistanceReadings, now: Long) {

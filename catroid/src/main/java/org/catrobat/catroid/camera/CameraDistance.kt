@@ -174,7 +174,7 @@ internal class CameraDistance(private val main: Executor) : CameraCaptureSession
             val cm = readings.poll(point, SystemClock.elapsedRealtime()) { request ->
                 main.execute {
                     if (session === this) {
-                        start(request)
+                        request?.let { start(it) }
                         scheduleTick()
                     }
                 }

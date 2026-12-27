@@ -24,6 +24,7 @@ package org.catrobat.catroid.camera
 
 import android.Manifest
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.pm.PackageManager
 import android.view.View
 import android.widget.Button
@@ -38,6 +39,7 @@ import org.catrobat.catroid.content.CameraDistanceSource
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.utils.Resolution
 import java.util.concurrent.ExecutionException
+import java.util.concurrent.Future
 import kotlin.math.min
 import kotlin.math.roundToInt
 
@@ -49,24 +51,31 @@ internal class ComputeCamera(
     private val switch: Button,
     private val update: () -> Unit
 ) : CameraDistanceSource, LifecycleEventObserver, Runnable {
-    private val owner = context as? LifecycleOwner
-    private val width = project?.xmlHeader?.virtualScreenWidth ?: 0
-    private val height = project?.xmlHeader?.virtualScreenHeight ?: 0
-    private val size = Resolution(width, height)
-    private val stage = CameraStage(width.toFloat(), height.toFloat(), size, size)
+    private val owner = generateSequence(context) { (it as? ContextWrapper)?.baseContext }
+        .filterIsInstance<LifecycleOwner>().firstOrNull()
+    private val size = project?.xmlHeader?.run {
+        if (virtualScreenWidth > 0 && virtualScreenHeight > 0) {
+            Resolution(virtualScreenWidth, virtualScreenHeight)
+        } else {
+            null
+        }
+    }
+    private val stage = size?.let { CameraStage.forCompute(it) }
     private var provider: ProcessCameraProvider? = null
     private var distance: CameraDistance? = null
     private var selector = DEFAULT_BACK_CAMERA
     private var generation = 0
 
     init {
-        // The entire dialog preview represents the project's virtual stage, in either orientation.
-        if (width > 0 && height > 0) {
+        size?.flipToPortrait()?.let { box ->
             val screen = context.resources.displayMetrics
-            val scale = min(screen.widthPixels * WIDTH_FRACTION / width, screen.heightPixels * HEIGHT_FRACTION / height)
+            val scale = min(
+                screen.widthPixels * WIDTH_FRACTION / box.width,
+                screen.heightPixels * HEIGHT_FRACTION / box.height
+            )
             view.layoutParams = view.layoutParams.apply {
-                this.width = (this@ComputeCamera.width * scale).roundToInt().coerceAtLeast(1)
-                this.height = (this@ComputeCamera.height * scale).roundToInt().coerceAtLeast(1)
+                width = (box.width * scale).roundToInt().coerceAtLeast(1)
+                height = (box.height * scale).roundToInt().coerceAtLeast(1)
             }
         }
         view.trackGeometry(view) { distance?.setGeometry(it) }
@@ -96,30 +105,32 @@ internal class ComputeCamera(
     }
 
     private fun open() {
-        if (context.checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED ||
-            width <= 0 || height <= 0
+        if (stage == null ||
+            context.checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
         ) {
             return
         }
         val token = ++generation
         val future = ProcessCameraProvider.getInstance(context)
         future.addListener({
-            if (generation == token) {
-                try {
-                    bind(future.get())
-                } catch (_: ExecutionException) {
-                    close()
-                } catch (_: InterruptedException) {
-                    Thread.currentThread().interrupt()
-                    close()
-                } catch (_: androidx.camera.core.CameraInfoUnavailableException) {
-                    close()
-                } catch (_: RuntimeException) {
-                    // Permission may have been revoked or no compatible camera may be available.
-                    close()
-                }
-            }
+            if (generation == token) onProviderReady(future)
         }, context.mainExecutor)
+    }
+
+    private fun onProviderReady(future: Future<ProcessCameraProvider>) {
+        try {
+            bind(future.get())
+        } catch (_: ExecutionException) {
+            close()
+        } catch (_: InterruptedException) {
+            Thread.currentThread().interrupt()
+            close()
+        } catch (_: androidx.camera.core.CameraInfoUnavailableException) {
+            close()
+        } catch (_: RuntimeException) {
+            // Permission may have been revoked or no compatible camera may be available.
+            close()
+        }
     }
 
     private fun bind(cameras: ProcessCameraProvider) {
@@ -159,7 +170,10 @@ internal class ComputeCamera(
         update()
     }
 
-    override fun distanceAt(x: Double, y: Double) = distance?.distanceAt(stage, x, y) ?: DistanceReadings.UNKNOWN
+    override fun distanceAt(x: Double, y: Double): Double {
+        val mapping = stage ?: return DistanceReadings.UNKNOWN
+        return distance?.distanceAt(mapping, x, y) ?: DistanceReadings.UNKNOWN
+    }
 
     private companion object {
         const val WIDTH_FRACTION = 0.75f
