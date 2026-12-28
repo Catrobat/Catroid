@@ -37,6 +37,7 @@ import org.catrobat.catroid.content.WhenConditionScript
 import org.catrobat.catroid.content.bricks.AddItemToUserListBrick
 import org.catrobat.catroid.content.bricks.Brick
 import org.catrobat.catroid.content.bricks.BroadcastBrick
+import org.catrobat.catroid.content.bricks.FlashBrick
 import org.catrobat.catroid.content.bricks.ForeverBrick
 import org.catrobat.catroid.content.bricks.IfLogicBeginBrick
 import org.catrobat.catroid.content.bricks.PlaySoundBrick
@@ -182,8 +183,7 @@ class UnpackNestedBricksTest {
     @Test
     fun unpackedScriptCreatesTheVariableInTheConditionOfTheScript() {
         sourceSprite.addUserVariable(UserVariable(VARIABLE_NAME))
-        val condition = Formula(FormulaElement(FormulaElement.ElementType.USER_VARIABLE, VARIABLE_NAME, null))
-        sourceSprite.addScript(WhenConditionScript(condition))
+        sourceSprite.addScript(WhenConditionScript(variableFormula(VARIABLE_NAME)))
 
         packAndUnpackScript()
 
@@ -240,6 +240,90 @@ class UnpackNestedBricksTest {
         assertSame(unpackedSprite.lookList[1], script.look)
     }
 
+    @Test
+    fun unpackedScriptCreatesTheVariableInTheFormulaOfABrickWithoutVariable() {
+        sourceSprite.addUserVariable(UserVariable(VARIABLE_NAME))
+        addScriptWithNested(SetVariableBrick(variableFormula(VARIABLE_NAME), null))
+
+        val brick = nestedBrickOf(packAndUnpackScript()) as SetVariableBrick
+
+        assertNotNull(destinationSprite.getUserVariable(VARIABLE_NAME))
+        assertNull(brick.userVariable)
+    }
+
+    @Test
+    fun unpackedScriptCreatesTheListInTheFormulaOfABrickWithoutList() {
+        sourceSprite.addUserList(UserList(LIST_NAME))
+        val formula = Formula(FormulaElement(FormulaElement.ElementType.USER_LIST, LIST_NAME, null))
+        addScriptWithNested(AddItemToUserListBrick(formula))
+
+        val brick = nestedBrickOf(packAndUnpackScript()) as AddItemToUserListBrick
+
+        assertNotNull(destinationSprite.getUserList(LIST_NAME))
+        assertNull(brick.userList)
+    }
+
+    @Test
+    fun unpackedScriptCreatesTheSelectedVariableAndTheOneInTheFormula() {
+        sourceSprite.addUserVariable(UserVariable(VARIABLE_NAME))
+        sourceSprite.addUserVariable(UserVariable(OTHER_VARIABLE_NAME))
+        destinationSprite.addUserList(UserList(VARIABLE_NAME))
+        destinationSprite.addUserList(UserList(OTHER_VARIABLE_NAME))
+        addScriptWithNested(
+            SetVariableBrick(variableFormula(OTHER_VARIABLE_NAME), sourceSprite.getUserVariable(VARIABLE_NAME))
+        )
+
+        val brick = nestedBrickOf(packAndUnpackScript()) as SetVariableBrick
+
+        assertSame(destinationSprite.getUserVariable("$VARIABLE_NAME (1)"), brick.userVariable)
+        assertNotNull(brick.userVariable)
+        assertNotNull(destinationSprite.getUserVariable("$OTHER_VARIABLE_NAME (1)"))
+        assertEquals(
+            listOf("$OTHER_VARIABLE_NAME (1)"),
+            brick.formulas[0].formulaTree.getUserDataRecursive(FormulaElement.ElementType.USER_VARIABLE)
+        )
+    }
+
+    @Test
+    fun refusedScriptLeavesNothingInACastProject() {
+        addScriptWithVariableAndNestedFlash()
+        packScript()
+        project.xmlHeader.setIsCastProject(true)
+        projectManager.currentSprite = destinationSprite
+
+        ScriptController().unpack(
+            GROUP_NAME, backpackListManager.backpackedScripts.getValue(GROUP_NAME).single(), destinationSprite
+        )
+
+        assertTrue(destinationSprite.scriptList.isEmpty())
+        assertTrue(destinationSprite.userVariables.isEmpty())
+        assertTrue(project.userVariables.isEmpty())
+    }
+
+    @Test
+    fun refusedScriptOfAnObjectLeavesNothingInACastProject() {
+        addScriptWithVariableAndNestedFlash()
+        val packedSprite = SpriteController().pack(sourceSprite)
+        project.xmlHeader.setIsCastProject(true)
+
+        val unpackedSprite = SpriteController().unpack(packedSprite, project, project.defaultScene)
+
+        assertTrue(unpackedSprite.scriptList.isEmpty())
+        assertTrue(unpackedSprite.userVariables.isEmpty())
+        assertTrue(project.userVariables.isEmpty())
+    }
+
+    private fun addScriptWithVariableAndNestedFlash() {
+        sourceSprite.addUserVariable(UserVariable(VARIABLE_NAME))
+        sourceSprite.addScript(StartScript().apply {
+            addBrick(SetVariableBrick().apply { userVariable = sourceSprite.getUserVariable(VARIABLE_NAME) })
+            addBrick(ForeverBrick().apply { addBrick(FlashBrick()) })
+        })
+    }
+
+    private fun variableFormula(name: String) =
+        Formula(FormulaElement(FormulaElement.ElementType.USER_VARIABLE, name, null))
+
     private fun createProject(name: String) =
         Project(ApplicationProvider.getApplicationContext(), name)
 
@@ -288,6 +372,7 @@ class UnpackNestedBricksTest {
     companion object {
         private const val GROUP_NAME = "group"
         private const val VARIABLE_NAME = "score"
+        private const val OTHER_VARIABLE_NAME = "level"
         private const val LIST_NAME = "shopping"
         private const val MESSAGE = "hello"
     }
