@@ -27,7 +27,9 @@ import android.app.Activity
 import android.content.Context
 import android.preference.PreferenceManager
 import android.view.View
+import androidx.core.content.edit
 import androidx.core.widget.NestedScrollView
+import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.ViewAction
@@ -70,6 +72,7 @@ import org.catrobat.catroid.test.utils.TestUtils
 import org.catrobat.catroid.ui.MainMenuActivity
 import org.catrobat.catroid.ui.recyclerview.adapter.CategoriesAdapter
 import org.catrobat.catroid.ui.recyclerview.adapter.FeaturedProjectsAdapter
+import org.catrobat.catroid.ui.settingsfragments.SettingsFragment
 import org.catrobat.catroid.uiespresso.util.actions.CustomActions
 import org.catrobat.catroid.uiespresso.util.rules.BaseActivityTestRule
 import org.catrobat.catroid.utils.NetworkConnectionMonitor
@@ -79,10 +82,11 @@ import org.hamcrest.CoreMatchers.anyOf
 import org.hamcrest.CoreMatchers.not
 import org.hamcrest.Matcher
 import org.junit.After
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
-import org.junit.Assert.assertTrue
 import org.junit.runner.RunWith
 import org.koin.test.KoinTest
 import org.koin.test.inject
@@ -143,6 +147,26 @@ class MainMenuFragmentTest : KoinTest {
             .edit()
             .putInt(AGREED_TO_PRIVACY_POLICY_VERSION, privacyPreferenceSetting)
             .commit()
+    }
+
+    @Test
+    fun testRecreatingMainMenuDoesNotReseedPreferences() {
+        connectionMonitor.setValueTo(false)
+        val preferences = PreferenceManager.getDefaultSharedPreferences(applicationContext)
+        val sensorKey = SettingsFragment.NXT_SENSORS.first()
+        ActivityScenario.launch(MainMenuActivity::class.java).use { scenario ->
+            val originalSensor = preferences.getString(sensorKey, null)
+            try {
+                // Re-reading the NXT screen on recreation would restore the missing default.
+                preferences.edit { remove(sensorKey) }
+                scenario.recreate()
+
+                onView(withId(R.id.myProjectsTextView)).check(matches(allOf(isDisplayed(), isClickable())))
+                assertFalse(preferences.contains(sensorKey))
+            } finally {
+                preferences.edit { putString(sensorKey, originalSensor) }
+            }
+        }
     }
 
     @Test

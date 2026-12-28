@@ -35,7 +35,7 @@ import android.preference.Preference;
 import android.preference.PreferenceFragment;
 import android.preference.PreferenceManager;
 import android.preference.PreferenceScreen;
-import android.util.DisplayMetrics;
+import android.text.TextUtils;
 
 import org.catrobat.catroid.BuildConfig;
 import org.catrobat.catroid.ProjectManager;
@@ -654,7 +654,9 @@ public class SettingsFragment extends PreferenceFragment {
 					: Locale.forLanguageTag(defaultSystemLanguage);
 		}
 
-		Locale.setDefault(mLocale);
+		if (!mLocale.equals(Locale.getDefault())) {
+			Locale.setDefault(mLocale);
+		}
 		updateLocale(activity, mLocale);
 		updateLocale(activity.getApplicationContext(), mLocale);
 		SensorHandler.setUserLocaleTag(mLocale.toLanguageTag());
@@ -662,10 +664,14 @@ public class SettingsFragment extends PreferenceFragment {
 
 	public static void updateLocale(Context context, Locale locale) {
 		Resources resources = context.getResources();
-		DisplayMetrics displayMetrics = resources.getDisplayMetrics();
-		Configuration conf = resources.getConfiguration();
-		conf.setLocale(locale);
-		resources.updateConfiguration(conf, displayMetrics);
+		Configuration current = resources.getConfiguration();
+		if (locale.equals(current.getLocales().get(0))
+				&& current.getLayoutDirection() == TextUtils.getLayoutDirectionFromLocale(locale)) {
+			return;
+		}
+		Configuration updated = new Configuration(current);
+		updated.setLocale(locale);
+		resources.updateConfiguration(updated, resources.getDisplayMetrics());
 	}
 
 	public static void setLanguageSharedPreference(Context context, String value) {
