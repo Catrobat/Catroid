@@ -119,12 +119,12 @@ class ColorAtXYDetection(
         val batch = SpriteBatch()
 
         val stagePixmap = createPicture(
-    lookList,
-    createProjectionMatrix(),
-    batch,
-    includePenLayer = true
-)
-val color = Color(stagePixmap.getPixel(0, 0))
+            lookList,
+            createProjectionMatrix(),
+            batch,
+            includePenLayer = true
+        )
+        val color = Color(stagePixmap.getPixel(0, 0))
 
         return tryRgbaColorToRGBHexString(color, batch, stagePixmap)
     }
