@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -35,9 +35,12 @@ import org.catrobat.catroid.content.StartScript
 import org.catrobat.catroid.content.WhenBackgroundChangesScript
 import org.catrobat.catroid.content.WhenConditionScript
 import org.catrobat.catroid.content.bricks.AddItemToUserListBrick
+import org.catrobat.catroid.content.bricks.AssertUserListsBrick
 import org.catrobat.catroid.content.bricks.Brick
+import org.catrobat.catroid.content.bricks.Brick.BrickData
 import org.catrobat.catroid.content.bricks.BroadcastBrick
 import org.catrobat.catroid.content.bricks.FlashBrick
+import org.catrobat.catroid.content.bricks.ForItemInUserListBrick
 import org.catrobat.catroid.content.bricks.ForeverBrick
 import org.catrobat.catroid.content.bricks.IfLogicBeginBrick
 import org.catrobat.catroid.content.bricks.PlaySoundBrick
@@ -93,7 +96,7 @@ class UnpackNestedBricksTest {
     @Test
     fun unpackedScriptCreatesAMissingVariableOfANestedBrick() {
         sourceSprite.addUserVariable(UserVariable(VARIABLE_NAME))
-        addScriptWithNested(SetVariableBrick().apply { userVariable = sourceSprite.getUserVariable(VARIABLE_NAME) })
+        addScriptWithNested(setVariableBrick())
 
         val brick = nestedBrickOf(packAndUnpackScript()) as SetVariableBrick
 
@@ -104,7 +107,7 @@ class UnpackNestedBricksTest {
     @Test
     fun unpackedScriptCreatesAMissingListOfANestedBrick() {
         sourceSprite.addUserList(UserList(LIST_NAME))
-        addScriptWithNested(AddItemToUserListBrick().apply { userList = sourceSprite.getUserList(LIST_NAME) })
+        addScriptWithNested(addItemBrick())
 
         val brick = nestedBrickOf(packAndUnpackScript()) as AddItemToUserListBrick
 
@@ -116,9 +119,7 @@ class UnpackNestedBricksTest {
     fun unpackedScriptCreatesAMissingVariableOfABrickInAnElseBranch() {
         sourceSprite.addUserVariable(UserVariable(VARIABLE_NAME))
         val ifBrick = IfLogicBeginBrick()
-        ifBrick.addBrickToElseBranch(
-            SetVariableBrick().apply { userVariable = sourceSprite.getUserVariable(VARIABLE_NAME) }
-        )
+        ifBrick.addBrickToElseBranch(setVariableBrick())
         sourceSprite.addScript(StartScript().apply { addBrick(ForeverBrick().apply { addBrick(ifBrick) }) })
 
         val unpackedIfBrick = nestedBrickOf(packAndUnpackScript()) as IfLogicBeginBrick
@@ -171,7 +172,7 @@ class UnpackNestedBricksTest {
     fun unpackedScriptRenamesTheVariableOfANestedBrickIfTheNameIsTaken() {
         sourceSprite.addUserVariable(UserVariable(VARIABLE_NAME))
         destinationSprite.addUserList(UserList(VARIABLE_NAME))
-        addScriptWithNested(SetVariableBrick().apply { userVariable = sourceSprite.getUserVariable(VARIABLE_NAME) })
+        addScriptWithNested(setVariableBrick())
 
         val brick = nestedBrickOf(packAndUnpackScript()) as SetVariableBrick
 
@@ -193,7 +194,7 @@ class UnpackNestedBricksTest {
     @Test
     fun unpackedObjectCreatesTheVariableOfANestedBrick() {
         sourceSprite.addUserVariable(UserVariable(VARIABLE_NAME))
-        addScriptWithNested(SetVariableBrick().apply { userVariable = sourceSprite.getUserVariable(VARIABLE_NAME) })
+        addScriptWithNested(setVariableBrick())
 
         val unpackedSprite = packAndUnpackObject()
 
@@ -313,10 +314,107 @@ class UnpackNestedBricksTest {
         assertTrue(project.userVariables.isEmpty())
     }
 
+    @Test
+    fun unpackedObjectKeepsTheListOfANestedForItemInUserListBrick() {
+        sourceSprite.addUserList(UserList(LIST_NAME))
+        addScriptWithNested(ForItemInUserListBrick().apply {
+            userDataMap[BrickData.FOR_ITEM_IN_USERLIST_LIST] = sourceSprite.getUserList(LIST_NAME)
+        })
+
+        val brick = nestedBrickOf(packAndUnpackObject().getScript(0)) as ForItemInUserListBrick
+
+        assertEquals(LIST_NAME, brick.getUserListWithBrickData(BrickData.FOR_ITEM_IN_USERLIST_LIST)?.name)
+    }
+
+    @Test
+    fun unpackedObjectKeepsTheListsOfANestedAssertUserListsBrick() {
+        sourceSprite.addUserList(UserList(LIST_NAME))
+        addScriptWithNested(AssertUserListsBrick().apply {
+            userDataMap[BrickData.ASSERT_LISTS_ACTUAL] = sourceSprite.getUserList(LIST_NAME)
+        })
+
+        val brick = nestedBrickOf(packAndUnpackObject().getScript(0)) as AssertUserListsBrick
+
+        assertEquals(LIST_NAME, brick.getUserListWithBrickData(BrickData.ASSERT_LISTS_ACTUAL)?.name)
+    }
+
+    @Test
+    fun unpackedScriptConnectsAllBricksWithTheSameMissingVariable() {
+        sourceSprite.addUserVariable(UserVariable(VARIABLE_NAME))
+        sourceSprite.addScript(StartScript().apply {
+            addBrick(ForeverBrick().apply { addBrick(setVariableBrick()) })
+            addBrick(setVariableBrick())
+        })
+
+        val script = packAndUnpackScript()
+
+        val variable = destinationSprite.getUserVariable(VARIABLE_NAME)
+        assertNotNull(variable)
+        assertSame(variable, (nestedBrickOf(script) as SetVariableBrick).userVariable)
+        assertSame(variable, (script.getBrick(1) as SetVariableBrick).userVariable)
+    }
+
+    @Test
+    fun unpackedScriptConnectsAllBricksWithTheSameMissingList() {
+        sourceSprite.addUserList(UserList(LIST_NAME))
+        sourceSprite.addScript(StartScript().apply {
+            addBrick(ForeverBrick().apply { addBrick(addItemBrick()) })
+            addBrick(addItemBrick())
+        })
+
+        val script = packAndUnpackScript()
+
+        val list = destinationSprite.getUserList(LIST_NAME)
+        assertNotNull(list)
+        assertSame(list, (nestedBrickOf(script) as AddItemToUserListBrick).userList)
+        assertSame(list, (script.getBrick(1) as AddItemToUserListBrick).userList)
+    }
+
+    @Test
+    fun unpackedObjectConnectsTheSameVariableInTwoScripts() {
+        sourceSprite.addUserVariable(UserVariable(VARIABLE_NAME))
+        addScriptWithNested(setVariableBrick())
+        sourceSprite.addScript(StartScript().apply { addBrick(setVariableBrick()) })
+
+        val unpackedSprite = packAndUnpackObject()
+
+        val variable = unpackedSprite.getUserVariable(VARIABLE_NAME)
+        assertNotNull(variable)
+        assertSame(variable, (nestedBrickOf(unpackedSprite.getScript(0)) as SetVariableBrick).userVariable)
+        assertSame(variable, (unpackedSprite.getScript(1).getBrick(0) as SetVariableBrick).userVariable)
+    }
+
+    @Test
+    fun unpackedScriptUsesTheVariableAndListTheObjectAlreadyHas() {
+        sourceSprite.addUserVariable(UserVariable(VARIABLE_NAME))
+        sourceSprite.addUserList(UserList(LIST_NAME))
+        val existingVariable = UserVariable(VARIABLE_NAME)
+        val existingList = UserList(LIST_NAME)
+        destinationSprite.addUserVariable(existingVariable)
+        destinationSprite.addUserList(existingList)
+        sourceSprite.addScript(StartScript().apply {
+            addBrick(setVariableBrick())
+            addBrick(addItemBrick())
+        })
+
+        val script = packAndUnpackScript()
+
+        assertSame(existingVariable, (script.getBrick(0) as SetVariableBrick).userVariable)
+        assertSame(existingList, (script.getBrick(1) as AddItemToUserListBrick).userList)
+        assertEquals(1, destinationSprite.userVariables.size)
+        assertEquals(1, destinationSprite.userLists.size)
+    }
+
+    private fun setVariableBrick() =
+        SetVariableBrick().apply { userVariable = sourceSprite.getUserVariable(VARIABLE_NAME) }
+
+    private fun addItemBrick() =
+        AddItemToUserListBrick().apply { userList = sourceSprite.getUserList(LIST_NAME) }
+
     private fun addScriptWithVariableAndNestedFlash() {
         sourceSprite.addUserVariable(UserVariable(VARIABLE_NAME))
         sourceSprite.addScript(StartScript().apply {
-            addBrick(SetVariableBrick().apply { userVariable = sourceSprite.getUserVariable(VARIABLE_NAME) })
+            addBrick(setVariableBrick())
             addBrick(ForeverBrick().apply { addBrick(FlashBrick()) })
         })
     }
