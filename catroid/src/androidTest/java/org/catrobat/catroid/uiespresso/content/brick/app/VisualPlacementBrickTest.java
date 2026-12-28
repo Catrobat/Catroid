@@ -65,8 +65,10 @@ import static org.catrobat.catroid.uiespresso.formulaeditor.utils.FormulaEditorW
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.Espresso.pressBack;
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.intent.Intents.intended;
+import static androidx.test.espresso.intent.VerificationModes.times;
 import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
@@ -164,7 +166,7 @@ public class VisualPlacementBrickTest {
 	@Test
 	public void testVisualPlacementAfterFormulaNotANumber() {
 		openFormulaEditorFragmentFromEditTextX();
-		onFormulaEditor().performEnterFormula("1+2");
+		enterFormulaInFormulaEditor("1+2");
 		isFormulaEditorShownImmediatelyWithTapOnEditText(brick.getYEditTextId());
 	}
 
@@ -184,50 +186,23 @@ public class VisualPlacementBrickTest {
 	}
 
 	@Test
-	public void testIsVisualPlacementShownInFormulaFragmentForEditTextX() {
-		onBrickAtPosition(brickPosition).checkShowsText(brickString);
+	public void testSwitchingCoordinatesInFormulaEditorSkipsPlacementChooser() {
+		brick.setCoordinates(42, 73);
 		openFormulaEditorFragmentFromEditTextX();
-		isPlaceVisuallyEditFormulaChooserShownWithTapOnEditText(brick.getXEditTextId());
-	}
+		onFormulaEditor().checkShows("42");
 
-	@Test
-	public void testIsVisualPlacementShownInFormulaFragmentForEditTextY() {
-		onBrickAtPosition(1).checkShowsText(brickString);
-		openFormulaEditorFragmentFromEditTextX();
-		isPlaceVisuallyEditFormulaChooserShownWithTapOnEditText(brick.getYEditTextId());
-	}
-
-	@Test
-	public void testIsVisualPlacementActivityShownInFormulaFragment() {
-		openFormulaEditorFragmentFromEditTextX();
-		openVisualPlacementActivityFromEditTextX();
-		intended(hasComponent(VisualPlacementActivity.class.getName()));
-	}
-
-	@Test
-	public void testVisualPlacementInFormulaFragmentAfterFormulaNotANumber() {
-		openFormulaEditorFragmentFromEditTextX();
-		enterFormulaInFormulaEditor("1+2");
-		isFormulaEditorShownImmediatelyWithTapOnEditText(brick.getXEditTextId());
 		isFormulaEditorShownImmediatelyWithTapOnEditText(brick.getYEditTextId());
-	}
+		onFormulaEditor().checkShows("73");
 
-	@Test
-	public void testDoesFormulaFragmentReturnCorrectlyAfterVisualPlacement() {
-		openFormulaEditorFragmentFromEditTextX();
-		openVisualPlacementActivityFromEditTextX();
-		intended(hasComponent(VisualPlacementActivity.class.getName()));
-		pressBack();
-		onFormulaEditor()
-				.check(matches(isDisplayed()));
-		pressBack();
-		isBackInScriptFragment();
+		isFormulaEditorShownImmediatelyWithTapOnEditText(brick.getXEditTextId());
+		onFormulaEditor().checkShows("42");
+		intended(hasComponent(VisualPlacementActivity.class.getName()), times(0));
 	}
 
 	@Test
 	public void testNoRecursiveOpeningOfFormulaEditors() {
 		openFormulaEditorFragmentFromEditTextX();
-		openFormulaEditorFragmentFromEditTextX();
+		isFormulaEditorShownImmediatelyWithTapOnEditText(brick.getXEditTextId());
 		pressBack();
 		isBackInScriptFragment();
 	}
@@ -235,6 +210,8 @@ public class VisualPlacementBrickTest {
 	public static void isFormulaEditorShownImmediatelyWithTapOnEditText(int editTextId) {
 		onView(withId(editTextId))
 				.perform(click());
+		onView(withText(R.string.brick_option_place_visually)).check(doesNotExist());
+		onView(withText(R.string.brick_context_dialog_formula_edit_brick)).check(doesNotExist());
 		onFormulaEditor()
 				.check(matches(isDisplayed()));
 	}

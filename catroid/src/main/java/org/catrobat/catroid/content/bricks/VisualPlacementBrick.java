@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -57,21 +57,14 @@ public abstract class VisualPlacementBrick extends FormulaBrick {
 		}
 		Fragment currentFragment = activity.getSupportFragmentManager().findFragmentById(R.id.fragment_container);
 
-		if (currentFragment instanceof FormulaEditorFragment) {
+		if (currentFragment instanceof ScriptFragment && isVisualPlacement(view)) {
+			showPlacementChooser(view);
+		} else if (currentFragment instanceof ScriptFragment || currentFragment instanceof FormulaEditorFragment) {
 			super.showFormulaEditorToEditFormula(view);
-			if (isVisualPlacement(view)) {
-				showDialog(view, currentFragment);
-			}
-		} else if (currentFragment instanceof ScriptFragment) {
-			if (isVisualPlacement(view)) {
-				showDialog(view, currentFragment);
-			} else {
-				super.showFormulaEditorToEditFormula(view);
-			}
 		}
 	}
 
-	private void showDialog(View view, Fragment currentFragment) {
+	private void showPlacementChooser(View view) {
 		Context context = view.getContext();
 
 		String[] optionStrings = {
@@ -79,15 +72,10 @@ public abstract class VisualPlacementBrick extends FormulaBrick {
 				context.getString(R.string.brick_context_dialog_formula_edit_brick)};
 
 		new AlertDialog.Builder(context).setItems(optionStrings, (dialog, which) -> {
-			switch (which) {
-				case 0:
-					placeVisually(getXBrickField(), getYBrickField());
-					break;
-				case 1:
-					if (currentFragment instanceof ScriptFragment) {
-						super.showFormulaEditorToEditFormula(view);
-					}
-					break;
+			if (which == 0) {
+				placeVisually(getXBrickField(), getYBrickField());
+			} else {
+				super.showFormulaEditorToEditFormula(view);
 			}
 		}).show();
 	}
