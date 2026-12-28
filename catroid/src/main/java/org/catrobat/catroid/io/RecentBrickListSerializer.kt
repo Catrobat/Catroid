@@ -53,11 +53,14 @@ class RecentBrickListSerializer(private val recentBricksFile: File) {
                 recentBrickListGson.fromJson(it, RecentBricksHolder::class.java)
             }
             holder?.takeIf { it.recentBricks != null } ?: RecentBricksHolder()
+        } catch (e: FileNotFoundException) {
+            Log.e(TAG, "Cannot open the recent bricks file.", e)
+            RecentBricksHolder()
         } catch (e: Exception) {
-            if (e !is FileNotFoundException) {
-                recentBricksFile.delete()
+            Log.e(TAG, "Cannot load the recent bricks file. It is deleted, so that a new one can be created.", e)
+            if (!recentBricksFile.delete()) {
+                Log.e(TAG, "Cannot delete the recent bricks file.")
             }
-            Log.e(TAG, "Cannot load Recent Bricks File. Creating new Recent Bricks File.", e)
             RecentBricksHolder()
         }
     }
