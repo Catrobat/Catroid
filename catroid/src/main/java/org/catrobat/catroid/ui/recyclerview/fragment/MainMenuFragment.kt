@@ -195,7 +195,6 @@ class MainMenuFragment : Fragment(),
         super.onResume()
         viewModel.registerNetworkCallback()
         viewModel.setIsLoading(false)
-        viewModel.update()
         val projectName = requireActivity().intent.getStringExtra(Constants.EXTRA_PROJECT_NAME)
         if (projectName != null) {
             requireActivity().intent.removeExtra(Constants.EXTRA_PROJECT_NAME)

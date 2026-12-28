@@ -110,13 +110,13 @@ class MainFragmentViewModel(
     fun update() {
         workManager.enqueueUniquePeriodicWork(
             FEATURED_PROJECTS_WORK_NAME,
-            ExistingPeriodicWorkPolicy.REPLACE,
+            ExistingPeriodicWorkPolicy.KEEP,
             createPeriodicWorkerRequestOf(FeaturedProjectSyncWorker::class.java)
         )
 
         workManager.enqueueUniquePeriodicWork(
             PROJECTS_CATEGORIES_WORK_NAME,
-            ExistingPeriodicWorkPolicy.REPLACE,
+            ExistingPeriodicWorkPolicy.KEEP,
             createPeriodicWorkerRequestOf(ProjectsCategoriesSyncWorker::class.java)
         )
     }
