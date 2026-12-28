@@ -90,8 +90,36 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      # Robolectric downloads a jar per Android version from Maven Central while the tests run.
+      # Gradle's cache does not contain them, and a refused download fails every test class that needs the jar.
+      - name: Restore Robolectric's Android jars
+        id: restored-android-jars
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.m2/repository/org/robolectric/android-all-instrumented
+          # Only the start of a key: restores the newest set of jars.
+          key: robolectric-android-jars-
+
       - name: Run Unit Tests
         run: ./gradlew -PenableCoverage jacocoTestCatroidDebugUnitTestReport --full-stacktrace
+
+      # The key changes only with the set of jars, so that develop saves them (about 500 MB) once and pull requests never do.
+      - name: List Robolectric's Android jars
+        id: android-jars
+        if: github.ref == 'refs/heads/develop'
+        run: |
+          jars="$(find ~/.m2/repository/org/robolectric/android-all-instrumented -name '*.jar' -printf '%f\n' | sort)"
+          echo "$jars"
+          if [ -n "$jars" ]; then
+            echo "key=robolectric-android-jars-$(echo "$jars" | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save Robolectric's Android jars
+        if: steps.android-jars.outputs.key != '' && steps.android-jars.outputs.key != steps.restored-android-jars.outputs.cache-matched-key
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.m2/repository/org/robolectric/android-all-instrumented
+          key: ${{ steps.android-jars.outputs.key }}
 
       - name: Upload Unit Test Reports XML
         uses: actions/upload-artifact@v4
