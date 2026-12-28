@@ -34,10 +34,12 @@ import org.catrobat.catroid.content.bricks.ForeverBrick
 import org.catrobat.catroid.content.bricks.NoteBrick
 import org.catrobat.catroid.content.bricks.ScriptBrick
 import org.catrobat.catroid.content.bricks.UserDataBrick
+import org.catrobat.catroid.content.bricks.UserDefinedBrick
 import org.catrobat.catroid.content.bricks.WaitBrick
 import org.catrobat.catroid.formulaeditor.UserList
 import org.catrobat.catroid.formulaeditor.UserVariable
 import org.catrobat.catroid.test.xmlformat.ClassDiscoverer
+import org.catrobat.catroid.userbrick.UserDefinedBrickInput
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -159,6 +161,63 @@ class BackpackSerializerTest {
     }
 
     @Test
+    fun aScriptThatCannotBeLoadedLeavesTheOthersInItsGroup() {
+        val backpack = Backpack().apply {
+            backpackedScripts[GROUP] = listOf(scriptWith(NoteBrick()), scriptWith(WaitBrick()))
+        }
+        serializer.saveBackpack(backpack)
+        val afterFirstScript = NoteBrick::class.java.name
+        replaceInFile("\"scripttype\": \"StartScript\"", "\"scripttype\": \"RemovedScript\"", afterFirstScript)
+
+        assertEquals(listOf(NoteBrick::class.java), classesOf(bricksOf(serializer.loadBackpack())))
+    }
+
+    @Test
+    fun aSectionThatCannotBeLoadedLeavesTheOthersInTheBackpack() {
+        serializer.saveBackpack(backpackWithScripts(GROUP to listOf(NoteBrick())))
+        replaceInFile("\"backpackedScenes\": []", "\"backpackedScenes\": {}", "{")
+
+        val loaded = serializer.loadBackpack()
+
+        assertEquals(setOf(GROUP), loaded.backpackedScripts.keys)
+        assertTrue(loaded.backpackedScenes.isEmpty())
+    }
+
+    /** BackpackListManager goes through all groups after loading, and a null group crashes it. */
+    @Test
+    fun aGroupThatIsNullIsLeftOut() {
+        serializer.saveBackpack(backpackWithScripts("good" to listOf(NoteBrick())))
+        replaceInFile("\"good\":", "\"empty\": null, \"good\":", "\"backpackedScripts\"")
+
+        assertEquals(setOf("good"), serializer.loadBackpack().backpackedScripts.keys)
+    }
+
+    @Test
+    fun aGroupThatIsNullIsLeftOutTogetherWithABadOne() {
+        serializer.saveBackpack(backpackWithScripts("good" to listOf(NoteBrick()), "bad" to listOf(WaitBrick())))
+        replaceInFile("\"scripttype\": \"StartScript\"", "\"scripttype\": \"RemovedScript\"", "\"bad\"")
+        replaceInFile("\"good\":", "\"empty\": null, \"good\":", "\"backpackedScripts\"")
+
+        assertEquals(setOf("good"), serializer.loadBackpack().backpackedScripts.keys)
+    }
+
+    /** The parts are the labels and inputs. The brick asks each of them for its kind when it is shown. */
+    @Test
+    fun aPartOfAUserDefinedBrickThatNoLongerExistsIsLeftOut() {
+        val brick = UserDefinedBrick().apply {
+            addLabel("jump")
+            addInput("height")
+        }
+        val partClass = UserDefinedBrickInput::class.java.name
+        serializer.saveBackpack(backpackWithScripts(GROUP to listOf(brick)))
+        replaceInFile(partClass, "${partClass}Removed", "\"userDefinedBrickDataList\"")
+
+        val loaded = bricksOf(serializer.loadBackpack()).single() as UserDefinedBrick
+
+        assertEquals(listOf("jump"), loaded.userDefinedBrickDataList.map { it?.name })
+    }
+
+    @Test
     fun aFileThatIsNoJsonIsNotDeleted() {
         file.writeText("{\"backpackedScenes\": [")
 
@@ -194,10 +253,12 @@ class BackpackSerializerTest {
 
     private fun backpackWithScripts(vararg groups: Pair<String, List<Brick>>) = Backpack().apply {
         groups.forEach { (name, bricks) ->
-            val script: Script = StartScript()
-            bricks.forEach { script.addBrick(it) }
-            backpackedScripts[name] = listOf(script)
+            backpackedScripts[name] = listOf(scriptWith(*bricks.toTypedArray()))
         }
+    }
+
+    private fun scriptWith(vararg bricks: Brick): Script = StartScript().apply {
+        bricks.forEach { addBrick(it) }
     }
 
     private fun bricksOf(backpack: Backpack): List<Brick> =
