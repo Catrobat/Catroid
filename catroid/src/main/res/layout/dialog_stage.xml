@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2025 The Catrobat Team
+  ~ Copyright (C) 2010-2026 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -138,6 +138,7 @@
             android:layout_width="@dimen/dialog_fab_button_layout_width_height"
             android:layout_height="@dimen/dialog_fab_button_layout_width_height"
             android:layout_gravity="center"
+            android:contentDescription="@string/brick_share"
             android:src="@drawable/stage_dialog_button_share"
             app:backgroundTint="@color/stage_dialog_share_embroidery_button_background" />
 
