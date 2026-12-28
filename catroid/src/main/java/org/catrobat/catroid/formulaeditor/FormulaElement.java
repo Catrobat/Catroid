@@ -447,6 +447,10 @@ public class FormulaElement implements Serializable {
 	}
 
 	private Object interpretFunction(Functions function, Scope scope) {
+		if (function == Functions.IS_EMPTY) {
+			return interpretFunctionIsEmpty(scope);
+		}
+
 		List<Object> arguments = new ArrayList<>();
 		arguments.add(tryInterpretRecursive(leftChild, scope));
 		arguments.add(tryInterpretRecursive(rightChild, scope));
@@ -475,8 +479,6 @@ public class FormulaElement implements Serializable {
 				return interpretFunctionContains(arguments.get(1), scope);
 			case NUMBER_OF_ITEMS:
 				return interpretFunctionNumberOfItems(arguments.get(0), scope);
-			case IS_EMPTY:
-				return interpretFunctionIsEmpty(scope);
 			case INDEX_OF_ITEM:
 				return interpretFunctionIndexOfItem(arguments.get(0), scope);
 			case FLATTEN:
