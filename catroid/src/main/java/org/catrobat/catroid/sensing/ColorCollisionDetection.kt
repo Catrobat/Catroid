@@ -63,12 +63,12 @@ class ColorCollisionDetection(
         val spriteBatch = SpriteBatch()
 
         val projectionMatrix = createProjectionMatrix()
-matcher.stagePixmap = createPicture(
-    lookList,
-    projectionMatrix,
-    batch,
-    includePenLayer = true
-)
+        matcher.stagePixmap = createPicture(
+            lookList,
+            projectionMatrix,
+            batch,
+            includePenLayer = true
+        )
 
         val wasLookVisible = look.isLookVisible
         look.isLookVisible = true
