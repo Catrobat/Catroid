@@ -43,6 +43,7 @@ import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.Mockito.verifyNoMoreInteractions
+import org.mockito.Mockito.`when`
 import java.lang.ref.WeakReference
 import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.Executors
@@ -50,6 +51,7 @@ import java.util.concurrent.TimeUnit
 
 class CameraActionTest {
     private val previousStage = StageActivity.activeStageActivity
+    private val previousListener = StageActivity.stageListener
     private val stage = mock(StageActivity::class.java)
     private val camera = mock(CameraManager::class.java)
     private val uiTasks = ConcurrentLinkedQueue<Runnable>()
@@ -69,6 +71,7 @@ class CameraActionTest {
     fun tearDown() {
         renderThread.shutdownNow()
         StageActivity.activeStageActivity = previousStage
+        StageActivity.stageListener = previousListener
     }
 
     // During a resize the UI thread waits for the frame. It cannot run a posted task until act returns.
@@ -135,6 +138,32 @@ class CameraActionTest {
             verify(camera).enableFlash()
         }
         verifyNoMoreInteractions(camera)
+    }
+
+    @Test
+    fun aDeferredFlashIsPostedOnlyOnceWhenItsSceneContinues() {
+        val listener = mock(StageListener::class.java)
+        StageActivity.stageListener = listener
+        val originalRun = Any()
+        `when`(listener.sceneRun).thenReturn(originalRun)
+        val action = FlashAction().apply { flashOn = true }
+        assertFalse(render(action))
+
+        `when`(listener.sceneRun).thenReturn(Any())
+        uiTasks.remove().run()
+        assertFalse(render(action))
+        assertTrue(uiTasks.isEmpty())
+        verifyNoInteractions(camera)
+
+        `when`(listener.sceneRun).thenReturn(originalRun)
+        assertFalse(render(action))
+        assertFalse(render(action))
+        assertEquals(1, uiTasks.size)
+        uiTasks.remove().run()
+        assertTrue(render(action))
+        verify(camera).enableFlash()
+        verifyNoMoreInteractions(camera)
+        assertTrue(uiTasks.isEmpty())
     }
 
     @Test

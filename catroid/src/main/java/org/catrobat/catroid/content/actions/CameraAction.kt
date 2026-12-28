@@ -33,20 +33,41 @@ import java.util.concurrent.atomic.AtomicReference
  * Yield the script until the UI task has run so the render thread can finish that frame.
  */
 abstract class CameraAction : AsynchronousAction() {
-    private val pending = AtomicReference<Any?>()
+    private class Request {
+        private val sceneRun = StageActivity.stageListener?.sceneRun
+
+        @Volatile
+        var deferred = false
+
+        fun belongsToCurrentScene() = sceneRun === StageActivity.stageListener?.sceneRun
+    }
+
+    private val pending = AtomicReference<Request?>()
+
+    override fun act(delta: Float): Boolean {
+        // Only a continued scene ticks its suspended actions again. A fresh start gets a new run.
+        val request = pending.get()
+        if (request?.deferred == true && request.belongsToCurrentScene()) {
+            restart()
+        }
+        return super.act(delta)
+    }
 
     override fun initialize() {
         val stage = StageActivity.activeStageActivity?.get() ?: return
         // A restarted script can reuse this action before the previous task runs.
-        val request = Any()
+        val request = Request()
         pending.set(request)
         stage.runOnUiThread {
             try {
-                if (pending.get() === request && stage.isCurrentStage()) {
-                    StageActivity.getActiveCameraManager()?.let { updateCamera(it) }
+                if (pending.get() !== request || !stage.isCurrentStage()) return@runOnUiThread
+                if (!request.belongsToCurrentScene()) {
+                    request.deferred = true
+                    return@runOnUiThread
                 }
+                StageActivity.getActiveCameraManager()?.let { updateCamera(it) }
             } finally {
-                pending.compareAndSet(request, null)
+                if (!request.deferred) pending.compareAndSet(request, null)
             }
         }
     }

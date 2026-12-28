@@ -129,6 +129,8 @@ public class StageListener implements ApplicationListener {
 
 	private Project project;
 	private Scene scene;
+	// A fresh start can reuse the Scene object. Only continuing a backup resumes the same scripts.
+	private volatile Object sceneRun = new Object();
 
 	private PhysicsWorld physicsWorld;
 
@@ -510,6 +512,7 @@ public class StageListener implements ApplicationListener {
 			transitionToScene(ProjectManager.getInstance().getStartScene().getName());
 		}
 		stageBackupMap.clear();
+		sceneRun = new Object();
 		embroideryPatternManager.clear();
 
 		CameraManager cameraManager = StageActivity.getActiveCameraManager();
@@ -933,6 +936,10 @@ public class StageListener implements ApplicationListener {
 		return stage;
 	}
 
+	public Object getSceneRun() {
+		return sceneRun;
+	}
+
 	private void setSchedulerStateForAllLooks(@ThreadScheduler.SchedulerState int state) {
 		for (Actor actor : stage.getActors()) {
 			if (actor instanceof Look) {
@@ -964,6 +971,7 @@ public class StageListener implements ApplicationListener {
 	@VisibleForTesting
 	public static class StageBackup {
 
+		Object sceneRun;
 		List<Sprite> sprites;
 		Array<Actor> actors;
 		PenActor penActor;
@@ -993,6 +1001,8 @@ public class StageListener implements ApplicationListener {
 
 	private StageBackup saveToBackup() {
 		StageBackup backup = new StageBackup();
+		backup.sceneRun = sceneRun;
+		sceneRun = new Object();
 		CameraManager cameraManager = StageActivity.getActiveCameraManager();
 		VibrationManager vibrationManager = StageActivity.getActiveVibrationManager();
 
@@ -1084,6 +1094,7 @@ public class StageListener implements ApplicationListener {
 					soundBackup.getStartedBySprite(), soundBackup.getCurrentPosition());
 		}
 		initStageInputListener();
+		sceneRun = backup.sceneRun;
 	}
 
 	private float calculateScreenRatio() {

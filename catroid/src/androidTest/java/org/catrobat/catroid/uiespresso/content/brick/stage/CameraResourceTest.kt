@@ -33,6 +33,7 @@ import android.view.View
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.CameraState
 import androidx.camera.lifecycle.ProcessCameraProvider
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.Espresso
@@ -43,12 +44,15 @@ import androidx.test.espresso.action.ViewActions
 import androidx.test.espresso.matcher.RootMatchers.isDialog
 import androidx.test.espresso.matcher.ViewMatchers
 import androidx.test.rule.GrantPermissionRule
+import com.badlogic.gdx.Gdx
 import org.catrobat.catroid.R
 import org.catrobat.catroid.camera.PreviewView
 import org.catrobat.catroid.content.Scene
 import org.catrobat.catroid.content.Scope
 import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.content.StartScript
+import org.catrobat.catroid.content.actions.CameraBrickAction
+import org.catrobat.catroid.content.actions.FlashAction
 import org.catrobat.catroid.content.bricks.Brick
 import org.catrobat.catroid.content.bricks.CameraBrick
 import org.catrobat.catroid.content.bricks.ChooseCameraBrick
@@ -60,6 +64,7 @@ import org.catrobat.catroid.formulaeditor.Formula
 import org.catrobat.catroid.formulaeditor.FormulaElement
 import org.catrobat.catroid.formulaeditor.Functions
 import org.catrobat.catroid.stage.StageActivity
+import org.catrobat.catroid.stage.StageLifeCycleController
 import org.catrobat.catroid.testsuites.annotations.Cat.AppUi
 import org.catrobat.catroid.testsuites.annotations.Cat.Quarantine
 import org.catrobat.catroid.testsuites.annotations.Level.Functional
@@ -76,6 +81,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.experimental.categories.Category
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.FutureTask
 import java.util.concurrent.TimeUnit
 
 class CameraResourceTest {
@@ -212,6 +218,116 @@ class CameraResourceTest {
             CameraSelector.DEFAULT_BACK_CAMERA
         }
         awaitState(provider, lens, CameraState.Type.CLOSED)
+    }
+
+    @Category(AppUi::class, Functional::class)
+    @Test
+    fun pendingFlashWaitsUntilItsSceneContinues() {
+        val project = UiTestUtils.createDefaultTestProject("pendingFlash")
+        val firstScene = project.defaultScene.name
+        val otherScene = Scene("Other", project).apply { addSprite(Sprite("Background")) }
+        project.addScene(otherScene)
+        val script = UiTestUtils.getDefaultTestScript(project)
+        script.addBrick(CameraBrick(!ON))
+        val ready = ScriptEvaluationGateBrick.appendToScript(script)
+        baseActivityTestRule.launchActivity()
+        onView(ViewMatchers.withId(R.id.button_play)).perform(ViewActions.click())
+        ready.waitUntilEvaluated(10_000)
+
+        val manager = checkNotNull(StageActivity.getActiveCameraManager())
+        val flash = FlashAction().apply { flashOn = true }
+        // A second script can change scenes in the frame that posted the flash request.
+        onMainThread {
+            onRenderThread {
+                assertFalse(flash.act(0f))
+                StageActivity.stageListener.transitionToScene(otherScene.name)
+            }
+        }
+        onMainThread {
+            assertFalse("The next scene must not inherit a pending flash", manager.flashOn)
+        }
+
+        onRenderThread {
+            StageActivity.stageListener.transitionToScene(firstScene)
+            assertFalse(flash.act(0f))
+        }
+        onMainThread { assertTrue(manager.flashOn) }
+        onRenderThread { assertTrue(flash.act(0f)) }
+    }
+
+    @Category(AppUi::class, Functional::class)
+    @Test
+    fun queuedCameraOnKeepsTheCameraInactiveUntilStageResume() {
+        val script = UiTestUtils.createProjectAndGetStartScript("queuedCameraOn")
+        script.addBrick(CameraBrick(!ON))
+        val ready = ScriptEvaluationGateBrick.appendToScript(script)
+        baseActivityTestRule.launchActivity()
+        onView(ViewMatchers.withId(R.id.button_play)).perform(ViewActions.click())
+        ready.waitUntilEvaluated(10_000)
+
+        val stage = checkNotNull(StageActivity.activeStageActivity.get())
+        val manager = checkNotNull(StageActivity.getActiveCameraManager())
+        val cameraOn = CameraBrickAction().apply { active = ON }
+        assertFalse(manager.isCameraActive)
+        try {
+            // Pause in the same UI turn so the posted camera brick runs after stagePause.
+            onMainThread {
+                onRenderThread { assertFalse(cameraOn.act(0f)) }
+                StageLifeCycleController.stagePause(stage)
+                Assert.assertEquals(Lifecycle.State.CREATED, manager.getLifecycle().currentState)
+            }
+            onMainThread {
+                assertTrue("The queued preview request must have run", manager.previewVisible)
+                Assert.assertEquals(Lifecycle.State.CREATED, manager.getLifecycle().currentState)
+                assertFalse(manager.isCameraActive)
+            }
+        } finally {
+            onMainThread { StageLifeCycleController.stageResume(stage) }
+        }
+        assertTrue(manager.isCameraActive)
+        onRenderThread { assertTrue(cameraOn.act(0f)) }
+    }
+
+    @Category(AppUi::class, Functional::class)
+    @Test
+    fun queuedSceneResumeCannotUndoStagePause() {
+        val script = UiTestUtils.createProjectAndGetStartScript("queuedSceneResume")
+        script.addBrick(CameraBrick(ON))
+        val ready = ScriptEvaluationGateBrick.appendToScript(script)
+        baseActivityTestRule.launchActivity()
+        onView(ViewMatchers.withId(R.id.button_play)).perform(ViewActions.click())
+        ready.waitUntilEvaluated(10_000)
+
+        val stage = checkNotNull(StageActivity.activeStageActivity.get())
+        val manager = checkNotNull(StageActivity.getActiveCameraManager())
+        assertTrue(manager.isCameraActive)
+        try {
+            onMainThread {
+                onRenderThread { manager.resume() }
+                StageLifeCycleController.stagePause(stage)
+            }
+            onMainThread {
+                Assert.assertEquals(Lifecycle.State.CREATED, manager.getLifecycle().currentState)
+                assertFalse(manager.isCameraActive)
+            }
+        } finally {
+            onMainThread { StageLifeCycleController.stageResume(stage) }
+        }
+        assertTrue(manager.isCameraActive)
+    }
+
+    // Keep the UI turn open until the render thread posts its work, then let that work drain
+    // before the next UI turn. Propagate failures to the test thread and bound both waits.
+    private fun onMainThread(block: () -> Unit) {
+        val task = FutureTask { block() }
+        Handler(Looper.getMainLooper()).post(task)
+        task.get(5, TimeUnit.SECONDS)
+    }
+
+    private fun onRenderThread(block: () -> Unit) {
+        val task = FutureTask { block() }
+        Gdx.app.postRunnable(task)
+        task.get(3, TimeUnit.SECONDS)
     }
 
     @Category(AppUi::class, Functional::class)

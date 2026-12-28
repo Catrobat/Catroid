@@ -51,6 +51,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     private val distance = stageView?.let { CameraDistance(stageActivity.mainExecutor) }
     private val cameraProvider = ProcessCameraProvider.getInstance(stageActivity).get()
     private val lifecycle = LifecycleRegistry(this)
+    private var stagePaused = false
     val previewView = PreviewView(stageActivity).apply {
         if (stageView != null && distance != null) trackGeometry(stageView, distance::setGeometry)
         visibility = View.INVISIBLE
@@ -138,12 +139,26 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         if (lifecycle.currentState != Lifecycle.State.DESTROYED) operation()
     }
 
+    // A queued scene resume must never undo a pause from the activity or the stage menu.
+    @UiThread
+    fun onStagePause() {
+        stagePaused = true
+        pause()
+    }
+
+    @UiThread
+    fun onStageResume() {
+        stagePaused = false
+        resume()
+    }
+
     fun pause() = runOnUiThreadIfAlive {
         distance?.bind(null)
         lifecycle.currentState = Lifecycle.State.CREATED
     }
 
     fun resume() = runOnUiThreadIfAlive {
+        if (stagePaused) return@runOnUiThreadIfAlive
         lifecycle.currentState = Lifecycle.State.RESUMED
         if (previewVisible) distance?.bind(currentCamera)
         currentCamera?.cameraControl?.enableTorch(flashOn)
@@ -190,7 +205,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
             previewView.visibility = View.VISIBLE
             if (cameraProvider.isBound(previewUseCase).not()) {
                 bindPreview()
-            } else {
+            } else if (!stagePaused) {
                 distance?.bind(currentCamera)
             }
         }
@@ -233,7 +248,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         if (flashOn && !cameraProvider.isBound(previewUseCase)) {
             bindPreview()
         } else {
-            currentCamera?.cameraControl?.enableTorch(flashOn)
+            if (!stagePaused) currentCamera?.cameraControl?.enableTorch(flashOn)
             if (!flashOn && !previewVisible) unbindPreview()
         }
     }
@@ -252,7 +267,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         return bindUseCase(previewUseCase).also {
             previewView.clearGeometry()
             previewUseCase.setSurfaceProvider(previewView.createSurfaceProvider())
-            if (it && previewVisible) distance?.bind(currentCamera)
+            if (it && previewVisible && !stagePaused) distance?.bind(currentCamera)
             if (previewVisible.not()) {
                 previewView.visibility = View.INVISIBLE
             }
@@ -301,8 +316,10 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
                 currentCameraSelector,
                 useCase
             )
-            currentCamera?.cameraControl?.enableTorch(flashOn)
-            lifecycle.currentState = Lifecycle.State.STARTED
+            if (!stagePaused) {
+                currentCamera?.cameraControl?.enableTorch(flashOn)
+                lifecycle.currentState = Lifecycle.State.STARTED
+            }
             true
         } catch (exception: IllegalStateException) {
             Log.e(TAG, "Could not bind use case.", exception)
