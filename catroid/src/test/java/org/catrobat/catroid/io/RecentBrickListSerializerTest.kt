@@ -23,6 +23,7 @@
 package org.catrobat.catroid.io
 
 import org.catrobat.catroid.common.RecentBricksHolder
+import org.catrobat.catroid.content.bricks.Brick
 import org.catrobat.catroid.content.bricks.Brick.BrickData
 import org.catrobat.catroid.content.bricks.FaceNameTrainBrick
 import org.catrobat.catroid.content.bricks.ForItemInUserListBrick
@@ -104,6 +105,14 @@ class RecentBrickListSerializerTest {
 
         assertEquals("names", loaded.getUserListWithBrickData(BrickData.FOR_ITEM_IN_USERLIST_LIST)?.name)
         assertEquals("name", loaded.getUserVariableWithBrickData(BrickData.FOR_ITEM_IN_USERLIST_VARIABLE)?.name)
+    }
+
+    @Test
+    fun aFileThatCannotBeReadIsDeletedAndGivesAnEmptyList() {
+        file.writeText("no JSON")
+
+        assertEquals(emptyList<Brick>(), serializer.loadRecentBricks().recentBricks)
+        assertFalse("The file is still there", file.exists())
     }
 
     private fun saveRecentBricks() {
