@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -50,28 +50,22 @@ class ReadVariableFromFileAction : Action(), IntentListener {
     var formula: Formula? = null
     var userVariable: UserVariable? = null
     var deleteFile: Boolean = false
+    private val filePicker = FilePickerRequest(this)
 
     override fun act(delta: Float): Boolean {
         if (userVariable == null || formula == null) {
             return true
         }
-        val fileName = getFileName()
-        readVariableFromFile(fileName)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            return filePicker.isAnswered()
+        }
+        readUsingLegacyExternalStorage(getFileName())
         return true
     }
 
-    @VisibleForTesting
-    fun readVariableFromFile(fileName: String) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            readUsingSystemFilePicker()
-        } else {
-            readUsingLegacyExternalStorage(fileName)
-        }
-    }
-
-    private fun readUsingSystemFilePicker() {
-        StageActivity.messageHandler?.obtainMessage(
-            StageActivity.REGISTER_INTENT, arrayListOf(this))?.sendToTarget()
+    override fun restart() {
+        filePicker.reset()
+        super.restart()
     }
 
     private fun readUsingLegacyExternalStorage(fileName: String) {
@@ -139,6 +133,7 @@ class ReadVariableFromFileAction : Action(), IntentListener {
         val title = context?.getString(R.string.brick_read_variable_from_file_top) ?: ""
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
             type = "*/*"
+            putExtra(Intent.EXTRA_TITLE, getFileName())
             putExtra(DocumentsContract.EXTRA_INITIAL_URI, Environment.DIRECTORY_DOWNLOADS)
         }
         return Intent.createChooser(intent, title)

@@ -71,6 +71,22 @@ class CatrobatTestRunner {
         private const val TIMEOUT = 10_000
         private const val POLL_INTERVAL_MILLIS = 10L
 
+        private val filePicker by lazy {
+            CltFilePicker(ApplicationProvider.getApplicationContext())
+        }
+        private var filePickerAdded = false
+
+        /**
+         * Ends [answerFilePickers]. Also called by [CatrobatTestRunnerTest], which skips
+         * [tearDown] when a CLT that is meant to fail throws.
+         */
+        fun stopAnsweringFilePickers() {
+            if (filePickerAdded) {
+                InstrumentationRegistry.getInstrumentation().removeMonitor(filePicker)
+                filePickerAdded = false
+            }
+        }
+
         @JvmStatic
         @Parameterized.Parameters(name = "{0} - {1}")
         @Throws(IOException::class)
@@ -102,6 +118,7 @@ class CatrobatTestRunner {
         TestUtils.deleteProjects(projectName)
         FlavoredConstants.DEFAULT_ROOT_DIRECTORY.mkdir()
         Constants.CACHE_DIRECTORY.mkdir()
+        answerFilePickers()
         val inputStream = InstrumentationRegistry.getInstrumentation().context.assets
             .open("$assetPath/$assetName")
         val projectArchive = StorageOperations
@@ -116,12 +133,29 @@ class CatrobatTestRunner {
     @After
     @Throws(IOException::class)
     fun tearDown() {
-        Assert.assertTrue(
-            "The stage was not destroyed within ${TIMEOUT}ms, so its files are kept",
-            finishRunningStage()
-        )
-        StorageOperations.deleteDir(Constants.CACHE_DIRECTORY)
-        TestUtils.deleteProjects(assetName.replace(Constants.CATROBAT_EXTENSION, ""))
+        try {
+            Assert.assertTrue(
+                "The stage was not destroyed within ${TIMEOUT}ms, so its files are kept",
+                finishRunningStage()
+            )
+            StorageOperations.deleteDir(Constants.CACHE_DIRECTORY)
+            TestUtils.deleteProjects(assetName.replace(Constants.CATROBAT_EXTENSION, ""))
+        } finally {
+            stopAnsweringFilePickers()
+        }
+    }
+
+    /**
+     * Nobody is at the device to pick a file for the file bricks, so [CltFilePicker] answers the
+     * system file picker until [stopAnsweringFilePickers]. It starts without the files of earlier
+     * CLTs, so a CLT cannot read a file that it has not written itself.
+     */
+    private fun answerFilePickers() {
+        filePicker.clear()
+        if (!filePickerAdded) {
+            InstrumentationRegistry.getInstrumentation().addMonitor(filePicker)
+            filePickerAdded = true
+        }
     }
 
     /**

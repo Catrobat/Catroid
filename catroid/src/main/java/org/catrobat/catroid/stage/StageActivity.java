@@ -90,6 +90,7 @@ import java.util.List;
 import java.util.Random;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.test.espresso.idling.CountingIdlingResource;
 
 import static org.catrobat.catroid.common.Constants.SCREENSHOT_AUTOMATIC_FILE_NAME;
@@ -477,9 +478,7 @@ public class StageActivity extends AndroidApplication implements PermissionHandl
 
 		if (intentListeners.indexOfKey(requestCode) >= 0) {
 			IntentListener asker = intentListeners.get(requestCode);
-			if (data != null) {
-				asker.onIntentResult(resultCode, data);
-			}
+			asker.onIntentResult(resultCode, data);
 			intentListeners.remove(requestCode);
 		} else {
 			stageResourceHolder.onActivityResult(requestCode, resultCode, data);
@@ -510,7 +509,14 @@ public class StageActivity extends AndroidApplication implements PermissionHandl
 
 	public interface IntentListener {
 		Intent getTargetIntent();
-		void onIntentResult(int resultCode, Intent data); //don't do heavy processing here
+
+		/**
+		 * Called on the main thread; don't do heavy processing here.
+		 *
+		 * @param data null if the started activity answered without data, for example when the
+		 * user cancelled it
+		 */
+		void onIntentResult(int resultCode, @Nullable Intent data);
 	}
 
 	@Override
