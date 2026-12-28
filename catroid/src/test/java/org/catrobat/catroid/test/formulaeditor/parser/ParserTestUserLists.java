@@ -338,6 +338,29 @@ public class ParserTestUserLists {
 	}
 
 	@Test
+	public void testFunctionIsEmptyWithParenthesizedLists() {
+		assertTrue(project.addUserList(new UserList(PROJECT_USER_LIST_NAME)));
+		assertEquals(1d, interpretIsEmptyWithParenthesizedList(PROJECT_USER_LIST_NAME));
+
+		List<Object> values = new ArrayList<>();
+		values.add(42d);
+		UserDataWrapper.getUserList(PROJECT_USER_LIST_NAME, scope).setValue(values);
+		assertEquals(0d, interpretIsEmptyWithParenthesizedList(PROJECT_USER_LIST_NAME));
+	}
+
+	private Object interpretIsEmptyWithParenthesizedList(String listName) {
+		List<InternToken> tokens = new LinkedList<>();
+		tokens.add(new InternToken(InternTokenType.FUNCTION_NAME, Functions.IS_EMPTY.name()));
+		tokens.add(new InternToken(InternTokenType.FUNCTION_PARAMETERS_BRACKET_OPEN));
+		tokens.add(new InternToken(InternTokenType.BRACKET_OPEN));
+		tokens.add(new InternToken(InternTokenType.USER_LIST, listName));
+		tokens.add(new InternToken(InternTokenType.BRACKET_CLOSE));
+		tokens.add(new InternToken(InternTokenType.FUNCTION_PARAMETERS_BRACKET_CLOSE));
+		FormulaElement parseTree = new InternFormulaParser(tokens).parseFormula(scope);
+		return parseTree.interpretRecursive(scope);
+	}
+
+	@Test
 	public void testFunctionContains() {
 		List<Object> userListValuesMultipleNumbers = new ArrayList<>();
 		userListValuesMultipleNumbers.add(1.0);
