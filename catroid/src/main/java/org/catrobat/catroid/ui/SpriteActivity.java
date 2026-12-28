@@ -97,6 +97,7 @@ import static org.catrobat.catroid.common.FlavoredConstants.CATROBAT_CONTENT_BAC
 import static org.catrobat.catroid.common.FlavoredConstants.CATROBAT_CONTENT_LOOKS_URL;
 import static org.catrobat.catroid.common.FlavoredConstants.CATROBAT_CONTENT_SOUNDS_URL;
 import static org.catrobat.catroid.common.SharedPreferenceKeys.INDEXING_VARIABLE_PREFERENCE_KEY;
+import static org.catrobat.catroid.content.Look.DEGREE_UI_OFFSET;
 import static org.catrobat.catroid.stage.TestResult.TEST_RESULT_MESSAGE;
 import static org.catrobat.catroid.ui.SpriteActivityOnTabSelectedListenerKt.addTabLayout;
 import static org.catrobat.catroid.ui.SpriteActivityOnTabSelectedListenerKt.getTabPositionInSpriteActivity;
@@ -106,6 +107,8 @@ import static org.catrobat.catroid.ui.SpriteActivityOnTabSelectedListenerKt.remo
 import static org.catrobat.catroid.ui.WebViewActivity.MEDIA_FILE_PATH;
 import static org.catrobat.catroid.ui.WebViewActivity.MEDIA_FILE_PATHS;
 import static org.catrobat.catroid.visualplacement.VisualPlacementActivity.CHANGED_COORDINATES;
+import static org.catrobat.catroid.visualplacement.VisualPlacementActivity.ROTATION_BUNDLE_ARGUMENT;
+import static org.catrobat.catroid.visualplacement.VisualPlacementActivity.SCALE_BUNDLE_ARGUMENT;
 import static org.catrobat.catroid.visualplacement.VisualPlacementActivity.X_COORDINATE_BUNDLE_ARGUMENT;
 import static org.catrobat.catroid.visualplacement.VisualPlacementActivity.Y_COORDINATE_BUNDLE_ARGUMENT;
 
@@ -359,8 +362,9 @@ public class SpriteActivity extends BaseActivity {
 		}
 
 		if (resultCode != RESULT_OK) {
-			if (SettingsFragment.isCastSharedPreferenceEnabled(this)
-					&& projectManager.getCurrentProject().isCastProject()
+			Project project = projectManager.getCurrentProject();
+			if (project != null && SettingsFragment.isCastSharedPreferenceEnabled(this)
+					&& project.isCastProject()
 					&& !CastManager.getInstance().isConnected()) {
 
 				CastManager.getInstance().openDeviceSelectorOrDisconnectDialog(this);
@@ -444,6 +448,8 @@ public class SpriteActivity extends BaseActivity {
 
 				int xCoordinate = extras.getInt(X_COORDINATE_BUNDLE_ARGUMENT);
 				int yCoordinate = extras.getInt(Y_COORDINATE_BUNDLE_ARGUMENT);
+				float placementScale = extras.getFloat(SCALE_BUNDLE_ARGUMENT, 1.0f);
+				float placementRotation = extras.getFloat(ROTATION_BUNDLE_ARGUMENT, DEGREE_UI_OFFSET);
 				int brickHash = extras.getInt(EXTRA_BRICK_HASH);
 
 				Fragment fragment = getCurrentFragment();
@@ -459,6 +465,21 @@ public class SpriteActivity extends BaseActivity {
 					((VisualPlacementBrick) brick).setCoordinates(xCoordinate, yCoordinate);
 					if (fragment instanceof FormulaEditorFragment) {
 						((FormulaEditorFragment) fragment).updateFragmentAfterVisualPlacement();
+					}
+				}
+
+				if (placementScale != 1.0f) {
+					Sprite sprite = projectManager.getCurrentSprite();
+					if (sprite != null && sprite.look != null) {
+						sprite.look.setScaleX(placementScale);
+						sprite.look.setScaleY(placementScale);
+					}
+				}
+
+				if (placementRotation != DEGREE_UI_OFFSET) {
+					Sprite rotSprite = projectManager.getCurrentSprite();
+					if (rotSprite != null && rotSprite.look != null) {
+						rotSprite.look.setMotionDirectionInUserInterfaceDimensionUnit(placementRotation);
 					}
 				}
 
