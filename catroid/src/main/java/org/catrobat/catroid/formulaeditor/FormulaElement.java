@@ -560,12 +560,24 @@ public class FormulaElement implements Serializable {
 	}
 
 	private Object interpretFunctionIsEmpty(Scope scope) {
-		if (leftChild == null || leftChild.type != ElementType.USER_LIST) {
+		FormulaElement listArgument = leftChild;
+		while (listArgument != null) {
+			if (listArgument.type == ElementType.BRACKET) {
+				listArgument = listArgument.rightChild;
+			} else if (listArgument.type == ElementType.FUNCTION
+					&& Functions.FLATTEN.name().equals(listArgument.value)) {
+				listArgument = listArgument.leftChild;
+			} else {
+				break;
+			}
+		}
+
+		if (listArgument == null || listArgument.type != ElementType.USER_LIST) {
 			return FALSE;
 		}
 
-		UserList userList = getUserListOfChild(leftChild, scope);
-		if (userList == null && "[]".equals(leftChild.value)) {
+		UserList userList = getUserListOfChild(listArgument, scope);
+		if (userList == null && "[]".equals(listArgument.value)) {
 			return TRUE;
 		}
 		return userList != null && userList.getValue().isEmpty() ? TRUE : FALSE;
