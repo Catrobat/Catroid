@@ -39,4 +39,11 @@ internal fun brickGsonBuilder(): GsonBuilder = GsonBuilder()
     )
     .registerTypeAdapter(Brick.FormulaField::class.java, BackpackFormulaFieldSerializerAndDeserializer())
     .registerTypeAdapter(UserDataHashMap::class.java, UserDataHashMapDeserializer())
-    .registerTypeAdapter(object : TypeToken<MutableList<Brick>>() {}.type, BrickListDeserializer())
+    .registerTypeAdapter(
+        object : TypeToken<MutableList<Brick>>() {}.type,
+        NonNullListDeserializer(Brick::class.java)
+    )
+    .registerTypeAdapter(
+        object : TypeToken<MutableList<UserDefinedBrickData>>() {}.type,
+        NonNullListDeserializer(UserDefinedBrickData::class.java)
+    )

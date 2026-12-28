@@ -25,16 +25,15 @@ package org.catrobat.catroid.io
 import com.google.gson.JsonDeserializationContext
 import com.google.gson.JsonDeserializer
 import com.google.gson.JsonElement
-import org.catrobat.catroid.content.bricks.Brick
 import java.lang.reflect.Type
 
-/** Leaves out bricks whose class no longer exists. They are loaded as null, which crashes a script. */
-class BrickListDeserializer : JsonDeserializer<MutableList<Brick>> {
+/** Leaves out items whose class no longer exists. They are loaded as null, which crashes a script. */
+class NonNullListDeserializer<T : Any>(private val itemClass: Class<T>) : JsonDeserializer<MutableList<T>> {
 
     override fun deserialize(
         json: JsonElement,
         type: Type,
         context: JsonDeserializationContext
-    ): MutableList<Brick> =
-        json.asJsonArray.mapNotNullTo(ArrayList()) { context.deserialize<Brick?>(it, Brick::class.java) }
+    ): MutableList<T> =
+        json.asJsonArray.mapNotNullTo(ArrayList()) { context.deserialize<T?>(it, itemClass) }
 }

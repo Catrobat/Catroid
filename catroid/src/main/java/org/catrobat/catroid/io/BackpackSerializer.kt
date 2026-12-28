@@ -57,30 +57,40 @@ class BackpackSerializer(private val backpackFile: File) {
     }
 
     private fun loadAllItems(): Backpack? = readOrNull("the whole Backpack") {
-        backpackFile.bufferedReader().use { backpackGson.fromJson(it, Backpack::class.java) } ?: Backpack()
+        val backpack = backpackFile.bufferedReader().use { backpackGson.fromJson(it, Backpack::class.java) } ?: Backpack()
+        backpack.takeUnless { null in it.backpackedScripts.values }
     }
 
     private fun loadReadableItems(): Backpack? = readOrNull("any part of the Backpack") {
-        val json = backpackFile.bufferedReader().use { JsonParser.parseReader(it) }.asJsonObject
-        json.entrySet().forEach { (section, items) -> removeUnreadableItems(section, items) }
+        val json = backpackFile.bufferedReader().use { JsonParser.parseReader(it) }
+        removeUnreadableItems(json) { backpackGson.fromJson(it, Backpack::class.java) }
         backpackGson.fromJson(json, Backpack::class.java)
     }
 
-    private fun removeUnreadableItems(section: String, items: JsonElement) {
+    /**
+     * Reads every item on its own, so that one that cannot be read does not take the others with it.
+     * This goes from the sections down to the scripts of a group.
+     */
+    private fun removeUnreadableItems(items: JsonElement, read: (JsonElement) -> Unit) {
         when (items) {
             is JsonArray -> items.removeAll { item ->
-                !isReadable(section, JsonArray().apply { add(item) })
+                !isReadable("a list item", item) { read(JsonArray().apply { add(it) }) }
             }
             is JsonObject -> items.entrySet().removeAll { (name, item) ->
-                !isReadable(section, JsonObject().apply { add(name, item) })
+                val readItem = { part: JsonElement -> read(JsonObject().apply { add(name, part) }) }
+                val wasEmpty = isEmpty(item)
+                removeUnreadableItems(item, readItem)
+                val lostEverything = isEmpty(item) && !wasEmpty
+                lostEverything || !isReadable(name, item, readItem)
             }
         }
     }
 
-    private fun isReadable(section: String, items: JsonElement): Boolean =
-        readOrNull("an item of $section") {
-            backpackGson.fromJson(JsonObject().apply { add(section, items) }, Backpack::class.java)
-        } != null
+    private fun isEmpty(items: JsonElement): Boolean =
+        (items is JsonArray && items.size() == 0) || (items is JsonObject && items.size() == 0)
+
+    private fun isReadable(name: String, item: JsonElement, read: (JsonElement) -> Unit): Boolean =
+        !item.isJsonNull && readOrNull(name) { read(item) } != null
 
     /** Gson fails with many kinds of exceptions, and none of them may cost the user the whole Backpack. */
     @Suppress("TooGenericExceptionCaught")
