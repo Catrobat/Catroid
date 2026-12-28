@@ -58,6 +58,14 @@ public final class BrickResourcesToRuntimePermissions {
 		throw new AssertionError("No.");
 	}
 
+	public static List<String> forComputeDialog(Brick.ResourcesSet resources, int apiLevel) {
+		List<String> permissions = translate(resources, apiLevel);
+		if (resources.contains(Brick.CAMERA_DISTANCE) && !permissions.contains(CAMERA)) {
+			permissions.add(CAMERA);
+		}
+		return permissions;
+	}
+
 	@SuppressLint({"UseSparseArrays", "InlinedApi"})
 	public static List<String> translate(Brick.ResourcesSet brickResources, int apiLevel) {
 		Map<Integer, List<String>> brickResourcesToPermissions = new HashMap<>();
@@ -84,6 +92,7 @@ public final class BrickResourcesToRuntimePermissions {
 		brickResourcesToPermissions.put(Brick.NFC_ADAPTER, List.of(NFC));
 		brickResourcesToPermissions.put(Brick.FACE_DETECTION, List.of(CAMERA));
 		brickResourcesToPermissions.put(Brick.OBJECT_DETECTION, List.of(CAMERA));
+		brickResourcesToPermissions.put(Brick.FACE_NAME_DETECTION, List.of(CAMERA));
 		brickResourcesToPermissions.put(Brick.POSE_DETECTION, List.of(CAMERA));
 		brickResourcesToPermissions.put(Brick.TEXT_DETECTION, List.of(CAMERA));
 		brickResourcesToPermissions.put(Brick.MICROPHONE, List.of(RECORD_AUDIO));

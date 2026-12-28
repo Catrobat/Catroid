@@ -67,6 +67,7 @@ object FormulaElementResources {
         when (function) {
             Functions.ID_OF_DETECTED_OBJECT,
             Functions.OBJECT_WITH_ID_VISIBLE -> Brick.OBJECT_DETECTION
+            Functions.FACE_NAME_WITH_THRESHOLD -> Brick.FACE_NAME_DETECTION
             else -> return
         }.let { resources.add(it) }
     }
@@ -220,6 +221,7 @@ object FormulaElementResources {
         when (functions) {
             Functions.ARDUINOANALOG, Functions.ARDUINODIGITAL -> Brick.BLUETOOTH_SENSORS_ARDUINO
             Functions.RASPIDIGITAL -> Brick.SOCKET_RASPI
+            Functions.CAMERA_DISTANCE_AT_XY -> Brick.CAMERA_DISTANCE
             else -> return
         }.let { resources.add(it) }
     }

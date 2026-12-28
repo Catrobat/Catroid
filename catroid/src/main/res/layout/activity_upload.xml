@@ -75,6 +75,16 @@
                 android:paddingBottom="@dimen/details_spacing"/>
         </LinearLayout>
 
+        <TextView
+            android:id="@+id/upload_debug_build_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/dialog_input_offset"
+            android:paddingEnd="@dimen/details_spacing"
+            android:paddingBottom="@dimen/details_spacing"
+            android:text="@string/upload_debug_build_hint"
+            android:visibility="gone"/>
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/input_project_name"
             android:layout_width="match_parent"

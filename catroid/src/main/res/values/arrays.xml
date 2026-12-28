@@ -335,6 +335,7 @@
         <item>@string/formula_editor_function_text_block_x</item>
         <item>@string/formula_editor_function_text_block_y</item>
         <item>@string/formula_editor_sensor_color_at_x_y</item>
+        <item>@string/formula_editor_sensor_camera_distance_at_x_y</item>
     </string-array>
     <string-array name="formulas_without_params">
         <item>@string/formula_editor_function_collides_with_edge</item>

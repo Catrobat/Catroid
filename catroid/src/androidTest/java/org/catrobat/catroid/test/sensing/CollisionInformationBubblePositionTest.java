@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -75,7 +75,7 @@ public class CollisionInformationBubblePositionTest {
 		Integer expectedXLeft = -285;
 		Integer expectedYLeft = EXPECTED_Y;
 
-		collisionInformation.calculateBubblePositions(bitmap);
+		collisionInformation.calculateBubblePositionsFromBitmap(bitmap);
 
 		Pair<Integer, Integer> positionLeft = collisionInformation.getLeftBubblePos();
 
@@ -88,7 +88,7 @@ public class CollisionInformationBubblePositionTest {
 		Integer expectedXRight = 284;
 		Integer expectedYRight = EXPECTED_Y;
 
-		collisionInformation.calculateBubblePositions(bitmap);
+		collisionInformation.calculateBubblePositionsFromBitmap(bitmap);
 
 		Pair<Integer, Integer> positionRight = collisionInformation.getRightBubblePos();
 

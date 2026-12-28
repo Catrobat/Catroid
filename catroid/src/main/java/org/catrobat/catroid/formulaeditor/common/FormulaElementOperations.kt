@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -66,14 +66,20 @@ object FormulaElementOperations {
 
     @JvmStatic
     fun interpretOperatorEqual(left: Any, right: Any): Boolean {
-        val leftString = left.toString()
-        val rightString = right.toString()
+        val leftString = booleanToDoubleForComparison(left).toString()
+        val rightString = booleanToDoubleForComparison(right).toString()
         return try {
             equalsDoubleIEEE754(leftString.toDouble(), rightString.toDouble())
         } catch (_: NumberFormatException) {
             leftString == rightString
         }
     }
+
+    // Lists and variables store booleans as Boolean, while formulas such as TRUE or 5 > 3
+    // evaluate to 1.0 or 0.0. Only booleans are converted, so every other value keeps its
+    // own text and is compared as before.
+    private fun booleanToDoubleForComparison(value: Any): Any =
+        if (value is Boolean) Conversions.booleanToDouble(value) else value
 
     @JvmStatic
     fun tryInterpretDoubleValue(obj: Any): Double {
@@ -206,10 +212,14 @@ object FormulaElementOperations {
     }
 
     private fun booleanToLocalizedString(value: Boolean): String {
+        val context = CatroidApplication.getAppContext()
+        if (context == null) {
+            return if (value) "TRUE" else "FALSE"
+        }
         return if (value) {
-            CatroidApplication.getAppContext().getString(R.string.formula_editor_true)
+            context.getString(R.string.formula_editor_true)
         } else {
-            CatroidApplication.getAppContext().getString(R.string.formula_editor_false)
+            context.getString(R.string.formula_editor_false)
         }
     }
 
@@ -270,7 +280,9 @@ object FormulaElementOperations {
         currentProject: Project,
         value: String?
     ): Any {
-        val sensor = Sensors.getSensorByValue(value)
+        // A sensor a project names but this version does not have reads 0, like
+        // other undefined values, instead of stopping the program.
+        val sensor = Sensors.getSensorByValue(value) ?: return Conversions.FALSE
         return if (sensor.isObjectSensor) {
             interpretObjectSensor(sensor, sprite, currentlyEditedScene, currentProject)
         } else {
