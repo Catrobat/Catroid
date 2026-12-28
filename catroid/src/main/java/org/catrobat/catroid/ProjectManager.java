@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -73,6 +73,7 @@ import androidx.annotation.VisibleForTesting;
 
 import static org.catrobat.catroid.common.Constants.CURRENT_CATROBAT_LANGUAGE_VERSION;
 import static org.catrobat.catroid.common.Constants.PERMISSIONS_FILE_NAME;
+import static org.catrobat.catroid.io.asynctask.ProjectSaverKt.saveProjectSerialWithResult;
 
 public final class ProjectManager {
 
@@ -84,7 +85,7 @@ public final class ProjectManager {
 	private Scene currentlyPlayingScene;
 	private Scene startScene;
 	private Sprite currentSprite;
-	private HashMap<String, Boolean> downloadedProjects;
+	private HashMap<String, Boolean> downloadedProjects = new HashMap<>();
 	private final String downloadedProjectsName = "downloaded_projects";
 
 	private Context applicationContext;
@@ -174,6 +175,7 @@ public final class ProjectManager {
 			ProjectManager.updateDirectionProperty(project);
 		}
 
+		boolean isLanguageVersionUpdated = project.getCatrobatLanguageVersion() < CURRENT_CATROBAT_LANGUAGE_VERSION;
 		project.setCatrobatLanguageVersion(CURRENT_CATROBAT_LANGUAGE_VERSION);
 
 		localizeBackgroundSprites(project, context.getString(R.string.background));
@@ -199,6 +201,9 @@ public final class ProjectManager {
 		if (resourcesSet.contains(Brick.FACE_DETECTION)) {
 			SettingsFragment.setAIFaceDetectionPreferenceEnabled(context, true);
 		}
+		if (resourcesSet.contains(Brick.FACE_NAME_DETECTION) || resourcesSet.contains(Brick.FACE_NAME_TRAINING)) {
+			SettingsFragment.setAIFaceNameDetectionPreferenceEnabled(context, true);
+		}
 
 		if (resourcesSet.contains(Brick.POSE_DETECTION)) {
 			SettingsFragment.setAIPoseDetectionPreferenceEnabled(context, true);
@@ -216,7 +221,20 @@ public final class ProjectManager {
 			SettingsFragment.setAIObjectDetectionPreferenceEnabled(context, true);
 		}
 
-		currentlyPlayingScene = project.getDefaultScene();
+		if (isLanguageVersionUpdated && !isChangedProject(project)) {
+			// Saves the update before the user can edit the project. An update also changes fields other than the
+			// version, so in one save with an edit the two cannot be told apart.
+			// ProjectActivity renames an object with the background's name. In a later save, that would look like an edit.
+			project.checkIfSpriteNameEqualBackground(context);
+			if (saveProjectSerialWithResult(project, context) == XstreamSerializer.SaveResult.FAILED) {
+				// The next save may contain an edit that would not be noticed, and the upload would be refused.
+				changedProject(project.getName());
+			}
+		}
+
+		currentlyEditedScene = project.getDefaultScene();
+		currentlyPlayingScene = currentlyEditedScene;
+		startScene = currentlyEditedScene;
 		currentSprite = null;
 	}
 
@@ -698,12 +716,10 @@ public final class ProjectManager {
 	public void loadDownloadedProjects() {
 		SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(applicationContext);
 		Gson gson = new Gson();
-		String json = null;
 		if (sharedPreferences != null) {
-			json = sharedPreferences.getString(downloadedProjectsName, null);
+			String json = sharedPreferences.getString(downloadedProjectsName, null);
 			if (json != null) {
-				Type type = new TypeToken<HashMap<String, Boolean>>() {
-				}.getType();
+				Type type = new TypeToken<HashMap<String, Boolean>>() { }.getType();
 				downloadedProjects = gson.fromJson(json, type);
 			} else {
 				downloadedProjects = new HashMap<>();

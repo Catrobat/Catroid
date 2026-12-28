@@ -1,0 +1,21 @@
+# Catrobat test projects, the runner that discovers them and the runner's own test projects.
+/catroid/src/androidTest/assets/catrobatTests/ @wslany
+/catroid/src/androidTest/assets/catrobatTestRunnerTests/ @wslany
+/catroid/src/androidTest/java/org/catrobat/catroid/catrobattestrunner/ @wslany
+
+# Web and Retrofit packages and their tests.
+/catroid/src/main/java/org/catrobat/catroid/web/ @dmetzner
+/catroid/src/main/java/org/catrobat/catroid/retrofit/ @dmetzner
+/catroid/src/test/java/org/catrobat/catroid/test/web/ @dmetzner
+/catroid/src/androidTest/java/org/catrobat/catroid/test/web/ @dmetzner
+/catroid/src/androidTest/java/org/catrobat/catroid/retrofittesting/ @dmetzner
+
+# MQTT package, its settings screen and tests.
+/catroid/src/main/java/org/catrobat/catroid/devices/mqtt/ @harshsomankar123-tech
+/catroid/src/main/java/org/catrobat/catroid/ui/settingsfragments/MqttSettingsFragment.kt @harshsomankar123-tech
+/catroid/src/main/java/org/catrobat/catroid/ui/recyclerview/repository/MqttPasswordRepository.kt @harshsomankar123-tech
+/catroid/src/main/res/xml/mqtt_preferences.xml @harshsomankar123-tech
+/catroid/src/test/java/org/catrobat/catroid/test/mqtt/ @harshsomankar123-tech
+
+# Ownership changes are reviewed by a repository maintainer.
+/.github/CODEOWNERS @wslany @dmetzner

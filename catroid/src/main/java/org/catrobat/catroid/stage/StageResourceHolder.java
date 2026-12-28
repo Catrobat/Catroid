@@ -41,11 +41,13 @@ import org.catrobat.catroid.R;
 import org.catrobat.catroid.bluetooth.base.BluetoothDevice;
 import org.catrobat.catroid.bluetooth.base.BluetoothDeviceService;
 import org.catrobat.catroid.camera.CameraManager;
+import org.catrobat.catroid.camera.mlkitdetectors.FaceNameDetector;
 import org.catrobat.catroid.cast.CastManager;
 import org.catrobat.catroid.common.CatroidService;
 import org.catrobat.catroid.common.Constants;
 import org.catrobat.catroid.common.ServiceProvider;
 import org.catrobat.catroid.content.Project;
+import org.catrobat.catroid.content.actions.FaceNameTrainAction;
 import org.catrobat.catroid.content.bricks.Brick;
 import org.catrobat.catroid.devices.mindstorms.MindstormsException;
 import org.catrobat.catroid.devices.raspberrypi.RaspberryPiService;
@@ -98,9 +100,15 @@ public class StageResourceHolder implements GatherCollisionInformationTask.OnPol
 	}
 
 	public void initResources() {
+		FaceNameDetector.reset();
+		FaceNameTrainAction.onProgramStart();
 		failedResources = new HashSet<>();
 		requiredResourcesSet = ProjectManager.getInstance().getCurrentProject().getRequiredResources();
 		requiredResourceCounter = requiredResourcesSet.size();
+		// Distance only observes an existing preview. The video brick owns permission and hardware setup.
+		if (requiredResourcesSet.contains(Brick.CAMERA_DISTANCE)) {
+			requiredResourceCounter--;
+		}
 
 		SensorHandler sensorHandler = SensorHandler.getInstance(stageActivity);
 		if (requiredResourcesSet.contains(Brick.SENSOR_ACCELERATION)) {
@@ -236,6 +244,17 @@ public class StageResourceHolder implements GatherCollisionInformationTask.OnPol
 				resourceInitialized();
 			} else {
 				resourceFailed(Brick.FACE_DETECTION);
+			}
+		}
+		// The training brick needs nothing from the stage: its resource only turns the setting on.
+		if (requiredResourcesSet.contains(Brick.FACE_NAME_TRAINING)) {
+			resourceInitialized();
+		}
+		if (requiredResourcesSet.contains(Brick.FACE_NAME_DETECTION)) {
+			if (getCameraManager().startDetection()) {
+				resourceInitialized();
+			} else {
+				resourceFailed(Brick.FACE_NAME_DETECTION);
 			}
 		}
 
@@ -383,7 +402,8 @@ public class StageResourceHolder implements GatherCollisionInformationTask.OnPol
 
 	private CameraManager getCameraManager() {
 		if (stageActivity.cameraManager == null) {
-			stageActivity.cameraManager = new CameraManager(stageActivity);
+			stageActivity.cameraManager = new CameraManager(stageActivity,
+					requiredResourcesSet.contains(Brick.CAMERA_DISTANCE) ? stageActivity.getGdxGraphics().getView() : null);
 		}
 		return stageActivity.cameraManager;
 	}
@@ -450,6 +470,10 @@ public class StageResourceHolder implements GatherCollisionInformationTask.OnPol
 					failedResourcesMessage.append(stageActivity.getString(R.string
 							.prestage_no_face_detection_available));
 					break;
+				case Brick.FACE_NAME_DETECTION:
+					failedResourcesMessage.append(stageActivity.getString(R.string
+							.prestage_no_face_name_detection_available));
+					break;
 				case Brick.OBJECT_DETECTION:
 					failedResourcesMessage.append(stageActivity.getString(R.string
 							.prestage_no_object_detection_available));
@@ -482,6 +506,10 @@ public class StageResourceHolder implements GatherCollisionInformationTask.OnPol
 	}
 
 	public void onActivityResult(int requestCode, int resultCode, Intent data) {
+		if (FaceNameTrainAction.ownsRequestCode(requestCode)) {
+			FaceNameTrainAction.onPickerResult(requestCode, resultCode, data);
+			return;
+		}
 		switch (requestCode) {
 			case REQUEST_CONNECT_DEVICE:
 				switch (resultCode) {
