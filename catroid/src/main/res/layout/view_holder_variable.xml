@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2025 The Catrobat Team
+  ~ Copyright (C) 2010-2026 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -64,6 +64,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:maxWidth="@dimen/data_view_value_max_width"
+            android:paddingTop="@dimen/material_design_spacing_small"
+            android:paddingBottom="@dimen/material_design_spacing_small"
             android:textColor="@color/solid_white"
             android:textSize="?attr/large"
             android:ellipsize="end"

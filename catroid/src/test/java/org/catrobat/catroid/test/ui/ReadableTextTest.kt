@@ -25,7 +25,6 @@ package org.catrobat.catroid.test.ui
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
-import android.text.Layout
 import android.util.DisplayMetrics
 import android.view.LayoutInflater
 import android.view.View
@@ -162,6 +161,28 @@ class ReadableTextTest {
     }
 
     @Test
+    fun `the formula stays visible next to a brick with a very long name`() {
+        val context = phone("en").apply { theme.applyStyle(R.style.FontSizeLarge, true) }
+        fun editorWith(name: String): View {
+            val brick = SetVariableBrick().apply { userVariable = UserVariable(name) }
+            sprite.addUserVariable(brick.userVariable)
+            return LayoutInflater.from(context).inflate(R.layout.fragment_formula_editor, null).apply {
+                findViewById<ViewGroup>(R.id.formula_editor_brick_space).addView(brick.getView(context))
+                findViewById<TextView>(R.id.formula_editor_edit_field).text = "123456"
+                layOut(MeasureSpec.makeMeasureSpec(SMALL_EDITOR_HEIGHT, MeasureSpec.EXACTLY))
+            }
+        }
+
+        val scrollsAndVisibleLines = listOf("Speed", LONG_TEXT, "$LONG_TEXT $LONG_TEXT").map { name ->
+            val editor = editorWith(name)
+            val brickScrolls = editor.findViewById<View>(R.id.formula_editor_brick_scroll_view).canScrollVertically(1)
+            brickScrolls to editor.findViewById<TextView>(R.id.formula_editor_edit_field).visibleLines()
+        }
+
+        assertEquals(listOf(false to 1, true to 1, true to 1), scrollsAndVisibleLines)
+    }
+
+    @Test
     fun `typed texts use up to three lines and end with an ellipsis if they are longer`() {
         val context = phone("en")
         fun linesAndEllipsis(text: String) = listOf(
@@ -199,9 +220,13 @@ class ReadableTextTest {
 
     private fun View.hiddenParts(): List<String> = descendants().filterIsInstance<BrickLayout>().flatMap { brick ->
         brick.brickParts()
-            .filter { it.right > brick.width - brick.paddingRight || it is TextView && !it.isField() && it.isCutOff() }
+            .filter { it.isOutside(brick) || it is TextView && !it.isField() && it.isCutOff() }
             .map { (it as? TextView)?.text?.toString() ?: it.javaClass.simpleName }
     }
+
+    /** Right-to-left languages mirror the whole brick, so the end of a line is on the right for them as well. */
+    private fun View.isOutside(brick: BrickLayout): Boolean =
+        width <= 0 || height <= 0 || right > brick.width - brick.paddingRight
 
     private fun cutOffItems(brick: BrickBaseType, context: Context): List<String> {
         val spinner = brick.layOut(context).descendants().filterIsInstance<Spinner>().first()
@@ -234,15 +259,24 @@ class ReadableTextTest {
     private fun ViewGroup.children(): List<View> = (0 until childCount).map { getChildAt(it) }
 
     private fun View.brickParts(): List<View> =
-        descendants().filterIsInstance<BrickLayout>().single().children().filter { it.visibility == View.VISIBLE && it.width > 0 }
+        descendants().filterIsInstance<BrickLayout>().single().children()
+            .filter { it.visibility == View.VISIBLE && !it.showsNothing() }
 
     private fun View.isOnSameLineAs(other: View): Boolean = top < other.bottom && other.top < bottom
 
     private fun View.isField(): Boolean = this is TextView && minWidth > 0
 
+    /** A label without text or the container of a hidden category icon. */
+    private fun View.showsNothing(): Boolean = when (this) {
+        is TextView -> !isField() && text.isEmpty()
+        is Spinner -> false
+        is ViewGroup -> children().none { it.visibility == View.VISIBLE }
+        else -> false
+    }
+
     private fun TextView.isCutOff(): Boolean {
-        val fullWidth = Layout.getDesiredWidth(text, paint)
-        val fitsWidth = layout.lineCount > 1 || fullWidth <= width - compoundPaddingLeft - compoundPaddingRight + 1
+        val availableWidth = width - compoundPaddingLeft - compoundPaddingRight
+        val fitsWidth = (0 until layout.lineCount).all { layout.getLineMax(it) <= availableWidth + 1 }
         val fitsHeight = layout.height <= height - compoundPaddingTop - compoundPaddingBottom
         return !fitsWidth || !fitsHeight || endsWithEllipsis()
     }
@@ -273,6 +307,8 @@ class ReadableTextTest {
     private companion object {
         /** On a medium density screen, 1 dp is 1 pixel. */
         const val SCREEN_WIDTH = 360
+        /** Height of the formula editor below the toolbar on a small phone. */
+        const val SMALL_EDITOR_HEIGHT = 540
         const val KEYBOARD_HEIGHT = 330
         const val LONG_TEXT = "The speed of the red spaceship after it has passed the second planet"
         val ANY_HEIGHT = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
