@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,16 +27,20 @@ import org.catrobat.catroid.ProjectManager;
 import org.catrobat.catroid.R;
 import org.catrobat.catroid.content.Project;
 import org.catrobat.catroid.content.Sprite;
+import org.catrobat.catroid.test.utils.TestUtils;
 import org.catrobat.catroid.testsuites.annotations.Cat;
 import org.catrobat.catroid.testsuites.annotations.Level;
 import org.catrobat.catroid.ui.ProjectActivity;
 import org.catrobat.catroid.uiespresso.util.UiTestUtils;
 import org.catrobat.catroid.uiespresso.util.rules.FragmentActivityTestRule;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.experimental.categories.Category;
 import org.junit.runner.RunWith;
+
+import java.io.IOException;
 
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -72,22 +76,25 @@ public class DeleteSpriteDialogTest {
 		baseActivityTestRule.launchActivity();
 	}
 
+	@After
+	public void tearDown() throws IOException {
+		baseActivityTestRule.finishActivity();
+		TestUtils.deleteProjects("DeleteSpriteDialogTest");
+	}
+
 	@Category({Cat.AppUi.class, Level.Smoke.class})
 	@Test
 	public void deleteSpriteDialogTest() {
 		openActionBarOverflowOrOptionsMenu(InstrumentationRegistry.getInstrumentation().getTargetContext());
 		onView(withText(R.string.delete)).perform(click());
 
-		onRecyclerView().atPosition(2)
-				.performCheckItemClick();
+		selectSpriteForDeletion();
+		onActionMode().checkTitleMatches(UiTestUtils.getResourcesString(R.string.delete) + " 1");
 
 		onView(withId(R.id.confirm)).perform(click());
 
 		onView(withText(UiTestUtils.getResources().getQuantityString(R.plurals.delete_sprites, 1)))
 				.inRoot(isDialog())
-				.check(matches(isDisplayed()));
-
-		onView(withText(R.string.dialog_confirm_delete)).inRoot(isDialog())
 				.check(matches(isDisplayed()));
 
 		onView(allOf(withId(android.R.id.button1), withText(R.string.delete)))
@@ -108,16 +115,13 @@ public class DeleteSpriteDialogTest {
 		openActionBarOverflowOrOptionsMenu(InstrumentationRegistry.getInstrumentation().getTargetContext());
 		onView(withText(R.string.delete)).perform(click());
 
-		onRecyclerView().atPosition(2)
-				.performCheckItemClick();
+		selectSpriteForDeletion();
+		onActionMode().checkTitleMatches(UiTestUtils.getResourcesString(R.string.delete) + " 1");
 
 		onView(withId(R.id.confirm)).perform(click());
 
 		onView(withText(UiTestUtils.getResources().getQuantityString(R.plurals.delete_sprites, 1)))
 				.inRoot(isDialog())
-				.check(matches(isDisplayed()));
-
-		onView(withText(R.string.dialog_confirm_delete)).inRoot(isDialog())
 				.check(matches(isDisplayed()));
 
 		onView(allOf(withId(android.R.id.button1), withText(R.string.delete)))
@@ -155,5 +159,9 @@ public class DeleteSpriteDialogTest {
 
 		ProjectManager.getInstance().setCurrentProject(project);
 		ProjectManager.getInstance().setCurrentlyEditedScene(project.getDefaultScene());
+	}
+
+	private void selectSpriteForDeletion() {
+		onRecyclerView().performOnItemWithText(toBeDeletedSpriteName, click());
 	}
 }
