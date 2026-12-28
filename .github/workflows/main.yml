@@ -97,9 +97,8 @@ jobs:
         uses: actions/upload-artifact@v4
         if: success() || failure()
         with:
-          name: Unit Tests
+          name: unit-tests-test-report-xml
           path: catroid/build/test-results/**/*TEST*.xml
-          reporter: java-junit
 
       - name: Upload Unit Test Reports
         uses: actions/upload-artifact@v4
