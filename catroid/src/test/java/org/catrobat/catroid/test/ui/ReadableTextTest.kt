@@ -42,6 +42,7 @@ import org.catrobat.catroid.common.SharedPreferenceKeys.DEVICE_LANGUAGE
 import org.catrobat.catroid.common.SharedPreferenceKeys.LANGUAGE_TAGS
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.Sprite
+import org.catrobat.catroid.content.bricks.Brick.BrickField
 import org.catrobat.catroid.content.bricks.BrickBaseType
 import org.catrobat.catroid.content.bricks.BroadcastBrick
 import org.catrobat.catroid.content.bricks.NoteBrick
@@ -52,10 +53,14 @@ import org.catrobat.catroid.content.bricks.SetVariableBrick
 import org.catrobat.catroid.content.bricks.ThinkBubbleBrick
 import org.catrobat.catroid.content.bricks.UserDefinedBrick
 import org.catrobat.catroid.content.bricks.UserDefinedReceiverBrick
+import org.catrobat.catroid.formulaeditor.Formula
+import org.catrobat.catroid.formulaeditor.FormulaEditorEditText
+import org.catrobat.catroid.formulaeditor.UndoState
 import org.catrobat.catroid.formulaeditor.UserVariable
 import org.catrobat.catroid.ui.BrickLayout
 import org.catrobat.catroid.ui.adapter.UserListValuesAdapter
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -162,24 +167,36 @@ class ReadableTextTest {
 
     @Test
     fun `the formula stays visible next to a brick with a very long name`() {
-        val context = phone("en").apply { theme.applyStyle(R.style.FontSizeLarge, true) }
-        fun editorWith(name: String): View {
-            val brick = SetVariableBrick().apply { userVariable = UserVariable(name) }
-            sprite.addUserVariable(brick.userVariable)
-            return LayoutInflater.from(context).inflate(R.layout.fragment_formula_editor, null).apply {
-                findViewById<ViewGroup>(R.id.formula_editor_brick_space).addView(brick.getView(context))
-                findViewById<TextView>(R.id.formula_editor_edit_field).text = "123456"
-                layOut(MeasureSpec.makeMeasureSpec(SMALL_EDITOR_HEIGHT, MeasureSpec.EXACTLY))
-            }
-        }
-
         val scrollsAndVisibleLines = listOf("Speed", LONG_TEXT, "$LONG_TEXT $LONG_TEXT").map { name ->
-            val editor = editorWith(name)
+            val editor = formulaEditor(name).apply { enterFormula("123456") }
             val brickScrolls = editor.findViewById<View>(R.id.formula_editor_brick_scroll_view).canScrollVertically(1)
-            brickScrolls to editor.findViewById<TextView>(R.id.formula_editor_edit_field).visibleLines()
+            brickScrolls to editor.formulaField().visibleLines()
         }
 
         assertEquals(listOf(false to 1, true to 1, true to 1), scrollsAndVisibleLines)
+    }
+
+    @Test
+    fun `every line of a formula with colors or tall letters fits next to a brick with a very long name`() {
+        val editor = formulaEditor("$LONG_TEXT $LONG_TEXT")
+
+        val cutOffFormulas = listOf("123456", "#FF0000", "မြန်မာစာ", "$LONG_TEXT မြန်မာစာ", "123456").filterNot { formula ->
+            editor.enterFormula(formula)
+            editor.formulaField().run { tallestLine() <= height - compoundPaddingTop - compoundPaddingBottom }
+        }
+
+        assertEquals(emptyList<String>(), cutOffFormulas)
+    }
+
+    @Test
+    fun `a brick has the whole formula editor if it replaces the formula and the keyboard`() {
+        val editor = formulaEditor("$LONG_TEXT $LONG_TEXT").apply {
+            formulaField().visibility = View.GONE
+            findViewById<View>(R.id.formula_editor_keyboardview).visibility = View.GONE
+            layOut(MeasureSpec.makeMeasureSpec(SMALL_EDITOR_HEIGHT, MeasureSpec.EXACTLY))
+        }
+
+        assertFalse(editor.findViewById<View>(R.id.formula_editor_brick_scroll_view).canScrollVertically(1))
     }
 
     @Test
@@ -283,8 +300,28 @@ class ReadableTextTest {
 
     private fun TextView.endsWithEllipsis(): Boolean = (0 until layout.lineCount).any { layout.getEllipsisCount(it) > 0 }
 
+    /** The formula editor for a brick with this variable, on a small phone with large text. */
+    private fun formulaEditor(variableName: String): View {
+        val context = phone("en").apply { theme.applyStyle(R.style.FontSizeLarge, true) }
+        val brick = SetVariableBrick().apply { userVariable = UserVariable(variableName) }
+        sprite.addUserVariable(brick.userVariable)
+        return LayoutInflater.from(context).inflate(R.layout.fragment_formula_editor, null).apply {
+            findViewById<ViewGroup>(R.id.formula_editor_brick_space).addView(brick.getView(context))
+        }
+    }
+
+    private fun View.formulaField(): FormulaEditorEditText = findViewById(R.id.formula_editor_edit_field)
+
+    private fun View.enterFormula(formula: String) {
+        formulaField().enterNewFormula(UndoState(Formula(formula).internFormulaState, BrickField.VARIABLE))
+        layOut(MeasureSpec.makeMeasureSpec(SMALL_EDITOR_HEIGHT, MeasureSpec.EXACTLY))
+    }
+
     private fun TextView.visibleLines(): Int =
         (0 until layout.lineCount).count { layout.getLineBottom(it) <= height - compoundPaddingTop - compoundPaddingBottom }
+
+    private fun TextView.tallestLine(): Int =
+        (0 until layout.lineCount).maxOf { layout.getLineBottom(it) - layout.getLineTop(it) }
 
     private fun phone(language: String): Context {
         val application = ApplicationProvider.getApplicationContext<Context>()
