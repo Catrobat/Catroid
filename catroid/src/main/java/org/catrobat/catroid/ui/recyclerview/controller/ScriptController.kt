@@ -142,11 +142,7 @@ class ScriptController {
                 if (!checkIfUserDefinedBrickDefinitionIsInBricksToPack(bricksToPack, brick)) {
                     scriptsToPack.add(userDefinedScript)
                     userDefinedBrickListToPack.add(brick.clone() as UserDefinedBrick)
-                    val definitionBricks = ArrayList<Brick>()
-                    userDefinedScript.addToFlatList(definitionBricks)
-                    definitionBricks.forEach { definitionBrick ->
-                        checkForUserData(projectManager.currentSprite, groupName, definitionBrick)
-                    }
+                    checkForUserDataOfScript(projectManager.currentSprite, groupName, userDefinedScript)
                 }
             }
             checkForUserData(projectManager.currentSprite, groupName, brick)
@@ -155,6 +151,12 @@ class ScriptController {
         backpackListManager.addUserDefinedBrickToBackPack(groupName, userDefinedBrickListToPack)
         backpackListManager.addScriptToBackPack(groupName, scriptsToPack)
         backpackListManager.saveBackpack()
+    }
+
+    private fun checkForUserDataOfScript(sprite: Sprite, groupName: String?, script: Script) {
+        val scriptBricks = ArrayList<Brick>()
+        script.addToFlatList(scriptBricks)
+        scriptBricks.forEach { brick -> checkForUserData(sprite, groupName, brick) }
     }
 
     private fun checkForUserData(sprite: Sprite, groupName: String?, brick: Brick) {
