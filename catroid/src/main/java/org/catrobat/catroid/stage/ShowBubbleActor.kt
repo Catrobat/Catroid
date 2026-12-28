@@ -44,12 +44,13 @@ import java.io.ByteArrayOutputStream
 import java.util.regex.Pattern
 import kotlin.math.max
 
-class ShowBubbleActor(text: String, private val sprite: Sprite, private val type: Int) : Actor() {
+class ShowBubbleActor(val text: String, private val sprite: Sprite, val type: Int) : Actor() {
     private val lines = formatStringForBubbleBricks(text)
-    private val pixmapRight = drawBubble(right = true)
+    private val pixmaps = createBubblePixmaps()
+    private val pixmapRight = pixmaps.first
     private val textureRight = Texture(pixmapRight)
     private val imageRight = Image(textureRight)
-    private val pixmapLeft = drawBubble(right = false)
+    private val pixmapLeft = pixmaps.second
     private val textureLeft = Texture(pixmapLeft)
     private val imageLeft = Image(textureLeft)
     private var drawRight = true
@@ -121,22 +122,39 @@ class ShowBubbleActor(text: String, private val sprite: Sprite, private val type
     fun calculateImageY(bubblePosY: Int): Float =
         sprite.look.yInUserInterfaceDimensionUnit + bubblePosY * sprite.look.scaleY
 
-    private fun drawBubble(right: Boolean): Pixmap {
+    private fun createBubblePixmaps(): Pair<Pixmap, Pixmap> {
         val textBox = drawTextBox()
-        val bubble = createBitmap(textBox.width, textBox.height + TAIL_HEIGHT)
-        val canvas = Canvas(bubble)
-        canvas.drawBitmap(textBox, 0f, 0f, null)
-        if (type == Constants.SAY_BRICK) {
-            drawSayTriangles(canvas, bubble.width, bubble.height, right)
-        } else {
-            val startX = if (right) 0 else bubble.width - 2 * TAIL_HEIGHT
-            canvas.drawBitmap(drawThinkBubbles(right), startX.toFloat(), textBox.height.toFloat(), null)
+        return try {
+            Pair(drawBubble(right = true, textBox = textBox), drawBubble(right = false, textBox = textBox))
+        } finally {
+            textBox.recycle()
         }
+    }
 
-        val stream = ByteArrayOutputStream()
-        bubble.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, stream)
-        val bytes = stream.toByteArray()
-        return Pixmap(bytes, 0, bytes.size)
+    private fun drawBubble(right: Boolean, textBox: Bitmap): Pixmap {
+        val bubble = createBitmap(textBox.width, textBox.height + TAIL_HEIGHT)
+        try {
+            val canvas = Canvas(bubble)
+            canvas.drawBitmap(textBox, 0f, 0f, null)
+            if (type == Constants.SAY_BRICK) {
+                drawSayTriangles(canvas, bubble.width, bubble.height, right)
+            } else {
+                val startX = if (right) 0 else bubble.width - 2 * TAIL_HEIGHT
+                val thinkBubbles = drawThinkBubbles(right)
+                try {
+                    canvas.drawBitmap(thinkBubbles, startX.toFloat(), textBox.height.toFloat(), null)
+                } finally {
+                    thinkBubbles.recycle()
+                }
+            }
+
+            val stream = ByteArrayOutputStream()
+            bubble.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, stream)
+            val bytes = stream.toByteArray()
+            return Pixmap(bytes, 0, bytes.size)
+        } finally {
+            bubble.recycle()
+        }
     }
 
     private fun drawTextBox(): Bitmap {
