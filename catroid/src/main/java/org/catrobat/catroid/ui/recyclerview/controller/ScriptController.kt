@@ -359,6 +359,11 @@ class ScriptController {
     }
 
     private fun addUserVariableToBrick(sprite: Sprite, name: String, destinationList: MutableList<UserVariable>, brick: Brick) {
+        val existingUserVariable = destinationList.find { userVariable -> userVariable.name == name }
+        if (brick is UserVariableBrickInterface && existingUserVariable != null) {
+            replaceUserVariable(brick, name, existingUserVariable)
+        }
+
         if (renamedUserVariables.containsKey(name)) {
             if (brick is UserVariableBrickInterface) {
                 replaceUserVariable(brick, name, destinationList.find { userVariable ->
@@ -385,6 +390,11 @@ class ScriptController {
     }
 
     private fun addUserListToBrick(sprite: Sprite, name: String, destinationList: MutableList<UserList>, brick: Brick) {
+        val existingUserList = destinationList.find { userList -> userList.name == name }
+        if (brick is UserListBrick && existingUserList != null) {
+            replaceUserList(brick, name, existingUserList)
+        }
+
         if (renamedUserLists.containsKey(name)) {
             if (brick is UserListBrick) {
                 replaceUserList(brick, name, destinationList.find { userList ->
@@ -497,6 +507,9 @@ class ScriptController {
         }
         for (brick in scriptFlatBrickList) {
             when {
+                // updateUserData() would clear the selection of these bricks
+                brick is UserDataBrick && brick !in script.brickList -> Unit
+
                 brick is SetLookBrick && brick.look != null ->
                     brick.look = lookController.unpackForSprite(
                         brick.look,
