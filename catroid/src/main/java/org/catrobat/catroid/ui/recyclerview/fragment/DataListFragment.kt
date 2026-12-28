@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -553,7 +553,7 @@ class DataListFragment<T : UserData<String>> : Fragment(),
         val hiddenOptionsMenu = mutableListOf<Int>(
             R.id.copy, R.id.show_details, R.id.from_local, R.id.new_group,
             R.id.new_scene, R.id.cast_button, R.id.backpack, R.id.project_options,
-            R.id.pin_to_home_screen
+            R.id.pin_to_home_screen, R.id.find
         )
         if (item is UserVariable) {
             val popupMenu = UiUtils.createSettingsPopUpMenu(

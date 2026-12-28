@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -35,6 +35,7 @@ import org.catrobat.catroid.R;
 import org.catrobat.catroid.content.GroupItemSprite;
 import org.catrobat.catroid.content.GroupSprite;
 import org.catrobat.catroid.content.Sprite;
+import org.catrobat.catroid.ui.FinderDataManager;
 import org.catrobat.catroid.ui.recyclerview.viewholder.CheckableViewHolder;
 import org.catrobat.catroid.ui.recyclerview.viewholder.ExtendedViewHolder;
 
@@ -102,22 +103,25 @@ public class MultiViewSpriteAdapter extends SpriteAdapter {
 					context.getTheme());
 			holder.image.setImageDrawable(drawable);
 			holder.checkBox.setVisibility(GONE);
+			updateFoundObjectHighlight(holder.itemView, position);
 			return;
 		}
 
 		if (holder.getItemViewType() == BACKGROUND) {
 			holder.itemView.setOnLongClickListener(null);
 			holder.checkBox.setVisibility(GONE);
-		}
-
-		if (holder.getItemViewType() == SPRITE_GROUP_ITEM) {
-			LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams
-					.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-			holder.itemView.setLayoutParams(params);
-			if (((GroupItemSprite) item).isCollapsed()) {
-				params.height = 0;
+			updateFoundObjectHighlight(holder.itemView.findViewById(R.id.view_holder_background), position);
+		} else {
+			if (holder.getItemViewType() == SPRITE_GROUP_ITEM) {
+				LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams
+						.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
 				holder.itemView.setLayoutParams(params);
+				if (((GroupItemSprite) item).isCollapsed()) {
+					params.height = 0;
+					holder.itemView.setLayoutParams(params);
+				}
 			}
+			updateFoundObjectHighlight(holder.itemView, position);
 		}
 
 		Bitmap lookData = null;
@@ -136,6 +140,13 @@ public class MultiViewSpriteAdapter extends SpriteAdapter {
 		} else {
 			holder.details.setVisibility(GONE);
 		}
+	}
+
+	private void updateFoundObjectHighlight(View view, int position) {
+		boolean isFoundObject = position == FinderDataManager.Companion.getInstance().getCurrentMatchIndex();
+		view.setBackgroundResource(isFoundObject
+				? R.drawable.button_background_pressed
+				: R.drawable.button_background_selector);
 	}
 
 	@Override

@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,6 +26,7 @@ import android.app.Activity;
 import android.util.Log;
 
 import org.catrobat.catroid.common.FlavoredConstants;
+import org.catrobat.catroid.test.utils.SearchTestUtils;
 
 import java.io.File;
 import java.io.IOException;
@@ -51,6 +52,12 @@ public class BaseActivityTestRule<T extends Activity> extends ActivityTestRule<T
 	public BaseActivityTestRule(Class<T> activityClass) {
 		super(activityClass);
 		deleteAllProjects();
+	}
+
+	@Override
+	protected void beforeActivityLaunched() {
+		super.beforeActivityLaunched();
+		SearchTestUtils.resetSearch();
 	}
 
 	public void deleteAllProjects() {

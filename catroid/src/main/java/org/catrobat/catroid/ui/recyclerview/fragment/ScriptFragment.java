@@ -20,6 +20,7 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
+
 package org.catrobat.catroid.ui.recyclerview.fragment;
 
 import android.content.Context;
@@ -38,6 +39,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.ListAdapter;
+import android.widget.TextView;
 
 import org.catrobat.catroid.BuildConfig;
 import org.catrobat.catroid.ProjectManager;
@@ -64,8 +66,10 @@ import org.catrobat.catroid.io.XstreamSerializer;
 import org.catrobat.catroid.io.asynctask.ProjectLoader;
 import org.catrobat.catroid.io.asynctask.ProjectSaver;
 import org.catrobat.catroid.ui.BottomBar;
-import org.catrobat.catroid.ui.ScriptFinder;
+import org.catrobat.catroid.ui.Finder;
+import org.catrobat.catroid.ui.FinderDataManager;
 import org.catrobat.catroid.ui.SpriteActivity;
+import org.catrobat.catroid.ui.SpriteActivityOnTabSelectedListenerKt;
 import org.catrobat.catroid.ui.UiUtils;
 import org.catrobat.catroid.ui.controller.BackpackListManager;
 import org.catrobat.catroid.ui.controller.RecentBrickListManager;
@@ -130,7 +134,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 	private ActionMode actionMode;
 	private BrickAdapter adapter;
 	private BrickListView listView;
-	private ScriptFinder scriptFinder;
+	private Finder finder;
 	private String currentSceneName;
 	private String currentSpriteName;
 	private int undoBrickPosition;
@@ -280,24 +284,10 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		activity = (SpriteActivity) getActivity();
 		SettingsFragment.setToChosenLanguage(activity);
 
-		scriptFinder = view.findViewById(R.id.findview);
-		scriptFinder.setOnResultFoundListener((sceneIndex, spriteIndex, brickIndex, totalResults, textView) -> {
-			Project currentProject = ProjectManager.getInstance().getCurrentProject();
-			Scene currentScene = currentProject.getSceneList().get(sceneIndex);
-			Sprite currentSprite = currentScene.getSpriteList().get(spriteIndex);
+		finder = view.findViewById(R.id.findview);
+		finder.setOnResultFoundListener(this::onSearchResultFound);
 
-			textView.setText(createActionBarTitle(currentProject, currentScene, currentSprite));
-
-			ProjectManager.getInstance().setCurrentSceneAndSprite(currentScene.getName(), currentSprite.getName());
-
-			adapter.updateItems(currentSprite);
-			adapter.notifyDataSetChanged();
-			listView.smoothScrollToPosition(brickIndex);
-			highlightBrickAtIndex(brickIndex);
-			hideKeyboard();
-		});
-
-		scriptFinder.setOnCloseListener(() -> {
+		finder.setOnCloseListener(() -> {
 			listView.cancelHighlighting();
 			finishActionMode();
 			if (activity != null && !activity.isFinishing()) {
@@ -308,21 +298,99 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			activity.findViewById(R.id.toolbar).setVisibility(View.VISIBLE);
 		});
 
-		scriptFinder.setOnOpenListener(() -> {
+		finder.setOnOpenListener(() -> {
+			if (FinderDataManager.Companion.getInstance().getInitiatingFragment() == FinderDataManager.FragmentType.NONE) {
+				finder.setInitiatingFragment(FinderDataManager.FragmentType.SCRIPT);
+				setInitiatingPosition();
+			}
 			activity.removeTabs();
 			activity.findViewById(R.id.toolbar).setVisibility(View.GONE);
 		});
+
+		if (FinderDataManager.Companion.getInstance().getInitiatingFragment() != FinderDataManager.FragmentType.NONE) {
+			ProjectManager projectManager = ProjectManager.getInstance();
+			String sceneAndSpriteName = createSpriteTitle(projectManager.getCurrentProject(),
+					projectManager.getCurrentlyEditedScene(), projectManager.getCurrentSprite());
+			finder.onFragmentChanged(sceneAndSpriteName);
+			FinderDataManager.FinderObject result = FinderDataManager.Companion.getInstance().getCurrentResult();
+			if (result != null) {
+				listView.smoothScrollToPosition(result.getElementIndex());
+				highlightBrickAtIndex(result.getElementIndex());
+			}
+		}
 
 		setHasOptionsMenu(true);
 		return view;
 	}
 
-	public String createActionBarTitle(Project currentProject, Scene currentScene, Sprite currentSprite) {
+	public void setInitiatingPosition() {
+		ProjectManager projectManager = ProjectManager.getInstance();
+
+		int sceneIndex = projectManager.getCurrentProject().getSceneList().indexOf(projectManager.getCurrentlyEditedScene());
+
+		int spriteIndex = projectManager.getCurrentlyEditedScene().getSpriteList().indexOf(projectManager.getCurrentSprite());
+
+		finder.setInitiatingPosition(sceneIndex, spriteIndex, FinderDataManager.FragmentType.SCRIPT);
+	}
+
+	private void onSearchResultFound(int sceneIndex, int spriteIndex, int elementIndex,
+			FinderDataManager.FragmentType type, TextView textView) {
+		Project currentProject = ProjectManager.getInstance().getCurrentProject();
+		Scene currentScene = currentProject.getSceneList().get(sceneIndex);
+		Sprite currentSprite = null;
+		if (type != FinderDataManager.FragmentType.SCENE) {
+			currentSprite = currentScene.getSpriteList().get(spriteIndex);
+			ProjectManager.getInstance().setCurrentSceneAndSprite(currentScene.getName(), currentSprite.getName());
+			activity.setCurrentSceneAndSprite(currentScene, currentSprite);
+		}
+		FinderDataManager.Companion.getInstance().setType(type);
+
+		if (textView != null) {
+			textView.setText(type == FinderDataManager.FragmentType.SPRITE || type == FinderDataManager.FragmentType.SCENE
+					? currentScene.getName()
+					: createSpriteTitle(currentProject, currentScene, currentSprite));
+		}
+
+		FinderDataManager.Companion.getInstance().setCurrentMatchIndex(elementIndex);
+
+		if (type == FinderDataManager.FragmentType.SCRIPT) {
+			adapter.updateItems(currentSprite);
+			adapter.notifyDataSetChanged();
+			listView.smoothScrollToPosition(elementIndex);
+			highlightBrickAtIndex(elementIndex);
+			hideKeyboard();
+		} else {
+			showSearchResultOutsideScripts(type, currentScene, currentSprite);
+		}
+	}
+
+	private void showSearchResultOutsideScripts(FinderDataManager.FragmentType type, Scene scene, Sprite sprite) {
+		switch (type) {
+			case SCENE:
+				activity.returnToProject();
+				break;
+			case SPRITE:
+				ProjectManager.getInstance().setCurrentlyEditedScene(scene);
+				activity.returnToProject();
+				break;
+			case LOOK:
+				SpriteActivityOnTabSelectedListenerKt.loadFragment(activity, SpriteActivity.FRAGMENT_LOOKS);
+				ProjectManager.getInstance().setCurrentSceneAndSprite(scene.getName(), sprite.getName());
+				break;
+			case SOUND:
+				SpriteActivityOnTabSelectedListenerKt.loadFragment(activity, SpriteActivity.FRAGMENT_SOUNDS);
+				ProjectManager.getInstance().setCurrentSceneAndSprite(scene.getName(), sprite.getName());
+				break;
+			default:
+				break;
+		}
+	}
+
+	private String createSpriteTitle(Project currentProject, Scene currentScene, Sprite currentSprite) {
 		if (currentProject.getSceneList().size() == 1) {
 			return currentSprite.getName();
-		} else {
-			return currentScene.getName() + ": " + currentSprite.getName();
 		}
+		return currentScene.getName() + ": " + currentSprite.getName();
 	}
 
 	private void highlightBrickAtIndex(int index) {
@@ -333,14 +401,6 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 	private void hideKeyboard() {
 		InputMethodManager imm = (InputMethodManager) getContext().getSystemService(Context.INPUT_METHOD_SERVICE);
 		imm.hideSoftInputFromWindow(getView().getWindowToken(), 0);
-	}
-
-	@Override
-	public void onDestroyView() {
-		super.onDestroyView();
-		if (scriptFinder.isOpen() && activity != null) {
-			activity.findViewById(R.id.toolbar).setVisibility(View.VISIBLE);
-		}
 	}
 
 	@Override
@@ -452,7 +512,7 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 				startActionMode(COMMENT);
 				break;
 			case R.id.find:
-				scriptFinder.open();
+				finder.open();
 				break;
 			default:
 				return super.onOptionsItemSelected(item);
@@ -635,6 +695,10 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 
 	@Override
 	public void onBrickClick(Brick brick, int position) {
+		if (finder.isOpen()) {
+			finder.close();
+		}
+
 		if (listView.isCurrentlyHighlighted()) {
 			listView.cancelHighlighting();
 			return;
@@ -792,6 +856,11 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 	@Override
 	public boolean onBrickLongClick(Brick brick, int position) {
 		showUndo(false);
+		if (finder.isOpen()) {
+			// A moved brick would leave the results at the wrong bricks.
+			finder.close();
+			return true;
+		}
 		if (listView.isCurrentlyHighlighted()) {
 			listView.cancelHighlighting();
 		} else {
@@ -938,7 +1007,6 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 			}
 		}
 	}
-
 
 	@Override
 	public void onLoadFinished(boolean success) {
@@ -1121,13 +1189,19 @@ public class ScriptFragment extends ListFragment implements ActionMode.Callback,
 		return actionModeType;
 	}
 
+	@Override
+	public void onDestroyView() {
+		finder.onScreenDestroyed();
+		super.onDestroyView();
+	}
+
 	public boolean isFinderOpen() {
-		return scriptFinder.isOpen();
+		return finder.isOpen();
 	}
 
 	public void closeFinder() {
-		if (!scriptFinder.isClosed()) {
-			scriptFinder.close();
+		if (!finder.isClosed()) {
+			finder.close();
 		}
 	}
 }

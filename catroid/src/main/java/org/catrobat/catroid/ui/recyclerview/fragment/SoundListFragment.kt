@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,11 +28,12 @@ import android.view.Menu
 import android.view.View
 import androidx.annotation.PluralsRes
 import org.catrobat.catroid.BuildConfig
-import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.R
 import org.catrobat.catroid.common.SharedPreferenceKeys
 import org.catrobat.catroid.common.SoundInfo
 import org.catrobat.catroid.pocketmusic.PocketMusicActivity
+import org.catrobat.catroid.ui.BaseFinderFragment
+import org.catrobat.catroid.ui.FinderDataManager
 import org.catrobat.catroid.ui.UiUtils
 import org.catrobat.catroid.ui.controller.BackpackListManager
 import org.catrobat.catroid.ui.recyclerview.adapter.SoundAdapter
@@ -41,23 +42,24 @@ import org.catrobat.catroid.ui.recyclerview.backpack.BackpackActivity
 import org.catrobat.catroid.ui.recyclerview.controller.SoundController
 import org.catrobat.catroid.utils.SnackbarUtil
 import org.catrobat.catroid.utils.ToastUtil
-import org.koin.android.ext.android.inject
 import java.io.IOException
 
-class SoundListFragment : RecyclerViewFragment<SoundInfo?>() {
+class SoundListFragment : BaseFinderFragment<SoundInfo?>() {
 
     private val soundController = SoundController()
-    private val projectManager: ProjectManager by inject()
 
     companion object {
         @JvmField
         val TAG = SoundListFragment::class.java.simpleName
     }
 
+    override fun getFragmentType(): FinderDataManager.FragmentType =
+        FinderDataManager.FragmentType.SOUND
+
     override fun initializeAdapter() {
         sharedPreferenceDetailsKey = SharedPreferenceKeys.SHOW_DETAILS_SOUNDS_PREFERENCE_KEY
         val items = projectManager.currentSprite.soundList
-        adapter = SoundAdapter(items)
+        adapter = SoundAdapter(items).apply { highlightsSearchResult = true }
         emptyView.setText(R.string.fragment_sound_text_description)
         onAdapterReady()
     }
@@ -75,7 +77,7 @@ class SoundListFragment : RecyclerViewFragment<SoundInfo?>() {
     override fun onPrepareOptionsMenu(menu: Menu) {
         super.onPrepareOptionsMenu(menu)
 
-        menu.findItem(R.id.find).isVisible = false
+        menu.findItem(R.id.find).isVisible = true
     }
 
     override fun packItems(selectedItems: List<SoundInfo?>) {
@@ -143,6 +145,7 @@ class SoundListFragment : RecyclerViewFragment<SoundInfo?>() {
     override fun getDeleteAlertTitleId(): Int = R.plurals.delete_sounds
 
     override fun deleteItems(selectedItems: List<SoundInfo?>) {
+        finder?.closeIfOpen()
         setShowProgressBar(true)
         var deletedItemsCount = 0
         for (item in selectedItems) {
@@ -204,10 +207,10 @@ class SoundListFragment : RecyclerViewFragment<SoundInfo?>() {
             R.id.edit,
             R.id.from_local,
             R.id.pin_to_home_screen,
+            R.id.find
         )
         val popupMenu = UiUtils.createSettingsPopUpMenu(
-            view, requireContext(), R.menu
-                .menu_project_activity, hiddenOptionMenuIds
+            view, requireContext(), R.menu.menu_project_activity, hiddenOptionMenuIds
         )
 
         popupMenu.setOnMenuItemClickListener { menuItem ->
