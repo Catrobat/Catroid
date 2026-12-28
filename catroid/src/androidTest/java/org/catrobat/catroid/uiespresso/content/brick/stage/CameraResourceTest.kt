@@ -45,12 +45,17 @@ import androidx.test.espresso.matcher.ViewMatchers
 import androidx.test.rule.GrantPermissionRule
 import org.catrobat.catroid.R
 import org.catrobat.catroid.camera.PreviewView
+import org.catrobat.catroid.content.Scene
 import org.catrobat.catroid.content.Scope
+import org.catrobat.catroid.content.Sprite
+import org.catrobat.catroid.content.StartScript
 import org.catrobat.catroid.content.bricks.Brick
 import org.catrobat.catroid.content.bricks.CameraBrick
 import org.catrobat.catroid.content.bricks.ChooseCameraBrick
+import org.catrobat.catroid.content.bricks.FlashBrick
 import org.catrobat.catroid.content.bricks.NoteBrick
 import org.catrobat.catroid.content.bricks.SayBubbleBrick
+import org.catrobat.catroid.content.bricks.SceneTransitionBrick
 import org.catrobat.catroid.formulaeditor.Formula
 import org.catrobat.catroid.formulaeditor.FormulaElement
 import org.catrobat.catroid.formulaeditor.Functions
@@ -180,6 +185,37 @@ class CameraResourceTest {
 
     @Category(AppUi::class, Functional::class)
     @Test
+    fun changingScenesReleasesTheCameraUsedOnlyForTheFlashlight() {
+        val project = UiTestUtils.createDefaultTestProject("flashlightSceneTransition")
+        val nextScene = Scene("Without flashlight", project)
+        val nextScript = StartScript()
+        nextScene.addSprite(Sprite("Background").apply { addScript(nextScript) })
+        project.addScene(nextScene)
+        val gate = ScriptEvaluationGateBrick.appendToScript(nextScript)
+        UiTestUtils.getDefaultTestScript(project).apply {
+            addBrick(FlashBrick())
+            addBrick(SceneTransitionBrick(nextScene.name))
+        }
+
+        baseActivityTestRule.launchActivity()
+        onView(ViewMatchers.withId(R.id.button_play)).perform(ViewActions.click())
+        gate.waitUntilEvaluated(10_000)
+
+        val manager = checkNotNull(StageActivity.getActiveCameraManager())
+        assertFalse(manager.flashOn)
+        assertFalse(manager.isCameraActive)
+        val provider = ProcessCameraProvider.getInstance(ApplicationProvider.getApplicationContext())
+            .get(10, TimeUnit.SECONDS)
+        val lens = if (manager.isCameraFacingFront) {
+            CameraSelector.DEFAULT_FRONT_CAMERA
+        } else {
+            CameraSelector.DEFAULT_BACK_CAMERA
+        }
+        awaitState(provider, lens, CameraState.Type.CLOSED)
+    }
+
+    @Category(AppUi::class, Functional::class)
+    @Test
     fun cameraDistanceFollowsTheVisiblePreviewAndStopsWithIt() {
         val script = UiTestUtils.createProjectAndGetStartScript("cameraDistance")
         val distance = FormulaElement(FormulaElement.ElementType.FUNCTION, Functions.CAMERA_DISTANCE_AT_XY.name, null)
@@ -198,14 +234,16 @@ class CameraResourceTest {
         assertTrue(manager.previewVisible)
         assertTrue(manager.isCameraActive)
         Assert.assertEquals(-1.0, manager.distanceAt(Double.NaN, 0.0), 0.0)
-        if (manager.hasBackCamera && manager.hasFrontCamera) {
-            manager.switchToBackCamera()
-            assertFalse(manager.isCameraFacingFront)
-            Assert.assertEquals(-1.0, manager.distanceAt(0.0, 0.0), 0.0)
+        InstrumentationRegistry.getInstrumentation().runOnMainSync {
+            if (manager.hasBackCamera && manager.hasFrontCamera) {
+                manager.switchToBackCamera()
+                assertFalse(manager.isCameraFacingFront)
+                Assert.assertEquals(-1.0, manager.distanceAt(0.0, 0.0), 0.0)
+            }
+            manager.stopPreview()
+            assertFalse(manager.previewVisible)
+            if (manager.hasFrontCamera) manager.switchToFrontCamera()
         }
-        manager.stopPreview()
-        assertFalse(manager.previewVisible)
-        if (manager.hasFrontCamera) manager.switchToFrontCamera()
         assertFalse(manager.isCameraActive)
         assertFalse(manager.detectionOn)
         Assert.assertEquals(-1.0, manager.distanceAt(0.0, 0.0), 0.0)

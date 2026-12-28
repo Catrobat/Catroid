@@ -331,7 +331,8 @@ class FaceNameSensorStageTest {
         assertTrue("Front camera by default", cameraFacings.first())
         assertTrue(cameraManager.isCameraFacingFront)
 
-        cameraManager.switchToBackCamera()
+        stageRule.runOnUiThread { cameraManager.switchToBackCamera() }
+        assertTrue("Switching lenses must keep camera analysis active", cameraManager.isCameraActive)
         cameraFacings.clear()
         waitForAnalysedFrames(framesAnalysed.get() + ENOUGH_FRAMES)
 

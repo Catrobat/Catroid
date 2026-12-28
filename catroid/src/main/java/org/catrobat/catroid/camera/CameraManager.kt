@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -43,7 +43,6 @@ import org.catrobat.catroid.stage.StageActivity
 import org.catrobat.catroid.ui.settingsfragments.SettingsFragment.isAIFaceNameDetectionSharedPreferenceEnabled
 import org.catrobat.catroid.utils.MobileServiceAvailability
 import org.catrobat.catroid.utils.ToastUtil
-import java.util.concurrent.CountDownLatch
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import org.koin.java.KoinJavaComponent.get
@@ -62,6 +61,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
 
     private var currentCamera: Camera? = null
     private val defaultCameraSelector: CameraSelector
+    @Volatile
     private var currentCameraSelector: CameraSelector
 
     val hasFrontCamera = cameraProvider.hasCamera(CameraSelector.DEFAULT_FRONT_CAMERA)
@@ -75,6 +75,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     var detectionOn = false
         private set
 
+    @Volatile
     var flashOn = false
         private set
 
@@ -103,8 +104,12 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         get() = currentCameraSelector == CameraSelector.DEFAULT_FRONT_CAMERA
 
     val isCameraActive: Boolean
-        get() = lifecycle.currentState in listOf(Lifecycle.State.STARTED, Lifecycle.State.RESUMED) &&
-            (cameraProvider.isBound(previewUseCase) || cameraProvider.isBound(analysisUseCase))
+        get() {
+            if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return false
+            // Scene backup can run before the UI thread unbinds a flashlight-only preview.
+            val previewInUse = previewVisible || flashOn
+            return (previewInUse && cameraProvider.isBound(previewUseCase)) || cameraProvider.isBound(analysisUseCase)
+        }
 
     override fun distanceAt(x: Double, y: Double): Double {
         val stage = StageActivity.stageListener?.cameraStage
@@ -128,30 +133,35 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         analysisExecutor.shutdown()
     }
 
-    @Synchronized
-    fun pause() {
+    // Scene changes run on the render thread. Activity callbacks already run on the UI thread.
+    private fun runOnUiThreadIfAlive(operation: () -> Unit) = stageActivity.runOnUiThread {
+        if (lifecycle.currentState != Lifecycle.State.DESTROYED) operation()
+    }
+
+    fun pause() = runOnUiThreadIfAlive {
         distance?.bind(null)
         lifecycle.currentState = Lifecycle.State.CREATED
     }
 
-    @Synchronized
-    fun resume() {
+    fun resume() = runOnUiThreadIfAlive {
         lifecycle.currentState = Lifecycle.State.RESUMED
         if (previewVisible) distance?.bind(currentCamera)
         currentCamera?.cameraControl?.enableTorch(flashOn)
     }
 
+    @UiThread
     @Synchronized
     fun switchToFrontCamera() {
         if (hasFrontCamera) {
-            runInMainThreadAndWait(Runnable { switchCamera(CameraSelector.DEFAULT_FRONT_CAMERA) })
+            switchCamera(CameraSelector.DEFAULT_FRONT_CAMERA)
         }
     }
 
+    @UiThread
     @Synchronized
     fun switchToBackCamera() {
         if (hasBackCamera) {
-            runInMainThreadAndWait(Runnable { switchCamera(CameraSelector.DEFAULT_BACK_CAMERA) })
+            switchCamera(CameraSelector.DEFAULT_BACK_CAMERA)
         }
     }
 
@@ -172,33 +182,31 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         return false
     }
 
+    @UiThread
     @Synchronized
     fun startPreview() {
         if (previewVisible.not()) {
             previewVisible = true
-            runInMainThreadAndWait(Runnable {
-                previewView.visibility = View.VISIBLE
-                if (cameraProvider.isBound(previewUseCase).not()) {
-                    bindPreview()
-                } else {
-                    distance?.bind(currentCamera)
-                }
-            })
+            previewView.visibility = View.VISIBLE
+            if (cameraProvider.isBound(previewUseCase).not()) {
+                bindPreview()
+            } else {
+                distance?.bind(currentCamera)
+            }
         }
     }
 
+    @UiThread
     @Synchronized
     fun stopPreview() {
         if (previewVisible) {
             previewVisible = false
-            runInMainThreadAndWait(Runnable {
-                if (flashOn.not()) {
-                    unbindPreview()
-                } else {
-                    distance?.bind(null)
-                }
-                previewView.visibility = View.INVISIBLE
-            })
+            if (flashOn.not()) {
+                unbindPreview()
+            } else {
+                distance?.bind(null)
+            }
+            previewView.visibility = View.INVISIBLE
         }
     }
 
@@ -206,14 +214,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     fun enableFlash() {
         if (flashOn.not()) {
             flashOn = true
-            if (currentCamera?.cameraInfo?.hasFlashUnit()?.not() != false && isCameraFacingFront) {
-                switchToBackCamera()
-            }
-            if (cameraProvider.isBound(previewUseCase).not()) {
-                runInMainThreadAndWait(Runnable { bindPreview() })
-            } else {
-                currentCamera?.cameraControl?.enableTorch(true)
-            }
+            updateFlash()
         }
     }
 
@@ -221,10 +222,19 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     fun disableFlash() {
         if (flashOn) {
             flashOn = false
-            currentCamera?.cameraControl?.enableTorch(false)
-            if (previewVisible.not()) {
-                runInMainThreadAndWait(Runnable { unbindPreview() })
-            }
+            updateFlash()
+        }
+    }
+
+    private fun updateFlash() = runOnUiThreadIfAlive {
+        if (flashOn && isCameraFacingFront && currentCamera?.cameraInfo?.hasFlashUnit() != true) {
+            switchToBackCamera()
+        }
+        if (flashOn && !cameraProvider.isBound(previewUseCase)) {
+            bindPreview()
+        } else {
+            currentCamera?.cameraControl?.enableTorch(flashOn)
+            if (!flashOn && !previewVisible) unbindPreview()
         }
     }
 
@@ -303,18 +313,6 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
             handleError()
             false
         }
-    }
-
-    private fun runInMainThreadAndWait(runnable: Runnable) {
-        val executionLatch = CountDownLatch(1)
-        stageActivity.runOnUiThread {
-            try {
-                runnable.run()
-            } finally {
-                executionLatch.countDown()
-            }
-        }
-        executionLatch.await()
     }
 
     private fun handleError() {
