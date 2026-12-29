@@ -38,8 +38,7 @@ import org.catrobat.catroid.formulaeditor.Sensors
 import org.catrobat.catroid.stage.StageActivity
 import org.catrobat.catroid.testsuites.annotations.Cat.AppUi
 import org.catrobat.catroid.testsuites.annotations.Level.Smoke
-import org.catrobat.catroid.uiespresso.util.UiTestUtils.Companion.createProjectAndGetStartScript
-import org.catrobat.catroid.uiespresso.util.UiTestUtils.Companion.getResourcesString
+import org.catrobat.catroid.uiespresso.util.UiTestUtils
 import org.catrobat.catroid.uiespresso.util.rules.BaseActivityTestRule
 import org.junit.Before
 import org.junit.Rule
@@ -50,13 +49,11 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class StageResourceFailedTest {
     @get:Rule
-    var baseActivityTestRule: BaseActivityTestRule<StageActivity?> =
-        BaseActivityTestRule(StageActivity::class.java, true, false)
+    val baseActivityTestRule = BaseActivityTestRule(StageActivity::class.java, true, false)
 
     @Before
-    @Throws(Exception::class)
     fun setUp() {
-        createProject("StagePausedTest")
+        createProject()
         val sensorHandler = SensorHandler.getInstance(ApplicationProvider.getApplicationContext())
         sensorHandler.setAccelerationUnavailable()
     }
@@ -70,15 +67,13 @@ class StageResourceFailedTest {
             .check(matches(isDisplayed()))
 
         val failedResourceMessage =
-            (getResourcesString(R.string.prestage_resource_not_available_text) + getResourcesString(
-                R.string.prestage_no_acceleration_sensor_available
-            ))
+            UiTestUtils.getResourcesString(R.string.prestage_resource_not_available_text) + UiTestUtils.getResourcesString(R.string.prestage_no_acceleration_sensor_available)
 
         onView(withText(failedResourceMessage)).inRoot(isDialog()).check(matches(isDisplayed()))
     }
 
-    fun createProject(projectName: String?) {
-        val script = createProjectAndGetStartScript(projectName)
+    private fun createProject() {
+        val script = UiTestUtils.createProjectAndGetStartScript("StageResourceFailedTest")
         val accelerationFormula = Formula(
             FormulaElement(
                 FormulaElement.ElementType.SENSOR, Sensors.X_ACCELERATION.name, null
