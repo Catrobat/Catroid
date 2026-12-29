@@ -41,13 +41,19 @@ import org.catrobat.catroid.ui.settingsfragments.SettingsFragment.isAITextRecogn
 import java.util.concurrent.atomic.AtomicInteger
 
 object CatdroidImageAnalyzer : ImageAnalysis.Analyzer {
-    const val DETECTION_PROCESS_ERROR_MESSAGE: String = "Could not analyze image."
     private val activeDetectors = ArrayList<Detector>()
     private var frontCamera = true
+    @Volatile
     private var onDetectionError: (Int, Exception) -> Unit = { _, _ -> }
+    @Volatile
+    private var detectionSession = CameraDetectionSession()
 
     @ExperimentalGetImage
     override fun analyze(imageProxy: ImageProxy) {
+        if (!detectionSession.isActive()) {
+            imageProxy.close()
+            return
+        }
         val mediaImage = imageProxy.image
         if (mediaImage == null || activeDetectors.isEmpty()) {
             // Nobody would release this frame, and the camera sends no more until
@@ -59,7 +65,14 @@ object CatdroidImageAnalyzer : ImageAnalysis.Analyzer {
             val completeListener = DetectorsCompleteListener(activeDetectors.size, imageProxy)
             val image = InputImage.fromMediaImage(mediaImage, imageProxy.imageInfo.rotationDegrees)
             for (detector in activeDetectors) {
-                detector.processImage(mediaImage, image, completeListener, frontCamera, onDetectionError)
+                detector.processImage(
+                    mediaImage,
+                    image,
+                    completeListener,
+                    frontCamera,
+                    onDetectionError,
+                    detectionSession
+                )
             }
         }
     }
@@ -67,10 +80,12 @@ object CatdroidImageAnalyzer : ImageAnalysis.Analyzer {
     fun setActiveDetectorsWithContext(
         context: Context?,
         frontCamera: Boolean,
-        onError: (messageResId: Int, exception: Exception) -> Unit
+        onError: (messageResId: Int, exception: Exception) -> Unit,
+        session: CameraDetectionSession
     ) {
         this.frontCamera = frontCamera
         onDetectionError = onError
+        detectionSession = session
         activeDetectors.clear()
         context?.let {
             if (isAIFaceDetectionSharedPreferenceEnabled(it)) {
@@ -93,6 +108,10 @@ object CatdroidImageAnalyzer : ImageAnalysis.Analyzer {
 
     fun clearDetectionErrorCallback() {
         onDetectionError = { _, _ -> }
+    }
+
+    fun clearDetectionErrorCallback(callback: (Int, Exception) -> Unit) {
+        if (onDetectionError === callback) clearDetectionErrorCallback()
     }
 }
 

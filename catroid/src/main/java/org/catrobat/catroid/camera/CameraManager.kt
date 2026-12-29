@@ -38,17 +38,24 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
 import org.catrobat.catroid.R
+import org.catrobat.catroid.camera.mlkitdetectors.ObjectDetectorResults
 import org.catrobat.catroid.content.CameraDistanceSource
 import org.catrobat.catroid.stage.StageActivity
 import org.catrobat.catroid.ui.settingsfragments.SettingsFragment.isAIFaceNameDetectionSharedPreferenceEnabled
 import org.catrobat.catroid.utils.MobileServiceAvailability
+import org.catrobat.catroid.utils.TextBlockUtil
 import org.catrobat.catroid.utils.ToastUtil
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import org.koin.java.KoinJavaComponent.get
+import java.lang.ref.WeakReference
+import java.util.concurrent.atomic.AtomicBoolean
 
 class CameraManager(private val stageActivity: StageActivity, stageView: View?) : LifecycleOwner, CameraDistanceSource {
+    private val detectionSession = CameraDetectionSession()
+    private var activeDetectionErrorCallback: ((Int, Exception) -> Unit)? = null
+    private var activeDetectionCallbackEnabled: AtomicBoolean? = null
     private val distance = stageView?.let { CameraDistance(stageActivity.mainExecutor) }
     private val cameraProvider = ProcessCameraProvider.getInstance(stageActivity).get()
     private val lifecycle = LifecycleRegistry(this)
@@ -128,16 +135,15 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
 
     @Synchronized
     fun destroy() {
+        detectionSession.close()
+        ObjectDetectorResults.endSession(detectionSession)
+        TextBlockUtil.endSession(detectionSession)
         distance?.bind(null)
         analysisUseCase.clearAnalyzer()
         cameraProvider.unbind(previewUseCase, analysisUseCase)
         lifecycle.currentState = Lifecycle.State.DESTROYED
 
-        when (activeDetectorBackend) {
-            DetectorBackend.GOOGLE -> CatdroidImageAnalyzer.clearDetectionErrorCallback()
-            DetectorBackend.HUAWEI -> FaceTextPoseDetectorHuawei.clearDetectionErrorCallback()
-            null -> Unit
-        }
+        clearActiveDetectionErrorCallback()
         activeDetectorBackend = null
 
         analysisExecutor.shutdown()
@@ -247,6 +253,8 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     fun startDetection(): Boolean {
         if (detectionOn.not()) {
             detectionOn = true
+            ObjectDetectorResults.beginSession(detectionSession)
+            TextBlockUtil.beginSession(detectionSession)
             bindFaceAndTextDetector()
         }
         return true
@@ -278,39 +286,75 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     private val analysisExecutor: ExecutorService by lazy { Executors.newSingleThreadExecutor() }
 
     @UiThread
-    private fun bindFaceAndTextDetector() = bindUseCase(analysisUseCase).also {
+    private fun bindFaceAndTextDetector() {
+        if (!bindUseCase(analysisUseCase)) return
+        clearActiveDetectionErrorCallback()
         val mobileServiceAvailability = get(MobileServiceAvailability::class.java)
         // Face names need no mobile services, unlike the ML Kit and Huawei detectors.
         val faceNames = isAIFaceNameDetectionSharedPreferenceEnabled(stageActivity)
         when {
             mobileServiceAvailability.isGmsAvailable(stageActivity) -> {
                 activeDetectorBackend = DetectorBackend.GOOGLE
+                val errorCallback = createDetectionErrorCallback()
+                activeDetectionErrorCallback = errorCallback
                 CatdroidImageAnalyzer.setActiveDetectorsWithContext(
                     stageActivity,
-                    isCameraFacingFront
-                ) { messageResId, exception ->
-                    Log.e(TAG, "Visual detection failed", exception)
-                    stageActivity.runOnUiThread {
-                        ToastUtil.showError(stageActivity, stageActivity.getString(messageResId))
-                    }
-                }
+                    isCameraFacingFront,
+                    errorCallback,
+                    detectionSession
+                )
                 analysisUseCase.setAnalyzer(analysisExecutor, CatdroidImageAnalyzer)
             }
             mobileServiceAvailability.isHmsAvailable(stageActivity) -> {
                 activeDetectorBackend = DetectorBackend.HUAWEI
-                FaceTextPoseDetectorHuawei.setFrontCamera(isCameraFacingFront) { messageResId, exception ->
-                    Log.e(TAG, "Visual detection failed", exception)
-                    stageActivity.runOnUiThread {
-                        ToastUtil.showError(stageActivity, stageActivity.getString(messageResId))
-                    }
-                }
+                val errorCallback = createDetectionErrorCallback()
+                activeDetectionErrorCallback = errorCallback
+                FaceTextPoseDetectorHuawei.setFrontCamera(isCameraFacingFront, errorCallback, detectionSession)
                 analysisUseCase.setAnalyzer(
                     analysisExecutor,
-                    if (faceNames) FaceNameFirstAnalyzer(FaceTextPoseDetectorHuawei) else FaceTextPoseDetectorHuawei
+                    FaceNameFirstAnalyzer(FaceTextPoseDetectorHuawei, isCameraFacingFront, detectionSession)
                 )
             }
-            faceNames -> analysisUseCase.setAnalyzer(analysisExecutor, FaceNameFirstAnalyzer(null))
+            else -> {
+                activeDetectorBackend = null
+                analysisUseCase.setAnalyzer(
+                    analysisExecutor,
+                    if (faceNames) {
+                        FaceNameFirstAnalyzer(null, isCameraFacingFront, detectionSession)
+                    } else {
+                        ImageAnalysis.Analyzer { it.close() }
+                    }
+                )
+            }
         }
+    }
+
+    private fun createDetectionErrorCallback(): (Int, Exception) -> Unit {
+        val activityReference = WeakReference(stageActivity)
+        val active = AtomicBoolean(true)
+        activeDetectionCallbackEnabled = active
+        return callback@{ messageResId, exception ->
+            if (!active.get() || !detectionSession.isActive()) return@callback
+            Log.e(TAG, "Visual detection failed", exception)
+            val activity = activityReference.get() ?: return@callback
+            activity.runOnUiThread {
+                if (active.get() && detectionSession.isActive()) {
+                    ToastUtil.showError(activity, activity.getString(messageResId))
+                }
+            }
+        }
+    }
+
+    private fun clearActiveDetectionErrorCallback() {
+        val callback = activeDetectionErrorCallback ?: return
+        activeDetectionCallbackEnabled?.set(false)
+        when (activeDetectorBackend) {
+            DetectorBackend.GOOGLE -> CatdroidImageAnalyzer.clearDetectionErrorCallback(callback)
+            DetectorBackend.HUAWEI -> FaceTextPoseDetectorHuawei.clearDetectionErrorCallback(callback)
+            null -> Unit
+        }
+        activeDetectionErrorCallback = null
+        activeDetectionCallbackEnabled = null
     }
 
     @UiThread

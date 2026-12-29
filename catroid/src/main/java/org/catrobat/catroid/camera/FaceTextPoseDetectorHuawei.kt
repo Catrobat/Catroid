@@ -27,6 +27,7 @@ import android.util.Log
 import androidx.camera.core.ExperimentalGetImage
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
+import com.huawei.hmf.tasks.Task
 import com.huawei.hms.mlsdk.MLAnalyzerFactory
 import com.huawei.hms.mlsdk.common.MLFrame
 import com.huawei.hms.mlsdk.skeleton.MLSkeletonAnalyzerFactory
@@ -38,6 +39,8 @@ import org.catrobat.catroid.camera.VisualDetectionHandler.updateAllFaceSensorVal
 import org.catrobat.catroid.camera.VisualDetectionHandler.updateAllPoseSensorValuesHuawei
 import org.catrobat.catroid.camera.VisualDetectionHandler.updateTextSensorValues
 import org.catrobat.catroid.utils.TextBlockUtil.setTextBlocksHuawei
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
 
 object FaceTextPoseDetectorHuawei : ImageAnalysis.Analyzer {
     private const val DETECTION_PROCESS_ERROR_MESSAGE = "Could not analyze image."
@@ -46,77 +49,134 @@ object FaceTextPoseDetectorHuawei : ImageAnalysis.Analyzer {
     private val textAnalyzer = MLAnalyzerFactory.getInstance().localTextAnalyzer
     private val poseAnalyzer = MLSkeletonAnalyzerFactory.getInstance().skeletonAnalyzer
 
-    private var textDetected = false
-    private var faceDetected = false
-    private var poseDetected = false
+    @Volatile
     private var frontCamera = true
+    @Volatile
+    private var detectionSession = CameraDetectionSession()
+    @Volatile
     private var onDetectionError: (Int, Exception) -> Unit = { _, _ -> }
 
     @ExperimentalGetImage
     override fun analyze(imageProxy: ImageProxy) {
-        imageProxy.image?.let { mediaImage ->
-            val mlFrame = MLFrame.fromMediaImage(
+        if (!detectionSession.isActive()) {
+            imageProxy.close()
+            return
+        }
+        val mediaImage = imageProxy.image ?: run {
+            imageProxy.close()
+            return
+        }
+        val mlFrame = try {
+            MLFrame.fromMediaImage(
                 mediaImage,
                 imageProxy.imageInfo.rotationDegrees / QUADRANT_DEGREES
             )
+        } catch (exception: Exception) {
+            reportError(R.string.camera_error_generic, exception)
+            imageProxy.close()
+            return
+        }
 
-            textDetected = false
-            faceDetected = false
-            poseDetected = false
+        val completedTasks = AtomicInteger()
+        fun taskCompleted() {
+            if (completedTasks.incrementAndGet() == 3) imageProxy.close()
+        }
 
-            val textTask = textAnalyzer.asyncAnalyseFrame(mlFrame)
-            textTask.addOnSuccessListener { text ->
-                updateTextSensorValues(text.stringValue, text.blocks.size)
-                setTextBlocksHuawei(text.blocks, mediaImage.width, mediaImage.height)
-                textDetected = true
-                if (faceDetected && poseDetected) {
-                    imageProxy.close()
-                }
-            }.addOnFailureListener { e ->
-                onDetectionError(R.string.camera_error_text_detection, e)
-                Log.e(javaClass.simpleName, DETECTION_PROCESS_ERROR_MESSAGE, e)
-            }
+        observeTask(
+            task = { textAnalyzer.asyncAnalyseFrame(mlFrame) },
+            messageResId = R.string.camera_error_text_detection,
+            taskCompleted = ::taskCompleted
+        ) { text ->
+            if (!detectionSession.isActive()) return@observeTask
+            setTextBlocksHuawei(
+                text.blocks,
+                mediaImage.width,
+                mediaImage.height,
+                frontCamera,
+                detectionSession
+            )
+            updateTextSensorValues(text.stringValue, text.blocks.size)
+        }
 
-            val faceTask = analyzer.asyncAnalyseFrame(mlFrame)
-            faceTask.addOnSuccessListener { huaweiMLFaces ->
-                val faces = translateHuaweiFaceToVisualDetectionFace(huaweiMLFaces)
-                handleAlreadyExistingFaces(faces)
-                handleNewFaces(faces)
-                updateAllFaceSensorValues(mediaImage.width, mediaImage.height, frontCamera)
-                faceDetected = true
-                if (textDetected && poseDetected) {
-                    imageProxy.close()
-                }
-            }.addOnFailureListener { e ->
-                onDetectionError(R.string.camera_error_face_detection, e)
-                Log.e(javaClass.simpleName, DETECTION_PROCESS_ERROR_MESSAGE, e)
-            }
+        observeTask(
+            task = { analyzer.asyncAnalyseFrame(mlFrame) },
+            messageResId = R.string.camera_error_face_detection,
+            taskCompleted = ::taskCompleted
+        ) { huaweiMLFaces ->
+            if (!detectionSession.isActive()) return@observeTask
+            val faces = translateHuaweiFaceToVisualDetectionFace(huaweiMLFaces)
+            handleAlreadyExistingFaces(faces)
+            handleNewFaces(faces)
+            updateAllFaceSensorValues(mediaImage.width, mediaImage.height, frontCamera)
+        }
 
-            val poseTask = poseAnalyzer.asyncAnalyseFrame(mlFrame)
-            poseTask.addOnSuccessListener { huaweiMLPoseList ->
-                updateAllPoseSensorValuesHuawei(
-                    huaweiMLPoseList,
-                    mediaImage.width,
-                    mediaImage.height,
-                    frontCamera
-                )
-                poseDetected = true
-                if (faceDetected && textDetected) {
-                    imageProxy.close()
-                }
-            }.addOnFailureListener { e ->
-                onDetectionError(R.string.camera_error_generic, e)
-                Log.e(javaClass.simpleName, DETECTION_PROCESS_ERROR_MESSAGE, e)
-            }
+        observeTask(
+            task = { poseAnalyzer.asyncAnalyseFrame(mlFrame) },
+            messageResId = R.string.camera_error_generic,
+            taskCompleted = ::taskCompleted
+        ) { huaweiMLPoseList ->
+            if (!detectionSession.isActive()) return@observeTask
+            updateAllPoseSensorValuesHuawei(
+                huaweiMLPoseList,
+                mediaImage.width,
+                mediaImage.height,
+                frontCamera
+            )
         }
     }
 
-    fun setFrontCamera(frontCamera: Boolean, onError: (Int, Exception) -> Unit) {
+    private fun <T> observeTask(
+        task: () -> Task<T>,
+        messageResId: Int,
+        taskCompleted: () -> Unit,
+        onSuccess: (T) -> Unit
+    ) {
+        val completionHandled = AtomicBoolean()
+        fun completeOnce() {
+            if (completionHandled.compareAndSet(false, true)) taskCompleted()
+        }
+        try {
+            task()
+                .addOnSuccessListener { value ->
+                    try {
+                        onSuccess(value)
+                    } catch (exception: Exception) {
+                        reportError(messageResId, exception)
+                    }
+                }
+                .addOnFailureListener { exception -> reportError(messageResId, exception) }
+                .addOnCompleteListener { completeOnce() }
+        } catch (exception: Exception) {
+            reportError(messageResId, exception)
+            completeOnce()
+        }
+    }
+
+    private fun reportError(messageResId: Int, exception: Exception) {
+        if (!detectionSession.isActive()) return
+        try {
+            onDetectionError(messageResId, exception)
+        } catch (callbackException: Exception) {
+            Log.e(javaClass.simpleName, "Visual detection error callback failed", callbackException)
+        }
+        Log.e(javaClass.simpleName, DETECTION_PROCESS_ERROR_MESSAGE, exception)
+    }
+
+    fun setFrontCamera(
+        frontCamera: Boolean,
+        onError: (Int, Exception) -> Unit,
+        session: CameraDetectionSession
+    ) {
         this.frontCamera = frontCamera
         this.onDetectionError = onError
+        this.detectionSession = session
     }
 
     fun clearDetectionErrorCallback() {
         onDetectionError = { _, _ -> }
+    }
+
+    fun clearDetectionErrorCallback(callback: (Int, Exception) -> Unit) {
+        if (onDetectionError === callback) clearDetectionErrorCallback()
     }
 }

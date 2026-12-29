@@ -36,11 +36,21 @@ import org.catrobat.catroid.camera.mlkitdetectors.FaceNameDetector
  * The frame is read synchronously, then handed to [next], which releases it;
  * without [next] it is released here.
  */
-class FaceNameFirstAnalyzer(private val next: ImageAnalysis.Analyzer?) : ImageAnalysis.Analyzer {
+class FaceNameFirstAnalyzer(
+    private val next: ImageAnalysis.Analyzer?,
+    private val frontCamera: Boolean = false,
+    private val session: CameraDetectionSession = CameraDetectionSession()
+) : ImageAnalysis.Analyzer {
     @ExperimentalGetImage
     override fun analyze(imageProxy: ImageProxy) {
+        if (!session.isActive()) {
+            imageProxy.close()
+            return
+        }
         try {
-            imageProxy.image?.let { FaceNameDetector.analyseFrame(it, imageProxy.imageInfo.rotationDegrees) }
+            imageProxy.image?.let {
+                FaceNameDetector.analyseFrame(it, imageProxy.imageInfo.rotationDegrees, frontCamera, session)
+            }
         } finally {
             if (next != null) {
                 next.analyze(imageProxy)

@@ -28,6 +28,7 @@ import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.face.FaceDetection
 import com.google.mlkit.vision.face.FaceDetectorOptions
 import org.catrobat.catroid.R
+import org.catrobat.catroid.camera.CameraDetectionSession
 import org.catrobat.catroid.camera.DetectorsCompleteListener
 import org.catrobat.catroid.camera.VisualDetectionHandler
 
@@ -46,10 +47,12 @@ object FaceDetector : Detector {
         inputImage: InputImage,
         onCompleteListener: DetectorsCompleteListener,
         frontCamera: Boolean,
-        onError: (messageResId: Int, exception: Exception) -> Unit
+        onError: (messageResId: Int, exception: Exception) -> Unit,
+        session: CameraDetectionSession
     ) {
         faceDetectionClient.process(inputImage)
             .addOnSuccessListener { faces ->
+                if (!session.isActive()) return@addOnSuccessListener
                 val translatedFaces =
                     VisualDetectionHandler.translateGoogleFaceToVisualDetectionFace(faces)
                 VisualDetectionHandler.handleAlreadyExistingFaces(translatedFaces)
@@ -61,8 +64,10 @@ object FaceDetector : Detector {
                 )
             }
             .addOnFailureListener { e ->
-                VisualDetectionHandler.updateFaceDetectionStatusSensorValues()
-                onError(R.string.camera_error_face_detection, e)
+                if (session.isActive()) {
+                    VisualDetectionHandler.updateFaceDetectionStatusSensorValues()
+                    onError(R.string.camera_error_face_detection, e)
+                }
             }.addOnCompleteListener {
                 onCompleteListener.onComplete()
             }

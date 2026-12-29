@@ -42,6 +42,7 @@ import org.catrobat.catroid.bluetooth.base.BluetoothDeviceService
 import org.catrobat.catroid.camera.CameraManager
 import org.catrobat.catroid.camera.ComputeCamera
 import org.catrobat.catroid.camera.VisualDetectionHandler
+import org.catrobat.catroid.camera.mlkitdetectors.FaceNameDetector
 import org.catrobat.catroid.camera.mlkitdetectors.ObjectDetectorResults
 import org.catrobat.catroid.common.CatroidService
 import org.catrobat.catroid.common.ServiceProvider
@@ -71,8 +72,17 @@ open class FormulaEditorComputeDialog(
     private var gamepadInput: FormulaEditorGamepadInput? = null
 
     private val objectDetectionListener: () -> Unit = {
-        computeTextView?.post {
-            showFormulaResult(scope, AndroidStringProvider(context))
+        if (cameraManager != null) {
+            computeTextView?.post {
+                showFormulaResult(scope, AndroidStringProvider(context))
+            }
+        }
+    }
+    private val faceNameListener: () -> Unit = {
+        if (cameraManager != null) {
+            computeTextView?.post {
+                showFormulaResult(scope, AndroidStringProvider(context))
+            }
         }
     }
 
@@ -143,6 +153,9 @@ open class FormulaEditorComputeDialog(
             cameraManager?.startDetection()
             VisualDetectionHandler.addListener(this)
             ObjectDetectorResults.addListener(objectDetectionListener)
+            if (resourcesSet.contains(Brick.FACE_NAME_DETECTION)) {
+                FaceNameDetector.addListener(faceNameListener)
+            }
         }
 
         val usedGamepadButtons =
@@ -182,10 +195,9 @@ open class FormulaEditorComputeDialog(
     override fun onStop() {
         camera?.stop()
         VisualDetectionHandler.removeListener(this)
-        cameraManager?.destroy()
-        cameraManager = null
         gamepadInput?.stop()
         ObjectDetectorResults.removeListener(objectDetectionListener)
+        FaceNameDetector.removeListener(faceNameListener)
         SensorHandler.unregisterListener(this)
         SensorHandler.stopSensorListeners()
         ServiceProvider.getService<BluetoothDeviceService>(CatroidService.BLUETOOTH_DEVICE_SERVICE).pause()
@@ -204,6 +216,7 @@ open class FormulaEditorComputeDialog(
 
     private fun requiresVisualDetection(resourcesSet: Brick.ResourcesSet): Boolean {
         return resourcesSet.contains(Brick.FACE_DETECTION) ||
+            resourcesSet.contains(Brick.FACE_NAME_DETECTION) ||
             resourcesSet.contains(Brick.OBJECT_DETECTION) ||
             resourcesSet.contains(Brick.POSE_DETECTION) ||
             resourcesSet.contains(Brick.TEXT_DETECTION)

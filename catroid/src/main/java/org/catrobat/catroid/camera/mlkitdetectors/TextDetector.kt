@@ -28,6 +28,7 @@ import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import org.catrobat.catroid.R
+import org.catrobat.catroid.camera.CameraDetectionSession
 import org.catrobat.catroid.camera.DetectorsCompleteListener
 import org.catrobat.catroid.camera.VisualDetectionHandler
 import org.catrobat.catroid.utils.TextBlockUtil
@@ -42,19 +43,23 @@ object TextDetector : Detector {
         inputImage: InputImage,
         onCompleteListener: DetectorsCompleteListener,
         frontCamera: Boolean,
-        onError: (messageResId: Int, exception: Exception) -> Unit
+        onError: (messageResId: Int, exception: Exception) -> Unit,
+        session: CameraDetectionSession
     ) {
         textDetectionClient.process(inputImage)
             .addOnSuccessListener { text ->
-                VisualDetectionHandler.updateTextSensorValues(text.text, text.textBlocks.size)
+                if (!session.isActive()) return@addOnSuccessListener
                 TextBlockUtil.setTextBlocksGoogle(
                     text.textBlocks,
                     mediaImage.width,
-                    mediaImage.height
+                    mediaImage.height,
+                    frontCamera,
+                    session
                 )
+                VisualDetectionHandler.updateTextSensorValues(text.text, text.textBlocks.size)
             }
             .addOnFailureListener { e ->
-                onError(R.string.camera_error_text_detection, e)
+                if (session.isActive()) onError(R.string.camera_error_text_detection, e)
             }.addOnCompleteListener {
                 onCompleteListener.onComplete()
             }

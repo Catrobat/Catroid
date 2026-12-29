@@ -47,6 +47,7 @@ import org.catrobat.catroid.facerecognition.FaceRecognitionHarness.Companion.PER
 import org.catrobat.catroid.facerecognition.FaceRecognitionHarness.Companion.PERSON_B
 import org.catrobat.catroid.R
 import org.catrobat.catroid.camera.DetectorsCompleteListener
+import org.catrobat.catroid.camera.CameraDetectionSession
 import org.catrobat.catroid.camera.VisualDetectionHandler
 import org.catrobat.catroid.camera.mlkitdetectors.FaceDetector
 import org.catrobat.catroid.camera.mlkitdetectors.FaceNameDetector
@@ -594,7 +595,8 @@ class FaceNameSensorStageTest {
             InputImage.fromBitmap(photo, 0),
             DetectorsCompleteListener(1, frame),
             frontCamera = true,
-            onError = { _, _ -> }
+            onError = { _, _ -> },
+            session = CameraDetectionSession()
         )
         waitUntil("ML Kit to release the frame") {
             try {

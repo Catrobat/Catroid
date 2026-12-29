@@ -33,11 +33,12 @@ import com.google.mlkit.vision.common.InputImage
 import org.catrobat.catroid.CatroidApplication
 import org.catrobat.catroid.facerecognition.FaceNameWindow
 import org.catrobat.catroid.facerecognition.Recognizer
+import org.catrobat.catroid.camera.CameraDetectionSession
 import org.catrobat.catroid.camera.DetectorsCompleteListener
-import org.catrobat.catroid.stage.StageActivity
 import java.util.concurrent.Executor
 import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
+import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
@@ -85,6 +86,7 @@ object FaceNameDetector : Detector {
     }
 
     private val busy = AtomicBoolean(false)
+    private val listeners = CopyOnWriteArraySet<() -> Unit>()
 
     /**
      * Set when the face models could not be loaded. Until the next program
@@ -109,17 +111,32 @@ object FaceNameDetector : Detector {
     private var runId = 0
     private var cachedRecognizer: Recognizer? = null
 
-    private class Task(val frame: Bitmap?, val frontCamera: Boolean, val takenAt: Long, val runId: Int)
+    fun addListener(listener: () -> Unit) {
+        listeners.add(listener)
+    }
+
+    fun removeListener(listener: () -> Unit) {
+        listeners.remove(listener)
+    }
+
+    private class Task(
+        val frame: Bitmap?,
+        val frontCamera: Boolean,
+        val takenAt: Long,
+        val runId: Int,
+        val session: CameraDetectionSession
+    )
 
     override fun processImage(
         mediaImage: Image,
         inputImage: InputImage,
         onCompleteListener: DetectorsCompleteListener,
         frontCamera: Boolean,
-        onError: (messageResId: Int, exception: Exception) -> Unit
+        onError: (messageResId: Int, exception: Exception) -> Unit,
+        session: CameraDetectionSession
     ) {
         val task = try {
-            readFrame(mediaImage, inputImage.rotationDegrees)
+            readFrame(mediaImage, inputImage.rotationDegrees, frontCamera, session)
         } finally {
             onCompleteListener.onComplete()
         }
@@ -130,12 +147,22 @@ object FaceNameDetector : Detector {
      * The same for an analyser without ML Kit (Huawei devices, or no mobile
      * services): the frame is read here, and the caller releases it afterwards.
      */
-    fun analyseFrame(mediaImage: Image, rotationDegrees: Int) {
-        readFrame(mediaImage, rotationDegrees)?.let { recognise(it) }
+    fun analyseFrame(
+        mediaImage: Image,
+        rotationDegrees: Int,
+        frontCamera: Boolean,
+        session: CameraDetectionSession
+    ) {
+        readFrame(mediaImage, rotationDegrees, frontCamera, session)?.let { recognise(it) }
     }
 
-    private fun readFrame(mediaImage: Image, rotationDegrees: Int): Task? = try {
-        takeFrame(mediaImage, rotationDegrees)
+    private fun readFrame(
+        mediaImage: Image,
+        rotationDegrees: Int,
+        frontCamera: Boolean,
+        session: CameraDetectionSession
+    ): Task? = try {
+        takeFrame(mediaImage, rotationDegrees, frontCamera, session)
     } catch (exception: RuntimeException) {
         Log.e(TAG, "Could not read the camera frame", exception)
         null
@@ -214,11 +241,16 @@ object FaceNameDetector : Detector {
     }
 
     /** The frame to recognise, or null when this one is skipped. */
-    private fun takeFrame(mediaImage: Image, rotationDegrees: Int): Task? {
+    private fun takeFrame(
+        mediaImage: Image,
+        rotationDegrees: Int,
+        frontCamera: Boolean,
+        session: CameraDetectionSession
+    ): Task? {
         // The frame belongs to the run in which it was taken: a pause or restart
         // while the image is read leaves its result and its failures out.
         val taskRunId = synchronized(lock) {
-            if (!activated || busy.get() || recognitionUnavailable) {
+            if (!session.isActive() || !activated || busy.get() || recognitionUnavailable) {
                 return null
             }
             runId
@@ -227,11 +259,10 @@ object FaceNameDetector : Detector {
         if (!window.isFrameDue(now)) {
             return null
         }
-        val frontCamera = isFrontCamera()
         val source = frameSource
         val frame = if (source != null) source(frontCamera) else uprightBitmap(mediaImage, rotationDegrees)
         busy.set(true)
-        return Task(frame, frontCamera, now, taskRunId)
+        return Task(frame, frontCamera, now, taskRunId, session)
     }
 
     private fun recognise(task: Task) {
@@ -259,15 +290,18 @@ object FaceNameDetector : Detector {
     }
 
     private fun recogniseNow(task: Task) {
+        if (!task.session.isActive()) return
         val recognizer = loadRecognizer(task.runId) ?: return
         val scored = FaceNameWindow.scoreOf(recognizer, task.frame, task.frontCamera)
-        synchronized(lock) {
-            if (task.runId != runId) {
-                return
+        val resultWasCurrent = synchronized(lock) {
+            if (!task.session.isActive() || task.runId != runId) {
+                return@synchronized false
             }
             cachedRecognizer = recognizer
             window.addScores(recognizer, scored?.scores, task.takenAt, scored?.names)
+            true
         }
+        if (resultWasCurrent) listeners.forEach { it() }
     }
 
     /** The recogniser, loading the face models on first use; null when they cannot be loaded. */
@@ -298,10 +332,6 @@ object FaceNameDetector : Detector {
         Log.e(TAG, "The face models cannot be used; detected face name stays empty", cause)
         return null
     }
-
-    /** False when there is no stage or no camera manager. */
-    private fun isFrontCamera(): Boolean =
-        StageActivity.getActiveCameraManager()?.isCameraFacingFront == true
 
     /** The YUV_420_888 camera frame as an upright ARGB_8888 bitmap. */
     private fun uprightBitmap(image: Image, rotationDegrees: Int): Bitmap? {

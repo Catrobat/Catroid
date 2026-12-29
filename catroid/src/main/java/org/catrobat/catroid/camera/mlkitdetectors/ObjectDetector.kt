@@ -24,13 +24,13 @@
 package org.catrobat.catroid.camera.mlkitdetectors
 
 import android.media.Image
-import android.util.Log
 import com.google.android.gms.tasks.OnSuccessListener
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.objects.DetectedObject
 import com.google.mlkit.vision.objects.ObjectDetection
 import com.google.mlkit.vision.objects.defaults.ObjectDetectorOptions
-import org.catrobat.catroid.camera.CatdroidImageAnalyzer
+import org.catrobat.catroid.R
+import org.catrobat.catroid.camera.CameraDetectionSession
 import org.catrobat.catroid.camera.DetectorsCompleteListener
 
 private val objectDetectionClient by lazy {
@@ -40,9 +40,11 @@ private val objectDetectionClient by lazy {
     )
 }
 
-class ObjectDetectorOnSuccessListener : OnSuccessListener<MutableList<DetectedObject>> {
+class ObjectDetectorOnSuccessListener(
+    private val session: CameraDetectionSession
+) : OnSuccessListener<MutableList<DetectedObject>> {
     override fun onSuccess(detectedObjects: MutableList<DetectedObject>) {
-        ObjectDetectorResults.updateResult(detectedObjects)
+        ObjectDetectorResults.updateResult(session, detectedObjects)
     }
 }
 
@@ -52,16 +54,13 @@ object ObjectDetector : Detector {
         inputImage: InputImage,
         onCompleteListener: DetectorsCompleteListener,
         frontCamera: Boolean,
-        onError: (messageResId: Int, exception: Exception) -> Unit
+        onError: (messageResId: Int, exception: Exception) -> Unit,
+        session: CameraDetectionSession
     ) {
         objectDetectionClient.process(inputImage)
-            .addOnSuccessListener(ObjectDetectorOnSuccessListener())
+            .addOnSuccessListener(ObjectDetectorOnSuccessListener(session))
             .addOnFailureListener { exception ->
-                Log.e(
-                    javaClass.simpleName,
-                    CatdroidImageAnalyzer.DETECTION_PROCESS_ERROR_MESSAGE,
-                    exception
-                )
+                if (session.isActive()) onError(R.string.camera_error_generic, exception)
             }.addOnCompleteListener {
                 onCompleteListener.onComplete()
             }
@@ -75,6 +74,21 @@ object ObjectDetectorResults {
         private set
 
     private val listeners = mutableSetOf<() -> Unit>()
+    private var activeSession: CameraDetectionSession? = null
+
+    @Synchronized
+    fun beginSession(session: CameraDetectionSession) {
+        activeSession = session
+        result = emptyMap()
+    }
+
+    @Synchronized
+    fun endSession(session: CameraDetectionSession) {
+        if (activeSession === session) {
+            activeSession = null
+            result = emptyMap()
+        }
+    }
 
     @Synchronized
     fun addListener(listener: () -> Unit) {
@@ -86,8 +100,9 @@ object ObjectDetectorResults {
         listeners.remove(listener)
     }
 
-    fun updateResult(detectedObjects: List<DetectedObject>) {
+    fun updateResult(session: CameraDetectionSession, detectedObjects: List<DetectedObject>) {
         synchronized(this) {
+            if (activeSession !== session || !session.isActive()) return
             result = detectedObjects.associateBy { it.trackingId }
         }
         notifyListeners()

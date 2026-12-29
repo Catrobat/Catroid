@@ -35,6 +35,7 @@ import org.catrobat.catroid.facerecognition.FaceNameWindow
 import org.catrobat.catroid.facerecognition.Recognizer
 import org.catrobat.catroid.facerecognition.env.FileUtils
 import org.catrobat.catroid.camera.DetectorsCompleteListener
+import org.catrobat.catroid.camera.CameraDetectionSession
 import org.catrobat.catroid.formulaeditor.Functions
 import org.catrobat.catroid.formulaeditor.function.FaceNameFunctionProvider
 import org.catrobat.catroid.formulaeditor.function.FormulaFunction
@@ -685,7 +686,8 @@ class FaceNameDetectorTest {
             mockk<InputImage>(relaxed = true),
             DetectorsCompleteListener(1, frame),
             frontCamera = true,
-            onError = { _, _ -> }
+            onError = { _, _ -> },
+            session = CameraDetectionSession()
         )
         return frame
     }

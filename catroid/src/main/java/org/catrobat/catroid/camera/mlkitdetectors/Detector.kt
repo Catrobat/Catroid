@@ -26,6 +26,7 @@ package org.catrobat.catroid.camera.mlkitdetectors
 import android.media.Image
 import com.google.mlkit.vision.common.InputImage
 import org.catrobat.catroid.camera.DetectorsCompleteListener
+import org.catrobat.catroid.camera.CameraDetectionSession
 
 fun interface Detector {
     fun processImage(
@@ -33,6 +34,7 @@ fun interface Detector {
         inputImage: InputImage,
         onCompleteListener: DetectorsCompleteListener,
         frontCamera: Boolean,
-        onError: (messageResId: Int, exception: Exception) -> Unit
+        onError: (messageResId: Int, exception: Exception) -> Unit,
+        session: CameraDetectionSession
     )
 }
