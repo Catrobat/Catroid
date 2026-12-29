@@ -54,7 +54,6 @@ import org.catrobat.catroid.formulaeditor.SensorHandler
 import org.catrobat.catroid.formulaeditor.SensorLoudness
 import org.catrobat.catroid.formulaeditor.SensorCustomEvent
 import org.catrobat.catroid.formulaeditor.SensorCustomEventListener
-import org.catrobat.catroid.stage.StageActivity
 import org.catrobat.catroid.stage.gamepad.GamepadUsage
 import org.catrobat.catroid.ui.settingsfragments.SettingsFragment
 import org.catrobat.catroid.utils.NumberFormats
@@ -149,7 +148,7 @@ open class FormulaEditorComputeDialog(
         }
 
         if (requiresVisualDetection(resourcesSet)) {
-            cameraManager = CameraManager(context as StageActivity, null)
+            cameraManager = CameraManager(context as android.app.Activity)
             cameraManager?.startDetection()
             VisualDetectionHandler.addListener(this)
             ObjectDetectorResults.addListener(objectDetectionListener)
