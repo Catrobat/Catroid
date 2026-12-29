@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -65,10 +65,10 @@ class ParticleEffectAdditivityBrick(fadeType: Int = ON) : BrickBaseType() {
         spinnerValues[OFF] = context.getString(R.string.particle_effects_additive_off)
         spinnerValues[ON] = context.getString(R.string.particle_effects_additive_on)
         val spinnerAdapter = ArrayAdapter(
-            context, android.R.layout.simple_spinner_item,
+            context, R.layout.spinner_item_multiline,
             spinnerValues
         )
-        spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spinnerAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item_multiline)
         return spinnerAdapter
     }
 

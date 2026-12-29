@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025  The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -116,7 +116,7 @@ public abstract class FormulaBrick extends BrickBaseType implements View.OnClick
 					getFormulaWithBrickField(entry.getKey()).clone().getTrimmedFormulaString(context);
 			formulaFieldView.setText(
 					FormulaSpannableStringBuilder.buildSpannableFormulaString(view.getContext(), text,
-							formulaFieldView.getTextSize()), TextView.BufferType.SPANNABLE);
+							formulaFieldView.getTextSize()));
 		}
 		return view;
 	}

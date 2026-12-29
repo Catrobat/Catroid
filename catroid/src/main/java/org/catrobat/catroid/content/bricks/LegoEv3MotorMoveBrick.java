@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -70,8 +70,8 @@ public class LegoEv3MotorMoveBrick extends FormulaBrick {
 		super.getView(context);
 
 		ArrayAdapter<CharSequence> spinnerAdapter = ArrayAdapter
-				.createFromResource(context, R.array.ev3_motor_chooser, android.R.layout.simple_spinner_item);
-		spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+				.createFromResource(context, R.array.ev3_motor_chooser, R.layout.spinner_item_multiline);
+		spinnerAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item_multiline);
 
 		Spinner spinner = view.findViewById(R.id.brick_ev3_motor_move_spinner);
 		spinner.setAdapter(spinnerAdapter);

@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -82,8 +82,8 @@ public class WhenRaspiPinChangedBrick extends ScriptBrickBaseType {
 
 		String revision = SettingsFragment.getRaspiRevision(context);
 		ArrayList<Integer> availableGPIOs = RaspberryPiService.getInstance().getGpioList(revision);
-		ArrayAdapter<String> messageAdapter2 = new ArrayAdapter<>(context, android.R.layout.simple_spinner_item);
-		messageAdapter2.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+		ArrayAdapter<String> messageAdapter2 = new ArrayAdapter<>(context, R.layout.spinner_item_multiline);
+		messageAdapter2.setDropDownViewResource(R.layout.spinner_dropdown_item_multiline);
 		for (Integer gpio : availableGPIOs) {
 			messageAdapter2.add(gpio.toString());
 		}
@@ -118,8 +118,8 @@ public class WhenRaspiPinChangedBrick extends ScriptBrickBaseType {
 	}
 
 	private ArrayAdapter<String> getValueSpinnerArrayAdapter(Context context) {
-		ArrayAdapter<String> messageAdapter = new ArrayAdapter<>(context, android.R.layout.simple_spinner_item);
-		messageAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+		ArrayAdapter<String> messageAdapter = new ArrayAdapter<>(context, R.layout.spinner_item_multiline);
+		messageAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item_multiline);
 		messageAdapter.add(context.getString(R.string.brick_raspi_pressed_text));
 		messageAdapter.add(context.getString(R.string.brick_raspi_released_text));
 		return messageAdapter;

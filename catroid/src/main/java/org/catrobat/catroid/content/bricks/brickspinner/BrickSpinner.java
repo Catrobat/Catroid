@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -68,7 +68,7 @@ public class BrickSpinner<T extends Nameable> implements AdapterView.OnItemSelec
 	}
 
 	public BrickSpinner(Integer spinnerId, @NonNull View parent, List<Nameable> items) {
-		this(spinnerId, parent, android.R.layout.simple_spinner_item, items);
+		this(spinnerId, parent, R.layout.spinner_item_multiline, items);
 	}
 
 	public void setOnItemSelectedListener(OnItemSelectedListener<T> onItemSelectedListener) {
@@ -222,7 +222,7 @@ public class BrickSpinner<T extends Nameable> implements AdapterView.OnItemSelec
 		public View getDropDownView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
 			if (convertView == null) {
 				convertView = LayoutInflater.from(parent.getContext())
-						.inflate(android.R.layout.simple_spinner_dropdown_item, parent, false);
+						.inflate(R.layout.spinner_dropdown_item_multiline, parent, false);
 			}
 
 			final Nameable item = getItem(position);

@@ -74,9 +74,9 @@ class ArcBrick() : FormulaBrick() {
         val spinnerAdapter = ArrayAdapter.createFromResource(
             context,
             R.array.brick_plot_arc_direction_spinner,
-            android.R.layout.simple_spinner_item
+            R.layout.spinner_item_multiline
         )
-        spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spinnerAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item_multiline)
 
         val spinner = view.findViewById<Spinner>(R.id.brick_arc_spinner)
         spinner.adapter = spinnerAdapter

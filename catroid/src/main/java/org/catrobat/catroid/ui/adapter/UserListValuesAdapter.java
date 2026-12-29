@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -73,7 +73,7 @@ public class UserListValuesAdapter extends BaseAdapter implements View.OnClickLi
 	public View getView(int position, View view, ViewGroup viewGroup) {
 		ViewHolder holder;
 		if (view == null) {
-			view = View.inflate(context, android.R.layout.simple_spinner_dropdown_item, null);
+			view = View.inflate(context, R.layout.spinner_dropdown_item_multiline, null);
 			holder = new ViewHolder();
 			holder.text1 = (TextView) view.findViewById(android.R.id.text1);
 			view.setTag(holder);
@@ -96,7 +96,7 @@ public class UserListValuesAdapter extends BaseAdapter implements View.OnClickLi
 		ViewHolder holder;
 		if (view == null) {
 			LayoutInflater inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
-			view = inflater.inflate(android.R.layout.simple_spinner_dropdown_item, parent, false);
+			view = inflater.inflate(R.layout.spinner_dropdown_item_multiline, parent, false);
 			holder = new ViewHolder();
 			holder.text1 = (TextView) view.findViewById(android.R.id.text1);
 			view.setTag(holder);

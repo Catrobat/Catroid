@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -76,8 +76,8 @@ public class SetPhysicsObjectTypeBrick extends BrickBaseType {
 	}
 
 	private ArrayAdapter<String> createAdapter(Context context) {
-		ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(context, android.R.layout.simple_spinner_item);
-		arrayAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+		ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(context, R.layout.spinner_item_multiline);
+		arrayAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item_multiline);
 
 		for (String type : context.getResources().getStringArray(R.array.physics_object_types)) {
 			arrayAdapter.add(type);

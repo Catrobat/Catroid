@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -73,8 +73,8 @@ class ReadVariableFromFileBrick constructor() : UserVariableBrickWithFormula() {
         spinnerValues[KEEP] = context.getString(R.string.brick_read_variable_from_file_keep)
         spinnerValues[DELETE] = context.getString(R.string.brick_read_variable_from_file_delete)
 
-        ArrayAdapter(context, android.R.layout.simple_spinner_item, spinnerValues).apply {
-            setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        ArrayAdapter(context, R.layout.spinner_item_multiline, spinnerValues).apply {
+            setDropDownViewResource(R.layout.spinner_dropdown_item_multiline)
             return this
         }
     }

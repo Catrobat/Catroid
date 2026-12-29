@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -56,8 +56,8 @@ public class DronePlayLedAnimationBrick extends BrickBaseType {
 	public View getView(Context context) {
 		super.getView(context);
 		ArrayAdapter<CharSequence> animationAdapter = ArrayAdapter.createFromResource(context,
-				R.array.brick_drone_play_led_animation_spinner, android.R.layout.simple_spinner_item);
-		animationAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+				R.array.brick_drone_play_led_animation_spinner, R.layout.spinner_item_multiline);
+		animationAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item_multiline);
 		Spinner animationSpinner = view.findViewById(R.id.brick_drone_play_led_animation_spinner);
 		animationSpinner.setAdapter(animationAdapter);
 		animationSpinner.setOnItemSelectedListener(new AdapterViewOnItemSelectedListenerImpl(position -> {

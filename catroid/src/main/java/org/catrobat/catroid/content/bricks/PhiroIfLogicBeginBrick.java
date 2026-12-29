@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025  The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -181,9 +181,9 @@ public class PhiroIfLogicBeginBrick extends BrickBaseType implements CompositeBr
 
 		ArrayAdapter<CharSequence> spinnerAdapter = ArrayAdapter.createFromResource(view.getContext(),
 				R.array.brick_phiro_select_sensor_spinner,
-				android.R.layout.simple_spinner_item);
+				R.layout.spinner_item_multiline);
 
-		spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+		spinnerAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item_multiline);
 
 		spinner.setAdapter(spinnerAdapter);
 		spinner.setSelection(sensorSpinnerPosition);

@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025  The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,7 +23,7 @@
 
 package org.catrobat.catroid.uiespresso.formulaeditor
 
-import android.text.Spannable
+import android.text.Spanned
 import android.view.View
 import android.widget.TextView
 import androidx.test.espresso.Espresso.closeSoftKeyboard
@@ -196,7 +196,7 @@ class VisualizeColorMatcher(private val expectedColors: IntArray) :
 
     override fun matchesSafely(item: View?): Boolean {
         val formulaTextView = item as TextView
-        val spannableString = formulaTextView.text as Spannable
+        val spannableString = formulaTextView.text as Spanned
         val spans: Array<VisualizeColorImageSpan> = spannableString.getSpans(
             0,
             spannableString.length,

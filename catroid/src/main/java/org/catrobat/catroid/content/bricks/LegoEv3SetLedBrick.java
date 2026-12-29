@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -64,8 +64,8 @@ public class LegoEv3SetLedBrick extends BrickBaseType {
 		super.getView(context);
 
 		ArrayAdapter<CharSequence> spinnerAdapter = ArrayAdapter
-				.createFromResource(context, R.array.ev3_led_status_chooser, android.R.layout.simple_spinner_item);
-		spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+				.createFromResource(context, R.array.ev3_led_status_chooser, R.layout.spinner_item_multiline);
+		spinnerAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item_multiline);
 
 		Spinner spinner = view.findViewById(R.id.brick_ev3_set_led_spinner);
 		spinner.setAdapter(spinnerAdapter);

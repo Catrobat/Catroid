@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2025 The Catrobat Team
+  ~ Copyright (C) 2010-2026 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -27,23 +27,30 @@
     android:orientation="vertical"
     android:theme="@android:style/Theme.Light" >
 
-    <LinearLayout
+    <org.catrobat.catroid.ui.BrickAndFormulaLayout
         android:id="@+id/formula_editor_brick_and_formula"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_weight="1"
         android:orientation="vertical">
 
-        <LinearLayout
-            android:id="@+id/formula_editor_brick_space"
+        <ScrollView
+            android:id="@+id/formula_editor_brick_scroll_view"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingTop="@dimen/brick_space_padding_formular_editor"
-            android:paddingBottom="@dimen/brick_space_padding_formular_editor"
-            android:background="@color/toolbar_background"
-            android:orientation="vertical"/>
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@+id/formula_editor_brick_space"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="@dimen/brick_space_padding_formular_editor"
+                android:paddingBottom="@dimen/brick_space_padding_formular_editor"
+                android:background="@color/toolbar_background"
+                android:orientation="vertical"/>
+        </ScrollView>
 
         <FrameLayout
+            android:id="@+id/formula_editor_formula_space"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/solid_white" >
@@ -67,7 +74,7 @@
                 android:textSize="?attr/x_large" />
         </FrameLayout>
 
-    </LinearLayout>
+    </org.catrobat.catroid.ui.BrickAndFormulaLayout>
 
     <include
         android:id="@+id/formula_editor_keyboardview"
