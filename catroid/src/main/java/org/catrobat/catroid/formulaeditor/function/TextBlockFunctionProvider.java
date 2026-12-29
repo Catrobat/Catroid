@@ -46,7 +46,7 @@ public class TextBlockFunctionProvider implements FunctionProvider {
 
 	public void checkTextDetectionEnabled() {
 		CameraManager cameraManager = StageActivity.getActiveCameraManager();
-		if (cameraManager != null && !cameraManager.getDetectionOn()) {
+		if (cameraManager != null && cameraManager.canStartDetection()) {
 			new Handler(Looper.getMainLooper()).post(() -> cameraManager.startDetection());
 		}
 	}

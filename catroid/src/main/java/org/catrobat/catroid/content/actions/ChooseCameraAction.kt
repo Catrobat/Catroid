@@ -22,18 +22,13 @@
  */
 package org.catrobat.catroid.content.actions
 
-import org.catrobat.catroid.camera.CameraManager
+import org.catrobat.catroid.camera.CameraManager.Command
 
 class ChooseCameraAction : CameraAction() {
     private var cameraFacing = FRONT
 
-    override fun updateCamera(cameraManager: CameraManager) {
-        if (cameraFacing == FRONT) {
-            cameraManager.switchToFrontCamera()
-        } else {
-            cameraManager.switchToBackCamera()
-        }
-    }
+    override val command: Command
+        get() = if (cameraFacing == FRONT) Command.FRONT else Command.BACK
 
     fun setFrontCamera() {
         cameraFacing = FRONT

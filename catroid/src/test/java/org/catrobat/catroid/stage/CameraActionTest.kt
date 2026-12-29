@@ -40,6 +40,7 @@ import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.doAnswer
 import org.mockito.Mockito.inOrder
 import org.mockito.Mockito.mock
+import org.mockito.Mockito.mockStatic
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.Mockito.verifyNoMoreInteractions
@@ -54,11 +55,15 @@ class CameraActionTest {
     private val previousListener = StageActivity.stageListener
     private val stage = mock(StageActivity::class.java)
     private val camera = mock(CameraManager::class.java)
+    private val listener = mock(StageListener::class.java)
+    private val originalRun = CameraManager.SceneState()
     private val uiTasks = ConcurrentLinkedQueue<Runnable>()
     private val renderThread = Executors.newSingleThreadExecutor()
 
     @Before
     fun setUp() {
+        StageActivity.stageListener = listener
+        `when`(listener.sceneRun).thenReturn(originalRun)
         stage.cameraManager = camera
         StageActivity.activeStageActivity = WeakReference(stage)
         doAnswer {
@@ -142,14 +147,10 @@ class CameraActionTest {
 
     @Test
     fun aDeferredFlashIsPostedOnlyOnceWhenItsSceneContinues() {
-        val listener = mock(StageListener::class.java)
-        StageActivity.stageListener = listener
-        val originalRun = Any()
-        `when`(listener.sceneRun).thenReturn(originalRun)
         val action = FlashAction().apply { flashOn = true }
         assertFalse(render(action))
 
-        `when`(listener.sceneRun).thenReturn(Any())
+        `when`(listener.sceneRun).thenReturn(CameraManager.SceneState())
         uiTasks.remove().run()
         assertFalse(render(action))
         assertTrue(uiTasks.isEmpty())
@@ -164,6 +165,49 @@ class CameraActionTest {
         verify(camera).enableFlash()
         verifyNoMoreInteractions(camera)
         assertTrue(uiTasks.isEmpty())
+    }
+
+    @Test
+    fun changingScenesDuringCameraLookupDefersTheFlashUntilItsSceneContinues() {
+        val flash = FlashAction().apply { flashOn = true }
+        assertFalse(render(flash))
+
+        // Complete another script's transition while the UI task is looking up the shared camera.
+        mockStatic(StageActivity::class.java).use { activity ->
+            activity.`when`<CameraManager> { StageActivity.getActiveCameraManager() }.thenAnswer {
+                `when`(listener.sceneRun).thenReturn(CameraManager.SceneState())
+                camera
+            }
+            uiTasks.remove().run()
+        }
+        verifyNoInteractions(camera)
+        assertFalse(render(flash))
+        assertTrue(uiTasks.isEmpty())
+
+        `when`(listener.sceneRun).thenReturn(originalRun)
+        assertFalse(render(flash))
+        uiTasks.remove().run()
+        assertTrue(render(flash))
+        verify(camera).enableFlash()
+        verifyNoMoreInteractions(camera)
+    }
+
+    @Test
+    fun flashIsRecordedBeforeCameraWorkWithoutHoldingTheSceneLock() {
+        val flash = FlashAction().apply { flashOn = true }
+        assertFalse(render(flash))
+        doAnswer {
+            assertFalse(Thread.holdsLock(originalRun))
+            assertTrue(originalRun.flash)
+            `when`(listener.sceneRun).thenReturn(CameraManager.SceneState())
+            null
+        }.`when`(camera).enableFlash()
+
+        uiTasks.remove().run()
+
+        assertTrue(render(flash))
+        verify(camera).enableFlash()
+        assertFalse(listener.sceneRun.flash)
     }
 
     @Test

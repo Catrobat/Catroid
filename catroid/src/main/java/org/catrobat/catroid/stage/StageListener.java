@@ -96,6 +96,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.function.BooleanSupplier;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.VisibleForTesting;
@@ -130,7 +131,7 @@ public class StageListener implements ApplicationListener {
 	private Project project;
 	private Scene scene;
 	// A fresh start can reuse the Scene object. Only continuing a backup resumes the same scripts.
-	private volatile Object sceneRun = new Object();
+	private volatile CameraManager.SceneState sceneRun = new CameraManager.SceneState();
 
 	private PhysicsWorld physicsWorld;
 
@@ -444,6 +445,8 @@ public class StageListener implements ApplicationListener {
 
 		if (stageBackupMap.containsKey(scene.getName())) {
 			restoreFromBackup(stageBackupMap.get(scene.getName()));
+		} else {
+			startSceneCamera();
 		}
 
 		if (scene.firstStart) {
@@ -468,10 +471,7 @@ public class StageListener implements ApplicationListener {
 		scene = newScene;
 		ProjectManager.getInstance().setCurrentlyPlayingScene(scene);
 
-		CameraManager cameraManager = StageActivity.getActiveCameraManager();
-		if (cameraManager != null) {
-			cameraManager.resume();
-		}
+		startSceneCamera();
 
 		SoundManager.getInstance().clear();
 		get(SpeechRecognitionHolderFactory.class).getInstance().destroy();
@@ -512,12 +512,13 @@ public class StageListener implements ApplicationListener {
 			transitionToScene(ProjectManager.getInstance().getStartScene().getName());
 		}
 		stageBackupMap.clear();
-		sceneRun = new Object();
+		retireSceneRun();
 		embroideryPatternManager.clear();
 
 		CameraManager cameraManager = StageActivity.getActiveCameraManager();
 		if (cameraManager != null) {
 			cameraManager.reset();
+			cameraManager.startScene(sceneRun, scene);
 		}
 		VibrationManager vibrationManager = StageActivity.getActiveVibrationManager();
 		if (vibrationManager != null) {
@@ -936,15 +937,34 @@ public class StageListener implements ApplicationListener {
 		return stage;
 	}
 
-	public Object getSceneRun() {
+	public CameraManager.SceneState getSceneRun() {
 		return sceneRun;
 	}
 
+	private void startSceneCamera() {
+		CameraManager cameraManager = StageActivity.getActiveCameraManager();
+		if (cameraManager != null) {
+			cameraManager.startScene(sceneRun, scene);
+		}
+	}
+
+	private CameraManager.SceneState retireSceneRun() {
+		// Commit a brick to its run or retire that run first. Never hold this lock over CameraX.
+		CameraManager.SceneState outgoing = sceneRun;
+		synchronized (outgoing) {
+			sceneRun = new CameraManager.SceneState();
+		}
+		return outgoing;
+	}
+
 	private void setSchedulerStateForAllLooks(@ThreadScheduler.SchedulerState int state) {
+		// A script may already have advanced past the camera brick when another script changed scenes.
+		BooleanSupplier waitWhile = state == ThreadScheduler.RUNNING && sceneRun.isRestoring()
+				? sceneRun::isRestoring : null;
 		for (Actor actor : stage.getActors()) {
 			if (actor instanceof Look) {
 				Look look = (Look) actor;
-				look.setSchedulerState(state);
+				look.setSchedulerState(state, waitWhile);
 			}
 		}
 	}
@@ -971,7 +991,7 @@ public class StageListener implements ApplicationListener {
 	@VisibleForTesting
 	public static class StageBackup {
 
-		Object sceneRun;
+		CameraManager.SceneState sceneRun;
 		List<Sprite> sprites;
 		Array<Actor> actors;
 		PenActor penActor;
@@ -983,7 +1003,6 @@ public class StageListener implements ApplicationListener {
 		boolean paused;
 		boolean finished;
 		boolean reloadProject;
-		boolean flashState;
 		long timeToVibrate;
 
 		PhysicsWorld physicsWorld;
@@ -996,14 +1015,15 @@ public class StageListener implements ApplicationListener {
 
 		boolean axesOn;
 		float deltaActionTimeDivisor;
-		boolean cameraRunning;
 	}
 
 	private StageBackup saveToBackup() {
 		StageBackup backup = new StageBackup();
-		backup.sceneRun = sceneRun;
-		sceneRun = new Object();
+		backup.sceneRun = retireSceneRun();
 		CameraManager cameraManager = StageActivity.getActiveCameraManager();
+		if (cameraManager != null) {
+			cameraManager.leaveScene();
+		}
 		VibrationManager vibrationManager = StageActivity.getActiveVibrationManager();
 
 		backup.sprites = new ArrayList<>(sprites);
@@ -1016,10 +1036,6 @@ public class StageListener implements ApplicationListener {
 		backup.paused = paused;
 		backup.finished = finished;
 		backup.reloadProject = reloadProject;
-		backup.flashState = cameraManager != null && cameraManager.getFlashOn();
-		if (backup.flashState) {
-			cameraManager.disableFlash();
-		}
 		if (vibrationManager != null && vibrationManager.hasActiveVibration()) {
 			vibrationManager.pause();
 			backup.timeToVibrate = vibrationManager.getTimeToVibrate();
@@ -1036,10 +1052,6 @@ public class StageListener implements ApplicationListener {
 
 		backup.axesOn = axesOn;
 		backup.deltaActionTimeDivisor = deltaActionTimeDivisor;
-		backup.cameraRunning = cameraManager != null && cameraManager.isCameraActive();
-		if (backup.cameraRunning) {
-			cameraManager.pause();
-		}
 		backup.soundBackupList = new ArrayList<>();
 		backup.soundBackupList.addAll(SoundManager.getInstance().getPlayingSoundBackups());
 		return backup;
@@ -1067,9 +1079,6 @@ public class StageListener implements ApplicationListener {
 		paused = backup.paused;
 		finished = backup.finished;
 		reloadProject = backup.reloadProject;
-		if (backup.flashState && cameraManager != null) {
-			cameraManager.enableFlash();
-		}
 		if (backup.timeToVibrate > 0 && vibrationManager != null) {
 			vibrationManager.setTimeToVibrate(backup.timeToVibrate);
 			vibrationManager.resume();
@@ -1086,15 +1095,19 @@ public class StageListener implements ApplicationListener {
 		viewPort = backup.viewPort;
 		axesOn = backup.axesOn;
 		deltaActionTimeDivisor = backup.deltaActionTimeDivisor;
-		if (backup.cameraRunning && cameraManager != null) {
-			cameraManager.resume();
-		}
 		for (SoundBackup soundBackup : backup.soundBackupList) {
 			SoundManager.getInstance().playSoundFileWithStartTime(soundBackup.getPathToSoundFile(),
 					soundBackup.getStartedBySprite(), soundBackup.getCurrentPosition());
 		}
 		initStageInputListener();
+		if (cameraManager == null) {
+			sceneRun = backup.sceneRun;
+			return;
+		}
+		// A queued camera brick can see this run as soon as it becomes current.
+		Object restore = backup.sceneRun.beginRestore();
 		sceneRun = backup.sceneRun;
+		cameraManager.continueScene(sceneRun, restore);
 	}
 
 	private float calculateScreenRatio() {

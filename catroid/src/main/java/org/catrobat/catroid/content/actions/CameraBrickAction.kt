@@ -22,16 +22,11 @@
  */
 package org.catrobat.catroid.content.actions
 
-import org.catrobat.catroid.camera.CameraManager
+import org.catrobat.catroid.camera.CameraManager.Command
 
 class CameraBrickAction : CameraAction() {
     var active = false
 
-    override fun updateCamera(cameraManager: CameraManager) {
-        if (active) {
-            cameraManager.startPreview()
-        } else {
-            cameraManager.stopPreview()
-        }
-    }
+    override val command: Command
+        get() = if (active) Command.PREVIEW_ON else Command.PREVIEW_OFF
 }

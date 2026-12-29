@@ -68,6 +68,11 @@ object FormulaElementResources {
             Functions.ID_OF_DETECTED_OBJECT,
             Functions.OBJECT_WITH_ID_VISIBLE -> Brick.OBJECT_DETECTION
             Functions.FACE_NAME_WITH_THRESHOLD -> Brick.FACE_NAME_DETECTION
+            Functions.TEXT_BLOCK_X,
+            Functions.TEXT_BLOCK_Y,
+            Functions.TEXT_BLOCK_SIZE,
+            Functions.TEXT_BLOCK_FROM_CAMERA,
+            Functions.TEXT_BLOCK_LANGUAGE_FROM_CAMERA -> Brick.TEXT_DETECTION
             else -> return
         }.let { resources.add(it) }
     }

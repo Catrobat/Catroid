@@ -22,16 +22,11 @@
  */
 package org.catrobat.catroid.content.actions
 
-import org.catrobat.catroid.camera.CameraManager
+import org.catrobat.catroid.camera.CameraManager.Command
 
 class FlashAction : CameraAction() {
     var flashOn = false
 
-    override fun updateCamera(cameraManager: CameraManager) {
-        if (flashOn) {
-            cameraManager.enableFlash()
-        } else {
-            cameraManager.disableFlash()
-        }
-    }
+    override val command: Command
+        get() = if (flashOn) Command.FLASH_ON else Command.FLASH_OFF
 }

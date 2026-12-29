@@ -29,6 +29,7 @@ import com.badlogic.gdx.scenes.scene2d.Actor
 import org.catrobat.catroid.content.Script
 import org.catrobat.catroid.content.actions.ScriptSequenceAction
 import org.catrobat.catroid.content.actions.ScriptSequenceActionWithWaiter
+import java.util.function.BooleanSupplier
 import com.badlogic.gdx.utils.Array as GdxArray
 
 /**
@@ -47,6 +48,7 @@ class ThreadScheduler(private val actor: Actor) {
 
     @SchedulerState
     private var state = RUNNING
+    private var waitWhile: BooleanSupplier? = null
 
     fun tick(delta: Float) {
         val actions = actor.actions
@@ -86,8 +88,10 @@ class ThreadScheduler(private val actor: Actor) {
 
     fun haveAllThreadsFinished(): Boolean = startQueue.size + actor.actions.size == 0
 
-    fun setState(@SchedulerState schedulerState: Int) {
+    @JvmOverloads
+    fun setState(@SchedulerState schedulerState: Int, waitWhile: BooleanSupplier? = null) {
         state = schedulerState
+        this.waitWhile = waitWhile
     }
 
     private fun startThreadsInStartQueue() {
@@ -100,6 +104,8 @@ class ThreadScheduler(private val actor: Actor) {
 
     /** Lets each thread act once. Threads added while the threads act also act in this tick. */
     private fun runThreadsForOneTick(actions: GdxArray<Action>, delta: Float) {
+        if (waitWhile?.asBoolean == true) return
+        waitWhile = null
         var index = 0
         while (index < actions.size) {
             val action = actions[index]

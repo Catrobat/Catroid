@@ -23,7 +23,6 @@
 
 package org.catrobat.catroid.content.actions
 
-import androidx.annotation.UiThread
 import org.catrobat.catroid.camera.CameraManager
 import org.catrobat.catroid.stage.StageActivity
 import java.util.concurrent.atomic.AtomicReference
@@ -33,9 +32,9 @@ import java.util.concurrent.atomic.AtomicReference
  * Yield the script until the UI task has run so the render thread can finish that frame.
  */
 abstract class CameraAction : AsynchronousAction() {
-    private class Request {
-        private val sceneRun = StageActivity.stageListener?.sceneRun
+    protected abstract val command: CameraManager.Command
 
+    private class Request(val sceneRun: CameraManager.SceneState, val id: Long, val command: CameraManager.Command) {
         @Volatile
         var deferred = false
 
@@ -48,24 +47,38 @@ abstract class CameraAction : AsynchronousAction() {
         // Only a continued scene ticks its suspended actions again. A fresh start gets a new run.
         val request = pending.get()
         if (request?.deferred == true && request.belongsToCurrentScene()) {
-            restart()
+            // Use a new callback token so the previous callback's cleanup cannot clear this retry.
+            post(Request(request.sceneRun, request.id, request.command))
         }
         return super.act(delta)
     }
 
     override fun initialize() {
-        val stage = StageActivity.activeStageActivity?.get() ?: return
-        // A restarted script can reuse this action before the previous task runs.
-        val request = Request()
+        val scene = StageActivity.stageListener?.sceneRun ?: return
+        post(Request(scene, scene.nextRequestId(), command))
+    }
+
+    private fun post(request: Request) {
+        val stage = StageActivity.activeStageActivity?.get()
+        if (stage == null) {
+            pending.set(null)
+            return
+        }
         pending.set(request)
         stage.runOnUiThread {
             try {
-                if (pending.get() !== request || !stage.isCurrentStage()) return@runOnUiThread
-                if (!request.belongsToCurrentScene()) {
-                    request.deferred = true
-                    return@runOnUiThread
+                val manager = StageActivity.getActiveCameraManager() ?: return@runOnUiThread
+                if (!stage.isCurrentStage()) return@runOnUiThread
+                val operation = synchronized(request.sceneRun) {
+                    if (pending.get() !== request) return@runOnUiThread
+                    if (!request.belongsToCurrentScene()) {
+                        request.sceneRun.defer(request.id, request.command)
+                        request.deferred = true
+                        return@runOnUiThread
+                    }
+                    request.sceneRun.prepare(request.id, request.command)
                 }
-                StageActivity.getActiveCameraManager()?.let { updateCamera(it) }
+                operation?.let { it.applyTo(manager) }
             } finally {
                 if (!request.deferred) pending.compareAndSet(request, null)
             }
@@ -75,13 +88,11 @@ abstract class CameraAction : AsynchronousAction() {
     private fun StageActivity.isCurrentStage(): Boolean =
         this === StageActivity.activeStageActivity?.get() && !isFinishing && !isDestroyed
 
-    @UiThread
-    protected abstract fun updateCamera(cameraManager: CameraManager)
-
-    override fun isFinished(): Boolean = pending.get() == null
+    override fun isFinished(): Boolean =
+        pending.get() == null && StageActivity.stageListener?.sceneRun?.isRestoring != true
 
     override fun restart() {
-        pending.set(null)
+        pending.getAndSet(null)?.let { it.sceneRun.cancel(it.id) }
         super.restart()
     }
 }
