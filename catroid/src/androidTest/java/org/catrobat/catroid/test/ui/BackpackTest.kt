@@ -24,7 +24,9 @@
 package org.catrobat.catroid.test.ui
 
 import junit.framework.TestCase.assertEquals
+import junit.framework.TestCase.assertSame
 import org.catrobat.catroid.ProjectManager
+import org.catrobat.catroid.content.MqttScript
 import org.catrobat.catroid.content.Scene
 import org.catrobat.catroid.content.Script
 import org.catrobat.catroid.content.Sprite
@@ -278,6 +280,60 @@ class BackpackTest {
         assertEquals(listName, projectManager.currentSprite.userLists[0].name)
         assertEquals(projectManager.currentSprite.userLists[0], unpackedAddItemToListBrick.userList)
         assertEquals(2, projectManager.currentlyEditedScene.spriteList.size)
+    }
+
+    @Test
+    fun shouldRestoreMqttHeaderBindingWhenUnpackingScriptInOtherSprite() {
+        UiTestUtils.createProjectAndGetStartScript(projectName)
+        val scriptController = ScriptController()
+        val scriptGroupName = "mqttScriptGroup"
+        val script = addMqttReceiverBoundToLocalVariable("payload")
+        packScript(scriptController, scriptGroupName, script)
+        val scene = Scene("newScene", projectManager.currentProject)
+        scene.addSprite(Sprite("newSprite"))
+        projectManager.currentProject.addScene(scene)
+        projectManager.setCurrentSceneAndSprite("newScene", "newSprite")
+
+        scriptController.unpack(
+            scriptGroupName, backpackManager
+                .backpackedScripts[scriptGroupName]!![0], projectManager.currentSprite
+        )
+
+        val unpackedScript = projectManager.currentSprite.scriptList[0] as MqttScript
+        assertEquals(1, projectManager.currentSprite.userVariables.size)
+        assertEquals("payload", projectManager.currentSprite.userVariables[0].name)
+        assertSame(projectManager.currentSprite.userVariables[0], unpackedScript.payloadVariable)
+        backpackManager.removeItemFromScriptBackPack(scriptGroupName)
+    }
+
+    @Test
+    fun shouldRestoreMqttHeaderBindingWhenUnpackingSprite() {
+        backpackManager.sprites.clear()
+        UiTestUtils.createProjectAndGetStartScript(projectName + "_1")
+        addMqttReceiverBoundToLocalVariable("payload")
+        val spriteController = SpriteController()
+        val packedSprite = spriteController.pack(projectManager.currentSprite)
+        UiTestUtils.createProjectAndGetStartScript(projectName + "_2")
+
+        spriteController.unpack(
+            packedSprite,
+            projectManager.currentProject,
+            projectManager.currentlyEditedScene
+        )
+
+        val newSprite = projectManager.currentlyEditedScene.spriteList[1]
+        val unpackedScript = newSprite.scriptList.filterIsInstance<MqttScript>().single()
+        assertEquals("payload", unpackedScript.payloadVariable?.name)
+        assertSame(newSprite.getUserVariable("payload"), unpackedScript.payloadVariable)
+    }
+
+    private fun addMqttReceiverBoundToLocalVariable(name: String): MqttScript {
+        val variable = UserVariable(name)
+        projectManager.currentSprite.addUserVariable(variable)
+        val script = MqttScript("game/start")
+        script.payloadVariable = variable
+        projectManager.currentSprite.addScript(script)
+        return script
     }
 
     private fun addVarAndSetVarBrick(name: String, script: Script, isPublic: Boolean = false) {

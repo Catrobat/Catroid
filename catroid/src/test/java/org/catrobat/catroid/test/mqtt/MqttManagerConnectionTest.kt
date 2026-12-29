@@ -23,21 +23,15 @@
 
 package org.catrobat.catroid.test.mqtt
 
-import org.catrobat.catroid.devices.mqtt.MqttClientFactory
-import org.catrobat.catroid.devices.mqtt.MqttClientInterface
 import org.catrobat.catroid.devices.mqtt.MqttConnectionConfig
 import org.catrobat.catroid.devices.mqtt.MqttManager
-import org.eclipse.paho.client.mqttv3.MqttCallback
-import org.eclipse.paho.client.mqttv3.MqttConnectOptions
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
-class MqttManagerTest {
+class MqttManagerConnectionTest {
 
     private lateinit var fakeClient: FakeMqttClient
     private lateinit var fakeFactory: FakeMqttClientFactory
@@ -47,32 +41,17 @@ class MqttManagerTest {
     fun setUp() {
         fakeClient = FakeMqttClient()
         fakeFactory = FakeMqttClientFactory(fakeClient)
-        manager = MqttManager(fakeFactory)
+        manager = MqttManager(fakeFactory, { it.run() }) { it.run() }
     }
 
-    private val defaultConfig = MqttConnectionConfig("localhost", 1883, "client-1", "", "", false)
+    private val defaultConfig = TEST_CONFIG
 
-    // --- Singleton ---
-
-    @Test
-    fun testMqttManagerInstanceIsNotNull() {
-        assertNotNull(MqttManager.instance)
-    }
-
-    @Test
-    fun testMqttManagerIsSingleton() {
-        assertSame(MqttManager.instance, MqttManager.instance)
-    }
-
-    // --- Initial state ---
+    private fun connected(): MqttManager = manager.also { it.connect(defaultConfig) }
 
     @Test
     fun testIsNotConnectedInitially() {
-        fakeClient.connected = false
         assertFalse(manager.isConnected)
     }
-
-    // --- connect() ---
 
     @Test
     fun testConnectReturnsTrueOnSuccess() {
@@ -148,14 +127,12 @@ class MqttManagerTest {
     }
 
     @Test
-    fun testConnectDoesNotCloseAlreadyConnectedClient() {
+    fun testConnectWhenAlreadyConnectedDoesNotCloseClient() {
         manager.connect(defaultConfig)
         fakeClient.closeCalled = false
         manager.connect(defaultConfig)
         assertFalse(fakeClient.closeCalled)
     }
-
-    // --- URI building ---
 
     @Test
     fun testBuildServerUriWithoutTlsUsesTcpScheme() {
@@ -176,8 +153,6 @@ class MqttManagerTest {
     fun testBuildServerUriSslFullUri() {
         assertEquals("ssl://broker.test.com:8883", manager.buildServerUri("broker.test.com", 8883, true))
     }
-
-    // --- ConnectOptions building ---
 
     @Test
     fun testBuildConnectOptionsUsesCleanSession() {
@@ -208,8 +183,6 @@ class MqttManagerTest {
         assertEquals(null, manager.buildConnectOptions("   ", "").userName)
     }
 
-    // --- disconnect() ---
-
     @Test
     fun testDisconnectCallsClientDisconnect() {
         manager.connect(defaultConfig)
@@ -226,7 +199,6 @@ class MqttManagerTest {
 
     @Test
     fun testDisconnectWhenNoClientDoesNotCallClient() {
-        manager = MqttManager(FakeMqttClientFactory(fakeClient))
         manager.disconnect()
         assertFalse(fakeClient.disconnectCalled)
         assertFalse(fakeClient.closeCalled)
@@ -253,50 +225,40 @@ class MqttManagerTest {
         manager.connect(defaultConfig)
         manager.disconnect()
         manager.disconnect()
-        // no exception = pass
     }
 
-    // --- FakeMqttClientFactory ---
+    @Test
+    fun testDisconnectDoesNotWaitForABlockingClient() {
+        val blocker = java.util.concurrent.CountDownLatch(1)
+        val slowClient = FakeMqttClient()
+        slowClient.onDisconnect = { blocker.await(5, java.util.concurrent.TimeUnit.SECONDS) }
+        val backgroundManager = MqttManager(FakeMqttClientFactory(slowClient), { it.run() })
+        backgroundManager.connect(TEST_CONFIG)
 
-    private class FakeMqttClientFactory(private val client: FakeMqttClient) : MqttClientFactory {
-        var createCalled = false
-        override fun create(brokerUrl: String, clientId: String): FakeMqttClient {
-            createCalled = true
-            return client
-        }
+        val startedAt = System.currentTimeMillis()
+        backgroundManager.disconnect()
+        val elapsed = System.currentTimeMillis() - startedAt
+
+        assertTrue("disconnect() blocked the caller for ${elapsed}ms", elapsed < 1000)
+        assertFalse(backgroundManager.isConnected)
+        blocker.countDown()
     }
 
-    // --- FakeMqttClient ---
+    @Test
+    fun testStateIsClearedSynchronouslyEvenWhileSocketIsStillClosing() {
+        val blocker = java.util.concurrent.CountDownLatch(1)
+        val slowClient = FakeMqttClient()
+        slowClient.onDisconnect = { blocker.await(5, java.util.concurrent.TimeUnit.SECONDS) }
+        val backgroundManager = MqttManager(FakeMqttClientFactory(slowClient), { it.run() })
+        backgroundManager.connect(TEST_CONFIG)
+        backgroundManager.subscribe(TEST_CONFIG, "home/light")
+        backgroundManager.register("home/light", FakeListener())
 
-    private inner class FakeMqttClient : MqttClientInterface {
-        var connected = false
-        var connectCalled = false
-        var disconnectCalled = false
-        var closeCalled = false
-        var callbackSet = false
-        var throwOnConnect = false
-        var lastConnectOptions: MqttConnectOptions? = null
+        backgroundManager.disconnect()
 
-        override val isConnected get() = connected
-
-        override fun connect(options: MqttConnectOptions) {
-            if (throwOnConnect) throw org.eclipse.paho.client.mqttv3.MqttException(0)
-            connectCalled = true
-            connected = true
-            lastConnectOptions = options
-        }
-
-        override fun disconnect() {
-            disconnectCalled = true
-            connected = false
-        }
-
-        override fun close() {
-            closeCalled = true
-        }
-
-        override fun setCallback(callback: MqttCallback) {
-            callbackSet = true
-        }
+        assertTrue(backgroundManager.activeSubscriptions.isEmpty())
+        assertTrue(backgroundManager.registeredTopics.isEmpty())
+        assertFalse(backgroundManager.isConnected)
+        blocker.countDown()
     }
 }
