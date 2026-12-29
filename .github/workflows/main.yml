@@ -109,6 +109,13 @@ jobs:
           path: |
             catroid/build/reports/tests/testCatroidDebugUnitTest
 
+      - name: Upload Unit Test Coverage Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-tests-coverage-report
+          path: catroid/build/reports/jacoco/jacocoTestCatroidDebugUnitTestReport/jacocoTestCatroidDebugUnitTestReport.xml
+
   script-tests:
     needs: repo-check
     name: Script Tests
@@ -199,3 +206,65 @@ jobs:
     with:
       gradle-test-config: org.catrobat.catroid.testsuites.UiEspressoRtlTestSuite
       calling-job: rtl-tests
+
+  sonarqube:
+    needs:
+      - repo-check
+      - unit-tests
+      - instrumented-unit-tests
+      - testrunner-tests
+      - quarantined-tests
+      - rtl-tests
+    if: ${{ !cancelled() && needs.repo-check.result == 'success' }}
+    name: SonarQube
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      HAS_SONAR_TOKEN: ${{ secrets.SONAR_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: ${{ env.JAVA_VERSION }}
+          # No "cache: gradle" here: it stops setup-gradle from restoring its own cache.
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Set up Android SDK
+        if: ${{ env.ACT }} # Only run on local act setups, as GitHub Actions provides the Android SDK on Ubuntu
+        uses: android-actions/setup-android@v2
+
+      - name: Download Coverage Reports
+        uses: actions/download-artifact@v4
+        with:
+          pattern: "*-coverage-report"
+          path: ${{ runner.temp }}/coverage-reports
+
+      - name: Run SonarQube Scan
+        if: env.HAS_SONAR_TOKEN == 'true'
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          coverage_reports=""
+          if [ -d "${{ runner.temp }}/coverage-reports" ]; then
+            coverage_reports=$(find "${{ runner.temp }}/coverage-reports" -type f -name '*.xml' | sort | paste -sd, -)
+          fi
+          echo "JaCoCo XML reports: ${coverage_reports:-none}"
+          if [ -n "$coverage_reports" ]; then
+            ./gradlew sonar "-Dsonar.coverage.jacoco.xmlReportPaths=$coverage_reports" --stacktrace
+          else
+            ./gradlew sonar --stacktrace
+          fi
+
+      - name: Skip SonarQube Scan without token
+        if: env.HAS_SONAR_TOKEN != 'true'
+        run: echo "SONAR_TOKEN is not available (for example on pull requests from forks); skipping SonarQube scan."
