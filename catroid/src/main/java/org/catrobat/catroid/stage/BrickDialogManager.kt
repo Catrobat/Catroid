@@ -122,6 +122,9 @@ class BrickDialogManager(val stageActivity: StageActivity) :
             .setPositiveButton(stageActivity.getString(R.string.brick_ask_dialog_submit)) { _, _ ->
                 askAction.setAnswerText(editText.text.toString())
             }
+            .setNegativeButton(stageActivity.getString(R.string.cancel)) { _, _ ->
+                askAction.cancelAnswer()
+            }
             .create()
 
         editText.requestFocus()
