@@ -104,6 +104,14 @@ class ChangedCltsTest(Repository):
 
 
 class ShowTest(unittest.TestCase):
+    def test_reports_exporter_startup_failures(self):
+        for error in (FileNotFoundError("node missing"), PermissionError("node not executable")):
+            with self.subTest(error=error), mock.patch.object(clt_pseudocode.subprocess, "run", side_effect=error):
+                result = show(archive("Wait"), node_export("."))
+                self.assertEqual("", result.text)
+                self.assertIn("could not start", result.problem)
+                self.assertIn(str(error), result.problem)
+
     def test_shows_the_code_as_text(self):
         self.assertEqual(Code("When scene starts\n  Wait\n"), show(archive("Wait"), fake_export))
 
