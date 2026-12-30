@@ -239,7 +239,7 @@ class CameraSceneRestoreTest {
             if (initiallyFront) manager.switchToFrontCamera() else manager.switchToBackCamera()
             assertEquals(initiallyFront, manager.isCameraFacingFront)
         }
-        restartDuringRestore(choose, if (earlierChoice) ChooseCameraAction().apply { setBackCamera() } else null)
+        bindings.restartDuringRestore(choose, if (earlierChoice) ChooseCameraAction().apply { setBackCamera() } else null)
         onMainThread {
             assertTrue(manager.previewVisible && manager.isCameraActive)
             assertEquals("Restarted script changed the restored lens", expectedFront, manager.isCameraFacingFront)
@@ -254,7 +254,7 @@ class CameraSceneRestoreTest {
 
     private fun checkPreviewRestart(on: Boolean) {
         launch(preview = !on)
-        restartDuringRestore(CameraBrickAction().apply { active = on })
+        bindings.restartDuringRestore(CameraBrickAction().apply { active = on })
         onMainThread {
             assertEquals("Restarted script changed the restored preview", !on, manager.previewVisible)
             assertEquals(!on, manager.isCameraActive)
@@ -270,7 +270,7 @@ class CameraSceneRestoreTest {
     private fun checkFlashRestart(on: Boolean) {
         requireRearFlashOnly(cameraProvider())
         launch(torch = !on, rear = true)
-        restartDuringRestore(FlashAction().apply { flashOn = on })
+        bindings.restartDuringRestore(FlashAction().apply { flashOn = on })
         onMainThread {
             assertEquals("Restarted script changed the restored flashlight", !on, manager.flashOn)
             assertEquals(!on, manager.isCameraActive)
@@ -278,29 +278,24 @@ class CameraSceneRestoreTest {
     }
 
     @Test
-    fun restartingPreviewOffPreservesAnotherScriptsPreviewOn() {
-        launch()
-        restartDuringRestore(CameraBrickAction(), CameraBrickAction().apply { active = true })
-        onMainThread { assertTrue("Lost the earlier preview request", manager.previewVisible) }
+    fun restartingFlashDuringBindReleasesTheTorchOnlyPreview() = checkFlashBind(preview = false)
+
+    @Test
+    fun restartingFlashDuringBindKeepsTheRequestedPreview() = checkFlashBind(preview = true)
+
+    @Test
+    fun restartingFlashDuringBindKeepsAnotherScriptsRequest() = checkFlashBind(preview = false, earlierFlash = true)
+
+    private fun checkFlashBind(preview: Boolean, earlierFlash: Boolean = false) {
+        launch(preview = preview, rear = true)
+        bindings.checkFlashBind(preview, earlierFlash)
     }
 
-    private fun restartDuringRestore(action: CameraAction, earlier: CameraAction? = null) {
-        val restart = FutureTask {
-            assertTrue(listener.sceneRun.isRestoring)
-            onRenderThread { action.restart() }
-        }
-        onMainThread {
-            onRenderThread {
-                earlier?.let { assertFalse(it.act(0f)) }
-                assertFalse(action.act(0f))
-                // The callback sees A again. Restart after it runs, but before A restores its camera.
-                Handler(Looper.getMainLooper()).post(restart)
-                listener.transitionToScene(other)
-                listener.transitionToScene(original)
-            }
-        }
-        restart.get(5, TimeUnit.SECONDS)
-        onMainThread { assertFalse(listener.sceneRun.isRestoring) }
+    @Test
+    fun restartingPreviewOffPreservesAnotherScriptsPreviewOn() {
+        launch()
+        bindings.restartDuringRestore(CameraBrickAction(), CameraBrickAction().apply { active = true })
+        onMainThread { assertTrue("Lost the earlier preview request", manager.previewVisible) }
     }
 
     @Test
@@ -777,6 +772,76 @@ private class CameraBindings(
 ) {
     private val listener = StageActivity.stageListener
     private val provider = cameraProvider()
+
+    fun restartDuringRestore(action: CameraAction, earlier: CameraAction? = null) {
+        val restart = FutureTask {
+            assertTrue(listener.sceneRun.isRestoring)
+            onRenderThread { action.restart() }
+        }
+        onMainThread {
+            onRenderThread {
+                earlier?.let { assertFalse(it.act(0f)) }
+                assertFalse(action.act(0f))
+                // The callback sees A again. Restart after it runs, but before A restores its camera.
+                Handler(Looper.getMainLooper()).post(restart)
+                listener.transitionToScene(other)
+                listener.transitionToScene(original)
+            }
+        }
+        restart.get(5, TimeUnit.SECONDS)
+        onMainThread { assertFalse(listener.sceneRun.isRestoring) }
+    }
+
+    fun checkFlashBind(preview: Boolean, earlierFlash: Boolean) {
+        requireRearFlashOnly(provider)
+        val owner = listener.sceneRun
+        val flash = FlashAction().apply { flashOn = true }
+        val keepFlash = FlashAction().apply { flashOn = true }
+        val control = mockk<CameraControl>()
+        every { control.enableTorch(any()) } returns mockk()
+        val binding = slot<Preview>()
+        val restart = FutureTask {
+            assertTrue(owner.isRestoring)
+            onRenderThread { flash.restart() }
+        }
+        mockkObject(provider) {
+            every { provider.bindToLifecycle(manager, any<CameraSelector>(), capture(binding)) } answers {
+                val camera = callOriginal()
+                // The restore has accepted Flash On but has not yet submitted the torch request.
+                restart.run()
+                object : Camera by camera {
+                    override fun getCameraControl() = control
+                }
+            }
+            onMainThread {
+                onRenderThread {
+                    if (earlierFlash) assertFalse(keepFlash.act(0f))
+                    assertFalse(flash.act(0f))
+                    listener.transitionToScene(other)
+                    listener.transitionToScene(original)
+                }
+            }
+            restart.get(5, TimeUnit.SECONDS)
+            onMainThread {
+                assertEquals("Unexpected flashlight after restart", earlierFlash, manager.flashOn)
+                assertEquals("Unexpected saved flashlight", earlierFlash, owner.flash)
+                assertEquals(preview || earlierFlash, provider.isBound(binding.captured))
+                assertEquals(preview, manager.previewVisible)
+                onRenderThread { listener.transitionToScene(other) }
+            }
+            onRenderThread { listener.transitionToScene(original) }
+            onMainThread {
+                assertSame(owner, listener.sceneRun)
+                assertEquals("Unexpected flashlight on return", earlierFlash, manager.flashOn)
+                assertEquals(preview || earlierFlash, manager.isCameraActive)
+            }
+            if (earlierFlash) {
+                verify { control.enableTorch(true) }
+            } else {
+                verify(exactly = 0) { control.enableTorch(true) }
+            }
+        }
+    }
 
     fun checkFlashOrder(state: FlashAtExit, deliverInOther: Boolean) {
         val flash = FlashAction().apply { flashOn = true }

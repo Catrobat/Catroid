@@ -69,10 +69,14 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     internal class Operation(val id: Long, val command: Command) {
         @Volatile
         var cancelled = false
+        var applied = false
+            private set
 
         @UiThread
         fun applyTo(manager: CameraManager) {
             if (command.control == Control.LENS && (cancelled || id <= manager.lastLensRequest)) return
+            if (command == Command.FLASH_ON && cancelled) return
+            applied = true
             command.applyTo(manager)
             // Scenes share the lens. Flash On can select the rear camera or keep it selected.
             val rearFlash = command == Command.FLASH_ON &&
@@ -83,12 +87,17 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         }
     }
 
-    internal data class RestoreRequests(val lens: Operation?, val flash: Operation?)
+    internal data class RestoreRequests(val lens: Operation?, val flash: List<Operation>)
 
     // The render thread saves this intent even when CameraX is still applying the previous scene.
     class SceneState {
         var preview = false
-        var flash = false
+
+        // Until the torch is applied, each script can still cancel its own Flash On during a bind.
+        private val flashRequests = mutableListOf<Operation>()
+        private val savedFlash get() = flashRequests.any { it.applied }
+        val flash get() = savedFlash || flashRequests.any { !it.cancelled }
+
         @Volatile
         var detection = false
 
@@ -127,28 +136,31 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
             lastApplied[command.control] = operation.id
             when (command.control) {
                 Control.PREVIEW -> preview = command == Command.PREVIEW_ON
-                Control.FLASH -> flash = command == Command.FLASH_ON
+                Control.FLASH -> rememberFlash(operation)
                 Control.LENS -> Unit
             }
             return true
         }
 
+        private fun rememberFlash(operation: Operation) {
+            if (operation.command == Command.FLASH_OFF) {
+                flashRequests.clear()
+            } else if (!savedFlash) {
+                flashRequests.removeAll { it.cancelled }
+                flashRequests.add(operation)
+            }
+        }
+
         @UiThread
         internal fun prepareRestore(restoreId: Long): RestoreRequests {
             var lens: Operation? = null
-            // Only an uninterrupted, previously committed torch gets the priority of this return.
-            // A pending On keeps its original order relative to other scenes' lens requests.
-            var torch = if (flash) Operation(restoreId, Command.FLASH_ON) else null
             for (operation in deferred) {
-                if (!commit(operation)) continue
-                when (operation.command) {
-                    Command.FRONT, Command.BACK -> lens = operation
-                    Command.FLASH_OFF -> torch = null
-                    Command.FLASH_ON -> if (torch?.id != restoreId) torch = operation
-                    Command.PREVIEW_ON, Command.PREVIEW_OFF -> Unit
-                }
+                if (commit(operation) && operation.command.control == Control.LENS) lens = operation
             }
             deferred.clear()
+            // Only an uninterrupted torch gets the priority of this return. Otherwise prefer
+            // the latest surviving request, preserving its order relative to lens choices.
+            val torch = if (savedFlash) listOf(Operation(restoreId, Command.FLASH_ON)) else flashRequests.asReversed()
             return RestoreRequests(lens, torch)
         }
 
@@ -353,22 +365,28 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     }
 
     @UiThread
-    private fun restoreControls(state: SceneState, flash: Operation?): Boolean {
-        if (!state.preview && flash == null) return true
-        if (flash != null && needsBackCameraForFlash()) switchToBackCamera()
+    private fun restoreControls(state: SceneState, requests: List<Operation>): Boolean {
+        val flash = state.flash
+        if (!state.preview && !flash) return true
+        if (flash && needsBackCameraForFlash()) switchToBackCamera()
 
         // Both controls share one preview. If the second request recovers the binding,
         // restore the picture as well. Add optional analysis only after the controls are ready.
         val bound = cameraProvider.isBound(previewUseCase) || bindPreview {
-            state.preview && flash != null && bindUseCase(previewUseCase)
+            state.preview && flash && bindUseCase(previewUseCase)
         }
         if (!bound || !canBindCamera) {
             // An exit during bind leaves neither control owning the preview for normal cleanup.
             if (cameraProvider.isBound(previewUseCase)) unbindPreview()
-            return false
+            return !state.preview && !state.flash
         }
         if (state.preview) startPreview()
-        flash?.applyTo(this)
+        for (request in requests) {
+            request.applyTo(this)
+            if (request.applied) break
+        }
+        // A cancelled flashlight may have been the only reason for binding the preview.
+        if (!needsPreviewBinding) unbindPreview()
         return true
     }
 
