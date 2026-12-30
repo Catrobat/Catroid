@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025  The Catrobat Team
+ * Copyright (C) 2010-2026  The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -142,6 +142,7 @@ class ScriptController {
                 if (!checkIfUserDefinedBrickDefinitionIsInBricksToPack(bricksToPack, brick)) {
                     scriptsToPack.add(userDefinedScript)
                     userDefinedBrickListToPack.add(brick.clone() as UserDefinedBrick)
+                    checkForUserDataOfScript(projectManager.currentSprite, groupName, userDefinedScript)
                 }
             }
             checkForUserData(projectManager.currentSprite, groupName, brick)
@@ -150,6 +151,12 @@ class ScriptController {
         backpackListManager.addUserDefinedBrickToBackPack(groupName, userDefinedBrickListToPack)
         backpackListManager.addScriptToBackPack(groupName, scriptsToPack)
         backpackListManager.saveBackpack()
+    }
+
+    private fun checkForUserDataOfScript(sprite: Sprite, groupName: String?, script: Script) {
+        val scriptBricks = ArrayList<Brick>()
+        script.addToFlatList(scriptBricks)
+        scriptBricks.forEach { brick -> checkForUserData(sprite, groupName, brick) }
     }
 
     private fun checkForUserData(sprite: Sprite, groupName: String?, brick: Brick) {
@@ -197,6 +204,10 @@ class ScriptController {
             userVariableList.add(brick.userVariable)
         }
 
+        if (brick is UserDataBrick) {
+            userVariableList.addAll(brick.userDataMap.values.filterIsInstance<UserVariable>())
+        }
+
         return userVariableList
     }
 
@@ -209,6 +220,10 @@ class ScriptController {
             userListList.addAll(getUserDataFromNames(userListNameList, sprite.userLists))
         } else if (brick is UserListBrick) {
             userListList.add(brick.userList)
+        }
+
+        if (brick is UserDataBrick) {
+            userListList.addAll(brick.userDataMap.values.filterIsInstance<UserList>())
         }
 
         return userListList
@@ -320,6 +335,7 @@ class ScriptController {
             unpackUserList(projectManager.currentSprite, scriptName, brick)
             copyBroadcastMessages(brick)
         }
+        unpackUserDataBricks(projectManager.currentSprite, scriptName, script)
         destinationSprite.scriptList.add(script)
         renamedUserVariables.clear()
         renamedUserLists.clear()
@@ -327,29 +343,122 @@ class ScriptController {
 
     private fun unpackUserVariable(sprite: Sprite, scriptName: String, brick: Brick) {
         for (userVariableName in getUserDataNamesForBrick(brick, USER_VARIABLE)) {
-            val variableType: Int? = backpackListManager.backpack.backpackedUserVariables[scriptName]?.get(userVariableName)
-            var destinationList: MutableList<UserVariable> = projectManager.currentProject.userVariables
-
-            when (variableType) {
-                LOCAL_USER_VARIABLE -> destinationList = sprite.userVariables
-                MULTIPLAYER_USER_VARIABLE -> destinationList = projectManager.currentProject.multiplayerVariables
-            }
-
+            val destinationList = getUserVariableDestination(sprite, scriptName, userVariableName)
             addUserVariableToBrick(sprite, userVariableName, destinationList, brick)
         }
     }
 
     private fun unpackUserList(sprite: Sprite, scriptName: String, brick: Brick) {
         for (userListName in getUserDataNamesForBrick(brick, USER_LIST)) {
-            val listType: Int? = backpackListManager.backpack.backpackedUserLists[scriptName]?.get(userListName)
-            val destinationList: MutableList<UserList> = if (listType == GLOBAL_USER_VARIABLE) {
-                projectManager.currentProject.userLists
-            } else {
-                sprite.userLists
-            }
-
+            val destinationList = getUserListDestination(sprite, scriptName, userListName)
             addUserListToBrick(sprite, userListName, destinationList, brick)
         }
+    }
+
+    private fun getUserVariableDestination(sprite: Sprite, groupName: String, name: String): MutableList<UserVariable> =
+        when (backpackListManager.backpack.backpackedUserVariables[groupName]?.get(name)) {
+            LOCAL_USER_VARIABLE -> sprite.userVariables
+            MULTIPLAYER_USER_VARIABLE -> projectManager.currentProject.multiplayerVariables
+            else -> projectManager.currentProject.userVariables
+        }
+
+    private fun getUserListDestination(sprite: Sprite, groupName: String, name: String): MutableList<UserList> =
+        if (backpackListManager.backpack.backpackedUserLists[groupName]?.get(name) == GLOBAL_USER_VARIABLE) {
+            projectManager.currentProject.userLists
+        } else {
+            sprite.userLists
+        }
+
+    private fun unpackUserDataBricks(sprite: Sprite, groupName: String, script: Script) {
+        val flatBrickList = ArrayList<Brick>()
+        script.addToFlatList(flatBrickList)
+        val userDataBricks = flatBrickList.filterIsInstance<UserDataBrick>()
+        val reservedNames = userDataBricks
+            .flatMap { brick -> brick.userDataMap.values.mapNotNull { userData -> userData?.name } }
+            .distinct()
+        userDataBricks.forEach { brick ->
+            val selectedNames = brick.userDataMap.mapValues { entry -> entry.value?.name }
+            for ((brickData, name) in selectedNames) {
+                name ?: continue
+                brick.userDataMap[brickData] = if (BrickData.isUserList(brickData)) {
+                    findOrCreateUserList(sprite, groupName, name, reservedNames)
+                } else {
+                    findOrCreateUserVariable(sprite, groupName, name, reservedNames)
+                }
+            }
+        }
+    }
+
+    private fun findOrCreateUserVariable(
+        sprite: Sprite,
+        groupName: String,
+        name: String,
+        reservedNames: List<String>
+    ): UserVariable {
+        val currentName = renamedUserVariables[name] ?: name
+        val hasStoredScope = backpackListManager.backpack.backpackedUserVariables[groupName]?.containsKey(name) == true
+        if (!hasStoredScope) {
+            val existingVariable = sequenceOf(
+                sprite.userVariables,
+                projectManager.currentProject.userVariables,
+                projectManager.currentProject.multiplayerVariables
+            ).flatten().find { variable -> variable.name == currentName }
+            existingVariable?.let { return it }
+        }
+        val destinationList = getUserVariableDestination(sprite, groupName, name)
+        return destinationList.find { variable -> variable.name == currentName }
+            ?: createUserVariable(sprite, name, destinationList, reservedNames)
+    }
+
+    private fun findOrCreateUserList(
+        sprite: Sprite,
+        groupName: String,
+        name: String,
+        reservedNames: List<String>
+    ): UserList {
+        val currentName = renamedUserLists[name] ?: name
+        val hasStoredScope = backpackListManager.backpack.backpackedUserLists[groupName]?.containsKey(name) == true
+        if (!hasStoredScope) {
+            val existingList = sequenceOf(sprite.userLists, projectManager.currentProject.userLists)
+                .flatten()
+                .find { list -> list.name == currentName }
+            existingList?.let { return it }
+        }
+        val destinationList = getUserListDestination(sprite, groupName, name)
+        return destinationList.find { list -> list.name == currentName }
+            ?: createUserList(sprite, name, destinationList, reservedNames)
+    }
+
+    private fun createUserVariable(
+        sprite: Sprite,
+        name: String,
+        destinationList: MutableList<UserVariable>,
+        reservedNames: List<String> = emptyList()
+    ): UserVariable {
+        val takenNames = getAllUserDataNames(sprite) + reservedNames.filter { reservedName -> reservedName != name }
+        val newName = UniqueNameProvider().getUniqueName(name, takenNames)
+        if (newName != name) {
+            renamedUserVariables[name] = newName
+        }
+        val newUserVariable = UserVariable(newName)
+        destinationList.add(newUserVariable)
+        return newUserVariable
+    }
+
+    private fun createUserList(
+        sprite: Sprite,
+        name: String,
+        destinationList: MutableList<UserList>,
+        reservedNames: List<String> = emptyList()
+    ): UserList {
+        val takenNames = getAllUserDataNames(sprite) + reservedNames.filter { reservedName -> reservedName != name }
+        val newName = UniqueNameProvider().getUniqueName(name, takenNames)
+        if (newName != name) {
+            renamedUserLists[name] = newName
+        }
+        val newUserList = UserList(newName)
+        destinationList.add(newUserList)
+        return newUserList
     }
 
     private fun addUserVariableToBrick(sprite: Sprite, name: String, destinationList: MutableList<UserVariable>, brick: Brick) {
@@ -362,19 +471,12 @@ class ScriptController {
 
             updateFormula(brick, name, renamedUserVariables[name], USER_VARIABLE)
         } else if (!destinationList.any { variable -> variable.name == name }) {
-            val newNameForVariable = UniqueNameProvider().getUniqueName(name, getAllUserDataNames(sprite))
-
-            if (newNameForVariable != name) {
-                renamedUserVariables[name] = newNameForVariable
-            }
-
-            val newUserVariable = UserVariable(newNameForVariable)
-            destinationList.add(newUserVariable)
+            val newUserVariable = createUserVariable(sprite, name, destinationList)
             if (brick is UserVariableBrickInterface) {
                 brick.userVariable = newUserVariable
             }
 
-            updateFormula(brick, name, newNameForVariable, USER_VARIABLE)
+            updateFormula(brick, name, newUserVariable.name, USER_VARIABLE)
         }
     }
 
@@ -387,19 +489,12 @@ class ScriptController {
             }
             updateFormula(brick, name, renamedUserLists[name], USER_LIST)
         } else if (!destinationList.any { list -> list.name == name }) {
-            val newNameForList = UniqueNameProvider().getUniqueName(name, getAllUserDataNames(sprite))
-
-            if (newNameForList != name) {
-                renamedUserLists[name] = newNameForList
-            }
-
-            val newUserList = UserList(newNameForList)
-            destinationList.add(newUserList)
+            val newUserList = createUserList(sprite, name, destinationList)
             if (brick is UserListBrick) {
                 brick.userList = newUserList
             }
 
-            updateFormula(brick, name, newNameForList, USER_LIST)
+            updateFormula(brick, name, newUserList.name, USER_LIST)
         }
     }
 
@@ -466,7 +561,6 @@ class ScriptController {
     fun unpackForSprite(
         spriteName: String,
         scriptToUnpack: Script,
-        destinationProject: Project?,
         destinationScene: Scene?,
         destinationSprite: Sprite
     ) {
@@ -506,13 +600,11 @@ class ScriptController {
                         destinationScene,
                         destinationSprite
                     )
-
-                brick is UserDataBrick ->
-                    updateUserData(brick, destinationProject, destinationSprite)
             }
             unpackUserVariable(destinationSprite, spriteName, brick)
             unpackUserList(destinationSprite, spriteName, brick)
         }
+        unpackUserDataBricks(destinationSprite, spriteName, script)
         destinationSprite.scriptList.add(script)
         renamedUserVariables.clear()
         renamedUserLists.clear()
@@ -523,16 +615,15 @@ class ScriptController {
         destinationProject: Project?,
         destinationSprite: Sprite?
     ) {
+        val scope = destinationSprite?.let { sprite -> Scope(destinationProject, sprite, null) }
         for (entry in brick.userDataMap.entries) {
-            val previousUserData = entry
-            var updatedUserList: UserData<*>?
-            val scope = destinationSprite?.let { sprite -> Scope(destinationProject, sprite, null) }
-            updatedUserList = if (BrickData.isUserList(entry.key)) {
-                UserDataWrapper.getUserList(previousUserData.key.name, scope)
+            val selectedName = entry.value?.name ?: continue
+            val updatedUserData: UserData<*>? = if (BrickData.isUserList(entry.key)) {
+                UserDataWrapper.getUserList(selectedName, scope)
             } else {
-                UserDataWrapper.getUserVariable(previousUserData.key.name, scope)
+                UserDataWrapper.getUserVariable(selectedName, scope)
             }
-            entry.setValue(updatedUserList)
+            entry.setValue(updatedUserData)
         }
     }
 
