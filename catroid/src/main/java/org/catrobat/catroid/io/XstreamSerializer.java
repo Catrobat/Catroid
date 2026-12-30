@@ -277,6 +277,7 @@ import org.catrobat.catroid.content.bricks.WaitBrick;
 import org.catrobat.catroid.content.bricks.WaitTillIdleBrick;
 import org.catrobat.catroid.content.bricks.WaitUntilBrick;
 import org.catrobat.catroid.content.bricks.WebRequestBrick;
+import org.catrobat.catroid.content.bricks.WebRequestWithHeadersBrick;
 import org.catrobat.catroid.content.bricks.WhenBackgroundChangesBrick;
 import org.catrobat.catroid.content.bricks.WhenBounceOffBrick;
 import org.catrobat.catroid.content.bricks.WhenBrick;
@@ -574,6 +575,7 @@ public final class XstreamSerializer {
 		xstream.alias("brick", ReadListFromDeviceBrick.class);
 		xstream.alias("brick", StopScriptBrick.class);
 		xstream.alias("brick", WebRequestBrick.class);
+		xstream.alias("brick", WebRequestWithHeadersBrick.class);
 		xstream.alias("brick", StoreCSVIntoUserListBrick.class);
 		xstream.alias("brick", ShowToastBrick.class);
 		xstream.alias("brick", ResetTimerBrick.class);

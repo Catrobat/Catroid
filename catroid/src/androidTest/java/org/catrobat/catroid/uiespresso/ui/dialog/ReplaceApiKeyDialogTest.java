@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -40,6 +40,8 @@ import org.catrobat.catroid.content.Script;
 import org.catrobat.catroid.content.Sprite;
 import org.catrobat.catroid.content.StartScript;
 import org.catrobat.catroid.content.bricks.BackgroundRequestBrick;
+import org.catrobat.catroid.content.bricks.Brick;
+import org.catrobat.catroid.content.bricks.WebRequestWithHeadersBrick;
 import org.catrobat.catroid.ui.ProjectUploadTestActivity;
 import org.catrobat.catroid.uiespresso.util.rules.BaseActivityTestRule;
 import org.junit.After;
@@ -91,12 +93,16 @@ public class ReplaceApiKeyDialogTest {
 	}
 
 	public void createProject(String secret) {
+		createProject(new BackgroundRequestBrick(secret));
+	}
+
+	public void createProject(Brick brick) {
 		dummyProject = new Project(ApplicationProvider.getApplicationContext(), "ApiProject");
 		Scene dummyScene = new Scene("scene", dummyProject);
 		ProjectManager.getInstance().setCurrentProject(dummyProject);
 		Sprite sprite = new Sprite("sprite");
 		Script firstScript = new StartScript();
-		firstScript.addBrick(new BackgroundRequestBrick(secret));
+		firstScript.addBrick(brick);
 		dummyScene.addSprite(sprite);
 		sprite.addScript(firstScript);
 		dummyProject.addScene(dummyScene);
@@ -144,6 +150,29 @@ public class ReplaceApiKeyDialogTest {
 		try {
 			beforeReplaceCode =
 					Files.asCharSource(beforeReplace, Charsets.UTF_8).read();
+		} catch (IOException exception) {
+			Log.e(TAG, Log.getStackTraceString(exception));
+		}
+		assertTrue(beforeReplaceCode.contains(apikey));
+		onView(withText(R.string.api_replacement_dialog_accept)).perform(click());
+		File afterReplace = new File(dummyProject.getDirectory(), CODE_XML_FILE_NAME);
+		String afterReplaceCode = "";
+		try {
+			afterReplaceCode = Files.asCharSource(afterReplace, Charsets.UTF_8).read();
+		} catch (IOException exception) {
+			Log.e(TAG, Log.getStackTraceString(exception));
+		}
+		assertFalse(afterReplaceCode.contains(apikey));
+	}
+
+	@Test
+	public void replaceApiKeyOnALaterLineOfTheHeaders() {
+		createProject(new WebRequestWithHeadersBrick("https://catrobat.at/",
+				"Accept:application/json\nX-Api-Key:" + apikey));
+		File beforeReplace = new File(dummyProject.getDirectory(), CODE_XML_FILE_NAME);
+		String beforeReplaceCode = "";
+		try {
+			beforeReplaceCode = Files.asCharSource(beforeReplace, Charsets.UTF_8).read();
 		} catch (IOException exception) {
 			Log.e(TAG, Log.getStackTraceString(exception));
 		}

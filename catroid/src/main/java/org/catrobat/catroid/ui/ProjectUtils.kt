@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,7 +26,8 @@
 /**
  * suspicious bricks as defined in CATROID-681
  *
- * StartListeningBrick and WebRequestBrick or BackgroundRequestBrick or LookRequestBrick
+ * StartListeningBrick and WebRequestBrick or WebRequestWithHeadersBrick or BackgroundRequestBrick
+ * or LookRequestBrick
  * */
 
 package org.catrobat.catroid.ui
@@ -52,6 +53,7 @@ import org.catrobat.catroid.content.bricks.RepeatBrick
 import org.catrobat.catroid.content.bricks.RepeatUntilBrick
 import org.catrobat.catroid.content.bricks.StartListeningBrick
 import org.catrobat.catroid.content.bricks.WebRequestBrick
+import org.catrobat.catroid.content.bricks.WebRequestWithHeadersBrick
 
 /**
  * extension boolean function for List<Brick> data type.
@@ -62,7 +64,8 @@ private fun List<Brick>.containsSuspiciousBricks(): Boolean {
         brick is StartListeningBrick
     }
     val backgroundRequestOrWebRequestBrickExists = any { brick ->
-        brick is WebRequestBrick || brick is BackgroundRequestBrick || brick is LookRequestBrick
+        brick is WebRequestBrick || brick is WebRequestWithHeadersBrick ||
+            brick is BackgroundRequestBrick || brick is LookRequestBrick
     }
     return startListeningBrickExists and backgroundRequestOrWebRequestBrickExists
 }

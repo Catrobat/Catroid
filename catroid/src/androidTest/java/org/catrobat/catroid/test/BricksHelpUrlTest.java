@@ -116,6 +116,8 @@ public class BricksHelpUrlTest {
 				"https://wiki.catrobat.org/bin/view/Documentation/BrickDocumentation/SetBrightnessBrick");
 		brickToHelpUrlMapping.put("org.catrobat.catroid.content.bricks.WebRequestBrick",
 				"https://wiki.catrobat.org/bin/view/Documentation/BrickDocumentation/WebRequestBrick");
+		brickToHelpUrlMapping.put("org.catrobat.catroid.content.bricks.WebRequestWithHeadersBrick",
+				"https://wiki.catrobat.org/bin/view/Documentation/BrickDocumentation/WebRequestWithHeadersBrick");
 		brickToHelpUrlMapping.put("org.catrobat.catroid.content.bricks.LookRequestBrick",
 				"https://wiki.catrobat.org/bin/view/Documentation/BrickDocumentation/LookRequestBrick");
 		brickToHelpUrlMapping.put("org.catrobat.catroid.content.bricks.BackgroundRequestBrick",
