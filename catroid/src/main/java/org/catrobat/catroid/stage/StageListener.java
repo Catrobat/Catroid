@@ -687,6 +687,7 @@ public class StageListener implements ApplicationListener {
 		}
 
 		cameraPositioner.updateCameraPositionForFocusedSprite();
+		cameraPositioner.moveActivePhysicsAreaToCamera(physicsWorld);
 	}
 
 	private void printPhysicsLabelOnScreen() {

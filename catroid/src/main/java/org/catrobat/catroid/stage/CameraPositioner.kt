@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,6 +26,7 @@ package org.catrobat.catroid.stage
 import com.badlogic.gdx.graphics.OrthographicCamera
 import com.badlogic.gdx.math.Vector3
 import org.catrobat.catroid.content.Sprite
+import org.catrobat.catroid.physics.PhysicsWorld
 import kotlin.math.abs
 
 class CameraPositioner(
@@ -61,6 +62,10 @@ class CameraPositioner(
             camera.position.set(newCameraXPos, newCameraYPos, 0.0f)
             camera.update()
         }
+    }
+
+    fun moveActivePhysicsAreaToCamera(physicsWorld: PhysicsWorld) {
+        physicsWorld.setActiveAreaCenter(camera.position.x, camera.position.y)
     }
 
     private fun convertLimitOnNegativeDifference(difference: Float, limit: Float): Float =

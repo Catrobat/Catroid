@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -44,7 +44,7 @@ public class PhysicsLook extends Look {
 	public PhysicsLook(Sprite sprite, PhysicsWorld physicsWorld) {
 		super(sprite);
 		physicsObject = physicsWorld.getPhysicsObject(sprite);
-		physicsObjectStateHandler = new PhysicsObjectStateHandler(this, physicsObject);
+		physicsObjectStateHandler = new PhysicsObjectStateHandler(this, physicsObject, physicsWorld);
 	}
 
 	@Override
