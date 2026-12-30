@@ -29,19 +29,21 @@ import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import androidx.test.core.app.ApplicationProvider
+import okhttp3.OkHttpClient
 import org.catrobat.catroid.R
+import org.catrobat.catroid.test.utils.Reflection
 import org.catrobat.catroid.transfers.project.ProjectDownloadService
-import org.catrobat.catroid.utils.notifications.NotificationData
+import org.catrobat.catroid.web.DownloadClient
 import org.catrobat.catroid.web.ProjectDownloader
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mockito.mock
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
+import java.io.IOException
 
 @RunWith(RobolectricTestRunner::class)
 class ProjectDownloaderNotificationTest {
@@ -74,11 +76,24 @@ class ProjectDownloaderNotificationTest {
 
     @Test
     fun runningDownloadReplacesTheWaitingNotificationWithAnOngoingOne() {
-        val notificationData = serviceIntent
-            .getSerializableExtra(ProjectDownloadService.EXTRA_NOTIFICATION_DATA) as NotificationData
+        val notificationsDuringDownload = ArrayList<Notification>()
+        val httpClient = OkHttpClient.Builder().addInterceptor {
+            notificationsDuringDownload.addAll(shadowOf(notificationManager).allNotifications)
+            throw IOException("The test only needs the start of the download")
+        }.build()
 
-        assertTrue(notificationData.ongoing)
-        assertNotNull(shadowOf(notificationManager).getNotification(notificationData.notificationID))
+        runService(DownloadClient(httpClient))
+
+        val notification = notificationsDuringDownload.single()
+        assertEquals(Notification.FLAG_ONGOING_EVENT, notification.flags and Notification.FLAG_ONGOING_EVENT)
+    }
+
+    private fun runService(downloadClient: DownloadClient) {
+        val service = Robolectric.buildService(ProjectDownloadService::class.java).create().get()
+        Reflection.setPrivateField(service, "downloadClient\$delegate", lazyOf(downloadClient))
+        ProjectDownloadService::class.java.getDeclaredMethod("onHandleIntent", Intent::class.java)
+            .apply { isAccessible = true }
+            .invoke(service, serviceIntent)
     }
 
     companion object {
