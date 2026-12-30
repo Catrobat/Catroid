@@ -121,9 +121,27 @@ object LoginHelper {
      * the WebView right away, and cancelling would leave the refresh token valid on the server.
      */
     @JvmStatic
-    fun revokeInBackground(loginRepository: LoginRepository, accessToken: String?, refreshToken: String?) {
+    fun revokeInBackground(
+        loginRepository: LoginRepository,
+        accessToken: String?,
+        refreshToken: String?,
+        restoreCredentialId: String?
+    ) {
         CoroutineScope(SupervisorJob() + dispatchers.io).launch {
-            loginRepository.revoke(accessToken, refreshToken)
+            loginRepository.revoke(accessToken, refreshToken, restoreCredentialId)
+        }
+    }
+
+    /**
+     * Signs the app in after a login on the share site in the WebView. Not tied to the screen
+     * either: the page moves on right away, and the code expires within a minute.
+     */
+    @JvmStatic
+    fun loginWithHandoffCodeInBackground(loginRepository: LoginRepository, code: String, codeVerifier: String) {
+        CoroutineScope(SupervisorJob() + dispatchers.io).launch {
+            loginRepository.loginWithHandoffCode(code, codeVerifier).onFailure {
+                Log.w(TAG, "WebView login handoff failed: ${it.javaClass.simpleName}")
+            }
         }
     }
 

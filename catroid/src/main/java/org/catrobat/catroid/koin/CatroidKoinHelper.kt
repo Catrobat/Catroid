@@ -68,6 +68,7 @@ import org.catrobat.catroid.web.CatrobatWebClient
 import org.catrobat.catroid.web.DownloadClient
 import org.catrobat.catroid.web.JwtTokenStore
 import org.catrobat.catroid.web.LoginRepository
+import org.catrobat.catroid.web.RestoreCredentials
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.androidx.viewmodel.dsl.viewModel
@@ -85,7 +86,8 @@ val componentsModules = module(createdAtStart = true, override = false) {
             .build()
     }
 
-    single { JwtTokenStore(androidContext()) }
+    // An ended session takes its restore key along
+    single { JwtTokenStore(androidContext()).apply { onCleared = { get<RestoreCredentials>().forget() } } }
 
     // Auth service (no auth interceptor — avoids refresh loop)
     single<AuthService> { CatroidWebServer.getAuthService(API_BASE_URL) }
@@ -96,8 +98,10 @@ val componentsModules = module(createdAtStart = true, override = false) {
     // Auth interceptor
     single { AuthInterceptor(get(), get<TokenRefresher>()) }
 
+    single { RestoreCredentials(androidContext(), get(), get(), get()) }
+
     // Login repository
-    single { LoginRepository(get(), get(), get()) }
+    single { LoginRepository(get(), get(), get(), get()) }
 
     // WebService with auth interceptor for authenticated API calls
     single { CatroidWebServer.getWebService(API_BASE_URL, listOf(get<AuthInterceptor>())) }

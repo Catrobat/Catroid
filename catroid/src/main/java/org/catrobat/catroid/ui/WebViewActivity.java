@@ -59,6 +59,7 @@ import org.catrobat.catroid.web.Cookie;
 import org.catrobat.catroid.web.GlobalProjectDownloadQueue;
 import org.catrobat.catroid.web.LoginHelper;
 import org.catrobat.catroid.web.ProjectDownloader;
+import org.catrobat.catroid.web.WebLoginHandoff;
 
 import java.io.File;
 import java.net.URI;
@@ -98,6 +99,7 @@ public class WebViewActivity extends AppCompatActivity {
 	private org.catrobat.catroid.web.JwtTokenStore tokenStore;
 	private org.catrobat.catroid.web.LoginRepository loginRepository;
 	private kotlinx.coroutines.Job sessionJob;
+	private WebLoginHandoff loginHandoff;
 	private boolean allowGoBack = false;
 	private boolean forceOpenInApp = false;
 	private ProgressDialog webViewLoadingDialog;
@@ -154,6 +156,11 @@ public class WebViewActivity extends AppCompatActivity {
 
 		tokenStore = org.koin.java.KoinJavaComponent.inject(org.catrobat.catroid.web.JwtTokenStore.class).getValue();
 		loginRepository = org.koin.java.KoinJavaComponent.inject(org.catrobat.catroid.web.LoginRepository.class).getValue();
+		if (!tokenStore.isLoggedIn()) {
+			// A login on the share site in here then signs the app in too.
+			loginHandoff = new WebLoginHandoff();
+			url = loginHandoff.withChallenge(url);
+		}
 		final String startUrl = url;
 		sessionJob = LoginHelper.prepareWebSession(loginRepository, isShareUrl(startUrl), () -> {
 			setLoginCookies(startUrl, CookieManager.getInstance(), tokenStore.getAccessToken());
@@ -264,8 +271,9 @@ public class WebViewActivity extends AppCompatActivity {
 		private void onWebLogout() {
 			String accessToken = tokenStore.getAccessToken();
 			String refreshToken = tokenStore.getRefreshToken();
+			String restoreCredentialId = loginRepository.restoreCredentialId();
 			Utils.logoutUser(WebViewActivity.this);
-			LoginHelper.revokeInBackground(loginRepository, accessToken, refreshToken);
+			LoginHelper.revokeInBackground(loginRepository, accessToken, refreshToken, restoreCredentialId);
 		}
 
 		private void showDownloadError() {
@@ -289,6 +297,21 @@ public class WebViewActivity extends AppCompatActivity {
 			}
 		}
 
+		/**
+		 * After a login the share site moves on to a URL with the handoff code in its fragment.
+		 * Fragment changes and script navigations both end up here.
+		 */
+		@Override
+		public void doUpdateVisitedHistory(WebView view, String url, boolean isReload) {
+			String code = WebLoginHandoff.codeFrom(url);
+			if (code != null && loginHandoff != null && isShareUrl(url)) {
+				String codeVerifier = loginHandoff.getCodeVerifier();
+				loginHandoff = null;
+				LoginHelper.loginWithHandoffCodeInBackground(loginRepository, code, codeVerifier);
+			}
+			super.doUpdateVisitedHistory(view, url, isReload);
+		}
+
 		@Override
 		public void onPageFinished(WebView view, String url) {
 			allowGoBack = true;
@@ -305,6 +328,13 @@ public class WebViewActivity extends AppCompatActivity {
 			if (isLogoutUrl(url)) {
 				onWebLogout();
 				return false;
+			}
+			if (loginHandoff != null && isShareUrl(url)) {
+				String urlWithChallenge = loginHandoff.withChallenge(url);
+				if (!urlWithChallenge.equals(url)) {
+					view.loadUrl(urlWithChallenge);
+					return true;
+				}
 			}
 			if (url != null && url.startsWith(Constants.WHATSAPP_URI)) {
 				if (isWhatsappInstalled()) {

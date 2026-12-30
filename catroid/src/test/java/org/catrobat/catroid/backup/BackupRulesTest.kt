@@ -53,6 +53,18 @@ class BackupRulesTest {
         assertEquals("@xml/backup_rules", application.getAttribute("android:fullBackupContent"))
     }
 
+    /**
+     * The agent signs the user in after a restore (Restore Credentials). Without fullBackupOnly a
+     * custom agent turns Auto Backup into key-value backup, and the projects would stop moving.
+     */
+    @Test
+    fun theRestoreAgentKeepsAutoBackup() {
+        val application = application(MAIN_MANIFEST)
+
+        assertEquals(".backup.RestoreCredentialsBackupAgent", application.getAttribute("android:backupAgent"))
+        assertEquals("true", application.getAttribute("android:fullBackupOnly"))
+    }
+
     @Test
     fun android12AndNewerCopyOnlyTheFilesFolder() {
         val rules = parse(DATA_EXTRACTION_RULES).documentElement

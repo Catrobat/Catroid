@@ -68,6 +68,7 @@ import org.catrobat.catroid.utils.ScreenValueHandler
 import org.catrobat.catroid.utils.ToastUtil
 import org.catrobat.catroid.utils.Utils
 import org.catrobat.catroid.utils.setVisibleOrGone
+import org.catrobat.catroid.web.RestoreCredentials
 import org.koin.android.ext.android.inject
 import java.io.File
 import java.io.IOException
@@ -80,6 +81,7 @@ class MainMenuActivity : BaseCastActivity(), ProjectLoadListener {
     private lateinit var declinedTermsOfUseViewBinding: DeclinedTermsOfUseAndServiceAlertViewBinding
     private lateinit var mainMenuBinding: ActivityMainMenuBinding
     private val projectManager: ProjectManager by inject()
+    private val restoreCredentials: RestoreCredentials by inject()
     private var oldPrivacyPolicy = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -94,6 +96,10 @@ class MainMenuActivity : BaseCastActivity(), ProjectLoadListener {
 
         oldPrivacyPolicy = PreferenceManager.getDefaultSharedPreferences(this)
             .getInt(SharedPreferenceKeys.AGREED_TO_PRIVACY_POLICY_VERSION, 0)
+
+        if (savedInstanceState == null) {
+            restoreCredentials.onAppStart()
+        }
 
         loadContent()
 

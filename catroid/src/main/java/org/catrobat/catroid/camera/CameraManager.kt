@@ -51,7 +51,7 @@ import org.koin.java.KoinJavaComponent.get
 class CameraManager(private val stageActivity: StageActivity, stageView: View?) : LifecycleOwner, CameraDistanceSource {
     private val distance = stageView?.let { CameraDistance(stageActivity.mainExecutor) }
     private val cameraProvider = ProcessCameraProvider.getInstance(stageActivity).get()
-    private val lifecycle = LifecycleRegistry(this)
+    override val lifecycle = LifecycleRegistry(this)
     val previewView = PreviewView(stageActivity).apply {
         if (stageView != null && distance != null) trackGeometry(stageView, distance::setGeometry)
         visibility = View.INVISIBLE
@@ -321,6 +321,4 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         ToastUtil.showError(stageActivity, stageActivity.getString(R.string.camera_error_generic))
         destroy()
     }
-
-    override fun getLifecycle() = lifecycle
 }
