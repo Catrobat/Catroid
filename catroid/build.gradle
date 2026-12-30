@@ -76,6 +76,14 @@ apply from: 'gradle/standalone_apk_tasks.gradle'
 apply from: 'gradle/setup_jacoco.gradle'
 apply from: 'gradle/emulator.gradle'
 
+sonar {
+    androidVariant = 'catroidDebug'
+    properties {
+        property 'sonar.coverage.jacoco.xmlReportPaths',
+                "${layout.buildDirectory.get()}/reports/jacoco/jacocoTestCatroidDebugUnitTestReport/jacocoTestCatroidDebugUnitTestReport.xml"
+    }
+}
+
 if (rootProject.hasProperty('independent')) {
     println "Independent build"
     def today = new Date()

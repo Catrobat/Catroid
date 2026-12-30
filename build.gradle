@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -40,6 +40,18 @@ buildscript {
         classpath 'com.android.tools.build:gradle:8.13.2'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
         classpath "org.jacoco:org.jacoco.core:$jacoco_core_version"
+    }
+}
+
+plugins {
+    id 'org.sonarqube' version '7.6.0.18749'
+}
+
+sonar {
+    properties {
+        property 'sonar.projectKey', 'Catrobat_Catroid'
+        property 'sonar.organization', 'catrobat'
+        property 'sonar.host.url', 'https://sonarcloud.io'
     }
 }
 
