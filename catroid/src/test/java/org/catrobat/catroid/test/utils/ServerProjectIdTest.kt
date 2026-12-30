@@ -28,6 +28,7 @@ import org.catrobat.catroid.utils.ProjectIdUtils
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -54,7 +55,7 @@ class ServerProjectIdTest {
     fun `an uploaded project is updated on the next upload`() {
         val project = project("<header><url></url></header>")
 
-        ProjectIdUtils.saveServerProjectId(project, ownId)
+        assertTrue(ProjectIdUtils.saveServerProjectId(project, ownId, directoryKey(project)))
 
         assertEquals(ownId, ProjectIdUtils.readServerProjectId(project))
         assertEquals(
@@ -84,10 +85,32 @@ class ServerProjectIdTest {
     fun `an id that is not a uuid is never written into code xml`() {
         val project = project("<header><url></url></header>")
 
-        assertFalse(ProjectIdUtils.saveServerProjectId(project, "\$1</url><evil/>"))
+        assertFalse(ProjectIdUtils.saveServerProjectId(project, "\$1</url><evil/>", directoryKey(project)))
         assertEquals("<header><url></url></header>", File(project, Constants.CODE_XML_FILE_NAME).readText())
         assertNull(ProjectIdUtils.readServerProjectId(project))
     }
+
+    @Test
+    fun `an upload completing after a rename updates the moved project only`() {
+        val codeXml = "<header><url></url></header>"
+        val upload = project(codeXml)
+        val directoryKey = directoryKey(upload)
+        val moved = File(folder.root, "moved")
+        assertTrue(upload.renameTo(moved))
+        assertTrue(upload.mkdir())
+        val replacementXml = File(upload, Constants.CODE_XML_FILE_NAME).apply { writeText(codeXml) }
+
+        assertTrue(ProjectIdUtils.saveServerProjectId(upload, ownId, directoryKey))
+        assertEquals(ownId, ProjectIdUtils.readServerProjectId(moved))
+        assertEquals(
+            "<header><url>${Constants.SHARE_PROJECT_URL}$ownId</url></header>",
+            File(moved, Constants.CODE_XML_FILE_NAME).readText()
+        )
+        assertEquals(codeXml, replacementXml.readText())
+        assertNull(ProjectIdUtils.readServerProjectId(upload))
+    }
+
+    private fun directoryKey(project: File) = checkNotNull(ProjectIdUtils.projectDirectoryKey(project))
 
     private fun project(codeXml: String): File {
         val dir = folder.newFolder()

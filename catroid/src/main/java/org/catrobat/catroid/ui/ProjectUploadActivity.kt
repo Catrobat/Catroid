@@ -55,9 +55,8 @@ import org.catrobat.catroid.databinding.DialogReplaceApiKeyBinding
 import org.catrobat.catroid.databinding.DialogUploadUnchangedProjectBinding
 import org.catrobat.catroid.exceptions.ProjectException
 import org.catrobat.catroid.io.ProjectAndSceneScreenshotLoader
+import org.catrobat.catroid.io.XstreamSerializer
 import org.catrobat.catroid.io.asynctask.ProjectLoader.ProjectLoadListener
-import org.catrobat.catroid.io.asynctask.loadProject
-import org.catrobat.catroid.io.asynctask.renameProject
 import org.catrobat.catroid.retrofit.WebService
 import org.catrobat.catroid.web.CatrobatWebClient
 import org.catrobat.catroid.web.LoginRepository
@@ -161,6 +160,16 @@ open class ProjectUploadActivity : BaseActivity(),
         notesAndCreditsScreen = false
         setShowProgressBar(true)
 
+        val requestedDirectory = intent.getStringExtra(PROJECT_DIR)?.let(::File)
+        if (requestedDirectory != null && requestedDirectory != projectManager.currentProject?.directory) {
+            try {
+                projectManager.loadProject(requestedDirectory)
+            } catch (exception: ProjectException) {
+                Log.e(TAG, "Cannot load the project selected for upload", exception)
+                onLoadFinished(false)
+                return
+            }
+        }
         loadProjectActivity()
     }
 
@@ -178,8 +187,16 @@ open class ProjectUploadActivity : BaseActivity(),
     }
 
     private fun loadProjectActivity() {
-        getTags()
-        project = projectManager.currentProject
+        val requestedDirectory = intent.getStringExtra(PROJECT_DIR)?.let(::File)
+        val selectedProject = projectManager.currentProject
+        if (selectedProject == null ||
+            (requestedDirectory != null && selectedProject.directory != requestedDirectory)
+        ) {
+            onLoadFinished(false)
+            return
+        }
+        loadTags { tags = it }
+        project = selectedProject
         projectUploadController = createProjectUploadController()
         verifyUserIdentity()
     }
@@ -393,15 +410,17 @@ open class ProjectUploadActivity : BaseActivity(),
      * link, the tags, the description and the notes.
      */
     private fun loadBackup() {
-        if (secretsReplaced) {
-            val codeXml = File(project.directory, Constants.CODE_XML_FILE_NAME)
-            try {
-                codeXml.writeText(restoreScripts(backUpXml, codeXml.readText()))
-            } catch (exception: IOException) {
-                Log.e(TAG, Log.getStackTraceString(exception))
+        synchronized(XstreamSerializer.getSaveLock()) {
+            if (secretsReplaced) {
+                val codeXml = File(project.directory, Constants.CODE_XML_FILE_NAME)
+                try {
+                    codeXml.writeText(restoreScripts(backUpXml, codeXml.readText()))
+                } catch (exception: IOException) {
+                    Log.e(TAG, Log.getStackTraceString(exception))
+                }
             }
+            reloadProject()
         }
-        reloadProject()
     }
 
     private fun showApiReplacementDialog(secret: String) {
@@ -457,11 +476,7 @@ open class ProjectUploadActivity : BaseActivity(),
                 }
             }
             .setPositiveButton(getText(R.string.next)) { _, _ ->
-                project.tags = checkedTags
-                projectUploadController?.startUpload(
-                    projectName, projectDescription,
-                    notesAndCredits, project
-                )
+                startUpload(checkedTags)
             }
             .setNegativeButton(getText(R.string.cancel)) { dialog, which ->
                 Utils.invalidateLoginTokenIfUserRestricted(this)
@@ -487,20 +502,27 @@ open class ProjectUploadActivity : BaseActivity(),
         binding.inputProjectDescription.visibility = visibility
     }
 
-    private val projectName: String
-        get() {
-            val name = binding.inputProjectName.editText?.text.toString().trim { it <= ' ' }
-            if (project.name != name) {
-                val renamedDirectory = renameProject(project.directory, name)
-                if (renamedDirectory == null) {
-                    Log.e(TAG, "Creating renamed directory failed!")
-                    return name
-                }
-                loadProject(renamedDirectory, applicationContext)
-                project = projectManager.currentProject
+    private fun startUpload(checkedTags: List<String>) {
+        val name = binding.inputProjectName.editText?.text.toString().trim()
+        if (project.name != name) {
+            val renamedDirectory = ProjectRenameHelper.renameProject(
+                this, project.directory, project.name, name, projectToOpen = project
+            )
+            val renamedProject = renamedDirectory?.let { directory ->
+                projectManager.currentProject?.takeIf { it.directory == directory }
             }
-            return name
+            if (renamedProject == null) {
+                ToastUtil.showError(this, R.string.error_rename_project)
+                setShowProgressBar(false)
+                setNextButtonEnabled(true)
+                return
+            }
+            project = renamedProject
         }
+
+        project.tags = checkedTags
+        projectUploadController?.startUpload(name, projectDescription, notesAndCredits, project)
+    }
 
     private val projectDescription: String
         get() = binding.inputProjectDescription.editText?.text.toString().trim { it <= ' ' }
@@ -698,13 +720,13 @@ open class ProjectUploadActivity : BaseActivity(),
         }
     }
 
-    private fun getTags() {
+    protected open fun loadTags(onLoaded: (List<String>) -> Unit) {
         CoroutineScope(dispatcherProvider.io).launch {
             try {
                 val response = webService.getProjectTags().execute()
                 if (response.isSuccessful) {
                     val tagNames = response.body()?.data?.map { it.text } ?: emptyList()
-                    withContext(dispatcherProvider.main) { this@ProjectUploadActivity.tags = tagNames }
+                    withContext(dispatcherProvider.main) { onLoaded(tagNames) }
                 }
             } catch (_: Exception) {
                 // Tags are optional

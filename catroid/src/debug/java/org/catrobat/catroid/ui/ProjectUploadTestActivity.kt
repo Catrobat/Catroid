@@ -23,10 +23,17 @@
 
 package org.catrobat.catroid.ui
 
+import android.content.Intent
+import android.os.Bundle
+import org.catrobat.catroid.common.Constants
 import org.catrobat.catroid.ui.controller.ProjectUploadController
+import org.catrobat.catroid.utils.ProjectIdUtils
 import org.mockito.Mockito.spy
+import java.io.File
 
 class ProjectUploadTestActivity : ProjectUploadActivity() {
+    private var pendingUploadCompletion: (() -> Unit)? = null
+
     override fun createProjectUploadController(): ProjectUploadController? {
         projectUploadController = spy(ProjectUploadController(this))
         return projectUploadController
@@ -36,5 +43,46 @@ class ProjectUploadTestActivity : ProjectUploadActivity() {
         onCreateView()
     }
 
+    override fun loadTags(onLoaded: (List<String>) -> Unit) {
+        if (intent.hasExtra(SIMULATED_UPLOAD_ID)) {
+            onLoaded(listOf("Game"))
+        } else {
+            super.loadTags(onLoaded)
+        }
+    }
+
+    override fun startUploadService(intent: Intent?) {
+        val id = this.intent.getStringExtra(SIMULATED_UPLOAD_ID)
+        if (id == null) {
+            super.startUploadService(intent)
+            return
+        }
+
+        val projectDirectory = File(requireNotNull(intent?.getStringExtra(Constants.EXTRA_PROJECT_PATH)))
+        val directoryKey = checkNotNull(ProjectIdUtils.projectDirectoryKey(projectDirectory))
+        showUploadDialog()
+        pendingUploadCompletion = {
+            check(ProjectIdUtils.saveServerProjectId(projectDirectory, id, directoryKey))
+            if (!isFinishing && !isDestroyed) {
+                val result = Bundle().apply { putString(Constants.EXTRA_PROJECT_ID, id) }
+                onReceiveResult(Constants.UPLOAD_RESULT_RECEIVER_RESULT_CODE, result)
+            }
+        }
+        if (!this.intent.getBooleanExtra(DEFER_SIMULATED_UPLOAD, false)) {
+            completeSimulatedUpload()
+        }
+    }
+
+    fun completeSimulatedUpload() {
+        val completion = checkNotNull(pendingUploadCompletion)
+        pendingUploadCompletion = null
+        completion()
+    }
+
     fun projectUploadController(): ProjectUploadController? = projectUploadController
+
+    companion object {
+        const val SIMULATED_UPLOAD_ID = "simulatedUploadId"
+        const val DEFER_SIMULATED_UPLOAD = "deferSimulatedUpload"
+    }
 }

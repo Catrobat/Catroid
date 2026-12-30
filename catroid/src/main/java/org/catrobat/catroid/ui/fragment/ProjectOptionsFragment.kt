@@ -60,6 +60,7 @@ import org.catrobat.catroid.ui.PROJECT_DIR
 import org.catrobat.catroid.ui.ProjectRenameHelper
 import org.catrobat.catroid.ui.ProjectUploadActivity
 import org.catrobat.catroid.ui.runtimepermissions.RequiresPermissionTask
+import org.catrobat.catroid.utils.ProjectIdUtils
 import org.catrobat.catroid.utils.ToastUtil
 import org.catrobat.catroid.utils.notifications.StatusBarNotificationManager
 import org.koin.android.ext.android.inject
@@ -72,6 +73,7 @@ class ProjectOptionsFragment : Fragment() {
     private var _binding: FragmentProjectOptionsBinding? = null
     private val binding get() = _binding!!
     private var project: Project? = null
+    private var editingDirectoryKey: Any? = null
     private var sceneName: String? = null
 
     override fun onCreateView(
@@ -89,6 +91,7 @@ class ProjectOptionsFragment : Fragment() {
         (requireActivity() as AppCompatActivity).supportActionBar?.setTitle(R.string.project_options)
 
         project = projectManager.currentProject
+        editingDirectoryKey = project?.directory?.let(ProjectIdUtils::projectDirectoryKey)
         sceneName = projectManager.currentlyEditedScene.name
 
         setupNameInputLayout()
@@ -109,7 +112,7 @@ class ProjectOptionsFragment : Fragment() {
             setText(project?.name)
             addTextChangedListener(object : NewProjectNameTextWatcher<Nameable>() {
                 override fun afterTextChanged(s: Editable?) {
-                    val error = if (s.toString() != project!!.name) {
+                    val error = if (s.toString() != project?.name) {
                         validateInput(s.toString(), getContext())
                     } else {
                         null
@@ -130,9 +133,9 @@ class ProjectOptionsFragment : Fragment() {
 
     private fun addTags() {
         binding.chipGroupTags.removeAllViews()
-        val tags = project!!.tags
+        val tags = project?.tags.orEmpty()
 
-        if (tags.size == 1 && tags[0].isEmpty()) {
+        if (tags.isEmpty() || (tags.size == 1 && tags[0].isEmpty())) {
             binding.tags.visibility = View.GONE
             return
         }
@@ -236,7 +239,15 @@ class ProjectOptionsFragment : Fragment() {
     override fun onResume() {
         super.onResume()
 
-        projectManager.currentProject = project
+        // Upload can reload the project before renaming its directory.
+        val currentProject = projectManager.currentProject?.takeUnless { it === project }
+        val directoryKey = editingDirectoryKey
+        if (currentProject != null && directoryKey != null &&
+            currentProject.directory?.let(ProjectIdUtils::projectDirectoryKey) == directoryKey
+        ) {
+            project = currentProject
+            currentProject.getSceneByName(sceneName)?.let { projectManager.currentlyEditedScene = it }
+        }
         binding.projectOptionsNameLayout.editText?.setText(project?.name)
         setupDescriptionInputLayout()
         setupNotesAndCreditsInputLayout()
@@ -247,19 +258,23 @@ class ProjectOptionsFragment : Fragment() {
 
     private fun setProjectName() {
         val name = binding.projectOptionsNameLayout.editText?.text.toString().trim()
-        project ?: return
+        val editingProject = project ?: return
 
-        if (project!!.name != name) {
+        if (editingProject.name != name) {
             val renamedDirectory = ProjectRenameHelper.renameProject(
-                requireContext(), project!!.directory, project!!.name, name
+                requireContext(), editingProject.directory, editingProject.name, name,
+                projectToOpen = editingProject
             )
-            if (renamedDirectory == null) {
+            val renamedProject = renamedDirectory?.let { directory ->
+                projectManager.currentProject?.takeIf { it.directory == directory }
+            }
+            if (renamedProject == null) {
                 Log.e(TAG, "Renaming project failed!")
                 ToastUtil.showError(requireContext(), R.string.error_rename_project)
                 return
             }
-            project = projectManager.currentProject
-            projectManager.currentlyEditedScene = project!!.getSceneByName(sceneName)
+            project = renamedProject
+            projectManager.currentlyEditedScene = renamedProject.getSceneByName(sceneName)
         }
     }
 
