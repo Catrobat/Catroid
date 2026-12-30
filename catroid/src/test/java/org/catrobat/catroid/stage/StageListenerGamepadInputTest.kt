@@ -82,7 +82,7 @@ class StageListenerGamepadInputTest {
 
         setField("project", project)
         setField("scene", mock(Scene::class.java))
-        setField("stage", mock(Stage::class.java))
+        setField("_stage", mock(Stage::class.java))
         setField("batch", mock(Batch::class.java))
         setField("camera", mock(OrthographicCamera::class.java))
         setField("sprites", mutableListOf<Sprite>())

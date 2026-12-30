@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,17 +22,11 @@
  */
 package org.catrobat.catroid.content.actions
 
-import com.badlogic.gdx.scenes.scene2d.actions.TemporalAction
-import org.catrobat.catroid.stage.StageActivity
+import org.catrobat.catroid.camera.CameraManager.Command
 
-class FlashAction : TemporalAction() {
+class FlashAction : CameraAction() {
     var flashOn = false
 
-    override fun update(percent: Float) {
-        if (flashOn) {
-            StageActivity.getActiveCameraManager()?.enableFlash()
-        } else {
-            StageActivity.getActiveCameraManager()?.disableFlash()
-        }
-    }
+    override val command: Command
+        get() = if (flashOn) Command.FLASH_ON else Command.FLASH_OFF
 }

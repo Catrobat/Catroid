@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -22,20 +22,13 @@
  */
 package org.catrobat.catroid.content.actions
 
-import com.badlogic.gdx.scenes.scene2d.actions.TemporalAction
-import org.catrobat.catroid.stage.StageActivity
+import org.catrobat.catroid.camera.CameraManager.Command
 
-class ChooseCameraAction : TemporalAction() {
+class ChooseCameraAction : CameraAction() {
     private var cameraFacing = FRONT
 
-    override fun update(percent: Float) {
-        val cameraManager = StageActivity.getActiveCameraManager()
-        if (cameraFacing == FRONT) {
-            cameraManager?.switchToFrontCamera()
-        } else {
-            cameraManager?.switchToBackCamera()
-        }
-    }
+    override val command: Command
+        get() = if (cameraFacing == FRONT) Command.FRONT else Command.BACK
 
     fun setFrontCamera() {
         cameraFacing = FRONT

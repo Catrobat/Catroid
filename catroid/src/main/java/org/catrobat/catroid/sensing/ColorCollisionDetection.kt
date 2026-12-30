@@ -120,7 +120,7 @@ class ColorCollisionDetection(
 
     override fun getLooksOfRelevantSprites(): MutableList<Look>? =
         stageListener?.let {
-            ArrayList<Sprite>(it.spritesFromStage)
+            ArrayList<Sprite>(checkNotNull(it.spritesFromStage))
                 .filter { s -> (s != scope.sprite || s.isClone) && s.look.isLookVisible }
                 .map { s -> s.look }
                 .toMutableList()

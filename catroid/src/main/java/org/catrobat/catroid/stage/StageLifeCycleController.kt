@@ -145,7 +145,10 @@ object StageLifeCycleController {
             return
         }
         disableNfcForegroundDispatch(stageActivity)
-        spritesOnStage(stageActivity).forEach { sprite -> sprite.look.pauseParticleEffect() }
+        // Opening the menu already paused the effects. During restart the renderer replaces this list.
+        if (stageActivity.stageDialog?.isRestartPending != true) {
+            spritesOnStage(stageActivity).forEach { sprite -> sprite.look.pauseParticleEffect() }
+        }
         get(SpeechRecognitionHolderFactory::class.java).instance.destroy()
 
         SensorHandler.timerPauseValue = SystemClock.uptimeMillis().toDouble()
@@ -155,7 +158,7 @@ object StageLifeCycleController {
         MidiSoundManager.getInstance().pause()
         StageActivity.stageListener?.menuPause()
         stageActivity.stageAudioFocus?.releaseAudioFocus()
-        stageActivity.cameraManager?.pause()
+        stageActivity.cameraManager?.onStagePause()
         bluetoothDeviceService()?.pause()
         stageActivity.vibrationManager?.pause()
         if (ProjectManager.getInstance().currentProject?.isCastProject == true) {
@@ -230,7 +233,7 @@ object StageLifeCycleController {
         if (resourcesSet.any { resource -> resource in bluetoothResources }) {
             startBluetoothDevices()
         }
-        stageActivity.cameraManager?.resume()
+        stageActivity.cameraManager?.onStageResume()
         if (resourcesSet.contains(Brick.TEXT_TO_SPEECH)) {
             stageActivity.stageAudioFocus?.requestAudioFocus()
         }

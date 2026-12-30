@@ -55,6 +55,7 @@ import org.catrobat.catroid.utils.TouchUtil;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
+import java.util.function.BooleanSupplier;
 
 import androidx.annotation.IntDef;
 import androidx.annotation.VisibleForTesting;
@@ -302,7 +303,9 @@ public class Look extends Image {
 		scheduler.tick(delta);
 		if (sprite != null) {
 			sprite.runningStitch.update();
-			sprite.evaluateConditionScriptTriggers();
+			if (scheduler.canRunScripts()) {
+				sprite.evaluateConditionScriptTriggers();
+			}
 		}
 	}
 
@@ -355,8 +358,8 @@ public class Look extends Image {
 		}
 	}
 
-	public void setSchedulerState(@ThreadScheduler.SchedulerState int state) {
-		scheduler.setState(state);
+	public void setSchedulerState(@ThreadScheduler.SchedulerState int state, BooleanSupplier waitWhile) {
+		scheduler.setState(state, waitWhile);
 	}
 
 	public synchronized void refreshTextures(boolean refreshShader) {

@@ -117,6 +117,7 @@ public class StageActivity extends AndroidApplication implements PermissionHandl
 	StageDialog stageDialog;
 	BrickDialogManager brickDialogManager;
 	private boolean resizePossible;
+	private boolean activityResumed;
 
 	static int numberOfSpritesCloned;
 
@@ -148,6 +149,7 @@ public class StageActivity extends AndroidApplication implements PermissionHandl
 
 	@Override
 	public void onPause() {
+		activityResumed = false;
 		StageLifeCycleController.stagePause(this);
 		gamepadInputAdapter.releaseAll();
 		gamepadInputAdapter.unregister(getSystemService(InputManager.class));
@@ -183,6 +185,7 @@ public class StageActivity extends AndroidApplication implements PermissionHandl
 
 	@Override
 	public void onResume() {
+		activityResumed = true;
 		StageLifeCycleController.stageResume(this);
 		gamepadInputAdapter.register(getSystemService(InputManager.class));
 		super.onResume();
@@ -267,6 +270,10 @@ public class StageActivity extends AndroidApplication implements PermissionHandl
 				}
 			}
 		};
+	}
+
+	public boolean isActivityResumed() {
+		return activityResumed;
 	}
 
 	public boolean dialogIsShowing() {

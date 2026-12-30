@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025  The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -53,7 +53,7 @@ class ShowTextAction : TemporalAction() {
             if (StageActivity.stageListener == null) {
                 return
             }
-            val stageActors = StageActivity.stageListener.stage.actors
+            val stageActors = checkNotNull(StageActivity.stageListener.stage).actors
             val dummyActor = ShowTextActor(
                 UserVariable("dummyActor"),
                 0, 0, 0.0f, null, scope?.sprite, androidStringProvider
@@ -68,11 +68,12 @@ class ShowTextAction : TemporalAction() {
                     stageActor.remove()
                 }
             }
-            showTextActor = ShowTextActor(
+            val actor = ShowTextActor(
                 variableToShow, xPosition, yPosition, 1.0f, null,
                 scope?.sprite, androidStringProvider
             )
-            StageActivity.stageListener.addActor(showTextActor)
+            showTextActor = actor
+            StageActivity.stageListener.addActor(actor)
         } catch (e: InterpretationException) {
             Log.d(TAG, "InterpretationException: $e")
         }

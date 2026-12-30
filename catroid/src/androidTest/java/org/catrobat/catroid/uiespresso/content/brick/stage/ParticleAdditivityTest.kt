@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -98,7 +98,7 @@ class ParticleAdditivityTest {
     }
 
     fun checkAllCloneHaveAdditivitySetAs(value: Boolean) {
-        val sprites = StageActivity.stageListener.spritesFromStage
+        val sprites = checkNotNull(StageActivity.stageListener.spritesFromStage)
         var cloneFound = false
         for (sprite in sprites) {
             if (sprite.isClone) {

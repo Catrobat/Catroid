@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -57,7 +57,7 @@ class WriteEmbroideryToFileAction : Action(), IntentListener {
         if (formula == null) {
             return true
         }
-        if (stageListener.embroideryPatternManager.validPatternExists()) {
+        if (checkNotNull(stageListener.embroideryPatternManager).validPatternExists()) {
             writeEmbroideryToFile()
         } else {
             showMessageEmbroideryIsMissing()
@@ -143,7 +143,7 @@ class WriteEmbroideryToFileAction : Action(), IntentListener {
 
     private fun writeEmbroideryDataToFile(destinationFile: File) {
         val dstFileGenerator = DSTFileGenerator(
-            stageListener.embroideryPatternManager.embroideryStream)
+            checkNotNull(stageListener.embroideryPatternManager).embroideryStream)
         dstFileGenerator.writeToDSTFile(destinationFile)
     }
 
