@@ -193,8 +193,10 @@ class ProjectDownloadService : IntentService("ProjectDownloadService") {
         notificationData: NotificationData,
         progress: Long
     ) {
+        // The project still has to be unpacked. 100% would already show "Download successful".
+        val shownProgress = progress.toInt().coerceAtMost(MAX_PERCENT - 1)
         statusBarNotificationManager
-            .showOrUpdateNotification(context, notificationData, progress.toInt(), null)
+            .showOrUpdateNotification(context, notificationData, shownProgress, null)
         val bundle = Bundle()
         bundle.putInt(UPDATE_PROGRESS_EXTRA, progress.toInt())
         resultReceiver.send(UPDATE_PROGRESS_CODE, bundle)
