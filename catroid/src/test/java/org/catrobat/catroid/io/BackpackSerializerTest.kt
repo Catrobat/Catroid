@@ -201,6 +201,60 @@ class BackpackSerializerTest {
         assertEquals(setOf("good"), serializer.loadBackpack().backpackedScripts.keys)
     }
 
+    /** BackpackListManager calls setParents() for every script, and a script without a brick list crashes it. */
+    @Test
+    fun aScriptWithoutPropertiesIsLeftOut() {
+        assertOnlyTheGoodScriptIsLoaded(GOOD_SCRIPT, SCRIPT_WITHOUT_PROPERTIES)
+    }
+
+    @Test
+    fun aScriptWhoseBrickListIsNullIsLeftOut() {
+        assertOnlyTheGoodScriptIsLoaded(GOOD_SCRIPT, SCRIPT_WITHOUT_BRICK_LIST)
+    }
+
+    @Test
+    fun aScriptThatIsNullIsLeftOut() {
+        assertOnlyTheGoodScriptIsLoaded(GOOD_SCRIPT, "null")
+    }
+
+    @Test
+    fun brokenScriptsAreLeftOutTogetherWithOneThatNoLongerExists() {
+        assertOnlyTheGoodScriptIsLoaded(
+            REMOVED_SCRIPT, SCRIPT_WITHOUT_PROPERTIES, GOOD_SCRIPT, SCRIPT_WITHOUT_BRICK_LIST, "null"
+        )
+    }
+
+    @Test
+    fun aSectionThatIsNullLeavesTheOthersInTheBackpack() {
+        serializer.saveBackpack(backpackWithScripts(GROUP to listOf(NoteBrick())))
+        replaceInFile("\"backpackedSprites\": []", "\"backpackedSprites\": null", "{")
+
+        val loaded = serializer.loadBackpack()
+
+        assertEquals(setOf(GROUP), loaded.backpackedScripts.keys)
+        assertEquals(emptyList<Sprite>(), loaded.backpackedSprites)
+    }
+
+    @Test
+    fun aSpriteThatIsNullLeavesTheOthersInTheBackpack() {
+        val backpack = Backpack().apply { backpackedSprites.add(Sprite("cat")) }
+        serializer.saveBackpack(backpack)
+        replaceInFile("[", "[null, ", "\"backpackedSprites\"")
+
+        assertEquals(listOf("cat"), serializer.loadBackpack().backpackedSprites.map { it?.name })
+    }
+
+    @Test
+    fun everyScriptCanBeLoadedFromTheBackpack() {
+        val scriptClasses = ClassDiscoverer.removeAbstractClasses(ClassDiscoverer.getAllSubClassesOf(Script::class.java))
+            .filter { scriptClass -> scriptClass.constructors.any { it.parameterCount == 0 } }
+        assertTrue("Only ${scriptClasses.size} scripts were found", scriptClasses.size > MANY_SCRIPTS)
+
+        val lost = scriptClasses.filterNot { isLoadedAgain(it.getConstructor().newInstance() as Script) }
+
+        assertEquals("Scripts that were lost in the Backpack", emptyList<Class<*>>(), lost)
+    }
+
     /** The parts are the labels and inputs. The brick asks each of them for its kind when it is shown. */
     @Test
     fun aPartOfAUserDefinedBrickThatNoLongerExistsIsLeftOut() {
@@ -251,6 +305,20 @@ class BackpackSerializerTest {
         }.getOrDefault(false)
     }
 
+    private fun isLoadedAgain(script: Script): Boolean = runCatching {
+        serializer.saveBackpack(Backpack().apply { backpackedScripts[GROUP] = listOf(script) })
+        serializer.loadBackpack().backpackedScripts[GROUP].orEmpty().map { it.javaClass } == listOf(script.javaClass)
+    }.getOrDefault(false)
+
+    private fun assertOnlyTheGoodScriptIsLoaded(vararg scripts: String) {
+        file.writeText("{\"backpackedScripts\": {\"$GROUP\": [${scripts.joinToString()}]}}")
+
+        val loaded: List<Script?> = serializer.loadBackpack().backpackedScripts[GROUP].orEmpty()
+
+        assertEquals(listOf(StartScript::class.java), loaded.map { it?.javaClass })
+        loaded.forEach { it?.setParents() }
+    }
+
     private fun backpackWithScripts(vararg groups: Pair<String, List<Brick>>) = Backpack().apply {
         groups.forEach { (name, bricks) ->
             backpackedScripts[name] = listOf(scriptWith(*bricks.toTypedArray()))
@@ -280,6 +348,7 @@ class BackpackSerializerTest {
     /** Replaces the first match after the given text, so that only one saved item changes. */
     private fun replaceInFile(old: String, new: String, after: String) {
         val json = file.readText()
+        assertTrue("$after was not saved", after in json)
         val start = json.indexOf(old, json.indexOf(after))
         assertTrue("$old was not saved after $after", start >= 0)
         file.writeText(json.replaceRange(start, start + old.length, new))
@@ -288,5 +357,10 @@ class BackpackSerializerTest {
     private companion object {
         const val GROUP = "group"
         const val MANY_BRICKS = 150
+        const val MANY_SCRIPTS = 10
+        const val GOOD_SCRIPT = """{"scripttype": "StartScript", "properties": {"brickList": []}}"""
+        const val SCRIPT_WITHOUT_PROPERTIES = """{"scripttype": "WhenScript"}"""
+        const val SCRIPT_WITHOUT_BRICK_LIST = """{"scripttype": "WhenScript", "properties": {"brickList": null}}"""
+        const val REMOVED_SCRIPT = """{"scripttype": "RemovedScript", "properties": {"brickList": []}}"""
     }
 }
