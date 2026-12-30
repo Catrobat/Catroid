@@ -29,16 +29,16 @@ import android.media.Image
 import android.os.SystemClock
 import android.util.Log
 import androidx.annotation.VisibleForTesting
-import com.google.mlkit.vision.common.InputImage
 import org.catrobat.catroid.CatroidApplication
 import org.catrobat.catroid.facerecognition.FaceNameWindow
 import org.catrobat.catroid.facerecognition.Recognizer
-import org.catrobat.catroid.camera.DetectorsCompleteListener
-import org.catrobat.catroid.stage.StageActivity
+import org.catrobat.catroid.camera.CameraDetectionSession
 import java.util.concurrent.Executor
 import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
+import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.atomic.AtomicBoolean
+import java.io.IOException
 
 /**
  * "detected face name": recognises the largest face in the camera frames the
@@ -53,6 +53,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 object FaceNameDetector : Detector {
     private const val TAG = "FaceNameDetector"
+    private const val YUV_CHROMA_OFFSET = 128
 
     @VisibleForTesting
     internal val window = FaceNameWindow()
@@ -85,6 +86,7 @@ object FaceNameDetector : Detector {
     }
 
     private val busy = AtomicBoolean(false)
+    private val listeners = CopyOnWriteArraySet<() -> Unit>()
 
     /**
      * Set when the face models could not be loaded. Until the next program
@@ -109,17 +111,32 @@ object FaceNameDetector : Detector {
     private var runId = 0
     private var cachedRecognizer: Recognizer? = null
 
-    private class Task(val frame: Bitmap?, val frontCamera: Boolean, val takenAt: Long, val runId: Int)
+    fun addListener(listener: () -> Unit) {
+        listeners.add(listener)
+    }
 
-    override fun processImage(
-        mediaImage: Image,
-        inputImage: InputImage,
-        onCompleteListener: DetectorsCompleteListener
-    ) {
+    fun removeListener(listener: () -> Unit) {
+        listeners.remove(listener)
+    }
+
+    private data class Task(
+        val frame: Bitmap?,
+        val frontCamera: Boolean,
+        val takenAt: Long,
+        val runId: Int,
+        val session: CameraDetectionSession
+    )
+
+    override fun processImage(request: DetectorRequest) {
         val task = try {
-            readFrame(mediaImage, inputImage.rotationDegrees)
+            readFrame(
+                request.mediaImage,
+                request.inputImage.rotationDegrees,
+                request.frontCamera,
+                request.session
+            )
         } finally {
-            onCompleteListener.onComplete()
+            request.onCompleteListener.onComplete()
         }
         task?.let { recognise(it) }
     }
@@ -128,13 +145,26 @@ object FaceNameDetector : Detector {
      * The same for an analyser without ML Kit (Huawei devices, or no mobile
      * services): the frame is read here, and the caller releases it afterwards.
      */
-    fun analyseFrame(mediaImage: Image, rotationDegrees: Int) {
-        readFrame(mediaImage, rotationDegrees)?.let { recognise(it) }
+    fun analyseFrame(
+        mediaImage: Image,
+        rotationDegrees: Int,
+        frontCamera: Boolean,
+        session: CameraDetectionSession
+    ) {
+        readFrame(mediaImage, rotationDegrees, frontCamera, session)?.let { recognise(it) }
     }
 
-    private fun readFrame(mediaImage: Image, rotationDegrees: Int): Task? = try {
-        takeFrame(mediaImage, rotationDegrees)
-    } catch (exception: RuntimeException) {
+    private fun readFrame(
+        mediaImage: Image,
+        rotationDegrees: Int,
+        frontCamera: Boolean,
+        session: CameraDetectionSession
+    ): Task? = try {
+        takeFrame(mediaImage, rotationDegrees, frontCamera, session)
+    } catch (exception: IllegalArgumentException) {
+        Log.e(TAG, "Could not read the camera frame", exception)
+        null
+    } catch (exception: IllegalStateException) {
         Log.e(TAG, "Could not read the camera frame", exception)
         null
     } catch (error: OutOfMemoryError) {
@@ -212,10 +242,18 @@ object FaceNameDetector : Detector {
     }
 
     /** The frame to recognise, or null when this one is skipped. */
-    private fun takeFrame(mediaImage: Image, rotationDegrees: Int): Task? {
+    private fun takeFrame(
+        mediaImage: Image,
+        rotationDegrees: Int,
+        frontCamera: Boolean,
+        session: CameraDetectionSession
+    ): Task? {
         // The frame belongs to the run in which it was taken: a pause or restart
         // while the image is read leaves its result and its failures out.
         val taskRunId = synchronized(lock) {
+            if (!session.isActive()) {
+                return null
+            }
             if (!activated || busy.get() || recognitionUnavailable) {
                 return null
             }
@@ -225,11 +263,10 @@ object FaceNameDetector : Detector {
         if (!window.isFrameDue(now)) {
             return null
         }
-        val frontCamera = isFrontCamera()
         val source = frameSource
         val frame = if (source != null) source(frontCamera) else uprightBitmap(mediaImage, rotationDegrees)
         busy.set(true)
-        return Task(frame, frontCamera, now, taskRunId)
+        return Task(frame, frontCamera, now, taskRunId, session)
     }
 
     private fun recognise(task: Task) {
@@ -237,13 +274,15 @@ object FaceNameDetector : Detector {
             recognitionExecutor.execute {
                 try {
                     recogniseNow(task)
-                } catch (exception: Exception) {
+                } catch (exception: IllegalArgumentException) {
+                    Log.e(TAG, "Face name recognition failed", exception)
+                } catch (exception: IllegalStateException) {
                     Log.e(TAG, "Face name recognition failed", exception)
                 } catch (error: OutOfMemoryError) {
                     Log.e(TAG, "No memory to recognise the frame; skipped", error)
                 } catch (error: LinkageError) {
                     // Fails the same way on every frame; stop until the next program start.
-                    giveUp(error, task.runId)
+                    giveUp(error, task.runId, task.session)
                 } finally {
                     task.frame?.recycle()
                     busy.set(false)
@@ -257,35 +296,48 @@ object FaceNameDetector : Detector {
     }
 
     private fun recogniseNow(task: Task) {
-        val recognizer = loadRecognizer(task.runId) ?: return
+        if (!task.session.isActive()) return
+        val recognizer = loadRecognizer(task.runId, task.session) ?: return
         val scored = FaceNameWindow.scoreOf(recognizer, task.frame, task.frontCamera)
-        synchronized(lock) {
-            if (task.runId != runId) {
-                return
+        val resultWasCurrent = synchronized(lock) {
+            if (!task.session.isActive() || task.runId != runId) {
+                return@synchronized false
             }
             cachedRecognizer = recognizer
             window.addScores(recognizer, scored?.scores, task.takenAt, scored?.names)
+            true
         }
+        if (resultWasCurrent) listeners.forEach { it() }
     }
 
     /** The recogniser, loading the face models on first use; null when they cannot be loaded. */
-    private fun loadRecognizer(taskRunId: Int): Recognizer? = try {
+    private fun loadRecognizer(taskRunId: Int, session: CameraDetectionSession): Recognizer? = try {
         recognizerProvider()
-    } catch (exception: Exception) {
-        giveUp(exception, taskRunId)
+    } catch (exception: IllegalArgumentException) {
+        giveUp(exception, taskRunId, session)
+    } catch (exception: IllegalStateException) {
+        giveUp(exception, taskRunId, session)
+    } catch (exception: IOException) {
+        giveUp(exception, taskRunId, session)
+    } catch (exception: RuntimeException) {
+        giveUp(exception, taskRunId, session)
     } catch (error: LinkageError) {
-        giveUp(error, taskRunId)
+        giveUp(error, taskRunId, session)
     } catch (error: OutOfMemoryError) {
-        giveUp(error, taskRunId)
+        giveUp(error, taskRunId, session)
     }
 
     /**
      * Stops the analysis for this run. Like a result, a failure belongs to the run of
      * its frame: one from before a restart or a [reset] does not stop the new run.
      */
-    private fun giveUp(cause: Throwable, taskRunId: Int): Recognizer? {
+    private fun giveUp(
+        cause: Throwable,
+        taskRunId: Int,
+        session: CameraDetectionSession
+    ): Recognizer? {
         synchronized(lock) {
-            if (taskRunId != runId) {
+            if (!session.isActive() || taskRunId != runId) {
                 Log.w(TAG, "The face models failed for a frame of an earlier run; ignored", cause)
                 return null
             }
@@ -296,10 +348,6 @@ object FaceNameDetector : Detector {
         Log.e(TAG, "The face models cannot be used; detected face name stays empty", cause)
         return null
     }
-
-    /** False when there is no stage or no camera manager. */
-    private fun isFrontCamera(): Boolean =
-        StageActivity.getActiveCameraManager()?.isCameraFacingFront == true
 
     /** The YUV_420_888 camera frame as an upright ARGB_8888 bitmap. */
     private fun uprightBitmap(image: Image, rotationDegrees: Int): Bitmap? {
@@ -328,8 +376,8 @@ object FaceNameDetector : Detector {
                 for (column in 0 until width) {
                     val y = yBuffer[yRow + column * yPixelStride].toInt() and 0xff
                     val uvIndex = uvRow + (column shr 1) * uvPixelStride
-                    val u = (uBuffer[uvIndex].toInt() and 0xff) - 128
-                    val v = (vBuffer[uvIndex].toInt() and 0xff) - 128
+                    val u = (uBuffer[uvIndex].toInt() and 0xff) - YUV_CHROMA_OFFSET
+                    val v = (vBuffer[uvIndex].toInt() and 0xff) - YUV_CHROMA_OFFSET
                     val red = clamp(y + ((1436 * v) shr 10))
                     val green = clamp(y - ((352 * u + 731 * v) shr 10))
                     val blue = clamp(y + ((1815 * u) shr 10))

@@ -22,7 +22,9 @@
  */
 package org.catrobat.catroid.ui.dialogs
 
+import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -39,7 +41,11 @@ import org.catrobat.catroid.ProjectManager
 import org.catrobat.catroid.R
 import org.catrobat.catroid.bluetooth.base.BluetoothDevice
 import org.catrobat.catroid.bluetooth.base.BluetoothDeviceService
+import org.catrobat.catroid.camera.CameraManager
 import org.catrobat.catroid.camera.ComputeCamera
+import org.catrobat.catroid.camera.VisualDetectionHandler
+import org.catrobat.catroid.camera.mlkitdetectors.FaceNameDetector
+import org.catrobat.catroid.camera.mlkitdetectors.ObjectDetectorResults
 import org.catrobat.catroid.common.CatroidService
 import org.catrobat.catroid.common.ServiceProvider
 import org.catrobat.catroid.content.Scope
@@ -48,6 +54,8 @@ import org.catrobat.catroid.formulaeditor.Formula
 import org.catrobat.catroid.formulaeditor.FormulaElement.ElementType
 import org.catrobat.catroid.formulaeditor.SensorHandler
 import org.catrobat.catroid.formulaeditor.SensorLoudness
+import org.catrobat.catroid.formulaeditor.SensorCustomEvent
+import org.catrobat.catroid.formulaeditor.SensorCustomEventListener
 import org.catrobat.catroid.stage.gamepad.GamepadUsage
 import org.catrobat.catroid.ui.settingsfragments.SettingsFragment
 import org.catrobat.catroid.utils.NumberFormats
@@ -56,12 +64,28 @@ import org.catrobat.catroid.utils.ShowTextUtils.AndroidStringProvider
 open class FormulaEditorComputeDialog(
     private val context: Context,
     private val scope: Scope
-) : AlertDialog(context), SensorEventListener {
+) : AlertDialog(context), SensorEventListener, SensorCustomEventListener {
     private var needsCamera = false
     private var camera: ComputeCamera? = null
+    private var cameraManager: CameraManager? = null
     private var formulaToCompute: Formula? = null
     private var computeTextView: TextView? = null
     private var gamepadInput: FormulaEditorGamepadInput? = null
+
+    private val objectDetectionListener: () -> Unit = {
+        if (cameraManager != null) {
+            computeTextView?.post {
+                showFormulaResult(scope, AndroidStringProvider(context))
+            }
+        }
+    }
+    private val faceNameListener: () -> Unit = {
+        if (cameraManager != null) {
+            computeTextView?.post {
+                showFormulaResult(scope, AndroidStringProvider(context))
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -125,6 +149,16 @@ open class FormulaEditorComputeDialog(
             SensorHandler.registerListener(this)
         }
 
+        if (requiresVisualDetection(resourcesSet)) {
+            cameraManager = CameraManager(context.findHostActivity())
+            cameraManager?.startDetection()
+            VisualDetectionHandler.addListener(this)
+            ObjectDetectorResults.addListener(objectDetectionListener)
+            if (resourcesSet.contains(Brick.FACE_NAME_DETECTION)) {
+                FaceNameDetector.addListener(faceNameListener)
+            }
+        }
+
         val usedGamepadButtons =
             GamepadUsage.buttonsForCompute(formula, ProjectManager.getInstance().currentProject)
         val usedGamepadSticks = GamepadUsage.sticksUsedBy(formula)
@@ -161,16 +195,42 @@ open class FormulaEditorComputeDialog(
 
     override fun onStop() {
         camera?.stop()
+        VisualDetectionHandler.removeListener(this)
         gamepadInput?.stop()
+        ObjectDetectorResults.removeListener(objectDetectionListener)
+        FaceNameDetector.removeListener(faceNameListener)
         SensorHandler.unregisterListener(this)
         SensorHandler.stopSensorListeners()
         ServiceProvider.getService<BluetoothDeviceService>(CatroidService.BLUETOOTH_DEVICE_SERVICE).pause()
+        cameraManager?.run {
+            destroy()
+            (previewView.parent as? ViewGroup)?.removeView(previewView)
+        }
+        cameraManager = null
         super.onStop()
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
         dismiss()
         return true
+    }
+
+    private fun requiresVisualDetection(resourcesSet: Brick.ResourcesSet): Boolean {
+        return resourcesSet.contains(Brick.FACE_DETECTION) ||
+            resourcesSet.contains(Brick.FACE_NAME_DETECTION) ||
+            resourcesSet.contains(Brick.OBJECT_DETECTION) ||
+            resourcesSet.contains(Brick.POSE_DETECTION) ||
+            resourcesSet.contains(Brick.TEXT_DETECTION)
+    }
+
+    private fun Context.findHostActivity(): Activity {
+        var currentContext: Context = this
+        while (currentContext is ContextWrapper) {
+            if (currentContext is Activity) return currentContext
+            currentContext = currentContext.baseContext
+        }
+        return currentContext as? Activity
+            ?: throw IllegalArgumentException("Formula editor context is not attached to an Activity")
     }
 
     private fun showFormulaResult(scope: Scope, stringProvider: Formula.StringProvider) {
@@ -189,6 +249,10 @@ open class FormulaEditorComputeDialog(
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
 
     override fun onSensorChanged(event: SensorEvent?) {
+        showFormulaResult(scope, AndroidStringProvider(context))
+    }
+
+    override fun onCustomSensorChanged(event: SensorCustomEvent?) {
         showFormulaResult(scope, AndroidStringProvider(context))
     }
 

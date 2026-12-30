@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,17 +23,10 @@
 
 package org.catrobat.catroid.camera.mlkitdetectors
 
-import android.media.Image
-import android.util.Log
-import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.face.FaceDetection
 import com.google.mlkit.vision.face.FaceDetectorOptions
-import org.catrobat.catroid.CatroidApplication
 import org.catrobat.catroid.R
-import org.catrobat.catroid.camera.CatdroidImageAnalyzer
-import org.catrobat.catroid.camera.DetectorsCompleteListener
 import org.catrobat.catroid.camera.VisualDetectionHandler
-import org.catrobat.catroid.stage.StageActivity
 
 private val faceDetectionClient by lazy {
     FaceDetection.getClient(
@@ -45,36 +38,27 @@ private val faceDetectionClient by lazy {
 }
 
 object FaceDetector : Detector {
-    override fun processImage(
-        mediaImage: Image,
-        inputImage: InputImage,
-        onCompleteListener: DetectorsCompleteListener
-    ) {
-        faceDetectionClient.process(inputImage)
+    override fun processImage(request: DetectorRequest) {
+        faceDetectionClient.process(request.inputImage)
             .addOnSuccessListener { faces ->
+                if (!request.session.isActive()) return@addOnSuccessListener
                 val translatedFaces =
                     VisualDetectionHandler.translateGoogleFaceToVisualDetectionFace(faces)
                 VisualDetectionHandler.handleAlreadyExistingFaces(translatedFaces)
                 VisualDetectionHandler.handleNewFaces(translatedFaces)
                 VisualDetectionHandler.updateAllFaceSensorValues(
-                    mediaImage.width,
-                    mediaImage.height
+                    request.mediaImage.width,
+                    request.mediaImage.height,
+                    request.frontCamera
                 )
             }
             .addOnFailureListener { e ->
-                VisualDetectionHandler.updateFaceDetectionStatusSensorValues()
-                val context = CatroidApplication.getAppContext()
-                StageActivity.messageHandler.obtainMessage(
-                    StageActivity.SHOW_TOAST,
-                    arrayListOf(context.getString(R.string.camera_error_face_detection))
-                ).sendToTarget()
-                Log.e(
-                    javaClass.simpleName,
-                    CatdroidImageAnalyzer.DETECTION_PROCESS_ERROR_MESSAGE,
-                    e
-                )
+                if (request.session.isActive()) {
+                    VisualDetectionHandler.updateFaceDetectionStatusSensorValues()
+                    request.onError(R.string.camera_error_face_detection, e)
+                }
             }.addOnCompleteListener {
-                onCompleteListener.onComplete()
+                request.onCompleteListener.onComplete()
             }
     }
 }

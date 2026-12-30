@@ -39,6 +39,7 @@ import androidx.test.espresso.matcher.RootMatchers.isDialog
 import androidx.test.espresso.matcher.ViewMatchers.withId
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.rule.GrantPermissionRule
+import android.util.Log
 import com.google.mlkit.vision.common.InputImage
 import io.mockk.mockk
 import io.mockk.verify
@@ -47,9 +48,11 @@ import org.catrobat.catroid.facerecognition.FaceRecognitionHarness.Companion.PER
 import org.catrobat.catroid.facerecognition.FaceRecognitionHarness.Companion.PERSON_B
 import org.catrobat.catroid.R
 import org.catrobat.catroid.camera.DetectorsCompleteListener
+import org.catrobat.catroid.camera.CameraDetectionSession
 import org.catrobat.catroid.camera.VisualDetectionHandler
 import org.catrobat.catroid.camera.mlkitdetectors.FaceDetector
 import org.catrobat.catroid.camera.mlkitdetectors.FaceNameDetector
+import org.catrobat.catroid.camera.mlkitdetectors.DetectorRequest
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.Script
 import org.catrobat.catroid.content.StartScript
@@ -589,12 +592,22 @@ class FaceNameSensorStageTest {
         val photo = harness.fixtureBitmap(fileName)
         val image = imageOfSize(photo)
         val frame = mockk<ImageProxy>(relaxed = true)
-        FaceDetector.processImage(image, InputImage.fromBitmap(photo, 0), DetectorsCompleteListener(1, frame))
+        FaceDetector.processImage(
+            DetectorRequest(
+                image,
+                InputImage.fromBitmap(photo, 0),
+                DetectorsCompleteListener(1, frame),
+                frontCamera = true,
+                onError = { _, _ -> },
+                session = CameraDetectionSession()
+            )
+        )
         waitUntil("ML Kit to release the frame") {
             try {
                 verify(exactly = 1) { frame.close() }
                 true
             } catch (notYet: AssertionError) {
+                Log.d("FaceNameSensorStageTest", "Camera frame is not released yet", notYet)
                 false
             }
         }

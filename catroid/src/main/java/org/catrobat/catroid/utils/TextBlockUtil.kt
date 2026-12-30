@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -33,9 +33,9 @@ import com.huawei.hms.mlsdk.langdetect.local.MLLocalLangDetectorSetting
 import com.huawei.hms.mlsdk.text.MLText
 import org.catrobat.catroid.CatroidApplication
 import org.catrobat.catroid.ProjectManager
+import org.catrobat.catroid.camera.CameraDetectionSession
 import org.catrobat.catroid.camera.VisualDetectionHandler.coordinatesFromRelativePosition
 import org.catrobat.catroid.common.ScreenValues.currentScreenResolution
-import org.catrobat.catroid.stage.StageActivity
 import org.koin.java.KoinJavaComponent.get
 import kotlin.math.roundToInt
 
@@ -46,6 +46,9 @@ object TextBlockUtil {
     private var textBlockLanguages = mutableMapOf<Int, String>()
     private var imageWidth = 0
     private var imageHeight = 0
+    private var frontCamera = false
+    private var frameGeneration = 0L
+    private var activeSession: CameraDetectionSession? = null
     private const val MAX_TEXT_SIZE = 100
     private var languageIdentifierGoogle: LanguageIdentifier? = null
     private var languageIdentifierHuawei: MLLocalLangDetector? = null
@@ -67,10 +70,35 @@ object TextBlockUtil {
         }
     }
 
-    fun setTextBlocksGoogle(text: List<Text.TextBlock>, width: Int, height: Int) {
+    @Synchronized
+    fun beginSession(session: CameraDetectionSession) {
+        activeSession = session
+        clear()
+    }
+
+    @Synchronized
+    fun endSession(session: CameraDetectionSession) {
+        if (activeSession === session) {
+            activeSession = null
+            clear()
+        }
+    }
+
+    @Synchronized
+    fun setTextBlocksGoogle(
+        text: List<Text.TextBlock>,
+        width: Int,
+        height: Int,
+        frontCamera: Boolean,
+        session: CameraDetectionSession
+    ) {
+        if (activeSession !== session || !session.isActive()) return
+        val generation = ++frameGeneration
         imageWidth = width
         imageHeight = height
+        this.frontCamera = frontCamera
 
+        textBlocks.clear()
         textBlockLanguages.clear()
         textBlockBoundingBoxes.clear()
 
@@ -79,15 +107,28 @@ object TextBlockUtil {
             textBlock.boundingBox?.let { textBlockBoundingBoxes.add(index, it) }
             languageIdentifierGoogle?.identifyLanguage(textBlock.text)
                 ?.addOnSuccessListener { languageCode ->
-                    textBlockLanguages[index] = languageCode
+                    synchronized(this) {
+                        if (generation == frameGeneration) textBlockLanguages[index] = languageCode
+                    }
                 }
         }
     }
 
-    fun setTextBlocksHuawei(text: List<MLText.Block>, width: Int, height: Int) {
+    @Synchronized
+    fun setTextBlocksHuawei(
+        text: List<MLText.Block>,
+        width: Int,
+        height: Int,
+        frontCamera: Boolean,
+        session: CameraDetectionSession
+    ) {
+        if (activeSession !== session || !session.isActive()) return
+        val generation = ++frameGeneration
         imageWidth = width
         imageHeight = height
+        this.frontCamera = frontCamera
 
+        textBlocks.clear()
         textBlockLanguages.clear()
         textBlockBoundingBoxes.clear()
 
@@ -97,23 +138,39 @@ object TextBlockUtil {
             val firstBestDetectTask =
                 languageIdentifierHuawei?.firstBestDetect(textBlock.stringValue)
             firstBestDetectTask?.addOnSuccessListener { languageCode ->
-                textBlockLanguages[index] = languageCode
+                synchronized(this) {
+                    if (generation == frameGeneration) textBlockLanguages[index] = languageCode
+                }
             }
         }
     }
 
+    @Synchronized
+    fun clear() {
+        frameGeneration++
+        textBlocks.clear()
+        textBlockBoundingBoxes.clear()
+        textBlockLanguages.clear()
+        imageWidth = 0
+        imageHeight = 0
+        frontCamera = false
+    }
+
+    @Synchronized
     fun getTextBlock(index: Int): String = textBlocks.getOrNull(index - 1) ?: "0"
 
+    @Synchronized
     fun getTextBlockLanguage(index: Int): String = textBlockLanguages[index - 1] ?: "0"
 
+    @Synchronized
     fun getCenterCoordinates(index: Int): Point {
         val textBlockBounds = textBlockBoundingBoxes.getOrNull(index - 1) ?: return Point(0, 0)
-        val isCameraFacingFront = StageActivity.getActiveCameraManager()?.isCameraFacingFront ?: return Point(0, 0)
+        if (imageWidth <= 0 || imageHeight <= 0) return Point(0, 0)
         val aspectRatio = imageWidth.toDouble() / imageHeight
 
         return if (ProjectManager.getInstance().isCurrentProjectLandscapeMode) {
             var relativeX = textBlockBounds.exactCenterX().toDouble() / imageWidth
-            relativeX = if (isCameraFacingFront) 1 - relativeX else relativeX
+            relativeX = if (frontCamera) 1 - relativeX else relativeX
             coordinatesFromRelativePosition(
                 relativeX,
                 currentScreenResolution.width.toDouble(),
@@ -122,7 +179,7 @@ object TextBlockUtil {
             )
         } else {
             var relativeX = textBlockBounds.exactCenterX().toDouble() / imageHeight
-            relativeX = if (isCameraFacingFront) 1 - relativeX else relativeX
+            relativeX = if (frontCamera) 1 - relativeX else relativeX
             coordinatesFromRelativePosition(
                 relativeX,
                 currentScreenResolution.height / aspectRatio,
@@ -132,6 +189,7 @@ object TextBlockUtil {
         }
     }
 
+    @Synchronized
     fun getSize(index: Int): Double {
         val textBlockBounds = textBlockBoundingBoxes.getOrNull(index - 1) ?: return 0.0
         var relativeTextBlockSize = textBlockBounds.width().toFloat() / imageWidth

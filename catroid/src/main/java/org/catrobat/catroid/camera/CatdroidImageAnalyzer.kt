@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,6 +28,7 @@ import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
 import com.google.mlkit.vision.common.InputImage
 import org.catrobat.catroid.camera.mlkitdetectors.Detector
+import org.catrobat.catroid.camera.mlkitdetectors.DetectorRequest
 import org.catrobat.catroid.camera.mlkitdetectors.FaceDetector
 import org.catrobat.catroid.camera.mlkitdetectors.FaceNameDetector
 import org.catrobat.catroid.camera.mlkitdetectors.ObjectDetector
@@ -41,11 +42,20 @@ import org.catrobat.catroid.ui.settingsfragments.SettingsFragment.isAITextRecogn
 import java.util.concurrent.atomic.AtomicInteger
 
 object CatdroidImageAnalyzer : ImageAnalysis.Analyzer {
-    const val DETECTION_PROCESS_ERROR_MESSAGE: String = "Could not analyze image."
     private val activeDetectors = ArrayList<Detector>()
+    private var frontCamera = true
+    @Volatile
+    private var onDetectionError: (Int, Exception) -> Unit = { _, _ -> }
+    @Volatile
+    private var detectionSession = CameraDetectionSession()
 
     @ExperimentalGetImage
     override fun analyze(imageProxy: ImageProxy) {
+        val session = detectionSession
+        if (!session.isActive()) {
+            imageProxy.close()
+            return
+        }
         val mediaImage = imageProxy.image
         if (mediaImage == null || activeDetectors.isEmpty()) {
             // Nobody would release this frame, and the camera sends no more until
@@ -57,12 +67,29 @@ object CatdroidImageAnalyzer : ImageAnalysis.Analyzer {
             val completeListener = DetectorsCompleteListener(activeDetectors.size, imageProxy)
             val image = InputImage.fromMediaImage(mediaImage, imageProxy.imageInfo.rotationDegrees)
             for (detector in activeDetectors) {
-                detector.processImage(mediaImage, image, completeListener)
+                detector.processImage(
+                    DetectorRequest(
+                        mediaImage,
+                        image,
+                        completeListener,
+                        frontCamera,
+                        onDetectionError,
+                        session
+                    )
+                )
             }
         }
     }
 
-    fun setActiveDetectorsWithContext(context: Context?) {
+    fun setActiveDetectorsWithContext(
+        context: Context?,
+        frontCamera: Boolean,
+        onError: (messageResId: Int, exception: Exception) -> Unit,
+        session: CameraDetectionSession
+    ) {
+        this.frontCamera = frontCamera
+        onDetectionError = onError
+        detectionSession = session
         activeDetectors.clear()
         context?.let {
             if (isAIFaceDetectionSharedPreferenceEnabled(it)) {
@@ -81,6 +108,14 @@ object CatdroidImageAnalyzer : ImageAnalysis.Analyzer {
                 activeDetectors.add(FaceNameDetector)
             }
         }
+    }
+
+    fun clearDetectionErrorCallback() {
+        onDetectionError = { _, _ -> }
+    }
+
+    fun clearDetectionErrorCallbackIfCurrent(callback: (Int, Exception) -> Unit) {
+        if (onDetectionError === callback) clearDetectionErrorCallback()
     }
 }
 

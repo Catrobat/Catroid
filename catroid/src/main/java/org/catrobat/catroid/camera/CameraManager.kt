@@ -22,6 +22,7 @@
  */
 package org.catrobat.catroid.camera
 
+import android.app.Activity
 import android.content.pm.PackageManager
 import android.util.Log
 import android.view.View
@@ -38,21 +39,29 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
 import org.catrobat.catroid.R
+import org.catrobat.catroid.camera.mlkitdetectors.ObjectDetectorResults
 import org.catrobat.catroid.content.CameraDistanceSource
 import org.catrobat.catroid.stage.StageActivity
 import org.catrobat.catroid.ui.settingsfragments.SettingsFragment.isAIFaceNameDetectionSharedPreferenceEnabled
 import org.catrobat.catroid.utils.MobileServiceAvailability
+import org.catrobat.catroid.utils.TextBlockUtil
 import org.catrobat.catroid.utils.ToastUtil
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import org.koin.java.KoinJavaComponent.get
+import java.lang.ref.WeakReference
+import java.util.concurrent.atomic.AtomicBoolean
 
-class CameraManager(private val stageActivity: StageActivity, stageView: View?) : LifecycleOwner, CameraDistanceSource {
-    private val distance = stageView?.let { CameraDistance(stageActivity.mainExecutor) }
-    private val cameraProvider = ProcessCameraProvider.getInstance(stageActivity).get()
+class CameraManager(private val activity: Activity, stageView: View? = null) : LifecycleOwner, CameraDistanceSource {
+    private val detectionSession = CameraDetectionSession()
+    private var activeDetectionErrorCallback: ((Int, Exception) -> Unit)? = null
+    private var activeDetectionCallbackEnabled: AtomicBoolean? = null
+    private val distance = (activity as? StageActivity)?.takeIf { stageView != null }
+        ?.let { CameraDistance(it.mainExecutor) }
+    private val cameraProvider = ProcessCameraProvider.getInstance(activity).get()
     private val lifecycle = LifecycleRegistry(this)
-    val previewView = PreviewView(stageActivity).apply {
+    val previewView = PreviewView(activity).apply {
         if (stageView != null && distance != null) trackGeometry(stageView, distance::setGeometry)
         visibility = View.INVISIBLE
     }
@@ -63,10 +72,9 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     private var currentCamera: Camera? = null
     private val defaultCameraSelector: CameraSelector
     private var currentCameraSelector: CameraSelector
-
     val hasFrontCamera = cameraProvider.hasCamera(CameraSelector.DEFAULT_FRONT_CAMERA)
     val hasBackCamera = cameraProvider.hasCamera(CameraSelector.DEFAULT_BACK_CAMERA)
-    val hasFlash = stageActivity.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)
+    val hasFlash = activity.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH)
 
     @Volatile
     var previewVisible = false
@@ -84,7 +92,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
 
     init {
         if (hasFrontCamera || hasBackCamera) {
-            stageActivity.addContentView(
+            activity.addContentView(
                 previewView,
                 FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT)
             )
@@ -112,6 +120,12 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         return distance?.distanceAt(stage, x, y) ?: DistanceReadings.UNKNOWN
     }
 
+    private enum class DetectorBackend {
+        GOOGLE, HUAWEI
+    }
+
+    private var activeDetectorBackend: DetectorBackend? = null
+
     @Synchronized
     fun reset() {
         flashOn = false
@@ -123,8 +137,17 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
 
     @Synchronized
     fun destroy() {
+        detectionSession.close()
+        ObjectDetectorResults.endSession(detectionSession)
+        TextBlockUtil.endSession(detectionSession)
         distance?.bind(null)
+        analysisUseCase.clearAnalyzer()
+        cameraProvider.unbind(previewUseCase, analysisUseCase)
         lifecycle.currentState = Lifecycle.State.DESTROYED
+
+        clearActiveDetectionErrorCallback()
+        activeDetectorBackend = null
+
         analysisExecutor.shutdown()
     }
 
@@ -144,14 +167,14 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     @Synchronized
     fun switchToFrontCamera() {
         if (hasFrontCamera) {
-            runInMainThreadAndWait(Runnable { switchCamera(CameraSelector.DEFAULT_FRONT_CAMERA) })
+            runInMainThreadAndWait { switchCamera(CameraSelector.DEFAULT_FRONT_CAMERA) }
         }
     }
 
     @Synchronized
     fun switchToBackCamera() {
         if (hasBackCamera) {
-            runInMainThreadAndWait(Runnable { switchCamera(CameraSelector.DEFAULT_BACK_CAMERA) })
+            runInMainThreadAndWait { switchCamera(CameraSelector.DEFAULT_BACK_CAMERA) }
         }
     }
 
@@ -176,14 +199,14 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     fun startPreview() {
         if (previewVisible.not()) {
             previewVisible = true
-            runInMainThreadAndWait(Runnable {
+            runInMainThreadAndWait {
                 previewView.visibility = View.VISIBLE
                 if (cameraProvider.isBound(previewUseCase).not()) {
                     bindPreview()
                 } else {
                     distance?.bind(currentCamera)
                 }
-            })
+            }
         }
     }
 
@@ -191,14 +214,14 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     fun stopPreview() {
         if (previewVisible) {
             previewVisible = false
-            runInMainThreadAndWait(Runnable {
+            runInMainThreadAndWait {
                 if (flashOn.not()) {
                     unbindPreview()
                 } else {
                     distance?.bind(null)
                 }
                 previewView.visibility = View.INVISIBLE
-            })
+            }
         }
     }
 
@@ -210,7 +233,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
                 switchToBackCamera()
             }
             if (cameraProvider.isBound(previewUseCase).not()) {
-                runInMainThreadAndWait(Runnable { bindPreview() })
+                runInMainThreadAndWait { bindPreview() }
             } else {
                 currentCamera?.cameraControl?.enableTorch(true)
             }
@@ -223,7 +246,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
             flashOn = false
             currentCamera?.cameraControl?.enableTorch(false)
             if (previewVisible.not()) {
-                runInMainThreadAndWait(Runnable { unbindPreview() })
+                runInMainThreadAndWait { unbindPreview() }
             }
         }
     }
@@ -232,6 +255,8 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     fun startDetection(): Boolean {
         if (detectionOn.not()) {
             detectionOn = true
+            ObjectDetectorResults.beginSession(detectionSession)
+            TextBlockUtil.beginSession(detectionSession)
             bindFaceAndTextDetector()
         }
         return true
@@ -241,7 +266,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         previewView.visibility = View.VISIBLE
         return bindUseCase(previewUseCase).also {
             previewView.clearGeometry()
-            previewUseCase.setSurfaceProvider(previewView.createSurfaceProvider())
+            previewUseCase.surfaceProvider = previewView.createSurfaceProvider()
             if (it && previewVisible) distance?.bind(currentCamera)
             if (previewVisible.not()) {
                 previewView.visibility = View.INVISIBLE
@@ -263,21 +288,75 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     private val analysisExecutor: ExecutorService by lazy { Executors.newSingleThreadExecutor() }
 
     @UiThread
-    private fun bindFaceAndTextDetector() = bindUseCase(analysisUseCase).also {
+    private fun bindFaceAndTextDetector() {
+        if (!bindUseCase(analysisUseCase)) return
+        clearActiveDetectionErrorCallback()
         val mobileServiceAvailability = get(MobileServiceAvailability::class.java)
         // Face names need no mobile services, unlike the ML Kit and Huawei detectors.
-        val faceNames = isAIFaceNameDetectionSharedPreferenceEnabled(stageActivity)
+        val faceNames = isAIFaceNameDetectionSharedPreferenceEnabled(activity)
         when {
-            mobileServiceAvailability.isGmsAvailable(stageActivity) -> {
-                CatdroidImageAnalyzer.setActiveDetectorsWithContext(this.stageActivity.context)
+            mobileServiceAvailability.isGmsAvailable(activity) -> {
+                activeDetectorBackend = DetectorBackend.GOOGLE
+                val errorCallback = createDetectionErrorCallback()
+                activeDetectionErrorCallback = errorCallback
+                CatdroidImageAnalyzer.setActiveDetectorsWithContext(
+                    activity,
+                    isCameraFacingFront,
+                    errorCallback,
+                    detectionSession
+                )
                 analysisUseCase.setAnalyzer(analysisExecutor, CatdroidImageAnalyzer)
             }
-            mobileServiceAvailability.isHmsAvailable(stageActivity) -> analysisUseCase.setAnalyzer(
-                analysisExecutor,
-                if (faceNames) FaceNameFirstAnalyzer(FaceTextPoseDetectorHuawei) else FaceTextPoseDetectorHuawei
-            )
-            faceNames -> analysisUseCase.setAnalyzer(analysisExecutor, FaceNameFirstAnalyzer(null))
+            mobileServiceAvailability.isHmsAvailable(activity) -> {
+                activeDetectorBackend = DetectorBackend.HUAWEI
+                val errorCallback = createDetectionErrorCallback()
+                activeDetectionErrorCallback = errorCallback
+                FaceTextPoseDetectorHuawei.setFrontCamera(isCameraFacingFront, errorCallback, detectionSession)
+                analysisUseCase.setAnalyzer(
+                    analysisExecutor,
+                    FaceNameFirstAnalyzer(FaceTextPoseDetectorHuawei, isCameraFacingFront, detectionSession)
+                )
+            }
+            else -> {
+                activeDetectorBackend = null
+                analysisUseCase.setAnalyzer(
+                    analysisExecutor,
+                    if (faceNames) {
+                        FaceNameFirstAnalyzer(null, isCameraFacingFront, detectionSession)
+                    } else {
+                        ImageAnalysis.Analyzer { it.close() }
+                    }
+                )
+            }
         }
+    }
+
+    private fun createDetectionErrorCallback(): (Int, Exception) -> Unit {
+        val activityReference = WeakReference(activity)
+        val active = AtomicBoolean(true)
+        activeDetectionCallbackEnabled = active
+        return callback@{ messageResId, exception ->
+            if (!active.get() || !detectionSession.isActive()) return@callback
+            Log.e(TAG, "Visual detection failed", exception)
+            val activity = activityReference.get() ?: return@callback
+            activity.runOnUiThread {
+                if (active.get() && detectionSession.isActive()) {
+                    ToastUtil.showError(activity, activity.getString(messageResId))
+                }
+            }
+        }
+    }
+
+    private fun clearActiveDetectionErrorCallback() {
+        val callback = activeDetectionErrorCallback ?: return
+        activeDetectionCallbackEnabled?.set(false)
+        when (activeDetectorBackend) {
+            DetectorBackend.GOOGLE -> CatdroidImageAnalyzer.clearDetectionErrorCallbackIfCurrent(callback)
+            DetectorBackend.HUAWEI -> FaceTextPoseDetectorHuawei.clearDetectionErrorCallbackIfCurrent(callback)
+            null -> Unit
+        }
+        activeDetectionErrorCallback = null
+        activeDetectionCallbackEnabled = null
     }
 
     @UiThread
@@ -307,7 +386,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
 
     private fun runInMainThreadAndWait(runnable: Runnable) {
         val executionLatch = CountDownLatch(1)
-        stageActivity.runOnUiThread {
+        activity.runOnUiThread {
             try {
                 runnable.run()
             } finally {
@@ -318,7 +397,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     }
 
     private fun handleError() {
-        ToastUtil.showError(stageActivity, stageActivity.getString(R.string.camera_error_generic))
+        ToastUtil.showError(activity, activity.getString(R.string.camera_error_generic))
         destroy()
     }
 

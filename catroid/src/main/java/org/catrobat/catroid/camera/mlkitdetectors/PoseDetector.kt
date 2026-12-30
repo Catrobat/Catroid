@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,13 +23,9 @@
 
 package org.catrobat.catroid.camera.mlkitdetectors
 
-import android.media.Image
-import android.util.Log
-import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.pose.PoseDetection
 import com.google.mlkit.vision.pose.defaults.PoseDetectorOptions
-import org.catrobat.catroid.camera.CatdroidImageAnalyzer
-import org.catrobat.catroid.camera.DetectorsCompleteListener
+import org.catrobat.catroid.R
 import org.catrobat.catroid.camera.VisualDetectionHandler
 
 private val poseDetectionClient by lazy {
@@ -41,28 +37,23 @@ private val poseDetectionClient by lazy {
 }
 
 object PoseDetector : Detector {
-
-    override fun processImage(
-        mediaImage: Image,
-        inputImage: InputImage,
-        onCompleteListener: DetectorsCompleteListener
-    ) {
-        poseDetectionClient.process(inputImage)
+    override fun processImage(request: DetectorRequest) {
+        poseDetectionClient.process(request.inputImage)
             .addOnSuccessListener { pose ->
+                if (!request.session.isActive()) return@addOnSuccessListener
                 VisualDetectionHandler.updateAllPoseSensorValues(
                     pose,
-                    mediaImage.width,
-                    mediaImage.height
+                    request.mediaImage.width,
+                    request.mediaImage.height,
+                    request.frontCamera
                 )
             }
             .addOnFailureListener { exception ->
-                Log.e(
-                    javaClass.simpleName,
-                    CatdroidImageAnalyzer.DETECTION_PROCESS_ERROR_MESSAGE,
-                    exception
-                )
+                if (request.session.isActive()) {
+                    request.onError(R.string.camera_error_generic, exception)
+                }
             }.addOnCompleteListener {
-                onCompleteListener.onComplete()
+                request.onCompleteListener.onComplete()
             }
     }
 }

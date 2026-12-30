@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,11 +26,17 @@ package org.catrobat.catroid.camera.mlkitdetectors
 import android.media.Image
 import com.google.mlkit.vision.common.InputImage
 import org.catrobat.catroid.camera.DetectorsCompleteListener
+import org.catrobat.catroid.camera.CameraDetectionSession
+
+data class DetectorRequest(
+    val mediaImage: Image,
+    val inputImage: InputImage,
+    val onCompleteListener: DetectorsCompleteListener,
+    val frontCamera: Boolean,
+    val onError: (messageResId: Int, exception: Exception) -> Unit,
+    val session: CameraDetectionSession
+)
 
 fun interface Detector {
-    fun processImage(
-        mediaImage: Image,
-        inputImage: InputImage,
-        onCompleteListener: DetectorsCompleteListener
-    )
+    fun processImage(request: DetectorRequest)
 }

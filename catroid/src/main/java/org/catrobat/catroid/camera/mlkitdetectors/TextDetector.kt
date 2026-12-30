@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,16 +23,10 @@
 
 package org.catrobat.catroid.camera.mlkitdetectors
 
-import android.media.Image
-import android.util.Log
-import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import org.catrobat.catroid.R
-import org.catrobat.catroid.camera.CatdroidImageAnalyzer
-import org.catrobat.catroid.camera.DetectorsCompleteListener
 import org.catrobat.catroid.camera.VisualDetectionHandler
-import org.catrobat.catroid.stage.StageActivity
 import org.catrobat.catroid.utils.TextBlockUtil
 
 private val textDetectionClient by lazy {
@@ -40,33 +34,25 @@ private val textDetectionClient by lazy {
 }
 
 object TextDetector : Detector {
-    override fun processImage(
-        mediaImage: Image,
-        inputImage: InputImage,
-        onCompleteListener: DetectorsCompleteListener
-    ) {
-        textDetectionClient.process(inputImage)
+    override fun processImage(request: DetectorRequest) {
+        textDetectionClient.process(request.inputImage)
             .addOnSuccessListener { text ->
-                VisualDetectionHandler.updateTextSensorValues(text.text, text.textBlocks.size)
+                if (!request.session.isActive()) return@addOnSuccessListener
                 TextBlockUtil.setTextBlocksGoogle(
                     text.textBlocks,
-                    mediaImage.width,
-                    mediaImage.height
+                    request.mediaImage.width,
+                    request.mediaImage.height,
+                    request.frontCamera,
+                    request.session
                 )
+                VisualDetectionHandler.updateTextSensorValues(text.text, text.textBlocks.size)
             }
             .addOnFailureListener { e ->
-                val context = StageActivity.activeStageActivity.get()
-                StageActivity.messageHandler.obtainMessage(
-                    StageActivity.SHOW_TOAST,
-                    arrayListOf(context?.getString(R.string.camera_error_text_detection))
-                ).sendToTarget()
-                Log.e(
-                    javaClass.simpleName,
-                    CatdroidImageAnalyzer.DETECTION_PROCESS_ERROR_MESSAGE,
-                    e
-                )
+                if (request.session.isActive()) {
+                    request.onError(R.string.camera_error_text_detection, e)
+                }
             }.addOnCompleteListener {
-                onCompleteListener.onComplete()
+                request.onCompleteListener.onComplete()
             }
     }
 }

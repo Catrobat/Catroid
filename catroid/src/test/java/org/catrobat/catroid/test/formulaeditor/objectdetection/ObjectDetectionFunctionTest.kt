@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -27,6 +27,8 @@ import android.graphics.Rect
 import com.google.mlkit.vision.objects.DetectedObject
 import com.google.mlkit.vision.objects.DetectedObject.Label
 import org.catrobat.catroid.camera.mlkitdetectors.ObjectDetectorOnSuccessListener
+import org.catrobat.catroid.camera.CameraDetectionSession
+import org.catrobat.catroid.camera.mlkitdetectors.ObjectDetectorResults
 import org.catrobat.catroid.formulaeditor.Functions
 import org.catrobat.catroid.formulaeditor.Functions.ID_OF_DETECTED_OBJECT
 import org.catrobat.catroid.formulaeditor.Functions.OBJECT_WITH_ID_VISIBLE
@@ -63,6 +65,7 @@ class ObjectDetectionFunctionTest(
     }
 
     private var successListener: ObjectDetectorOnSuccessListener? = null
+    private val session = CameraDetectionSession()
     private var detectedObjects: MutableList<DetectedObject> = mutableListOf(
         DetectedObject(
             Rect(0, 0, 0, 0),
@@ -78,7 +81,8 @@ class ObjectDetectionFunctionTest(
 
     @Before
     fun setUp() {
-        successListener = ObjectDetectorOnSuccessListener()
+        ObjectDetectorResults.beginSession(session)
+        successListener = ObjectDetectorOnSuccessListener(session)
     }
 
     @Test
