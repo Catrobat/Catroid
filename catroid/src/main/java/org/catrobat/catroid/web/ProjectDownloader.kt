@@ -127,7 +127,10 @@ class ProjectDownloader @JvmOverloads constructor(
         val statusBarNotificationManager = StatusBarNotificationManager(context)
         val notificationData = statusBarNotificationManager.createProjectDownloadNotification(context, projectName)
         downloadIntent.putExtra(ProjectDownloadService.EXTRA_NOTIFICATION_DATA, notificationData)
-        statusBarNotificationManager.showOrUpdateNotification(context, notificationData, 0, null)
+        // Nothing removes the notification of a waiting download if the app process ends, so the user
+        // must be able to dismiss it. The service makes it ongoing when the download starts.
+        val waitingNotificationData = notificationData.copy(ongoing = false)
+        statusBarNotificationManager.showOrUpdateNotification(context, waitingNotificationData, 0, null)
 
         callbackWeakReference.get()?.onDownloadStarted(url)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
