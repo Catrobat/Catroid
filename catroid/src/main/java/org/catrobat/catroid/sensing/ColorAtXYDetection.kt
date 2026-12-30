@@ -117,8 +117,15 @@ class ColorAtXYDetection(
         val lookList: MutableList<Look> = getLooksOfRelevantSprites() ?: return HEX_COLOR_BLACK
 
         val batch = SpriteBatch()
-        val stagePixmap = createPicture(lookList, createProjectionMatrix(), batch)
+
+        val stagePixmap = createPicture(
+            lookList,
+            createProjectionMatrix(),
+            batch,
+            includePenLayer = true
+        )
         val color = Color(stagePixmap.getPixel(0, 0))
+
         return tryRgbaColorToRGBHexString(color, batch, stagePixmap)
     }
 
