@@ -34,7 +34,7 @@ import java.util.concurrent.atomic.AtomicReference
 abstract class CameraAction : AsynchronousAction() {
     protected abstract val command: CameraManager.Command
 
-    private class Request(val sceneRun: CameraManager.SceneState, val id: Long, val command: CameraManager.Command) {
+    private class Request(val sceneRun: CameraManager.SceneState, val operation: CameraManager.Operation) {
         @Volatile
         var deferred = false
 
@@ -42,20 +42,24 @@ abstract class CameraAction : AsynchronousAction() {
     }
 
     private val pending = AtomicReference<Request?>()
+    // A restore can still own this operation after the UI callback has finished.
+    private var issuedOperation: CameraManager.Operation? = null
 
     override fun act(delta: Float): Boolean {
         // Only a continued scene ticks its suspended actions again. A fresh start gets a new run.
         val request = pending.get()
         if (request?.deferred == true && request.belongsToCurrentScene()) {
             // Use a new callback token so the previous callback's cleanup cannot clear this retry.
-            post(Request(request.sceneRun, request.id, request.command))
+            post(Request(request.sceneRun, request.operation))
         }
         return super.act(delta)
     }
 
     override fun initialize() {
         val scene = StageActivity.stageListener?.sceneRun ?: return
-        post(Request(scene, scene.nextRequestId(), command))
+        val operation = CameraManager.Operation(scene.nextRequestId(), command)
+        issuedOperation = operation
+        post(Request(scene, operation))
     }
 
     private fun post(request: Request) {
@@ -72,11 +76,11 @@ abstract class CameraAction : AsynchronousAction() {
                 val operation = synchronized(request.sceneRun) {
                     if (pending.get() !== request) return@runOnUiThread
                     if (!request.belongsToCurrentScene()) {
-                        request.sceneRun.defer(request.id, request.command)
+                        request.sceneRun.defer(request.operation)
                         request.deferred = true
                         return@runOnUiThread
                     }
-                    request.sceneRun.prepare(request.id, request.command)
+                    request.sceneRun.prepare(request.operation)
                 }
                 operation?.let { it.applyTo(manager) }
             } finally {
@@ -92,7 +96,9 @@ abstract class CameraAction : AsynchronousAction() {
         pending.get() == null && StageActivity.stageListener?.sceneRun?.isRestoring != true
 
     override fun restart() {
-        pending.getAndSet(null)?.let { it.sceneRun.cancel(it.id) }
+        issuedOperation?.cancelled = true
+        issuedOperation = null
+        pending.getAndSet(null)?.let { it.sceneRun.cancel(it.operation) }
         super.restart()
     }
 }

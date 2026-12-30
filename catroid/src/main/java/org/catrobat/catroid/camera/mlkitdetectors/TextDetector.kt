@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -45,21 +45,22 @@ object TextDetector : Detector {
         inputImage: InputImage,
         onCompleteListener: DetectorsCompleteListener
     ) {
+        val results = onCompleteListener.results
         textDetectionClient.process(inputImage)
             .addOnSuccessListener { text ->
-                VisualDetectionHandler.updateTextSensorValues(text.text, text.textBlocks.size)
-                TextBlockUtil.setTextBlocksGoogle(
-                    text.textBlocks,
-                    mediaImage.width,
-                    mediaImage.height
-                )
+                results.publish {
+                    TextBlockUtil.setTextBlocksGoogle(text.textBlocks, mediaImage.width, mediaImage.height, results)
+                    VisualDetectionHandler.updateTextSensorValues(text.text, text.textBlocks.size)
+                }
             }
             .addOnFailureListener { e ->
-                val context = StageActivity.activeStageActivity.get()
-                StageActivity.messageHandler.obtainMessage(
-                    StageActivity.SHOW_TOAST,
-                    arrayListOf(context?.getString(R.string.camera_error_text_detection))
-                ).sendToTarget()
+                results.publish {
+                    val context = StageActivity.activeStageActivity.get()
+                    StageActivity.messageHandler.obtainMessage(
+                        StageActivity.SHOW_TOAST,
+                        arrayListOf(context?.getString(R.string.camera_error_text_detection))
+                    ).sendToTarget()
+                }
                 Log.e(
                     javaClass.simpleName,
                     CatdroidImageAnalyzer.DETECTION_PROCESS_ERROR_MESSAGE,

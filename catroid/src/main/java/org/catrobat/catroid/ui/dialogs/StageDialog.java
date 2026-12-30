@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -60,6 +60,7 @@ public class StageDialog extends Dialog implements View.OnClickListener {
 	private static final String TAG = StageDialog.class.getSimpleName();
 	private StageActivity stageActivity;
 	private StageListener stageListener;
+	private boolean restartPending;
 
 	public StageDialog(StageActivity stageActivity, StageListener stageListener, int theme) {
 		super(stageActivity, theme);
@@ -108,6 +109,9 @@ public class StageDialog extends Dialog implements View.OnClickListener {
 
 	@Override
 	public void onClick(View view) {
+		if (restartPending) {
+			return;
+		}
 		switch (view.getId()) {
 			case R.id.stage_dialog_button_back:
 				onBackPressed();
@@ -138,6 +142,9 @@ public class StageDialog extends Dialog implements View.OnClickListener {
 
 	@Override
 	public void onBackPressed() {
+		if (restartPending) {
+			return;
+		}
 		clearBroadcastMaps();
 		resetEmbroideryThreadColor();
 		dismiss();
@@ -179,19 +186,33 @@ public class StageDialog extends Dialog implements View.OnClickListener {
 		StageLifeCycleController.stageResume(stageActivity);
 	}
 
+	public boolean isRestartPending() {
+		return restartPending;
+	}
+
 	public void onRestartPressed() {
+		if (restartPending || StageActivity.stageListener != stageListener) {
+			return;
+		}
 		if (ProjectManager.getInstance().getCurrentProject().isCastProject()
 				&& !CastManager.getInstance().isConnected()) {
 			ToastUtil.showError(getContext(), stageActivity.getResources().getString(R.string.cast_error_not_connected_msg));
 			return;
 		}
 
-		clearBroadcastMaps();
-		resetEmbroideryThreadColor();
-
-		dismiss();
+		// Keep the menu open so an intervening activity resume cannot start the old scene.
+		restartPending = true;
 		SensorHandler.timerReferenceValue = SystemClock.uptimeMillis();
-		restartProject();
+		FaceNameDetector.reset();
+		FaceNameTrainAction.onProgramStart();
+		stageActivity.postRunnable(() -> {
+			// Paused scripts still draw. Replace actors only between frames.
+			if (StageActivity.stageListener == stageListener) {
+				clearBroadcastMaps();
+				resetEmbroideryThreadColor();
+				stageListener.reloadProject(this);
+			}
+		});
 	}
 
 	private void makeScreenshot() {
@@ -212,18 +233,17 @@ public class StageDialog extends Dialog implements View.OnClickListener {
 				});
 	}
 
-	private void restartProject() {
-		FaceNameDetector.reset();
-		FaceNameTrainAction.onProgramStart();
-		stageListener.reloadProject(this);
-		synchronized (this) {
-			try {
-				this.wait();
-			} catch (InterruptedException e) {
-				Log.e(TAG, "Thread activated too early!", e);
+	public void onProjectReloaded() {
+		stageActivity.runOnUiThread(() -> {
+			restartPending = false;
+			if (StageActivity.stageListener != stageListener || stageActivity.isFinishing() || stageActivity.isDestroyed()) {
+				return;
 			}
-		}
-		StageLifeCycleController.stageResume(stageActivity);
+			dismiss();
+			if (stageActivity.isActivityResumed()) {
+				StageLifeCycleController.stageResume(stageActivity);
+			}
+		});
 	}
 
 	private void toggleAxes() {

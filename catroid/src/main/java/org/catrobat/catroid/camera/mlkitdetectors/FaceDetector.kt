@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -52,22 +52,26 @@ object FaceDetector : Detector {
     ) {
         faceDetectionClient.process(inputImage)
             .addOnSuccessListener { faces ->
-                val translatedFaces =
-                    VisualDetectionHandler.translateGoogleFaceToVisualDetectionFace(faces)
-                VisualDetectionHandler.handleAlreadyExistingFaces(translatedFaces)
-                VisualDetectionHandler.handleNewFaces(translatedFaces)
-                VisualDetectionHandler.updateAllFaceSensorValues(
-                    mediaImage.width,
-                    mediaImage.height
-                )
+                onCompleteListener.results.publish {
+                    val translatedFaces =
+                        VisualDetectionHandler.translateGoogleFaceToVisualDetectionFace(faces)
+                    VisualDetectionHandler.handleAlreadyExistingFaces(translatedFaces)
+                    VisualDetectionHandler.handleNewFaces(translatedFaces)
+                    VisualDetectionHandler.updateAllFaceSensorValues(
+                        mediaImage.width,
+                        mediaImage.height
+                    )
+                }
             }
             .addOnFailureListener { e ->
-                VisualDetectionHandler.updateFaceDetectionStatusSensorValues()
-                val context = CatroidApplication.getAppContext()
-                StageActivity.messageHandler.obtainMessage(
-                    StageActivity.SHOW_TOAST,
-                    arrayListOf(context.getString(R.string.camera_error_face_detection))
-                ).sendToTarget()
+                onCompleteListener.results.publish {
+                    VisualDetectionHandler.updateFaceDetectionStatusSensorValues()
+                    val context = CatroidApplication.getAppContext()
+                    StageActivity.messageHandler.obtainMessage(
+                        StageActivity.SHOW_TOAST,
+                        arrayListOf(context.getString(R.string.camera_error_face_detection))
+                    ).sendToTarget()
+                }
                 Log.e(
                     javaClass.simpleName,
                     CatdroidImageAnalyzer.DETECTION_PROCESS_ERROR_MESSAGE,

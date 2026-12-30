@@ -303,7 +303,9 @@ public class Look extends Image {
 		scheduler.tick(delta);
 		if (sprite != null) {
 			sprite.runningStitch.update();
-			sprite.evaluateConditionScriptTriggers();
+			if (scheduler.canRunScripts()) {
+				sprite.evaluateConditionScriptTriggers();
+			}
 		}
 	}
 

@@ -66,10 +66,13 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         BACK(Control.LENS, CameraManager::switchToBackCamera)
     }
 
-    internal class Operation(private val id: Long, private val command: Command) {
+    internal class Operation(val id: Long, val command: Command) {
+        @Volatile
+        var cancelled = false
+
         @UiThread
         fun applyTo(manager: CameraManager) {
-            if (command.control == Control.LENS && id <= manager.lastLensRequest) return
+            if (command.control == Control.LENS && (cancelled || id <= manager.lastLensRequest)) return
             command.applyTo(manager)
             // Scenes share the lens. Flash On can select the rear camera or keep it selected.
             val rearFlash = command == Command.FLASH_ON &&
@@ -80,52 +83,73 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         }
     }
 
+    internal data class RestoreRequests(val lens: Operation?, val flash: Operation?)
+
     // The render thread saves this intent even when CameraX is still applying the previous scene.
     class SceneState {
         var preview = false
         var flash = false
+        @Volatile
         var detection = false
 
         private val lastApplied = EnumMap<Control, Long>(Control::class.java)
-        private val deferred = mutableMapOf<Long, Command>()
-        private var pendingLens: Operation? = null
+        private val deferred = mutableSetOf<Operation>()
 
         // Retries keep the original issue order, including across scene changes.
         internal fun nextRequestId() = requestIds.incrementAndGet()
 
         // Off and lens choices affect the restore itself. An On brick must wait for its script.
-        internal fun defer(id: Long, command: Command) {
-            if (command != Command.PREVIEW_ON && command != Command.FLASH_ON) {
-                deferred[id] = command
+        internal fun defer(operation: Operation) {
+            if (operation.command != Command.PREVIEW_ON && operation.command != Command.FLASH_ON) {
+                deferred.add(operation)
             }
         }
 
         @Synchronized
-        internal fun cancel(id: Long) {
-            deferred.remove(id)
+        internal fun cancel(operation: Operation) {
+            deferred.remove(operation)
         }
 
         // Called under the scene lock. CameraX runs only after the lock is released.
         @UiThread
-        internal fun prepare(id: Long, command: Command): Operation? {
-            if (id <= lastApplied.getOrDefault(command.control, 0L)) return null
-            lastApplied[command.control] = id
+        internal fun prepare(operation: Operation): Operation? {
+            if (isRestoring) {
+                // A restart can cancel this command without erasing another script's earlier request.
+                deferred.add(operation)
+                return null
+            }
+            return if (commit(operation)) operation else null
+        }
+
+        private fun commit(operation: Operation): Boolean {
+            val command = operation.command
+            if (operation.cancelled || operation.id <= lastApplied.getOrDefault(command.control, 0L)) return false
+            lastApplied[command.control] = operation.id
             when (command.control) {
                 Control.PREVIEW -> preview = command == Command.PREVIEW_ON
                 Control.FLASH -> flash = command == Command.FLASH_ON
-                // Switching now would rebind the outgoing preview or torch before its cleanup.
-                Control.LENS -> if (isRestoring) pendingLens = Operation(id, command)
+                Control.LENS -> Unit
             }
-            return if (isRestoring) null else Operation(id, command)
+            return true
         }
 
         @UiThread
-        internal fun prepareRestore(): Operation? {
-            for ((id, command) in deferred) {
-                prepare(id, command)
+        internal fun prepareRestore(restoreId: Long): RestoreRequests {
+            var lens: Operation? = null
+            // Only an uninterrupted, previously committed torch gets the priority of this return.
+            // A pending On keeps its original order relative to other scenes' lens requests.
+            var torch = if (flash) Operation(restoreId, Command.FLASH_ON) else null
+            for (operation in deferred) {
+                if (!commit(operation)) continue
+                when (operation.command) {
+                    Command.FRONT, Command.BACK -> lens = operation
+                    Command.FLASH_OFF -> torch = null
+                    Command.FLASH_ON -> if (torch?.id != restoreId) torch = operation
+                    Command.PREVIEW_ON, Command.PREVIEW_OFF -> Unit
+                }
             }
             deferred.clear()
-            return pendingLens.also { pendingLens = null }
+            return RestoreRequests(lens, torch)
         }
 
         // Several returns to the same run can be queued. Only the latest can release its scripts.
@@ -142,6 +166,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     // Formula reads on the render thread must not query the UI lifecycle or wait for a camera bind.
     @Volatile
     private var isDestroyed = false
+    @Volatile
     private var stagePaused = false
     val previewView = PreviewView(stageActivity).apply {
         if (stageView != null && distance != null) trackGeometry(stageView, distance::setGeometry)
@@ -150,6 +175,9 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
 
     private val previewUseCase = distance?.preview ?: Preview.Builder().build()
     private val analysisUseCase = ImageAnalysis.Builder().build()
+    private var detector: ImageAnalysis.Analyzer? = null
+    @Volatile
+    private var analysisSession: Any? = null
 
     private var currentCamera: Camera? = null
     private var lastLensRequest = 0L
@@ -163,12 +191,19 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
 
     // A scene can leave and return before even its first UI cleanup has run.
     private val pendingSceneExits = AtomicInteger()
+    private var activeCameraUpdates = 0
+
+    private val canBindCamera: Boolean
+        get() = !isDestroyed && pendingSceneExits.get() == 0
 
     private val canActivateCamera: Boolean
-        get() = !isDestroyed && !stagePaused && pendingSceneExits.get() == 0
+        get() = canBindCamera && !stagePaused
 
     @Volatile
     private var previewOwner: SceneState? = null
+
+    private val needsPreviewBinding: Boolean
+        get() = previewOwner != null || flashOn
 
     val previewVisible: Boolean
         get() {
@@ -229,7 +264,8 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     }
 
     fun reset() {
-        leaveScene()
+        pendingSceneExits.incrementAndGet()
+        finishSceneExit()
         runOnUiThreadIfAlive { switchToDefaultCamera() }
     }
 
@@ -240,6 +276,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         previewOwner = null
         flashOn = false
         detectionOn = false
+        analysisSession = null
         currentCamera = null
         distance?.bind(null)
         previewView.clearGeometry()
@@ -253,18 +290,21 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         if (!isDestroyed) operation()
     }
 
-    fun leaveScene() {
+    // Reserve the exit before publishing a new scene. Never wait for CameraX on the render thread.
+    fun tryBeginSceneExit(): Boolean = synchronized(pendingSceneExits) {
+        if (activeCameraUpdates != 0) return false
         pendingSceneExits.incrementAndGet()
+        true
+    }
+
+    fun finishSceneExit() {
         stageActivity.runOnUiThread {
             try {
                 if (isDestroyed) return@runOnUiThread
                 disableFlash()
                 stopPreview()
                 pause()
-                if (detectionOn && cameraProvider.isBound(analysisUseCase)) {
-                    cameraProvider.unbind(analysisUseCase)
-                    currentCamera = null
-                }
+                unbindAnalysis()
             } finally {
                 pendingSceneExits.decrementAndGet()
             }
@@ -285,13 +325,13 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         val restoreId = state.nextRequestId()
         stageActivity.runOnUiThread {
             try {
-                val lens = synchronized(state) {
+                val requests = synchronized(state) {
                     if (state.pendingRestore.get() !== restore || state !== StageActivity.stageListener?.sceneRun) {
                         return@runOnUiThread
                     }
-                    state.prepareRestore()
+                    state.prepareRestore(restoreId)
                 }
-                restoreScene(state, lens, restoreId)
+                restoreScene(state, requests)
             } finally {
                 state.pendingRestore.compareAndSet(restore, null)
             }
@@ -299,27 +339,66 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     }
 
     @UiThread
-    private fun restoreScene(state: SceneState, lens: Operation?, restoreId: Long) {
-        if (isDestroyed) return
-        // Flash On may need to switch away from the chosen lens to one with a torch.
-        lens?.applyTo(this)
-        if (state.detection && !bindUseCase(analysisUseCase)) return
+    private fun restoreScene(state: SceneState, requests: RestoreRequests) {
+        if (!canBindCamera) return
+        requests.lens?.applyTo(this)
+        val controlsReady = restoreControls(state, requests.flash)
+        val analysisReady = !state.detection || bindAnalysis(reportError = false)
+        if ((!controlsReady || !analysisReady) && canBindCamera) {
+            // As for a direct preview failure, keep the manager only if analysis still needs it.
+            if (!controlsReady && !state.detection) destroy()
+            showCameraError()
+        }
+        if (needsPreviewBinding || state.detection) resume()
+    }
+
+    @UiThread
+    private fun restoreControls(state: SceneState, flash: Operation?): Boolean {
+        if (!state.preview && flash == null) return true
+        if (flash != null && needsBackCameraForFlash()) switchToBackCamera()
+
+        // Both controls share one preview. If the second request recovers the binding,
+        // restore the picture as well. Add optional analysis only after the controls are ready.
+        val bound = cameraProvider.isBound(previewUseCase) || bindPreview {
+            state.preview && flash != null && bindUseCase(previewUseCase)
+        }
+        if (!bound || !canBindCamera) {
+            // An exit during bind leaves neither control owning the preview for normal cleanup.
+            if (cameraProvider.isBound(previewUseCase)) unbindPreview()
+            return false
+        }
         if (state.preview) startPreview()
-        if (state.flash) Operation(restoreId, Command.FLASH_ON).applyTo(this)
-        if (state.preview || state.flash || state.detection) resume()
+        flash?.applyTo(this)
+        return true
     }
 
     // A queued scene resume must never undo a pause from the activity or the stage menu.
     @UiThread
     fun onStagePause() {
         stagePaused = true
+        analysisSession = null
         pause()
     }
 
     @UiThread
     fun onStageResume() {
+        // Frames submitted before the pause must not become current again on resume.
+        val resumeAnalysis = stagePaused && canBindCamera && detectionOn
+        if (resumeAnalysis && cameraProvider.isBound(analysisUseCase)) {
+            attachAnalyzer()
+        }
         stagePaused = false
+        retryMissingAnalysis()
         resume()
+    }
+
+    @UiThread
+    private fun retryMissingAnalysis() {
+        val state = StageActivity.stageListener?.sceneRun
+        val needsAnalysis = detectionOn && state?.detection == true && !state.isRestoring
+        if (canActivateCamera && needsAnalysis && !cameraProvider.isBound(analysisUseCase)) {
+            bindAnalysis()
+        }
     }
 
     fun pause() = runOnUiThreadIfAlive {
@@ -366,15 +445,23 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         if (!isDestroyed && currentCameraSelector != cameraSelector) {
             distance?.bind(null)
             previewView.clearGeometry()
+            // A queued frame can still arrive inside unbind. Retire it before publishing the new lens.
+            analysisSession = null
             currentCameraSelector = cameraSelector
             currentCamera = null
-            val analysisBound = cameraProvider.isBound(analysisUseCase)
             cameraProvider.unbind(previewUseCase, analysisUseCase)
-            if (previewOwner != null || flashOn) bindPreview()
-            if (analysisBound) bindUseCase(analysisUseCase)
+            if (needsPreviewBinding) bindPreview()
+            rebindAnalysisAfterLensChange()
             return true
         }
         return false
+    }
+
+    private fun rebindAnalysisAfterLensChange() {
+        val scene = StageActivity.stageListener?.sceneRun ?: return
+        // A restore binds analysis on its final lens and resumes the surviving controls itself.
+        if (!scene.detection || scene.isRestoring) return
+        if (!bindAnalysis() && needsPreviewBinding) resume()
     }
 
     @UiThread
@@ -421,8 +508,13 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         }
     }
 
-    private fun needsBackCameraForFlash() =
-        hasBackCamera && isCameraFacingFront && currentCamera?.cameraInfo?.hasFlashUnit() != true
+    private fun needsBackCameraForFlash(): Boolean {
+        if (!hasBackCamera || !isCameraFacingFront) return false
+        // A flashlight-only restore can select its lens before any use case has been bound.
+        val info = currentCamera?.cameraInfo
+            ?: currentCameraSelector.filter(cameraProvider.availableCameraInfos).firstOrNull()
+        return info?.hasFlashUnit() != true
+    }
 
     private fun updateFlash() = runOnUiThreadIfAlive {
         if (flashOn && needsBackCameraForFlash()) {
@@ -434,14 +526,32 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
             bindPreview()
         } else {
             if (!stagePaused) applyTorch()
-            if (!flashOn && previewOwner == null) unbindPreview()
+            if (!needsPreviewBinding) unbindPreview()
         }
     }
 
     private fun applyTorch() {
         val control = currentCamera?.cameraControl ?: return
         // Cleanup must still be able to turn off the outgoing scene's torch.
-        if (!flashOn || canActivateCamera) control.enableTorch(flashOn)
+        if (!flashOn) {
+            control.enableTorch(false)
+            return
+        }
+        runCameraUpdate { control.enableTorch(true) }
+    }
+
+    // Reserve the scene for one complete update. The renderer can defer a transition
+    // to its next frame without waiting for either CameraX or a sensor listener.
+    private inline fun runCameraUpdate(update: () -> Unit) {
+        synchronized(pendingSceneExits) {
+            if (!canActivateCamera) return
+            activeCameraUpdates++
+        }
+        try {
+            update()
+        } finally {
+            synchronized(pendingSceneExits) { activeCameraUpdates-- }
+        }
     }
 
     fun canStartDetection() = !detectionOn && !isDestroyed
@@ -449,7 +559,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     @Synchronized
     fun startDetection(): Boolean {
         if (canStartDetection()) {
-            configureDetector()
+            detector = createDetector()
             detectionOn = true
             StageActivity.stageListener?.let {
                 val projectManager = get<ProjectManager>(ProjectManager::class.java)
@@ -459,11 +569,38 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         return detectionOn
     }
 
-    private fun bindPreview() {
-        if (!bindUseCase(previewUseCase)) return
+    @UiThread
+    private fun bindPreview(retry: () -> Boolean = ::retryPreviewWithoutAnalysis): Boolean {
+        if (!bindUseCase(previewUseCase) && !retry()) return false
         previewView.clearGeometry()
         previewUseCase.setSurfaceProvider(previewView.createSurfaceProvider())
         if (previewOwner != null && canActivateCamera) distance?.bind(currentCamera)
+        return true
+    }
+
+    @UiThread
+    private fun retryPreviewWithoutAnalysis(): Boolean {
+        // A bind can fail after the render thread has already handed the stage to another scene.
+        if (!canBindCamera) return false
+        // Some devices support either use case alone. Give preview (including torch) the same
+        // priority as on scene restore, even when the script requested it after detection started.
+        val hadAnalysis = unbindAnalysis()
+        if (hadAnalysis && bindUseCase(previewUseCase)) return true
+        val needsAnalysis = detectionOn && StageActivity.stageListener?.sceneRun?.detection == true
+        if (!canBindCamera) return false
+
+        if (needsAnalysis) {
+            previewOwner = null
+            flashOn = false
+            previewView.visibility = View.INVISIBLE
+            // Restore and lens changes bind analysis next. Only replace a binding removed here.
+            // A failed rebind already reports the error or discards it if the scene has left.
+            if (hadAnalysis && canActivateCamera && !bindAnalysis()) return false
+        } else {
+            destroy()
+        }
+        showCameraError()
+        return false
     }
 
     @UiThread
@@ -473,6 +610,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         cameraProvider.unbind(previewUseCase)
         if (cameraProvider.isBound(analysisUseCase).not()) {
             currentCamera = null
+            retryMissingAnalysis()
         }
     }
 
@@ -480,55 +618,89 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     private val analysisExecutor: ExecutorService by lazy { Executors.newSingleThreadExecutor() }
 
     @UiThread
-    private fun configureDetector() {
+    private fun createDetector(): ImageAnalysis.Analyzer? {
         val mobileServiceAvailability = get(MobileServiceAvailability::class.java)
         // Face names need no mobile services, unlike the ML Kit and Huawei detectors.
         val faceNames = isAIFaceNameDetectionSharedPreferenceEnabled(stageActivity)
-        when {
+        return when {
             mobileServiceAvailability.isGmsAvailable(stageActivity) -> {
                 CatdroidImageAnalyzer.setActiveDetectorsWithContext(this.stageActivity.context)
-                analysisUseCase.setAnalyzer(analysisExecutor, CatdroidImageAnalyzer)
+                CatdroidImageAnalyzer
             }
-            mobileServiceAvailability.isHmsAvailable(stageActivity) -> analysisUseCase.setAnalyzer(
-                analysisExecutor,
+            mobileServiceAvailability.isHmsAvailable(stageActivity) ->
                 if (faceNames) FaceNameFirstAnalyzer(FaceTextPoseDetectorHuawei) else FaceTextPoseDetectorHuawei
-            )
-            faceNames -> analysisUseCase.setAnalyzer(analysisExecutor, FaceNameFirstAnalyzer(null))
+            faceNames -> FaceNameFirstAnalyzer(null)
+            else -> null
         }
     }
 
     @UiThread
+    private fun attachAnalyzer() {
+        val analyzer = detector ?: return
+        val owner = StageActivity.stageListener?.sceneRun ?: return
+        // A continued scene can have the same run, but a new binding. Reject frames from the old binding.
+        val session = Any()
+        analysisSession = session
+        fun isCurrent() = analysisSession === session && StageActivity.stageListener?.sceneRun === owner
+        val results = DetectionResultPublisher { update ->
+            runCameraUpdate {
+                if (isCurrent()) update()
+            }
+        }
+        analysisUseCase.setAnalyzer(analysisExecutor) { frame ->
+            if (canActivateCamera && isCurrent()) {
+                analyzer.analyze(AnalysisFrame(frame, results))
+            } else {
+                frame.close()
+            }
+        }
+    }
+
+    @UiThread
+    private fun unbindAnalysis(): Boolean {
+        analysisSession = null
+        if (!detectionOn || !cameraProvider.isBound(analysisUseCase)) return false
+        cameraProvider.unbind(analysisUseCase)
+        currentCamera = null
+        return true
+    }
+
+    @UiThread
+    private fun bindAnalysis(reportError: Boolean = true): Boolean {
+        if (bindUseCase(analysisUseCase)) return true
+        analysisSession = null
+        if (reportError && canBindCamera) showCameraError()
+        return false
+    }
+
+    private fun showCameraError() {
+        ToastUtil.showError(stageActivity, stageActivity.getString(R.string.camera_error_generic))
+    }
+
+    @UiThread
     private fun bindUseCase(useCase: UseCase): Boolean {
-        // A previous use case in the same lens switch may already have failed.
-        if (isDestroyed || pendingSceneExits.get() != 0) return false
+        if (!canBindCamera) return false
         if (cameraProvider.isBound(useCase)) {
             cameraProvider.unbind(useCase)
         }
-        return try {
+        try {
             // CameraX can activate a STARTED owner inside bindToLifecycle. Bind inactive,
             // then check again because the render thread can leave the scene during the bind.
             lifecycle.currentState = Lifecycle.State.CREATED
+            if (useCase === analysisUseCase) attachAnalyzer()
             currentCamera = cameraProvider.bindToLifecycle(
                 this,
                 currentCameraSelector,
                 useCase
             )
             activateCamera(Lifecycle.State.STARTED)
-            !isDestroyed && pendingSceneExits.get() == 0
+            return canBindCamera
         } catch (exception: IllegalStateException) {
             Log.e(TAG, "Could not bind use case.", exception)
-            handleError()
-            false
         } catch (exception: IllegalArgumentException) {
             Log.e(TAG, "No suitable camera found.", exception)
-            handleError()
-            false
         }
-    }
-
-    private fun handleError() {
-        ToastUtil.showError(stageActivity, stageActivity.getString(R.string.camera_error_generic))
-        destroy()
+        return false
     }
 
     override fun getLifecycle() = lifecycle

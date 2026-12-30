@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -33,6 +33,7 @@ import com.huawei.hms.mlsdk.langdetect.local.MLLocalLangDetectorSetting
 import com.huawei.hms.mlsdk.text.MLText
 import org.catrobat.catroid.CatroidApplication
 import org.catrobat.catroid.ProjectManager
+import org.catrobat.catroid.camera.DetectionResultPublisher
 import org.catrobat.catroid.camera.VisualDetectionHandler.coordinatesFromRelativePosition
 import org.catrobat.catroid.common.ScreenValues.currentScreenResolution
 import org.catrobat.catroid.stage.StageActivity
@@ -41,12 +42,17 @@ import kotlin.math.roundToInt
 
 object TextBlockUtil {
     private const val TRUSTED_THRESHOLD = 0.01f
-    private var textBlocks = mutableListOf<String>()
-    private var textBlockBoundingBoxes = mutableListOf<Rect>()
-    private var textBlockLanguages = mutableMapOf<Int, String>()
-    private var imageWidth = 0
-    private var imageHeight = 0
     private const val MAX_TEXT_SIZE = 100
+
+    private data class Block(val text: String?, val bounds: Rect?) {
+        @Volatile
+        var language: String? = null
+    }
+
+    private data class Frame(val blocks: List<Block>, val width: Int, val height: Int)
+
+    @Volatile
+    private var frame = Frame(emptyList(), 0, 0)
     private var languageIdentifierGoogle: LanguageIdentifier? = null
     private var languageIdentifierHuawei: MLLocalLangDetector? = null
 
@@ -67,47 +73,50 @@ object TextBlockUtil {
         }
     }
 
-    fun setTextBlocksGoogle(text: List<Text.TextBlock>, width: Int, height: Int) {
-        imageWidth = width
-        imageHeight = height
-
-        textBlockLanguages.clear()
-        textBlockBoundingBoxes.clear()
-
-        text.forEachIndexed { index, textBlock ->
-            textBlock.text.let { textBlocks.add(index, it) }
-            textBlock.boundingBox?.let { textBlockBoundingBoxes.add(index, it) }
-            languageIdentifierGoogle?.identifyLanguage(textBlock.text)
-                ?.addOnSuccessListener { languageCode ->
-                    textBlockLanguages[index] = languageCode
-                }
-        }
-    }
-
-    fun setTextBlocksHuawei(text: List<MLText.Block>, width: Int, height: Int) {
-        imageWidth = width
-        imageHeight = height
-
-        textBlockLanguages.clear()
-        textBlockBoundingBoxes.clear()
-
-        text.forEachIndexed { index, textBlock ->
-            textBlock.stringValue?.let { textBlocks.add(index, it) }
-            textBlock.border?.let { textBlockBoundingBoxes.add(index, it) }
-            val firstBestDetectTask =
-                languageIdentifierHuawei?.firstBestDetect(textBlock.stringValue)
-            firstBestDetectTask?.addOnSuccessListener { languageCode ->
-                textBlockLanguages[index] = languageCode
+    // A language task belongs to its original block, even if the next frame reuses the index.
+    internal fun setTextBlocksGoogle(
+        text: List<Text.TextBlock>,
+        width: Int,
+        height: Int,
+        results: DetectionResultPublisher = DetectionResultPublisher { it() }
+    ) {
+        val blocks = text.map { item ->
+            val block = Block(item.text, item.boundingBox)
+            languageIdentifierGoogle?.identifyLanguage(item.text)?.addOnSuccessListener { code ->
+                results.publish { block.language = code }
             }
+            block
         }
+        frame = Frame(blocks, width, height)
     }
 
-    fun getTextBlock(index: Int): String = textBlocks.getOrNull(index - 1) ?: "0"
+    internal fun setTextBlocksHuawei(
+        text: List<MLText.Block>,
+        width: Int,
+        height: Int,
+        results: DetectionResultPublisher
+    ) {
+        val blocks = text.map { item ->
+            val block = Block(item.stringValue, item.border)
+            block.text?.let { value ->
+                languageIdentifierHuawei?.firstBestDetect(value)?.addOnSuccessListener { code ->
+                    results.publish { block.language = code }
+                }
+            }
+            block
+        }
+        frame = Frame(blocks, width, height)
+    }
 
-    fun getTextBlockLanguage(index: Int): String = textBlockLanguages[index - 1] ?: "0"
+    fun getTextBlock(index: Int): String = frame.blocks.getOrNull(index - 1)?.text ?: "0"
+
+    fun getTextBlockLanguage(index: Int): String = frame.blocks.getOrNull(index - 1)?.language ?: "0"
 
     fun getCenterCoordinates(index: Int): Point {
-        val textBlockBounds = textBlockBoundingBoxes.getOrNull(index - 1) ?: return Point(0, 0)
+        val current = frame
+        val textBlockBounds = current.blocks.getOrNull(index - 1)?.bounds ?: return Point(0, 0)
+        val imageWidth = current.width
+        val imageHeight = current.height
         val isCameraFacingFront = StageActivity.getActiveCameraManager()?.isCameraFacingFront ?: return Point(0, 0)
         val aspectRatio = imageWidth.toDouble() / imageHeight
 
@@ -133,8 +142,9 @@ object TextBlockUtil {
     }
 
     fun getSize(index: Int): Double {
-        val textBlockBounds = textBlockBoundingBoxes.getOrNull(index - 1) ?: return 0.0
-        var relativeTextBlockSize = textBlockBounds.width().toFloat() / imageWidth
+        val current = frame
+        val textBlockBounds = current.blocks.getOrNull(index - 1)?.bounds ?: return 0.0
+        var relativeTextBlockSize = textBlockBounds.width().toFloat() / current.width
         if (relativeTextBlockSize > 1f) {
             relativeTextBlockSize = 1f
         }

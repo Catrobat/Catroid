@@ -54,6 +54,7 @@ import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkConstructor
 import io.mockk.mockkObject
+import io.mockk.slot
 import io.mockk.unmockkObject
 import io.mockk.verify
 import org.catrobat.catroid.R
@@ -970,8 +971,9 @@ private class CameraScenes(private val original: String, private val other: Stri
         every { control.enableTorch(capture(torchRequests)) } returns mockk()
         val beforeCleanup = FutureTask { manager.getLifecycle().currentState }
         var stateAtBind: Lifecycle.State? = null
+        val preview = slot<Preview>()
         mockkObject(provider) {
-            every { provider.bindToLifecycle(manager, any<CameraSelector>(), any<Preview>()) } answers {
+            every { provider.bindToLifecycle(manager, any<CameraSelector>(), capture(preview)) } answers {
                 // CameraX can activate an already-started owner inside bindToLifecycle itself.
                 if (action is ChooseCameraAction) onRenderThread { listener.transitionToScene(original) }
                 val bound = callOriginal()
@@ -996,6 +998,7 @@ private class CameraScenes(private val original: String, private val other: Stri
             onMainThread {
                 assertFalse(manager.isCameraActive)
                 assertFalse(manager.flashOn)
+                assertFalse("Outgoing preview still bound in the idle scene", provider.isBound(preview.captured))
                 Assert.assertEquals(
                     "Preview left visible in the idle scene", View.INVISIBLE, manager.previewView.visibility
                 )
@@ -1294,11 +1297,11 @@ private class CameraScenes(private val original: String, private val other: Stri
     }
 }
 
-private fun cameraProvider(): ProcessCameraProvider =
+internal fun cameraProvider(): ProcessCameraProvider =
     ProcessCameraProvider.getInstance(ApplicationProvider.getApplicationContext())
         .get(10, TimeUnit.SECONDS)
 
-private fun requireRearFlashOnly(provider: ProcessCameraProvider) {
+internal fun requireRearFlashOnly(provider: ProcessCameraProvider) {
     val lenses = provider.availableCameraInfos
     assumeTrue(CameraSelector.DEFAULT_FRONT_CAMERA.filter(lenses).firstOrNull()?.hasFlashUnit() == false)
     assumeTrue(CameraSelector.DEFAULT_BACK_CAMERA.filter(lenses).firstOrNull()?.hasFlashUnit() == true)
@@ -1319,13 +1322,13 @@ private fun awaitState(provider: ProcessCameraProvider, selector: CameraSelector
 
 // Keep the UI turn open until the render thread posts its work, then let that work drain
 // before the next UI turn. Propagate failures to the test thread and bound both waits.
-private fun onMainThread(block: () -> Unit) {
+internal fun onMainThread(block: () -> Unit) {
     val task = FutureTask { block() }
     Handler(Looper.getMainLooper()).post(task)
     task.get(5, TimeUnit.SECONDS)
 }
 
-private fun onRenderThread(block: () -> Unit) {
+internal fun onRenderThread(block: () -> Unit) {
     val task = FutureTask { block() }
     Gdx.app.postRunnable(task)
     task.get(3, TimeUnit.SECONDS)

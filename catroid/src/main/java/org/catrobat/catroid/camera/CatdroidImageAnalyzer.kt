@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -84,10 +84,20 @@ object CatdroidImageAnalyzer : ImageAnalysis.Analyzer {
     }
 }
 
+internal fun interface DetectionResultPublisher {
+    fun publish(update: () -> Unit)
+}
+
+// A detector may finish long after CameraX hands it the frame. Keep the binding's
+// publisher separate from the image so follow-up tasks need not retain the image.
+internal class AnalysisFrame(frame: ImageProxy, val results: DetectionResultPublisher) : ImageProxy by frame
+
 class DetectorsCompleteListener(
     private val numActiveDetectors: Int,
     private val imageProxy: ImageProxy
 ) {
+    internal val results = (imageProxy as? AnalysisFrame)?.results ?: DetectionResultPublisher { it() }
+
     // Detectors finish on different threads (ML Kit on the main thread, face names on the analysis thread).
     private val finishedDetectors = AtomicInteger()
     fun onComplete() {

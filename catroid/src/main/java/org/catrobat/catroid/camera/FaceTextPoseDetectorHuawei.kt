@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -48,77 +48,58 @@ object FaceTextPoseDetectorHuawei : ImageAnalysis.Analyzer {
     private val textAnalyzer = MLAnalyzerFactory.getInstance().localTextAnalyzer
     private val poseAnalyzer = MLSkeletonAnalyzerFactory.getInstance().skeletonAnalyzer
 
-    private var textDetected = false
-    private var faceDetected = false
-    private var poseDetected = false
+    private const val DETECTOR_COUNT = 3
 
     @ExperimentalGetImage
     override fun analyze(imageProxy: ImageProxy) {
-        imageProxy.image?.let { mediaImage ->
-            val mlFrame = MLFrame.fromMediaImage(
-                mediaImage,
-                imageProxy.imageInfo.rotationDegrees / QUADRANT_DEGREES
-            )
+        val mediaImage = imageProxy.image
+        if (mediaImage == null) {
+            imageProxy.close()
+            return
+        }
+        val mlFrame = MLFrame.fromMediaImage(
+            mediaImage,
+            imageProxy.imageInfo.rotationDegrees / QUADRANT_DEGREES
+        )
+        // Count completions per frame, including failures and discarded results.
+        val completion = DetectorsCompleteListener(DETECTOR_COUNT, imageProxy)
+        val results = completion.results
 
-            textDetected = false
-            faceDetected = false
-            poseDetected = false
-
-            val textTask = textAnalyzer.asyncAnalyseFrame(mlFrame)
-            textTask.addOnSuccessListener { text ->
+        textAnalyzer.asyncAnalyseFrame(mlFrame).addOnSuccessListener { text ->
+            results.publish {
+                setTextBlocksHuawei(text.blocks, mediaImage.width, mediaImage.height, results)
                 updateTextSensorValues(text.stringValue, text.blocks.size)
-                setTextBlocksHuawei(text.blocks, mediaImage.width, mediaImage.height)
-                textDetected = true
-                if (faceDetected && poseDetected) {
-                    imageProxy.close()
-                }
-            }.addOnFailureListener { e ->
-                val context = StageActivity.activeStageActivity.get()
-                StageActivity.messageHandler.obtainMessage(
-                    StageActivity.SHOW_TOAST,
-                    arrayListOf(context?.getString(R.string.camera_error_text_detection))
-                ).sendToTarget()
-                Log.e(javaClass.simpleName, DETECTION_PROCESS_ERROR_MESSAGE, e)
             }
+        }.addOnFailureListener { e ->
+            results.publish { reportError(R.string.camera_error_text_detection, e) }
+        }.addOnCompleteListener { completion.onComplete() }
 
-            val faceTask = analyzer.asyncAnalyseFrame(mlFrame)
-            faceTask.addOnSuccessListener { huaweiMLFaces ->
+        analyzer.asyncAnalyseFrame(mlFrame).addOnSuccessListener { huaweiMLFaces ->
+            results.publish {
                 val faces = translateHuaweiFaceToVisualDetectionFace(huaweiMLFaces)
                 handleAlreadyExistingFaces(faces)
                 handleNewFaces(faces)
                 updateAllFaceSensorValues(mediaImage.width, mediaImage.height)
-                faceDetected = true
-                if (textDetected && poseDetected) {
-                    imageProxy.close()
-                }
-            }.addOnFailureListener { e ->
-                val context = CatroidApplication.getAppContext()
-                StageActivity.messageHandler.obtainMessage(
-                    StageActivity.SHOW_TOAST,
-                    arrayListOf(context.getString(R.string.camera_error_face_detection))
-                ).sendToTarget()
-                Log.e(javaClass.simpleName, DETECTION_PROCESS_ERROR_MESSAGE, e)
             }
+        }.addOnFailureListener { e ->
+            results.publish { reportError(R.string.camera_error_face_detection, e) }
+        }.addOnCompleteListener { completion.onComplete() }
 
-            val poseTask = poseAnalyzer.asyncAnalyseFrame(mlFrame)
-            poseTask.addOnSuccessListener { huaweiMLPoseList ->
-                updateAllPoseSensorValuesHuawei(
-                    huaweiMLPoseList,
-                    mediaImage.width,
-                    mediaImage.height
-                )
-                poseDetected = true
-                if (faceDetected && textDetected) {
-                    imageProxy.close()
-                }
-            }.addOnFailureListener { e ->
-                val context = CatroidApplication.getAppContext()
-                StageActivity.messageHandler.obtainMessage(
-                    StageActivity.SHOW_TOAST,
-                    arrayListOf(context.getString(R.string.camera_error_face_detection))
-                ).sendToTarget()
-                Log.e(javaClass.simpleName, DETECTION_PROCESS_ERROR_MESSAGE, e)
+        poseAnalyzer.asyncAnalyseFrame(mlFrame).addOnSuccessListener { huaweiMLPoseList ->
+            results.publish {
+                updateAllPoseSensorValuesHuawei(huaweiMLPoseList, mediaImage.width, mediaImage.height)
             }
-        }
+        }.addOnFailureListener { e ->
+            results.publish { reportError(R.string.camera_error_face_detection, e) }
+        }.addOnCompleteListener { completion.onComplete() }
+    }
+
+    private fun reportError(message: Int, exception: Exception) {
+        val context = CatroidApplication.getAppContext()
+        StageActivity.messageHandler.obtainMessage(
+            StageActivity.SHOW_TOAST,
+            arrayListOf(context.getString(message))
+        ).sendToTarget()
+        Log.e(javaClass.simpleName, DETECTION_PROCESS_ERROR_MESSAGE, exception)
     }
 }

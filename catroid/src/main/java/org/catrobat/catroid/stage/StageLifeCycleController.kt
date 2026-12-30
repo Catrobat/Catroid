@@ -145,7 +145,10 @@ object StageLifeCycleController {
             return
         }
         disableNfcForegroundDispatch(stageActivity)
-        spritesOnStage(stageActivity).forEach { sprite -> sprite.look.pauseParticleEffect() }
+        // Opening the menu already paused the effects. During restart the renderer replaces this list.
+        if (stageActivity.stageDialog?.isRestartPending != true) {
+            spritesOnStage(stageActivity).forEach { sprite -> sprite.look.pauseParticleEffect() }
+        }
         get(SpeechRecognitionHolderFactory::class.java).instance.destroy()
 
         SensorHandler.timerPauseValue = SystemClock.uptimeMillis().toDouble()

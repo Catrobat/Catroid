@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -53,7 +53,9 @@ object ObjectDetector : Detector {
         onCompleteListener: DetectorsCompleteListener
     ) {
         objectDetectionClient.process(inputImage)
-            .addOnSuccessListener(ObjectDetectorOnSuccessListener())
+            .addOnSuccessListener { objects ->
+                onCompleteListener.results.publish { ObjectDetectorOnSuccessListener().onSuccess(objects) }
+            }
             .addOnFailureListener { exception ->
                 Log.e(
                     javaClass.simpleName,
