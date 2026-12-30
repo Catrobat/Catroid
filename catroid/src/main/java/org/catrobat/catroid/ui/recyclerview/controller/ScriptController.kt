@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025  The Catrobat Team
+ * Copyright (C) 2010-2026  The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -174,15 +174,18 @@ class ScriptController {
     private fun getUserDataNamesForBrick(brick: Brick, type: ElementType): List<String> {
         val userDataNameList = ArrayList<String>()
 
-        when {
-            brick is UserVariableBrickInterface && type == USER_VARIABLE -> userDataNameList.add(brick.userVariable.name)
-            brick is UserListBrick && type == USER_LIST -> userDataNameList.add(brick.userList.name)
-            brick is FormulaBrick ->
-                for (formula in brick.formulas) {
-                    userDataNameList.addAll(formula.formulaTree.getUserDataRecursive(type))
-                }
+        if (brick is UserVariableBrickInterface && type == USER_VARIABLE) {
+            brick.userVariable?.let { userVariable -> userDataNameList.add(userVariable.name) }
         }
-        return userDataNameList
+        if (brick is UserListBrick && type == USER_LIST) {
+            brick.userList?.let { userList -> userDataNameList.add(userList.name) }
+        }
+        if (brick is FormulaBrick) {
+            for (formula in brick.formulas) {
+                userDataNameList.addAll(formula.formulaTree.getUserDataRecursive(type))
+            }
+        }
+        return userDataNameList.distinct()
     }
 
     private fun getUserVariables(sprite: Sprite, brick: Brick): List<UserVariable> {
@@ -308,14 +311,13 @@ class ScriptController {
     @Throws(CloneNotSupportedException::class)
     fun unpack(scriptName: String, scriptToUnpack: Script, destinationSprite: Sprite) {
         val script = scriptToUnpack.clone()
-        copyBroadcastMessages(script.scriptBrick)
-        for (brick in script.brickList) {
-            if (projectManager.currentProject.isCastProject &&
-                CastManager.unsupportedBricks.contains(brick.javaClass)
-            ) {
-                Log.e(TAG, "CANNOT insert bricks into ChromeCast project")
-                return
-            }
+        val scriptFlatBrickList: List<Brick> = ArrayList()
+        script.addToFlatList(scriptFlatBrickList)
+        if (containsUnsupportedCastBrick(scriptFlatBrickList)) {
+            Log.e(TAG, "CANNOT insert bricks into ChromeCast project")
+            return
+        }
+        for (brick in scriptFlatBrickList) {
             unpackUserVariable(projectManager.currentSprite, scriptName, brick)
             unpackUserList(projectManager.currentSprite, scriptName, brick)
             copyBroadcastMessages(brick)
@@ -324,6 +326,10 @@ class ScriptController {
         renamedUserVariables.clear()
         renamedUserLists.clear()
     }
+
+    private fun containsUnsupportedCastBrick(bricks: List<Brick>): Boolean =
+        projectManager.currentProject.isCastProject &&
+            bricks.any { brick -> CastManager.unsupportedBricks.contains(brick.javaClass) }
 
     private fun unpackUserVariable(sprite: Sprite, scriptName: String, brick: Brick) {
         for (userVariableName in getUserDataNamesForBrick(brick, USER_VARIABLE)) {
@@ -353,11 +359,16 @@ class ScriptController {
     }
 
     private fun addUserVariableToBrick(sprite: Sprite, name: String, destinationList: MutableList<UserVariable>, brick: Brick) {
+        val existingUserVariable = destinationList.find { userVariable -> userVariable.name == name }
+        if (brick is UserVariableBrickInterface && existingUserVariable != null) {
+            replaceUserVariable(brick, name, existingUserVariable)
+        }
+
         if (renamedUserVariables.containsKey(name)) {
             if (brick is UserVariableBrickInterface) {
-                brick.userVariable = destinationList.find { userVariable ->
+                replaceUserVariable(brick, name, destinationList.find { userVariable ->
                     userVariable.name == renamedUserVariables[name]
-                }
+                })
             }
 
             updateFormula(brick, name, renamedUserVariables[name], USER_VARIABLE)
@@ -371,7 +382,7 @@ class ScriptController {
             val newUserVariable = UserVariable(newNameForVariable)
             destinationList.add(newUserVariable)
             if (brick is UserVariableBrickInterface) {
-                brick.userVariable = newUserVariable
+                replaceUserVariable(brick, name, newUserVariable)
             }
 
             updateFormula(brick, name, newNameForVariable, USER_VARIABLE)
@@ -379,11 +390,16 @@ class ScriptController {
     }
 
     private fun addUserListToBrick(sprite: Sprite, name: String, destinationList: MutableList<UserList>, brick: Brick) {
+        val existingUserList = destinationList.find { userList -> userList.name == name }
+        if (brick is UserListBrick && existingUserList != null) {
+            replaceUserList(brick, name, existingUserList)
+        }
+
         if (renamedUserLists.containsKey(name)) {
             if (brick is UserListBrick) {
-                brick.userList = destinationList.find { userList ->
+                replaceUserList(brick, name, destinationList.find { userList ->
                     userList.name == renamedUserLists[name]
-                }
+                })
             }
             updateFormula(brick, name, renamedUserLists[name], USER_LIST)
         } else if (!destinationList.any { list -> list.name == name }) {
@@ -396,10 +412,22 @@ class ScriptController {
             val newUserList = UserList(newNameForList)
             destinationList.add(newUserList)
             if (brick is UserListBrick) {
-                brick.userList = newUserList
+                replaceUserList(brick, name, newUserList)
             }
 
             updateFormula(brick, name, newNameForList, USER_LIST)
+        }
+    }
+
+    private fun replaceUserVariable(brick: UserVariableBrickInterface, name: String, userVariable: UserVariable?) {
+        if (brick.userVariable?.name == name) {
+            brick.userVariable = userVariable
+        }
+    }
+
+    private fun replaceUserList(brick: UserListBrick, name: String, userList: UserList?) {
+        if (brick.userList?.name == name) {
+            brick.userList = userList
         }
     }
 
@@ -471,14 +499,17 @@ class ScriptController {
         destinationSprite: Sprite
     ) {
         val script = scriptToUnpack.clone()
-        for (brick in script.brickList) {
+        val scriptFlatBrickList: List<Brick> = ArrayList()
+        script.addToFlatList(scriptFlatBrickList)
+        if (containsUnsupportedCastBrick(scriptFlatBrickList)) {
+            Log.e(TAG, "CANNOT insert bricks into ChromeCast project")
+            return
+        }
+        for (brick in scriptFlatBrickList) {
             when {
-                projectManager.currentProject.isCastProject && CastManager.unsupportedBricks.contains(
-                    brick.javaClass
-                ) -> {
-                    Log.e(TAG, "CANNOT insert bricks into ChromeCast project")
-                    return
-                }
+                // updateUserData() would clear the selection of these bricks
+                brick is UserDataBrick && brick !in script.brickList -> Unit
+
                 brick is SetLookBrick && brick.look != null ->
                     brick.look = lookController.unpackForSprite(
                         brick.look,
