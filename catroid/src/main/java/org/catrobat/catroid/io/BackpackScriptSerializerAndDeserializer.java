@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -62,15 +62,20 @@ public class BackpackScriptSerializerAndDeserializer implements JsonSerializer<S
 		String type = jsonObject.get(TYPE).getAsString();
 		JsonElement element = jsonObject.get(PROPERTY);
 
+		Script script;
 		try {
-			return context.deserialize(element, Class.forName(PACKAGE_NAME + type));
+			script = context.deserialize(element, Class.forName(PACKAGE_NAME + type));
 		} catch (ClassNotFoundException classNotFoundException) {
 			try {
-				return context.deserialize(element, Class.forName(PACKAGE_NAME_PHYSICS + type));
+				script = context.deserialize(element, Class.forName(PACKAGE_NAME_PHYSICS + type));
 			} catch (ClassNotFoundException physicsClassNotFoundException) {
 				Log.e(TAG, "Could not deserialize backpacked script element!");
 				throw new JsonParseException("Unknown element type: " + type, physicsClassNotFoundException);
 			}
 		}
+		if (script == null || script.getBrickList() == null) {
+			throw new JsonParseException("Script without a brick list: " + type);
+		}
+		return script;
 	}
 }

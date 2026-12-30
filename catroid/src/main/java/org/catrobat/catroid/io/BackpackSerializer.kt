@@ -58,7 +58,15 @@ class BackpackSerializer(private val backpackFile: File) {
 
     private fun loadAllItems(): Backpack? = readOrNull("the whole Backpack") {
         val backpack = backpackFile.bufferedReader().use { backpackGson.fromJson(it, Backpack::class.java) } ?: Backpack()
-        backpack.takeUnless { null in it.backpackedScripts.values }
+        backpack.takeUnless { hasNullItems(it) }
+    }
+
+    /** Gson loads a null without an error, but BackpackListManager goes through these lists and crashes on it. */
+    private fun hasNullItems(backpack: Backpack): Boolean {
+        val lists: List<List<Any?>?> = with(backpack) {
+            listOf(backpackedScenes, backpackedSprites, backpackedLooks, backpackedSounds) + backpackedScripts.values
+        }
+        return lists.any { it == null || null in it }
     }
 
     private fun loadReadableItems(): Backpack? = readOrNull("any part of the Backpack") {
