@@ -57,9 +57,16 @@ object FaceTextPoseDetectorHuawei : ImageAnalysis.Analyzer {
     @Volatile
     private var onDetectionError: (Int, Exception) -> Unit = { _, _ -> }
 
+    private data class DetectorConfiguration(
+        val session: CameraDetectionSession,
+        val frontCamera: Boolean,
+        val onError: (Int, Exception) -> Unit
+    )
+
     @ExperimentalGetImage
     override fun analyze(imageProxy: ImageProxy) {
-        if (!detectionSession.isActive()) {
+        val configuration = DetectorConfiguration(detectionSession, frontCamera, onDetectionError)
+        if (!configuration.session.isActive()) {
             imageProxy.close()
             return
         }
@@ -73,11 +80,11 @@ object FaceTextPoseDetectorHuawei : ImageAnalysis.Analyzer {
                 imageProxy.imageInfo.rotationDegrees / QUADRANT_DEGREES
             )
         } catch (exception: IllegalArgumentException) {
-            reportError(R.string.camera_error_generic, exception)
+            reportError(configuration, R.string.camera_error_generic, exception)
             imageProxy.close()
             return
         } catch (exception: IllegalStateException) {
-            reportError(R.string.camera_error_generic, exception)
+            reportError(configuration, R.string.camera_error_generic, exception)
             imageProxy.close()
             return
         }
@@ -90,15 +97,16 @@ object FaceTextPoseDetectorHuawei : ImageAnalysis.Analyzer {
         observeTask(
             task = { textAnalyzer.asyncAnalyseFrame(mlFrame) },
             messageResId = R.string.camera_error_text_detection,
-            taskCompleted = ::taskCompleted
+            taskCompleted = ::taskCompleted,
+            configuration = configuration
         ) { text ->
-            if (!detectionSession.isActive()) return@observeTask
+            if (!configuration.session.isActive()) return@observeTask
             setTextBlocksHuawei(
                 text.blocks,
                 mediaImage.width,
                 mediaImage.height,
-                frontCamera,
-                detectionSession
+                configuration.frontCamera,
+                configuration.session
             )
             updateTextSensorValues(text.stringValue, text.blocks.size)
         }
@@ -106,26 +114,32 @@ object FaceTextPoseDetectorHuawei : ImageAnalysis.Analyzer {
         observeTask(
             task = { analyzer.asyncAnalyseFrame(mlFrame) },
             messageResId = R.string.camera_error_face_detection,
-            taskCompleted = ::taskCompleted
+            taskCompleted = ::taskCompleted,
+            configuration = configuration
         ) { huaweiMLFaces ->
-            if (!detectionSession.isActive()) return@observeTask
+            if (!configuration.session.isActive()) return@observeTask
             val faces = translateHuaweiFaceToVisualDetectionFace(huaweiMLFaces)
             handleAlreadyExistingFaces(faces)
             handleNewFaces(faces)
-            updateAllFaceSensorValues(mediaImage.width, mediaImage.height, frontCamera)
+            updateAllFaceSensorValues(
+                mediaImage.width,
+                mediaImage.height,
+                configuration.frontCamera
+            )
         }
 
         observeTask(
             task = { poseAnalyzer.asyncAnalyseFrame(mlFrame) },
             messageResId = R.string.camera_error_generic,
-            taskCompleted = ::taskCompleted
+            taskCompleted = ::taskCompleted,
+            configuration = configuration
         ) { huaweiMLPoseList ->
-            if (!detectionSession.isActive()) return@observeTask
+            if (!configuration.session.isActive()) return@observeTask
             updateAllPoseSensorValuesHuawei(
                 huaweiMLPoseList,
                 mediaImage.width,
                 mediaImage.height,
-                frontCamera
+                configuration.frontCamera
             )
         }
     }
@@ -134,6 +148,7 @@ object FaceTextPoseDetectorHuawei : ImageAnalysis.Analyzer {
         task: () -> Task<T>,
         messageResId: Int,
         taskCompleted: () -> Unit,
+        configuration: DetectorConfiguration,
         onSuccess: (T) -> Unit
     ) {
         val completionHandled = AtomicBoolean()
@@ -146,26 +161,32 @@ object FaceTextPoseDetectorHuawei : ImageAnalysis.Analyzer {
                     try {
                         onSuccess(value)
                     } catch (exception: IllegalArgumentException) {
-                        reportError(messageResId, exception)
+                        reportError(configuration, messageResId, exception)
                     } catch (exception: IllegalStateException) {
-                        reportError(messageResId, exception)
+                        reportError(configuration, messageResId, exception)
                     }
                 }
-                .addOnFailureListener { exception -> reportError(messageResId, exception) }
+                .addOnFailureListener { exception ->
+                    reportError(configuration, messageResId, exception)
+                }
                 .addOnCompleteListener { completeOnce() }
         } catch (exception: IllegalArgumentException) {
-            reportError(messageResId, exception)
+            reportError(configuration, messageResId, exception)
             completeOnce()
         } catch (exception: IllegalStateException) {
-            reportError(messageResId, exception)
+            reportError(configuration, messageResId, exception)
             completeOnce()
         }
     }
 
-    private fun reportError(messageResId: Int, exception: Exception) {
-        if (!detectionSession.isActive()) return
+    private fun reportError(
+        configuration: DetectorConfiguration,
+        messageResId: Int,
+        exception: Exception
+    ) {
+        if (!configuration.session.isActive()) return
         try {
-            onDetectionError(messageResId, exception)
+            configuration.onError(messageResId, exception)
         } catch (callbackException: IllegalArgumentException) {
             Log.e(javaClass.simpleName, "Visual detection error callback failed", callbackException)
         } catch (callbackException: IllegalStateException) {

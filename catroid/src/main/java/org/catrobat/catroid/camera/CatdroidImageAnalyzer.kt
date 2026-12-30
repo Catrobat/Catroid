@@ -51,7 +51,8 @@ object CatdroidImageAnalyzer : ImageAnalysis.Analyzer {
 
     @ExperimentalGetImage
     override fun analyze(imageProxy: ImageProxy) {
-        if (!detectionSession.isActive()) {
+        val session = detectionSession
+        if (!session.isActive()) {
             imageProxy.close()
             return
         }
@@ -73,7 +74,7 @@ object CatdroidImageAnalyzer : ImageAnalysis.Analyzer {
                         completeListener,
                         frontCamera,
                         onDetectionError,
-                        detectionSession
+                        session
                     )
                 )
             }

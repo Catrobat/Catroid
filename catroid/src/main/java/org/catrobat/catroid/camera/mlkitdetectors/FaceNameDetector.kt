@@ -38,6 +38,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.atomic.AtomicBoolean
+import java.io.IOException
 
 /**
  * "detected face name": recognises the largest face in the camera frames the
@@ -52,13 +53,6 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 object FaceNameDetector : Detector {
     private const val TAG = "FaceNameDetector"
-    private const val YUV_OFFSET = 128
-    private const val RED_COEFFICIENT = 1436
-    private const val GREEN_BLUE_U_COEFFICIENT = 352
-    private const val GREEN_V_COEFFICIENT = 731
-    private const val BLUE_COEFFICIENT = 1815
-    private const val FIXED_POINT_SHIFT = 10
-    private const val FULL_ROTATION_DEGREES = 360
 
     @VisibleForTesting
     internal val window = FaceNameWindow()
@@ -287,7 +281,7 @@ object FaceNameDetector : Detector {
                     Log.e(TAG, "No memory to recognise the frame; skipped", error)
                 } catch (error: LinkageError) {
                     // Fails the same way on every frame; stop until the next program start.
-                    giveUp(error, task.runId)
+                    giveUp(error, task.runId, task.session)
                 } finally {
                     task.frame?.recycle()
                     busy.set(false)
@@ -302,7 +296,7 @@ object FaceNameDetector : Detector {
 
     private fun recogniseNow(task: Task) {
         if (!task.session.isActive()) return
-        val recognizer = loadRecognizer(task.runId) ?: return
+        val recognizer = loadRecognizer(task.runId, task.session) ?: return
         val scored = FaceNameWindow.scoreOf(recognizer, task.frame, task.frontCamera)
         val resultWasCurrent = synchronized(lock) {
             if (!task.session.isActive() || task.runId != runId) {
@@ -316,25 +310,33 @@ object FaceNameDetector : Detector {
     }
 
     /** The recogniser, loading the face models on first use; null when they cannot be loaded. */
-    private fun loadRecognizer(taskRunId: Int): Recognizer? = try {
+    private fun loadRecognizer(taskRunId: Int, session: CameraDetectionSession): Recognizer? = try {
         recognizerProvider()
     } catch (exception: IllegalArgumentException) {
-        giveUp(exception, taskRunId)
+        giveUp(exception, taskRunId, session)
     } catch (exception: IllegalStateException) {
-        giveUp(exception, taskRunId)
+        giveUp(exception, taskRunId, session)
+    } catch (exception: IOException) {
+        giveUp(exception, taskRunId, session)
+    } catch (exception: RuntimeException) {
+        giveUp(exception, taskRunId, session)
     } catch (error: LinkageError) {
-        giveUp(error, taskRunId)
+        giveUp(error, taskRunId, session)
     } catch (error: OutOfMemoryError) {
-        giveUp(error, taskRunId)
+        giveUp(error, taskRunId, session)
     }
 
     /**
      * Stops the analysis for this run. Like a result, a failure belongs to the run of
      * its frame: one from before a restart or a [reset] does not stop the new run.
      */
-    private fun giveUp(cause: Throwable, taskRunId: Int): Recognizer? {
+    private fun giveUp(
+        cause: Throwable,
+        taskRunId: Int,
+        session: CameraDetectionSession
+    ): Recognizer? {
         synchronized(lock) {
-            if (taskRunId != runId) {
+            if (!session.isActive() || taskRunId != runId) {
                 Log.w(TAG, "The face models failed for a frame of an earlier run; ignored", cause)
                 return null
             }
@@ -373,21 +375,18 @@ object FaceNameDetector : Detector {
                 for (column in 0 until width) {
                     val y = yBuffer[yRow + column * yPixelStride].toInt() and 0xff
                     val uvIndex = uvRow + (column shr 1) * uvPixelStride
-                    val u = (uBuffer[uvIndex].toInt() and 0xff) - YUV_OFFSET
-                    val v = (vBuffer[uvIndex].toInt() and 0xff) - YUV_OFFSET
-                    val red = clamp(y + ((RED_COEFFICIENT * v) shr FIXED_POINT_SHIFT))
-                    val green = clamp(
-                        y - ((GREEN_BLUE_U_COEFFICIENT * u +
-                            GREEN_V_COEFFICIENT * v) shr FIXED_POINT_SHIFT)
-                    )
-                    val blue = clamp(y + ((BLUE_COEFFICIENT * u) shr FIXED_POINT_SHIFT))
+                    val u = (uBuffer[uvIndex].toInt() and 0xff) - 128
+                    val v = (vBuffer[uvIndex].toInt() and 0xff) - 128
+                    val red = clamp(y + ((1436 * v) shr 10))
+                    val green = clamp(y - ((352 * u + 731 * v) shr 10))
+                    val blue = clamp(y + ((1815 * u) shr 10))
                     pixels[row * width + column] = (0xff shl 24) or (red shl 16) or (green shl 8) or blue
                 }
             }
             // createBitmap copies the pixels, so the array can take the next frame.
             Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888)
         }
-        if (rotationDegrees % FULL_ROTATION_DEGREES == 0) {
+        if (rotationDegrees % 360 == 0) {
             return frame
         }
         val rotation = Matrix().apply { postRotate(rotationDegrees.toFloat()) }

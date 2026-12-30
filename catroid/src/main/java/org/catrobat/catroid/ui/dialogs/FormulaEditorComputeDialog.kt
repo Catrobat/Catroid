@@ -22,7 +22,9 @@
  */
 package org.catrobat.catroid.ui.dialogs
 
+import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -148,7 +150,7 @@ open class FormulaEditorComputeDialog(
         }
 
         if (requiresVisualDetection(resourcesSet)) {
-            cameraManager = CameraManager(context as android.app.Activity)
+            cameraManager = CameraManager(context.findHostActivity())
             cameraManager?.startDetection()
             VisualDetectionHandler.addListener(this)
             ObjectDetectorResults.addListener(objectDetectionListener)
@@ -219,6 +221,16 @@ open class FormulaEditorComputeDialog(
             resourcesSet.contains(Brick.OBJECT_DETECTION) ||
             resourcesSet.contains(Brick.POSE_DETECTION) ||
             resourcesSet.contains(Brick.TEXT_DETECTION)
+    }
+
+    private fun Context.findHostActivity(): Activity {
+        var currentContext: Context = this
+        while (currentContext is ContextWrapper) {
+            if (currentContext is Activity) return currentContext
+            currentContext = currentContext.baseContext
+        }
+        return currentContext as? Activity
+            ?: throw IllegalArgumentException("Formula editor context is not attached to an Activity")
     }
 
     private fun showFormulaResult(scope: Scope, stringProvider: Formula.StringProvider) {
