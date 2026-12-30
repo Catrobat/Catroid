@@ -1269,7 +1269,7 @@ private class CameraScenes(private val original: String, private val other: Stri
     }
 
     fun checkFollowingBrick(action: CameraAction, isOn: (CameraManager) -> Boolean) {
-        val look = listener.spritesFromStage.first().look
+        val look = checkNotNull(listener.spritesFromStage).first().look
         val observed = FutureTask { isOn(manager) }
         val sequence = ScriptSequenceAction(action, Actions.run(observed), StartScript()).apply { actor = look }
         onMainThread {

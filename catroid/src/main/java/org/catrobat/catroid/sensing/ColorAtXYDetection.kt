@@ -214,7 +214,7 @@ class ColorAtXYDetection(
 
     override fun getLooksOfRelevantSprites(): MutableList<Look>? =
         stageListener?.let {
-            ArrayList<Sprite>(it.spritesFromStage)
+            ArrayList<Sprite>(checkNotNull(it.spritesFromStage))
                 .filter { s -> s.look.isLookVisible }
                 .map { s -> s.look }
                 .toMutableList()

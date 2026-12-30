@@ -104,6 +104,7 @@ class CameraSceneRestoreTest {
     private lateinit var other: String
     private lateinit var manager: CameraManager
     private val listener get() = StageActivity.stageListener
+    private val firstSprite get() = checkNotNull(listener.spritesFromStage).first()
     private val bindings get() = CameraBindings(manager, original, other)
 
     @Test
@@ -122,7 +123,7 @@ class CameraSceneRestoreTest {
         onMainThread {
             manager.onStagePause()
             onRenderThread {
-                val look = listener.spritesFromStage.first().look
+                val look = firstSprite.look
                 // The menu pauses the stage during a tick. A second script is still due in this tick.
                 look.addAction(Actions.run {
                     listener.setPaused(true)
@@ -142,7 +143,7 @@ class CameraSceneRestoreTest {
         }
         onRenderThread { listener.transitionToScene(original) }
         onMainThread { assertSame(owner, listener.sceneRun) }
-        onRenderThread { listener.spritesFromStage.first().look.act(0f) }
+        onRenderThread { firstSprite.look.act(0f) }
         onMainThread { assertTrue("Outgoing command was lost on return", manager.isCameraActive) }
     }
 
@@ -172,7 +173,7 @@ class CameraSceneRestoreTest {
     private fun assertScriptRunsAfterResume(paused: Boolean = false) {
         var runs = 0
         onMainThread { assertFalse(listener.sceneRun.isRestoring) }
-        onRenderThread { listener.spritesFromStage.first().look.addAction(Actions.run { runs++ }) }
+        onRenderThread { firstSprite.look.addAction(Actions.run { runs++ }) }
         if (paused) {
             // Each posted render task gives the stage another frame without sleeping the test thread.
             repeat(3) { onRenderThread { assertEquals("Script ran while paused", 0, runs) } }
@@ -332,13 +333,13 @@ class CameraSceneRestoreTest {
             onRenderThread {
                 listener.startScene(original)
                 assertTrue(listener.sceneRun.isRestoring)
-                val look = listener.spritesFromStage.first().look
+                val look = firstSprite.look
                 look.addAction(Actions.run { runs++ })
                 look.act(0f)
                 assertEquals("Fresh scene ran before analysis setup", 0, runs)
             }
         }
-        onMainThread { onRenderThread { listener.spritesFromStage.first().look.act(0f) } }
+        onMainThread { onRenderThread { firstSprite.look.act(0f) } }
         assertEquals(1, runs)
     }
 
@@ -352,7 +353,7 @@ class CameraSceneRestoreTest {
                 listener.transitionToScene(original)
                 assertTrue(listener.sceneRun.isRestoring)
                 // A true condition makes the first evaluation observable even without a sensor reading.
-                val sprite = listener.spritesFromStage.first()
+                val sprite = firstSprite
                 sprite.addScript(WhenConditionScript(Formula(1)))
                 sprite.initConditionScriptTriggers()
                 sprite.look.addListener {
@@ -363,7 +364,7 @@ class CameraSceneRestoreTest {
                 assertEquals("Condition fired during camera restore", 0, events)
             }
         }
-        onMainThread { onRenderThread { listener.spritesFromStage.first().look.act(0f) } }
+        onMainThread { onRenderThread { firstSprite.look.act(0f) } }
         assertEquals(1, events)
     }
 

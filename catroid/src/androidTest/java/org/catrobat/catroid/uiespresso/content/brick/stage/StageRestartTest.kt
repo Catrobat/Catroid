@@ -87,8 +87,9 @@ class StageRestartTest {
         started.reset()
         val restart = restartButton()
         val stage = checkNotNull(StageActivity.activeStageActivity.get())
-        assertTrue(listener.spritesFromStage.size > 1)
-        val first = listener.spritesFromStage.first()
+        val sprites = checkNotNull(listener.spritesFromStage)
+        assertTrue(sprites.size > 1)
+        val first = sprites.first()
         val original = first.look
         val allowReload = CountDownLatch(1)
         var failure: Throwable? = null
@@ -146,8 +147,8 @@ class StageRestartTest {
         var attached = false
         var responsive = false
         onRenderThread {
-            val pen = listener.penActor
-            val owner = listener.stage
+            val pen = checkNotNull(listener.penActor)
+            val owner = checkNotNull(listener.stage)
             assertSame(owner, pen.stage)
             // The last actor can observe the outgoing pen without drawing a detached actor.
             listener.addActor(object : Actor() {
@@ -168,6 +169,6 @@ class StageRestartTest {
         started.waitUntilEvaluated(10_000)
         assertTrue("Restart detached the outgoing pen during draw", attached)
         assertTrue("Restart blocked the UI until the next frame", responsive)
-        onRenderThread { assertSame(listener.stage, listener.penActor.stage) }
+        onRenderThread { assertSame(listener.stage, checkNotNull(listener.penActor).stage) }
     }
 }
