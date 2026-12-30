@@ -68,6 +68,9 @@ abstract class ColorDetection(
         batch.projectionMatrix = projectionMatrix
         buffer.begin()
         batch.begin()
+        // The matchers treat transparent white as "nothing drawn here", so the buffer must not
+        // take over the opaque clear color of the stage.
+        Gdx.gl20.glClearColor(1f, 1f, 1f, 0f)
         Gdx.gl20.glClear(GL20.GL_COLOR_BUFFER_BIT)
         drawSprites(lookList, batch)
         batch.end()
