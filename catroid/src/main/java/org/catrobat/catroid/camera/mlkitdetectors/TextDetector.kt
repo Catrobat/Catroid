@@ -23,13 +23,9 @@
 
 package org.catrobat.catroid.camera.mlkitdetectors
 
-import android.media.Image
-import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import org.catrobat.catroid.R
-import org.catrobat.catroid.camera.CameraDetectionSession
-import org.catrobat.catroid.camera.DetectorsCompleteListener
 import org.catrobat.catroid.camera.VisualDetectionHandler
 import org.catrobat.catroid.utils.TextBlockUtil
 
@@ -38,30 +34,25 @@ private val textDetectionClient by lazy {
 }
 
 object TextDetector : Detector {
-    override fun processImage(
-        mediaImage: Image,
-        inputImage: InputImage,
-        onCompleteListener: DetectorsCompleteListener,
-        frontCamera: Boolean,
-        onError: (messageResId: Int, exception: Exception) -> Unit,
-        session: CameraDetectionSession
-    ) {
-        textDetectionClient.process(inputImage)
+    override fun processImage(request: DetectorRequest) {
+        textDetectionClient.process(request.inputImage)
             .addOnSuccessListener { text ->
-                if (!session.isActive()) return@addOnSuccessListener
+                if (!request.session.isActive()) return@addOnSuccessListener
                 TextBlockUtil.setTextBlocksGoogle(
                     text.textBlocks,
-                    mediaImage.width,
-                    mediaImage.height,
-                    frontCamera,
-                    session
+                    request.mediaImage.width,
+                    request.mediaImage.height,
+                    request.frontCamera,
+                    request.session
                 )
                 VisualDetectionHandler.updateTextSensorValues(text.text, text.textBlocks.size)
             }
             .addOnFailureListener { e ->
-                if (session.isActive()) onError(R.string.camera_error_text_detection, e)
+                if (request.session.isActive()) {
+                    request.onError(R.string.camera_error_text_detection, e)
+                }
             }.addOnCompleteListener {
-                onCompleteListener.onComplete()
+                request.onCompleteListener.onComplete()
             }
     }
 }

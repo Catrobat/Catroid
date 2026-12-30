@@ -45,6 +45,7 @@ import java.util.concurrent.atomic.AtomicInteger
 object FaceTextPoseDetectorHuawei : ImageAnalysis.Analyzer {
     private const val DETECTION_PROCESS_ERROR_MESSAGE = "Could not analyze image."
     private const val QUADRANT_DEGREES = 90
+    private const val DETECTOR_TASK_COUNT = 3
     private val analyzer = MLAnalyzerFactory.getInstance().faceAnalyzer
     private val textAnalyzer = MLAnalyzerFactory.getInstance().localTextAnalyzer
     private val poseAnalyzer = MLSkeletonAnalyzerFactory.getInstance().skeletonAnalyzer
@@ -71,7 +72,11 @@ object FaceTextPoseDetectorHuawei : ImageAnalysis.Analyzer {
                 mediaImage,
                 imageProxy.imageInfo.rotationDegrees / QUADRANT_DEGREES
             )
-        } catch (exception: Exception) {
+        } catch (exception: IllegalArgumentException) {
+            reportError(R.string.camera_error_generic, exception)
+            imageProxy.close()
+            return
+        } catch (exception: IllegalStateException) {
             reportError(R.string.camera_error_generic, exception)
             imageProxy.close()
             return
@@ -79,7 +84,7 @@ object FaceTextPoseDetectorHuawei : ImageAnalysis.Analyzer {
 
         val completedTasks = AtomicInteger()
         fun taskCompleted() {
-            if (completedTasks.incrementAndGet() == 3) imageProxy.close()
+            if (completedTasks.incrementAndGet() == DETECTOR_TASK_COUNT) imageProxy.close()
         }
 
         observeTask(
@@ -140,13 +145,18 @@ object FaceTextPoseDetectorHuawei : ImageAnalysis.Analyzer {
                 .addOnSuccessListener { value ->
                     try {
                         onSuccess(value)
-                    } catch (exception: Exception) {
+                    } catch (exception: IllegalArgumentException) {
+                        reportError(messageResId, exception)
+                    } catch (exception: IllegalStateException) {
                         reportError(messageResId, exception)
                     }
                 }
                 .addOnFailureListener { exception -> reportError(messageResId, exception) }
                 .addOnCompleteListener { completeOnce() }
-        } catch (exception: Exception) {
+        } catch (exception: IllegalArgumentException) {
+            reportError(messageResId, exception)
+            completeOnce()
+        } catch (exception: IllegalStateException) {
             reportError(messageResId, exception)
             completeOnce()
         }
@@ -156,7 +166,9 @@ object FaceTextPoseDetectorHuawei : ImageAnalysis.Analyzer {
         if (!detectionSession.isActive()) return
         try {
             onDetectionError(messageResId, exception)
-        } catch (callbackException: Exception) {
+        } catch (callbackException: IllegalArgumentException) {
+            Log.e(javaClass.simpleName, "Visual detection error callback failed", callbackException)
+        } catch (callbackException: IllegalStateException) {
             Log.e(javaClass.simpleName, "Visual detection error callback failed", callbackException)
         }
         Log.e(javaClass.simpleName, DETECTION_PROCESS_ERROR_MESSAGE, exception)
@@ -176,7 +188,7 @@ object FaceTextPoseDetectorHuawei : ImageAnalysis.Analyzer {
         onDetectionError = { _, _ -> }
     }
 
-    fun clearDetectionErrorCallback(callback: (Int, Exception) -> Unit) {
+    fun clearDetectionErrorCallbackIfCurrent(callback: (Int, Exception) -> Unit) {
         if (onDetectionError === callback) clearDetectionErrorCallback()
     }
 }

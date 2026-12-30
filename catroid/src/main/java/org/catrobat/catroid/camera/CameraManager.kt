@@ -351,8 +351,8 @@ class CameraManager(private val activity: Activity, stageView: View? = null) : L
         val callback = activeDetectionErrorCallback ?: return
         activeDetectionCallbackEnabled?.set(false)
         when (activeDetectorBackend) {
-            DetectorBackend.GOOGLE -> CatdroidImageAnalyzer.clearDetectionErrorCallback(callback)
-            DetectorBackend.HUAWEI -> FaceTextPoseDetectorHuawei.clearDetectionErrorCallback(callback)
+            DetectorBackend.GOOGLE -> CatdroidImageAnalyzer.clearDetectionErrorCallbackIfCurrent(callback)
+            DetectorBackend.HUAWEI -> FaceTextPoseDetectorHuawei.clearDetectionErrorCallbackIfCurrent(callback)
             null -> Unit
         }
         activeDetectionErrorCallback = null

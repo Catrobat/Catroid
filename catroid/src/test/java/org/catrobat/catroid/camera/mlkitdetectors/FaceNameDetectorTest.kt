@@ -682,12 +682,14 @@ class FaceNameDetectorTest {
     private fun offerFrame(): ImageProxy {
         val frame = mockk<ImageProxy>(relaxed = true)
         FaceNameDetector.processImage(
-            mockk<Image>(relaxed = true),
-            mockk<InputImage>(relaxed = true),
-            DetectorsCompleteListener(1, frame),
-            frontCamera = true,
-            onError = { _, _ -> },
-            session = CameraDetectionSession()
+            DetectorRequest(
+                mockk<Image>(relaxed = true),
+                mockk<InputImage>(relaxed = true),
+                DetectorsCompleteListener(1, frame),
+                frontCamera = true,
+                onError = { _, _ -> },
+                session = CameraDetectionSession()
+            )
         )
         return frame
     }

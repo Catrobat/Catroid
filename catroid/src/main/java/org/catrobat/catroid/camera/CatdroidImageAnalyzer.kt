@@ -28,6 +28,7 @@ import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageProxy
 import com.google.mlkit.vision.common.InputImage
 import org.catrobat.catroid.camera.mlkitdetectors.Detector
+import org.catrobat.catroid.camera.mlkitdetectors.DetectorRequest
 import org.catrobat.catroid.camera.mlkitdetectors.FaceDetector
 import org.catrobat.catroid.camera.mlkitdetectors.FaceNameDetector
 import org.catrobat.catroid.camera.mlkitdetectors.ObjectDetector
@@ -66,12 +67,14 @@ object CatdroidImageAnalyzer : ImageAnalysis.Analyzer {
             val image = InputImage.fromMediaImage(mediaImage, imageProxy.imageInfo.rotationDegrees)
             for (detector in activeDetectors) {
                 detector.processImage(
-                    mediaImage,
-                    image,
-                    completeListener,
-                    frontCamera,
-                    onDetectionError,
-                    detectionSession
+                    DetectorRequest(
+                        mediaImage,
+                        image,
+                        completeListener,
+                        frontCamera,
+                        onDetectionError,
+                        detectionSession
+                    )
                 )
             }
         }
@@ -110,7 +113,7 @@ object CatdroidImageAnalyzer : ImageAnalysis.Analyzer {
         onDetectionError = { _, _ -> }
     }
 
-    fun clearDetectionErrorCallback(callback: (Int, Exception) -> Unit) {
+    fun clearDetectionErrorCallbackIfCurrent(callback: (Int, Exception) -> Unit) {
         if (onDetectionError === callback) clearDetectionErrorCallback()
     }
 }

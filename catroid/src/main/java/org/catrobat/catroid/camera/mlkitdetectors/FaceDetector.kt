@@ -23,13 +23,9 @@
 
 package org.catrobat.catroid.camera.mlkitdetectors
 
-import android.media.Image
-import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.face.FaceDetection
 import com.google.mlkit.vision.face.FaceDetectorOptions
 import org.catrobat.catroid.R
-import org.catrobat.catroid.camera.CameraDetectionSession
-import org.catrobat.catroid.camera.DetectorsCompleteListener
 import org.catrobat.catroid.camera.VisualDetectionHandler
 
 private val faceDetectionClient by lazy {
@@ -42,34 +38,27 @@ private val faceDetectionClient by lazy {
 }
 
 object FaceDetector : Detector {
-    override fun processImage(
-        mediaImage: Image,
-        inputImage: InputImage,
-        onCompleteListener: DetectorsCompleteListener,
-        frontCamera: Boolean,
-        onError: (messageResId: Int, exception: Exception) -> Unit,
-        session: CameraDetectionSession
-    ) {
-        faceDetectionClient.process(inputImage)
+    override fun processImage(request: DetectorRequest) {
+        faceDetectionClient.process(request.inputImage)
             .addOnSuccessListener { faces ->
-                if (!session.isActive()) return@addOnSuccessListener
+                if (!request.session.isActive()) return@addOnSuccessListener
                 val translatedFaces =
                     VisualDetectionHandler.translateGoogleFaceToVisualDetectionFace(faces)
                 VisualDetectionHandler.handleAlreadyExistingFaces(translatedFaces)
                 VisualDetectionHandler.handleNewFaces(translatedFaces)
                 VisualDetectionHandler.updateAllFaceSensorValues(
-                    mediaImage.width,
-                    mediaImage.height,
-                    frontCamera
+                    request.mediaImage.width,
+                    request.mediaImage.height,
+                    request.frontCamera
                 )
             }
             .addOnFailureListener { e ->
-                if (session.isActive()) {
+                if (request.session.isActive()) {
                     VisualDetectionHandler.updateFaceDetectionStatusSensorValues()
-                    onError(R.string.camera_error_face_detection, e)
+                    request.onError(R.string.camera_error_face_detection, e)
                 }
             }.addOnCompleteListener {
-                onCompleteListener.onComplete()
+                request.onCompleteListener.onComplete()
             }
     }
 }

@@ -23,15 +23,12 @@
 
 package org.catrobat.catroid.camera.mlkitdetectors
 
-import android.media.Image
 import com.google.android.gms.tasks.OnSuccessListener
-import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.objects.DetectedObject
 import com.google.mlkit.vision.objects.ObjectDetection
 import com.google.mlkit.vision.objects.defaults.ObjectDetectorOptions
 import org.catrobat.catroid.R
 import org.catrobat.catroid.camera.CameraDetectionSession
-import org.catrobat.catroid.camera.DetectorsCompleteListener
 
 private val objectDetectionClient by lazy {
     ObjectDetection.getClient(
@@ -49,20 +46,15 @@ class ObjectDetectorOnSuccessListener(
 }
 
 object ObjectDetector : Detector {
-    override fun processImage(
-        mediaImage: Image,
-        inputImage: InputImage,
-        onCompleteListener: DetectorsCompleteListener,
-        frontCamera: Boolean,
-        onError: (messageResId: Int, exception: Exception) -> Unit,
-        session: CameraDetectionSession
-    ) {
-        objectDetectionClient.process(inputImage)
-            .addOnSuccessListener(ObjectDetectorOnSuccessListener(session))
+    override fun processImage(request: DetectorRequest) {
+        objectDetectionClient.process(request.inputImage)
+            .addOnSuccessListener(ObjectDetectorOnSuccessListener(request.session))
             .addOnFailureListener { exception ->
-                if (session.isActive()) onError(R.string.camera_error_generic, exception)
+                if (request.session.isActive()) {
+                    request.onError(R.string.camera_error_generic, exception)
+                }
             }.addOnCompleteListener {
-                onCompleteListener.onComplete()
+                request.onCompleteListener.onComplete()
             }
     }
 }

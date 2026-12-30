@@ -28,13 +28,15 @@ import com.google.mlkit.vision.common.InputImage
 import org.catrobat.catroid.camera.DetectorsCompleteListener
 import org.catrobat.catroid.camera.CameraDetectionSession
 
+data class DetectorRequest(
+    val mediaImage: Image,
+    val inputImage: InputImage,
+    val onCompleteListener: DetectorsCompleteListener,
+    val frontCamera: Boolean,
+    val onError: (messageResId: Int, exception: Exception) -> Unit,
+    val session: CameraDetectionSession
+)
+
 fun interface Detector {
-    fun processImage(
-        mediaImage: Image,
-        inputImage: InputImage,
-        onCompleteListener: DetectorsCompleteListener,
-        frontCamera: Boolean,
-        onError: (messageResId: Int, exception: Exception) -> Unit,
-        session: CameraDetectionSession
-    )
+    fun processImage(request: DetectorRequest)
 }

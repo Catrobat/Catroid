@@ -51,6 +51,7 @@ import org.catrobat.catroid.R
 import org.catrobat.catroid.bluetooth.BluetoothManager
 import org.catrobat.catroid.camera.DetectorsCompleteListener
 import org.catrobat.catroid.camera.CameraDetectionSession
+import org.catrobat.catroid.camera.mlkitdetectors.DetectorRequest
 import org.catrobat.catroid.camera.mlkitdetectors.FaceNameDetector
 import org.catrobat.catroid.stage.BrickDialogManager.DialogType
 import org.catrobat.catroid.stage.StageActivity
@@ -1215,12 +1216,14 @@ class FaceNameTrainActionStateTest {
     /** One camera frame through the detector, recognised right away. */
     private fun offerFrame() {
         FaceNameDetector.processImage(
-            mockk<Image>(relaxed = true),
-            mockk<InputImage>(relaxed = true),
-            DetectorsCompleteListener(1, mockk<ImageProxy>(relaxed = true)),
-            frontCamera = true,
-            onError = { _, _ -> },
-            session = CameraDetectionSession()
+            DetectorRequest(
+                mockk<Image>(relaxed = true),
+                mockk<InputImage>(relaxed = true),
+                DetectorsCompleteListener(1, mockk<ImageProxy>(relaxed = true)),
+                frontCamera = true,
+                onError = { _, _ -> },
+                session = CameraDetectionSession()
+            )
         )
         while (queuedRecognitions.isNotEmpty()) {
             queuedRecognitions.removeFirst().run()

@@ -29,12 +29,10 @@ import android.media.Image
 import android.os.SystemClock
 import android.util.Log
 import androidx.annotation.VisibleForTesting
-import com.google.mlkit.vision.common.InputImage
 import org.catrobat.catroid.CatroidApplication
 import org.catrobat.catroid.facerecognition.FaceNameWindow
 import org.catrobat.catroid.facerecognition.Recognizer
 import org.catrobat.catroid.camera.CameraDetectionSession
-import org.catrobat.catroid.camera.DetectorsCompleteListener
 import java.util.concurrent.Executor
 import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
@@ -54,6 +52,13 @@ import java.util.concurrent.atomic.AtomicBoolean
  */
 object FaceNameDetector : Detector {
     private const val TAG = "FaceNameDetector"
+    private const val YUV_OFFSET = 128
+    private const val RED_COEFFICIENT = 1436
+    private const val GREEN_BLUE_U_COEFFICIENT = 352
+    private const val GREEN_V_COEFFICIENT = 731
+    private const val BLUE_COEFFICIENT = 1815
+    private const val FIXED_POINT_SHIFT = 10
+    private const val FULL_ROTATION_DEGREES = 360
 
     @VisibleForTesting
     internal val window = FaceNameWindow()
@@ -119,7 +124,7 @@ object FaceNameDetector : Detector {
         listeners.remove(listener)
     }
 
-    private class Task(
+    private data class Task(
         val frame: Bitmap?,
         val frontCamera: Boolean,
         val takenAt: Long,
@@ -127,18 +132,16 @@ object FaceNameDetector : Detector {
         val session: CameraDetectionSession
     )
 
-    override fun processImage(
-        mediaImage: Image,
-        inputImage: InputImage,
-        onCompleteListener: DetectorsCompleteListener,
-        frontCamera: Boolean,
-        onError: (messageResId: Int, exception: Exception) -> Unit,
-        session: CameraDetectionSession
-    ) {
+    override fun processImage(request: DetectorRequest) {
         val task = try {
-            readFrame(mediaImage, inputImage.rotationDegrees, frontCamera, session)
+            readFrame(
+                request.mediaImage,
+                request.inputImage.rotationDegrees,
+                request.frontCamera,
+                request.session
+            )
         } finally {
-            onCompleteListener.onComplete()
+            request.onCompleteListener.onComplete()
         }
         task?.let { recognise(it) }
     }
@@ -163,7 +166,10 @@ object FaceNameDetector : Detector {
         session: CameraDetectionSession
     ): Task? = try {
         takeFrame(mediaImage, rotationDegrees, frontCamera, session)
-    } catch (exception: RuntimeException) {
+    } catch (exception: IllegalArgumentException) {
+        Log.e(TAG, "Could not read the camera frame", exception)
+        null
+    } catch (exception: IllegalStateException) {
         Log.e(TAG, "Could not read the camera frame", exception)
         null
     } catch (error: OutOfMemoryError) {
@@ -250,7 +256,10 @@ object FaceNameDetector : Detector {
         // The frame belongs to the run in which it was taken: a pause or restart
         // while the image is read leaves its result and its failures out.
         val taskRunId = synchronized(lock) {
-            if (!session.isActive() || !activated || busy.get() || recognitionUnavailable) {
+            if (!session.isActive()) {
+                return null
+            }
+            if (!activated || busy.get() || recognitionUnavailable) {
                 return null
             }
             runId
@@ -270,7 +279,9 @@ object FaceNameDetector : Detector {
             recognitionExecutor.execute {
                 try {
                     recogniseNow(task)
-                } catch (exception: Exception) {
+                } catch (exception: IllegalArgumentException) {
+                    Log.e(TAG, "Face name recognition failed", exception)
+                } catch (exception: IllegalStateException) {
                     Log.e(TAG, "Face name recognition failed", exception)
                 } catch (error: OutOfMemoryError) {
                     Log.e(TAG, "No memory to recognise the frame; skipped", error)
@@ -307,7 +318,9 @@ object FaceNameDetector : Detector {
     /** The recogniser, loading the face models on first use; null when they cannot be loaded. */
     private fun loadRecognizer(taskRunId: Int): Recognizer? = try {
         recognizerProvider()
-    } catch (exception: Exception) {
+    } catch (exception: IllegalArgumentException) {
+        giveUp(exception, taskRunId)
+    } catch (exception: IllegalStateException) {
         giveUp(exception, taskRunId)
     } catch (error: LinkageError) {
         giveUp(error, taskRunId)
@@ -360,18 +373,21 @@ object FaceNameDetector : Detector {
                 for (column in 0 until width) {
                     val y = yBuffer[yRow + column * yPixelStride].toInt() and 0xff
                     val uvIndex = uvRow + (column shr 1) * uvPixelStride
-                    val u = (uBuffer[uvIndex].toInt() and 0xff) - 128
-                    val v = (vBuffer[uvIndex].toInt() and 0xff) - 128
-                    val red = clamp(y + ((1436 * v) shr 10))
-                    val green = clamp(y - ((352 * u + 731 * v) shr 10))
-                    val blue = clamp(y + ((1815 * u) shr 10))
+                    val u = (uBuffer[uvIndex].toInt() and 0xff) - YUV_OFFSET
+                    val v = (vBuffer[uvIndex].toInt() and 0xff) - YUV_OFFSET
+                    val red = clamp(y + ((RED_COEFFICIENT * v) shr FIXED_POINT_SHIFT))
+                    val green = clamp(
+                        y - ((GREEN_BLUE_U_COEFFICIENT * u +
+                            GREEN_V_COEFFICIENT * v) shr FIXED_POINT_SHIFT)
+                    )
+                    val blue = clamp(y + ((BLUE_COEFFICIENT * u) shr FIXED_POINT_SHIFT))
                     pixels[row * width + column] = (0xff shl 24) or (red shl 16) or (green shl 8) or blue
                 }
             }
             // createBitmap copies the pixels, so the array can take the next frame.
             Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888)
         }
-        if (rotationDegrees % 360 == 0) {
+        if (rotationDegrees % FULL_ROTATION_DEGREES == 0) {
             return frame
         }
         val rotation = Matrix().apply { postRotate(rotationDegrees.toFloat()) }
