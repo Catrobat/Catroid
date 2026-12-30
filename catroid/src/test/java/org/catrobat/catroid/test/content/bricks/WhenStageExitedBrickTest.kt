@@ -24,6 +24,7 @@
 package org.catrobat.catroid.test.content.bricks
 
 import org.catrobat.catroid.R
+import org.catrobat.catroid.common.Constants
 import org.catrobat.catroid.content.ActionFactory
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.Sprite
@@ -144,8 +145,8 @@ class WhenStageExitedBrickTest {
     @Test
     fun `help page is named after the brick`() {
         assertEquals(
-            "https://wiki.catrobat.org/bin/view/Documentation/BrickDocumentation/WhenStageExitedBrick",
-            WhenStageExitedBrick().getHelpUrl("Testing")
+            Constants.MAIN_URL_HTTPS + "/app/docs/reference/bricks/by-class/WhenStageExitedBrick",
+            WhenStageExitedBrick().getHelpUrl()
         )
     }
 }

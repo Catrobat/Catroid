@@ -23,6 +23,7 @@
 
 package org.catrobat.catroid.test.content.bricks
 
+import org.catrobat.catroid.common.Constants
 import org.catrobat.catroid.content.ActionFactory
 import org.catrobat.catroid.content.Project
 import org.catrobat.catroid.content.Sprite
@@ -159,9 +160,8 @@ class WhenGamepadButtonPressedBrickTest {
     @Test
     fun `help page is named after the brick`() {
         assertEquals(
-            "https://wiki.catrobat.org/bin/view/Documentation/BrickDocumentation/" +
-                "WhenGamepadButtonPressedBrick",
-            WhenGamepadButtonPressedBrick().getHelpUrl("Device")
+            Constants.MAIN_URL_HTTPS + "/app/docs/reference/bricks/by-class/WhenGamepadButtonPressedBrick",
+            WhenGamepadButtonPressedBrick().getHelpUrl()
         )
     }
 }

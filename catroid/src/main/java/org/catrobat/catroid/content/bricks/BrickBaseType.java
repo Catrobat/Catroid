@@ -30,6 +30,7 @@ import android.widget.CheckBox;
 import android.widget.Spinner;
 
 import org.catrobat.catroid.R;
+import org.catrobat.catroid.common.Constants;
 import org.catrobat.catroid.content.Script;
 import org.catrobat.catroid.ui.recyclerview.fragment.ScriptFragment;
 
@@ -188,8 +189,8 @@ public abstract class BrickBaseType implements Brick {
 		}
 	}
 
-	public String getHelpUrl(String category) {
-		return "https://wiki.catrobat.org/bin/view/Documentation/BrickDocumentation/" + this.getClass().getSimpleName();
+	public String getHelpUrl() {
+		return Constants.CATROBAT_REFERENCE_URL + "/bricks/by-class/" + getClass().getSimpleName();
 	}
 
 	protected String getPositionInformation() {
