@@ -161,8 +161,7 @@ def block(clt: Clt, new: Code, old: Code | None) -> str:
     where = ", ".join(filter(None, [html.escape(folder), "new" if clt.is_new else "changed"]))
     content = [fenced_code(new)]
     if old == new and new.text:
-        content.append("The code shown is the same as before. The change is elsewhere in the archive, "
-                       "for example in an image or the language version.")
+        content.append("The code shown is the same as before.")
     elif old is not None:
         content.append(details("Before", fenced_code(old)))
     return details(f"<code>{html.escape(name)}</code> ({where})", "\n\n".join(content))

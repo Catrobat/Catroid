@@ -250,11 +250,23 @@ class BlockTest(unittest.TestCase):
         self.assertIn("Wait 2 seconds\n```\n\n<details>\n<summary>Before</summary>\n\n```text\nWait 1 second\n", text)
         self.assertEqual(2, text.count("</details>"))
 
-    def test_shows_the_code_once_if_the_change_is_elsewhere_in_the_archive(self):
+    def test_shows_the_code_once_if_it_is_the_same_as_before(self):
         text = block(self.changed, Code("Wait 1 second\n"), Code("Wait 1 second\n"))
 
-        self.assertEqual(1, text.count("Wait 1 second"))
-        self.assertIn("The code shown is the same as before.", text)
+        # The same text can come from a different code.xml, so the block must not say where the change is
+        self.assertEqual(
+            "<details>\n"
+            "<summary><code>testJoke</code> (bricks/data, changed)</summary>\n"
+            "\n"
+            "```text\n"
+            "Wait 1 second\n"
+            "```\n"
+            "\n"
+            "The code shown is the same as before.\n"
+            "\n"
+            "</details>",
+            text,
+        )
 
     def test_shows_both_versions_if_neither_can_be_loaded(self):
         text = block(self.changed, Code("", "Invalid reference"), Code("", "Invalid reference"))
