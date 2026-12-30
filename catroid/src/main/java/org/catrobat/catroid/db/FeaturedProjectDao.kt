@@ -27,6 +27,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Transaction
 import kotlinx.coroutines.flow.Flow
 import org.catrobat.catroid.retrofit.models.FeaturedProject
 
@@ -34,11 +35,20 @@ import org.catrobat.catroid.retrofit.models.FeaturedProject
 @SuppressWarnings("UnnecessaryAbstractClass")
 abstract class FeaturedProjectDao {
 
+    @Query("SELECT EXISTS(SELECT 1 FROM featured_project)")
+    abstract fun hasFeaturedProjects(): Boolean
+
     @Query("SELECT * FROM featured_project")
     abstract fun getFeaturedProjects(): Flow<List<FeaturedProject>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     abstract fun insertFeaturedProjects(projects: List<FeaturedProject>)
+
+    @Transaction
+    open fun replaceFeaturedProjects(projects: List<FeaturedProject>) {
+        deleteAll()
+        insertFeaturedProjects(projects)
+    }
 
     @Query("DELETE FROM featured_project")
     abstract fun deleteAll()

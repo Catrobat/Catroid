@@ -31,10 +31,13 @@ import androidx.security.crypto.MasterKeys
 interface LocalHashVersionRepository {
 
     fun getFeaturedProjectsHashVersion(): String?
-    fun setFeaturedProjectsHashVersion(hashVersion: String?)
+    fun lastFeaturedProjectsSync(): Long
+    fun recordFeaturedProjectsSync(hashVersion: String?)
 
     fun getProjectsCategoriesHashVersion(): String?
-    fun setProjectsCategoriesHashVersion(hashVersion: String?)
+    fun lastCategoriesSync(): Long
+    fun categoriesLanguage(): String?
+    fun recordCategoriesSync(hashVersion: String?, language: String)
 
     fun reset()
 }
@@ -55,14 +58,20 @@ class DefaultLocalHashVersionRepository(
     companion object {
         private const val FEATURED_PROJECTS_HASH_VERSION = "featured_projects_hash_version"
         private const val PROJECT_CATEGORIES_HASH_VERSION = "project_categories_hash_version"
+        private const val FEATURED_PROJECTS_SYNC = "featured_projects_last_sync"
+        private const val CATEGORIES_SYNC = "project_categories_last_sync"
+        private const val CATEGORIES_LANGUAGE = "project_categories_language"
     }
 
     override fun getFeaturedProjectsHashVersion() =
         encryptedPref.getString(FEATURED_PROJECTS_HASH_VERSION, null)
 
-    override fun setFeaturedProjectsHashVersion(hashVersion: String?) {
+    override fun lastFeaturedProjectsSync() = encryptedPref.getLong(FEATURED_PROJECTS_SYNC, 0)
+
+    override fun recordFeaturedProjectsSync(hashVersion: String?) {
         with(encryptedPref.edit()) {
             putString(FEATURED_PROJECTS_HASH_VERSION, hashVersion)
+            putLong(FEATURED_PROJECTS_SYNC, System.currentTimeMillis())
             apply()
         }
     }
@@ -70,9 +79,15 @@ class DefaultLocalHashVersionRepository(
     override fun getProjectsCategoriesHashVersion() =
         encryptedPref.getString(PROJECT_CATEGORIES_HASH_VERSION, null)
 
-    override fun setProjectsCategoriesHashVersion(hashVersion: String?) {
+    override fun lastCategoriesSync() = encryptedPref.getLong(CATEGORIES_SYNC, 0)
+
+    override fun categoriesLanguage() = encryptedPref.getString(CATEGORIES_LANGUAGE, null)
+
+    override fun recordCategoriesSync(hashVersion: String?, language: String) {
         with(encryptedPref.edit()) {
             putString(PROJECT_CATEGORIES_HASH_VERSION, hashVersion)
+            putString(CATEGORIES_LANGUAGE, language)
+            putLong(CATEGORIES_SYNC, System.currentTimeMillis())
             apply()
         }
     }

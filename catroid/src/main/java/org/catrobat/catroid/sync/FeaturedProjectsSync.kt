@@ -27,7 +27,6 @@ import android.util.Log
 import androidx.annotation.WorkerThread
 import org.catrobat.catroid.db.AppDatabase
 import org.catrobat.catroid.retrofit.WebService
-import org.catrobat.catroid.retrofit.models.FeaturedProject
 import org.catrobat.catroid.retrofit.models.toRoomEntity
 import org.catrobat.catroid.ui.recyclerview.repository.LocalHashVersionRepository
 
@@ -43,6 +42,7 @@ class DefaultFeaturedProjectSync(
 ) : FeaturedProjectsSync {
 
     @WorkerThread
+    @Synchronized
     override fun sync(force: Boolean) {
         val localHashVersion = localHashVersionRepository.getFeaturedProjectsHashVersion()
         val response = webService.getFeaturedProjects().execute()
@@ -53,25 +53,14 @@ class DefaultFeaturedProjectSync(
         val serverHashVersion = response.headers().get("x-response-hash")
         Log.d(javaClass.simpleName, "local stored hash version: $localHashVersion")
         Log.d(javaClass.simpleName, "server hash version: $serverHashVersion")
-        if (requireUpdate(localHashVersion, serverHashVersion) || force) {
-            val body = response.body()
-            val projects = body?.data?.map { it.toRoomEntity() }
-            update(projects)
-            localHashVersionRepository.setFeaturedProjectsHashVersion(serverHashVersion)
-        } else {
-            Log.d(javaClass.simpleName, "no update needed! you've latest version :)")
+        val projects = response.body()?.data ?: return
+        if (force || requireUpdate(localHashVersion, serverHashVersion)) {
+            appDatabase.featuredProjectDao().replaceFeaturedProjects(projects.map { it.toRoomEntity() })
         }
-    }
-
-    private fun update(projects: List<FeaturedProject>?) {
-        Log.d(javaClass.simpleName, "updating feature projects")
-        Log.d(javaClass.simpleName, "$projects")
-        projects?.let {
-            appDatabase.featuredProjectDao().deleteAll()
-            appDatabase.featuredProjectDao().insertFeaturedProjects(it)
-        }
+        localHashVersionRepository.recordFeaturedProjectsSync(serverHashVersion)
     }
 
     private fun requireUpdate(localHashVersion: String?, serverHashVersion: String?) =
-        localHashVersion == null || localHashVersion != serverHashVersion
+        localHashVersion == null || localHashVersion != serverHashVersion ||
+            !appDatabase.featuredProjectDao().hasFeaturedProjects()
 }

@@ -28,6 +28,8 @@ import android.content.Context
 import android.preference.PreferenceManager
 import android.view.View
 import androidx.core.widget.NestedScrollView
+import androidx.lifecycle.Lifecycle
+import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.ViewAction
@@ -51,6 +53,7 @@ import androidx.test.runner.lifecycle.Stage
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
+import androidx.work.WorkManager
 import com.squareup.moshi.Types
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -79,6 +82,7 @@ import org.hamcrest.CoreMatchers.anyOf
 import org.hamcrest.CoreMatchers.not
 import org.hamcrest.Matcher
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -86,6 +90,7 @@ import org.junit.Assert.assertTrue
 import org.junit.runner.RunWith
 import org.koin.test.KoinTest
 import org.koin.test.inject
+import java.util.UUID
 import java.util.concurrent.TimeUnit
 
 @RunWith(AndroidJUnit4::class)
@@ -211,6 +216,40 @@ class MainMenuFragmentTest : KoinTest {
 
         onView(withId(R.id.categoriesRecyclerView))
             .check(matches(not(isDisplayed())))
+    }
+
+    @Test
+    fun testResumeAndRecreationKeepDailyCommunityWork() {
+        connectionMonitor.setValueTo(false)
+        ActivityScenario.launch(MainMenuActivity::class.java).use { scenario ->
+            onView(withId(R.id.myProjectsTextView)).check(matches(isDisplayed()))
+            val original = dailyWorkIds()
+
+            scenario.moveToState(Lifecycle.State.CREATED)
+            scenario.moveToState(Lifecycle.State.RESUMED)
+            onView(withId(R.id.myProjectsTextView)).check(matches(isDisplayed()))
+            assertEquals(original, dailyWorkIds())
+
+            scenario.recreate()
+            onView(withId(R.id.myProjectsTextView)).check(matches(isDisplayed()))
+            assertEquals(original, dailyWorkIds())
+        }
+    }
+
+    // Registration happens after the first frame and WorkManager commits it asynchronously.
+    private fun dailyWorkIds(): List<UUID> {
+        val workManager = WorkManager.getInstance(applicationContext)
+        val names = listOf("featured_projects_work", "projects_categories_work")
+        val deadline = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(ACTIVITY_TIMEOUT_MS)
+        while (System.nanoTime() < deadline) {
+            val ids = names.mapNotNull { name ->
+                workManager.getWorkInfosForUniqueWork(name).get(ACTIVITY_TIMEOUT_MS, TimeUnit.MILLISECONDS)
+                    .singleOrNull { !it.state.isFinished }?.id
+            }
+            if (ids.size == names.size) return ids
+            Thread.sleep(POLL_INTERVAL_MS)
+        }
+        error("Daily community work was not registered")
     }
 
     @Test

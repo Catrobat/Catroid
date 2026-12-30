@@ -29,8 +29,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
+import androidx.core.view.doOnPreDraw
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.PagerSnapHelper
 import kotlinx.coroutines.CoroutineScope
@@ -48,6 +50,7 @@ import org.catrobat.catroid.io.asynctask.ProjectLoader
 import org.catrobat.catroid.io.asynctask.ProjectLoader.ProjectLoadListener
 import org.catrobat.catroid.io.asynctask.loadProject
 import org.catrobat.catroid.stage.StageActivity
+import org.catrobat.catroid.sync.CommunitySyncScheduler
 import org.catrobat.catroid.ui.EdgeToEdge
 import org.catrobat.catroid.ui.ProjectActivity
 import org.catrobat.catroid.ui.ProjectListActivity
@@ -80,6 +83,7 @@ class MainMenuFragment : Fragment(),
     var currentProject: String? = null
     private lateinit var projectsAdapter: HorizontalProjectsAdapter
     private val viewModel: MainFragmentViewModel by viewModel()
+    private val communitySyncScheduler: CommunitySyncScheduler by inject()
     private val featuredProjectsAdapter: FeaturedProjectsAdapter by inject()
     private val categoriesAdapter: CategoriesAdapter by inject()
     private val projectManager: ProjectManager by inject()
@@ -95,6 +99,14 @@ class MainMenuFragment : Fragment(),
         viewModel.setIsLoading(true)
         _binding = FragmentMainMenuBinding.inflate(inflater, container, false)
         EdgeToEdge.applyFloatingActionButtonMargin(binding.newProjectFloatingActionButton)
+        // Post from pre-draw so even the first WorkManager lookup is outside the first frame.
+        binding.root.doOnPreDraw { root ->
+            root.post {
+                if (_binding?.root !== root) return@post
+                val scheduler = communitySyncScheduler
+                viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) { scheduler.onMenuShown() }
+            }
+        }
         return binding.root
     }
 
@@ -195,7 +207,6 @@ class MainMenuFragment : Fragment(),
         super.onResume()
         viewModel.registerNetworkCallback()
         viewModel.setIsLoading(false)
-        viewModel.update()
         val projectName = requireActivity().intent.getStringExtra(Constants.EXTRA_PROJECT_NAME)
         if (projectName != null) {
             requireActivity().intent.removeExtra(Constants.EXTRA_PROJECT_NAME)
