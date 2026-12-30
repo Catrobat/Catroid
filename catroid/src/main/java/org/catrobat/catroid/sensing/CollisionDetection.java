@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -165,57 +165,44 @@ public final class CollisionDetection {
 	}
 
 	public static double collidesWithFinger(Polygon[] currentCollisionPolygon, ArrayList<PointF> touchingPoints) {
-		/*The touching points are expanded to circles with Constants.COLLISION_WITH_FINGER_TOUCH_RADIUS
-		to simulate the real touching area of the finger (which is not only a point, but a small area)
-		To improve performance first check if the circle is contained in the bounding box of that polygon
-		If that's the case, check if any line segment of the polygon intersects with the circle, to evaluate
-		a collision. If there is no intersection, but the circle is contained in an uneven number of polygons
-		it means that there still is a collision
-		Example:
-		   _______
-		  |  ___ x|  point "o" is not colliding, while point "x" is colliding
-		  | | o | |
-		  | |___| |
-		  |_______|
-		*/
+		return collidesWithFinger(currentCollisionPolygon, touchingPoints, 1f, 1f);
+	}
+
+	public static double collidesWithFinger(Polygon[] polygons, ArrayList<PointF> touchingPoints,
+			float scaleX, float scaleY) {
+		float radius = Constants.COLLISION_WITH_FINGER_TOUCH_RADIUS;
+		float radiusX = radius / scaleX;
+		float radiusY = radius / scaleY;
 		Vector2 start = new Vector2();
 		Vector2 end = new Vector2();
 		Vector2 center = new Vector2();
-		float touchRadius = Constants.COLLISION_WITH_FINGER_TOUCH_RADIUS;
 
 		for (PointF point : touchingPoints) {
-			center.set(point.x, point.y);
+			center.set(point.x * scaleX, point.y * scaleY);
 			int containedIn = 0;
-			for (Polygon polygon : currentCollisionPolygon) {
-				Rectangle boundingRectangle = polygon.getBoundingRectangle();
-				boundingRectangle.x -= touchRadius;
-				boundingRectangle.y -= touchRadius;
-				boundingRectangle.width += touchRadius * 2;
-				boundingRectangle.height += touchRadius * 2;
-				if (boundingRectangle.contains(point.x, point.y)) {
-					float[] vertices = polygon.getTransformedVertices();
-					int f = 0;
-					while (f < polygon.getVertices().length - 3) {
-						start.x = vertices[f++];
-						start.y = vertices[f++];
-						end.x = vertices[f++];
-						end.y = vertices[f++];
-						if (Intersector.intersectSegmentCircle(start, end, center, touchRadius * touchRadius)) {
-							return 1d;
-						}
-					}
-					start.x = vertices[vertices.length - 2];
-					start.y = vertices[vertices.length - 1];
-					end.x = vertices[0];
-					end.y = vertices[1];
-					if (Intersector.intersectSegmentCircle(start, end, center, touchRadius * touchRadius)) {
+			for (Polygon polygon : polygons) {
+				Rectangle bounds = polygon.getBoundingRectangle();
+				if (point.x < bounds.x - radiusX || point.x > bounds.x + bounds.width + radiusX
+						|| point.y < bounds.y - radiusY || point.y > bounds.y + bounds.height + radiusY) {
+					continue;
+				}
+
+				// Test in screen pixels so the finger stays circular even when the stage is stretched.
+				float[] vertices = polygon.getTransformedVertices();
+				int last = vertices.length - 2;
+				start.set(vertices[last] * scaleX, vertices[last + 1] * scaleY);
+				for (int i = 0; i < vertices.length; i += 2) {
+					end.set(vertices[i] * scaleX, vertices[i + 1] * scaleY);
+					if (Intersector.intersectSegmentCircle(start, end, center, radius * radius)) {
 						return 1d;
 					}
-					if (polygon.contains(point.x, point.y)) {
-						containedIn++;
-					}
+					start.set(end);
+				}
+				if (polygon.contains(point.x, point.y)) {
+					containedIn++;
 				}
 			}
+			// Nested polygons alternate between solid regions and transparent holes.
 			if (containedIn % 2 != 0) {
 				return 1d;
 			}
