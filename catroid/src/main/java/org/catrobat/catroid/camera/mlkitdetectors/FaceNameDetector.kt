@@ -53,6 +53,7 @@ import java.io.IOException
  */
 object FaceNameDetector : Detector {
     private const val TAG = "FaceNameDetector"
+    private const val YUV_CHROMA_OFFSET = 128
 
     @VisibleForTesting
     internal val window = FaceNameWindow()
@@ -375,8 +376,8 @@ object FaceNameDetector : Detector {
                 for (column in 0 until width) {
                     val y = yBuffer[yRow + column * yPixelStride].toInt() and 0xff
                     val uvIndex = uvRow + (column shr 1) * uvPixelStride
-                    val u = (uBuffer[uvIndex].toInt() and 0xff) - 128
-                    val v = (vBuffer[uvIndex].toInt() and 0xff) - 128
+                    val u = (uBuffer[uvIndex].toInt() and 0xff) - YUV_CHROMA_OFFSET
+                    val v = (vBuffer[uvIndex].toInt() and 0xff) - YUV_CHROMA_OFFSET
                     val red = clamp(y + ((1436 * v) shr 10))
                     val green = clamp(y - ((352 * u + 731 * v) shr 10))
                     val blue = clamp(y + ((1815 * u) shr 10))
