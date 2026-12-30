@@ -46,8 +46,10 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import static org.catrobat.catroid.io.asynctask.ProjectSaverKt.saveProjectSerial;
 import static org.hamcrest.Matchers.not;
+import static org.junit.Assert.assertTrue;
 
 import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
@@ -96,6 +98,14 @@ public class ReplaceExistingProjectDialogTest {
 
 		onView(withText(R.string.ok))
 				.check(matches(not(isEnabled())));
+	}
+
+	@Test
+	public void testCancellingReplacementKeepsTheExistingProject() {
+		onView(withText(R.string.notification_download_project_cancel)).perform(click());
+
+		assertTrue(ReplaceExistingProjectDialogFragment.projectExistsInDirectory(projectNames[0]));
+		Mockito.verifyNoInteractions(queueMock);
 	}
 
 	@Test
