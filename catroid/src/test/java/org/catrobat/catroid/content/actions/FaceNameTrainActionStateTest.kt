@@ -564,10 +564,10 @@ class FaceNameTrainActionStateTest {
         StageActivity.activeStageActivity = WeakReference(stage)
         val recognizer = recognizer(listOf("Ada"))
         val saving = CountDownLatch(1)
-        val saved = CountDownLatch(1)
         every { recognizer.deletePerson("Ada") } answers {
             saving.await(TRAINING_TIMEOUT_MS, TimeUnit.MILLISECONDS)
-            saved.countDown()
+            // A busy saver thread, as on a CI runner: its result reaches the main thread later.
+            Thread.sleep(SLOW_SAVE_MS)
             true
         }
         val brick = runningBrick(recognizer)
@@ -575,12 +575,17 @@ class FaceNameTrainActionStateTest {
 
         brick.onDeleteConfirmed("Ada")
         StageActivity.activeStageActivity = WeakReference(stage())
-        saving.countDown()
+        try {
+            assertTrue("The delete does not keep the stage paused", FaceNameTrainAction.keepsStagePaused())
+        } finally {
+            // All tests share the saver thread: never leave it blocked.
+            saving.countDown()
+        }
 
-        assertTrue(saved.await(TRAINING_TIMEOUT_MS, TimeUnit.MILLISECONDS))
-        repeat(LOADING_POLLS) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(POLL_MS)) }
+        // The result has been handled on the main thread once the stage no longer counts as paused.
+        waitUntil { !FaceNameTrainAction.keepsStagePaused() }
+        verify { recognizer.deletePerson("Ada") }
         assertEquals(0, menusShownFor(shown, brick))
-        assertFalse(FaceNameTrainAction.keepsStagePaused())
     }
 
     // ---------------- Training that ends after the stage changed ----------------
@@ -1205,6 +1210,7 @@ class FaceNameTrainActionStateTest {
         const val TRAINING_TIMEOUT_MS = 5000L
         const val POLL_MS = 10L
         const val LOADING_POLLS = 20
+        const val SLOW_SAVE_MS = 100L
         const val HIGH_SCORE = 0.95f
         const val MANY_PEOPLE = 900
 
