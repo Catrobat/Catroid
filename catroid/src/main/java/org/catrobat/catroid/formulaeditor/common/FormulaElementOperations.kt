@@ -28,6 +28,8 @@ import org.catrobat.catroid.CatroidApplication
 import org.catrobat.catroid.R
 import org.catrobat.catroid.common.Constants
 import org.catrobat.catroid.common.LookData
+import org.catrobat.catroid.common.ScreenModes
+import org.catrobat.catroid.common.ScreenValues
 import org.catrobat.catroid.content.GroupSprite
 import org.catrobat.catroid.content.Look
 import org.catrobat.catroid.content.Project
@@ -143,11 +145,21 @@ object FormulaElementOperations {
         }
     }
 
-    @JvmStatic
-    fun calculateCollidesWithFinger(look: Look): Double {
+    private fun calculateCollidesWithFinger(look: Look, project: Project): Double {
+        val touches = TouchUtil.getCurrentTouchingPoints()
+        if (touches.isEmpty()) return Conversions.FALSE
+
+        val screen = ScreenValues.getResolutionForProject(project)
+        val header = project.xmlHeader
+        val scaleX = screen.width.toFloat() / header.virtualScreenWidth
+        val scaleY = screen.height.toFloat() / header.virtualScreenHeight
+        val stretch = project.screenMode == ScreenModes.STRETCH
+        val fit = minOf(scaleX, scaleY)
         return CollisionDetection.collidesWithFinger(
             look.currentCollisionPolygon,
-            TouchUtil.getCurrentTouchingPoints()
+            touches,
+            if (stretch) scaleX else fit,
+            if (stretch) scaleY else fit
         )
     }
 
@@ -188,7 +200,7 @@ object FormulaElementOperations {
                 StageActivity.stageListener,
                 currentProject.screenRectangle
             )
-            Sensors.COLLIDES_WITH_FINGER -> calculateCollidesWithFinger(look)
+            Sensors.COLLIDES_WITH_FINGER -> calculateCollidesWithFinger(look, currentProject)
             else -> Conversions.FALSE
         }
     }
