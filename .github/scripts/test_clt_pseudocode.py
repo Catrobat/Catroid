@@ -104,6 +104,18 @@ class ChangedCltsTest(Repository):
 
 
 class ShowTest(unittest.TestCase):
+    def test_reports_non_object_json_without_crashing(self):
+        for value in (None, [], "text", 42, True):
+            with self.subTest(value=value):
+                result = show(archive("Wait"), lambda xml, as_text: json.dumps(value))
+                self.assertEqual(Code("", "The export JSON must be an object."), result)
+
+    def test_reports_non_string_export_errors(self):
+        for value in (None, [], {}, 42):
+            with self.subTest(value=value):
+                result = show(archive("Wait"), lambda xml, as_text: json.dumps({"error": value}))
+                self.assertEqual(Code("", "The export error must be a string."), result)
+
     def test_shows_the_code_as_text(self):
         self.assertEqual(Code("When scene starts\n  Wait\n"), show(archive("Wait"), fake_export))
 
