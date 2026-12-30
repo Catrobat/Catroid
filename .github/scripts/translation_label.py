@@ -200,6 +200,10 @@ class GitHub:
             files |= {file["filename"] for file in batch if file["status"] != "removed"}
             if len(batch) < 100:
                 return files
+            # GitHub exposes at most 3000 files. A full final page cannot prove completeness;
+            # leave the label untouched instead of deciding from a potentially truncated diff.
+            if page == 30:
+                raise RuntimeError("GitHub's 3000-file limit prevents verifying the complete pull request diff.")
             page += 1
 
     def merge_base(self, base_ref: str, head_sha: str) -> str:
