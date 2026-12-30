@@ -40,9 +40,11 @@ import org.catrobat.catroid.content.bricks.FormulaBrick;
 import org.catrobat.catroid.content.bricks.HideBrick;
 import org.catrobat.catroid.content.bricks.LegoNxtMotorMoveBrick;
 import org.catrobat.catroid.content.bricks.PlaceAtBrick;
+import org.catrobat.catroid.content.bricks.SetListeningLanguageBrick;
 import org.catrobat.catroid.content.bricks.SetSizeToBrick;
 import org.catrobat.catroid.content.bricks.ShowBrick;
 import org.catrobat.catroid.content.bricks.SpeakBrick;
+import org.catrobat.catroid.content.bricks.brickspinner.LanguageObject;
 import org.catrobat.catroid.devices.mindstorms.nxt.sensors.NXTSensor;
 import org.catrobat.catroid.formulaeditor.Formula;
 import org.catrobat.catroid.formulaeditor.FormulaElement;
@@ -130,6 +132,9 @@ public class XstreamSerializerTest {
 		testScript.addBrick(comeToFrontBrick);
 
 		otherScript.addBrick(placeAtBrick);
+		SetListeningLanguageBrick language = new SetListeningLanguageBrick();
+		language.onItemSelected(null, new LanguageObject("German", "de-AT"));
+		otherScript.addBrick(language);
 
 		firstSprite.addScript(testScript);
 		secondSprite.addScript(otherScript);
@@ -140,6 +145,14 @@ public class XstreamSerializerTest {
 		project.getDefaultScene().addSprite(fourthSprite);
 
 		saveProjectSerial(project, ApplicationProvider.getApplicationContext());
+
+		// A round trip within one APK would also succeed with consistently renamed types.
+		String xml = Files.asCharSource(new File(project.getDirectory(), CODE_XML_FILE_NAME), Charsets.UTF_8).read();
+		assertTrue(xml.contains("type=\"StartScript\""));
+		assertTrue(xml.contains("type=\"PlaceAtBrick\""));
+		assertTrue(xml.contains("<brickList>"));
+		assertTrue(xml.contains("<languageName>German</languageName>"));
+		assertTrue(xml.contains("<languageTag>de-AT</languageTag>"));
 
 		Project loadedProject = XstreamSerializer.getInstance()
 				.loadProject(project.getDirectory(), ApplicationProvider.getApplicationContext());

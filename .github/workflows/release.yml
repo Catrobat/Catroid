@@ -62,11 +62,13 @@ jobs:
             packageName: "org.catrobat.catroid"
             buildPath: "catroid/build/outputs/bundle/catroidSignedRelease/catroid-catroid-signedRelease.aab"
             buildName: Catroid
+            variant: catroidSignedRelease
           - name: "Embroidery Designer"
             enabled: ${{ inputs.RELEASE_EMBROIDERY }}
             packageName: "org.catrobat.catroid.embroiderydesigner"
             buildPath: "catroid/build/outputs/bundle/embroideryDesignerSignedRelease/catroid-embroideryDesigner-signedRelease.aab"
             buildName: EmbroideryDesigner
+            variant: embroideryDesignerSignedRelease
 
     steps:
       - name: Skip Disabled Builds
@@ -90,7 +92,7 @@ jobs:
           echo "${{ secrets.SIGNING_KEYSTORE }}" | base64 -d > $RUNNER_TEMP/signing-key.jks
 
       - name: Build ${{ matrix.build.name }} AAB
-        run: ./gradlew copyAndroidNatives bundle${{ matrix.build.buildName }}
+        run: ./gradlew copyAndroidNatives :catroid:bundle${{ matrix.build.buildName }}SignedRelease
         env:
           SIGNING_KEYSTORE: ${{ runner.temp }}/signing-key.jks
           SIGNING_KEYSTORE_PASSWORD: ${{ secrets.SIGNING_KEYSTORE_PASSWORD }}
@@ -100,11 +102,22 @@ jobs:
       - name: Clean Up Signing Key
         run: shred -u $RUNNER_TEMP/signing-key.jks
 
+      - name: Verify R8 coverage and persisted class names
+        run: python3 .github/scripts/check_release_bundle.py "${{ matrix.build.buildPath }}"
+
       - name: Upload ${{ matrix.build.name }} AAB
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.build.buildName }}-AAB
           path: ${{ matrix.build.buildPath }}
+          retention-days: 90
+
+      - name: Archive the matching R8 mapping
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.build.buildName }}-mapping
+          path: catroid/build/outputs/mapping/${{ matrix.build.variant }}/mapping.txt
+          if-no-files-found: error
           retention-days: 90
 
       - name: Generate artifact attestation for ${{ matrix.build.name }}

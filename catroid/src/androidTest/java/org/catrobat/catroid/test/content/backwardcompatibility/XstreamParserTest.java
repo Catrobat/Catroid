@@ -29,6 +29,12 @@ import org.catrobat.catroid.R;
 import org.catrobat.catroid.content.Project;
 import org.catrobat.catroid.content.Scene;
 import org.catrobat.catroid.content.Scope;
+import org.catrobat.catroid.content.bricks.Brick;
+import org.catrobat.catroid.content.bricks.Brick.BrickField;
+import org.catrobat.catroid.content.bricks.ChangeTransparencyByNBrick;
+import org.catrobat.catroid.content.bricks.FormulaBrick;
+import org.catrobat.catroid.content.bricks.SetParticleColorBrick;
+import org.catrobat.catroid.content.bricks.SetTransparencyBrick;
 import org.catrobat.catroid.exceptions.LoadingProjectException;
 import org.catrobat.catroid.formulaeditor.UserDataWrapper;
 import org.catrobat.catroid.io.StorageOperations;
@@ -40,6 +46,7 @@ import org.junit.Test;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.List;
 
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -47,6 +54,7 @@ import androidx.test.platform.app.InstrumentationRegistry;
 import static junit.framework.Assert.assertNotNull;
 import static junit.framework.Assert.assertNull;
 
+import static org.catrobat.catroid.common.Constants.CURRENT_CATROBAT_LANGUAGE_VERSION;
 import static org.catrobat.catroid.common.FlavoredConstants.DEFAULT_ROOT_DIRECTORY;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotSame;
@@ -67,7 +75,7 @@ public class XstreamParserTest {
 		new ZipArchiver().unzip(inputStream, new File(DEFAULT_ROOT_DIRECTORY, projectName));
 	}
 
-	private void testLoadProjectWithoutScenes(String projectName, String assetName) throws IOException, LoadingProjectException {
+	private Project testLoadProjectWithoutScenes(String projectName, String assetName) throws IOException, LoadingProjectException {
 		copyProjectFromAssets(assetName, projectName);
 		projectDir = new File(DEFAULT_ROOT_DIRECTORY, projectName);
 
@@ -82,6 +90,7 @@ public class XstreamParserTest {
 
 		assertEquals(ApplicationProvider.getApplicationContext().getString(R.string.default_scene_name),
 				project.getSceneList().get(0).getName());
+		return project;
 	}
 
 	@Test
@@ -113,7 +122,46 @@ public class XstreamParserTest {
 		String projectName = "GhostEffectBricks";
 		String assetName = "Ghost_Effect_Bricks.catrobat";
 
-		testLoadProjectWithoutScenes(projectName, assetName);
+		Project project = testLoadProjectWithoutScenes(projectName, assetName);
+		assertGhostEffects(firstScript(project));
+	}
+
+	@Test
+	public void testGhostEffectsResavedAsParticleColorBy142() throws IOException, LoadingProjectException {
+		Project project = testLoadProjectWithoutScenes("GhostEffectBricks", "Ghost_Effect_Bricks.catrobat");
+		List<Brick> bricks = firstScript(project);
+		for (int i = 0; i < 2; i++) {
+			SetParticleColorBrick legacy = new SetParticleColorBrick();
+			legacy.getFormulaMap().clear();
+			legacy.getFormulaMap().putAll(((FormulaBrick) bricks.get(i)).getFormulaMap());
+			legacy.setCommentedOut(true);
+			bricks.set(i, legacy);
+		}
+		bricks.add(new SetParticleColorBrick("#123456"));
+		project.setCatrobatLanguageVersion(CURRENT_CATROBAT_LANGUAGE_VERSION);
+		XstreamSerializer serializer = XstreamSerializer.getInstance();
+		assertEquals(XstreamSerializer.SaveResult.SAVED, serializer.saveProjectWithResult(project));
+
+		List<Brick> loaded = firstScript(serializer.loadProject(projectDir, ApplicationProvider.getApplicationContext()));
+		assertGhostEffects(loaded);
+		assertEquals(bricks.get(0).getBrickID(), loaded.get(0).getBrickID());
+		assertEquals(bricks.get(1).isCommentedOut(), loaded.get(1).isCommentedOut());
+		assertEquals(SetParticleColorBrick.class, loaded.get(2).getClass());
+	}
+
+	private List<Brick> firstScript(Project project) {
+		return project.getSceneList().get(0).getSpriteList().get(0).getScriptList().get(0).getBrickList();
+	}
+
+	private void assertGhostEffects(List<Brick> bricks) {
+		assertEquals(SetTransparencyBrick.class, bricks.get(0).getClass());
+		assertEquals(ChangeTransparencyByNBrick.class, bricks.get(1).getClass());
+		String value = ((FormulaBrick) bricks.get(0))
+				.getFormulaWithBrickField(BrickField.TRANSPARENCY).getRoot().getValue();
+		String change = ((FormulaBrick) bricks.get(1))
+				.getFormulaWithBrickField(BrickField.TRANSPARENCY_CHANGE).getRoot().getValue();
+		assertEquals(50.0, Double.parseDouble(value), 0.0);
+		assertEquals(25.0, Double.parseDouble(change), 0.0);
 	}
 
 	@Test
@@ -131,6 +179,16 @@ public class XstreamParserTest {
 
 		assertEquals(projectName, project.getName());
 
+		assertConvertedUserData(project);
+
+		project.setCatrobatLanguageVersion(CURRENT_CATROBAT_LANGUAGE_VERSION);
+		XstreamSerializer serializer = XstreamSerializer.getInstance();
+		assertEquals(XstreamSerializer.SaveResult.SAVED, serializer.saveProjectWithResult(project));
+		Project reopened = serializer.loadProject(projectDir, ApplicationProvider.getApplicationContext());
+		assertConvertedUserData(reopened);
+	}
+
+	private void assertConvertedUserData(Project project) {
 		assertEquals(2, project.getSceneList().size());
 
 		Scene scene1 = project.getSceneList().get(0);
