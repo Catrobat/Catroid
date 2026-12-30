@@ -57,13 +57,10 @@ import org.koin.java.KoinJavaComponent.get
 class CameraManager(private val stageActivity: StageActivity, stageView: View?) : LifecycleOwner, CameraDistanceSource {
     enum class Control { PREVIEW, FLASH, LENS }
 
-    enum class Command(val control: Control, val applyTo: (CameraManager) -> Unit) {
-        PREVIEW_ON(Control.PREVIEW, CameraManager::startPreview),
-        PREVIEW_OFF(Control.PREVIEW, CameraManager::stopPreview),
-        FLASH_ON(Control.FLASH, CameraManager::enableFlash),
-        FLASH_OFF(Control.FLASH, CameraManager::disableFlash),
-        FRONT(Control.LENS, CameraManager::switchToFrontCamera),
-        BACK(Control.LENS, CameraManager::switchToBackCamera)
+    enum class Command(val control: Control) {
+        PREVIEW_ON(Control.PREVIEW), PREVIEW_OFF(Control.PREVIEW),
+        FLASH_ON(Control.FLASH), FLASH_OFF(Control.FLASH),
+        FRONT(Control.LENS), BACK(Control.LENS)
     }
 
     internal class Operation(val id: Long, val command: Command) {
@@ -73,11 +70,21 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
             private set
 
         @UiThread
-        fun applyTo(manager: CameraManager) {
+        fun applyTo(manager: CameraManager, scene: SceneState) {
             if (command.control == Control.LENS && (cancelled || id <= manager.lastLensRequest)) return
-            if (command == Command.FLASH_ON && cancelled) return
+            when (command) {
+                Command.PREVIEW_ON -> manager.startPreview()
+                Command.PREVIEW_OFF -> manager.stopPreview()
+                Command.FLASH_ON -> return manager.enableFlash(scene.flashCandidates(this))
+                Command.FLASH_OFF -> manager.disableFlash()
+                Command.FRONT -> manager.switchToFrontCamera()
+                Command.BACK -> manager.switchToBackCamera()
+            }
+            markApplied(manager)
+        }
+
+        fun markApplied(manager: CameraManager) {
             applied = true
-            command.applyTo(manager)
             // Scenes share the lens. Flash On can select the rear camera or keep it selected.
             val rearFlash = command == Command.FLASH_ON &&
                 manager.currentCameraSelector == CameraSelector.DEFAULT_BACK_CAMERA
@@ -150,6 +157,10 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
                 flashRequests.add(operation)
             }
         }
+
+        // A failed bind can leave another script's earlier Flash On waiting for a camera.
+        internal fun flashCandidates(request: Operation): List<Operation> =
+            if (savedFlash) listOf(request) + flashRequests.asReversed() else flashRequests.asReversed()
 
         @UiThread
         internal fun prepareRestore(restoreId: Long): RestoreRequests {
@@ -353,7 +364,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
     @UiThread
     private fun restoreScene(state: SceneState, requests: RestoreRequests) {
         if (!canBindCamera) return
-        requests.lens?.applyTo(this)
+        requests.lens?.applyTo(this, state)
         val controlsReady = restoreControls(state, requests.flash)
         val analysisReady = !state.detection || bindAnalysis(reportError = false)
         if ((!controlsReady || !analysisReady) && canBindCamera) {
@@ -381,10 +392,7 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
             return !state.preview && !state.flash
         }
         if (state.preview) startPreview()
-        for (request in requests) {
-            request.applyTo(this)
-            if (request.applied) break
-        }
+        if (flash) applyFlashRequests(requests)
         // A cancelled flashlight may have been the only reason for binding the preview.
         if (!needsPreviewBinding) unbindPreview()
         return true
@@ -510,19 +518,51 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         }
     }
 
+    private fun List<Operation>.activeFlash() = firstOrNull { it.applied || !it.cancelled }
+
+    @UiThread
     @Synchronized
-    fun enableFlash() {
-        if (!isDestroyed && !flashOn) {
-            flashOn = true
-            updateFlash()
+    internal fun enableFlash(requests: List<Operation>) {
+        if (isDestroyed || requests.activeFlash() == null) return
+        if (flashOn) {
+            acceptFlash(requests)
+            return
         }
+
+        // Binding can run lifecycle callbacks and submit the torch state before returning.
+        // Keep the torch off until the requesting script has survived the entire bind.
+        if (needsBackCameraForFlash()) switchToBackCamera()
+        val bound = cameraProvider.isBound(previewUseCase) || bindPreview {
+            if (requests.activeFlash() == null) {
+                if (detectionOn) resume()
+                false
+            } else {
+                retryPreviewWithoutAnalysis()
+            }
+        }
+        if (bound && canBindCamera) applyFlashRequests(requests)
+        if (!needsPreviewBinding && cameraProvider.isBound(previewUseCase)) unbindPreview()
+    }
+
+    private fun applyFlashRequests(requests: List<Operation>) {
+        if (stagePaused) acceptFlash(requests) else applyTorch(requests)
+    }
+
+    private fun acceptFlash(requests: List<Operation>): Boolean {
+        val active = requests.activeFlash() ?: return false
+        active.markApplied(this)
+        flashOn = true
+        return true
     }
 
     @Synchronized
     fun disableFlash() {
         if (flashOn) {
             flashOn = false
-            updateFlash()
+            runOnUiThreadIfAlive {
+                if (!stagePaused) applyTorch()
+                if (!needsPreviewBinding) unbindPreview()
+            }
         }
     }
 
@@ -534,28 +574,17 @@ class CameraManager(private val stageActivity: StageActivity, stageView: View?) 
         return info?.hasFlashUnit() != true
     }
 
-    private fun updateFlash() = runOnUiThreadIfAlive {
-        if (flashOn && needsBackCameraForFlash()) {
-            // The switch binds the preview and applies the torch request itself.
-            switchToBackCamera()
-            return@runOnUiThreadIfAlive
-        }
-        if (flashOn && !cameraProvider.isBound(previewUseCase)) {
-            bindPreview()
-        } else {
-            if (!stagePaused) applyTorch()
-            if (!needsPreviewBinding) unbindPreview()
-        }
-    }
-
-    private fun applyTorch() {
+    private fun applyTorch(requests: List<Operation>? = null) {
         val control = currentCamera?.cameraControl ?: return
         // Cleanup must still be able to turn off the outgoing scene's torch.
-        if (!flashOn) {
+        if (!flashOn && requests == null) {
             control.enableTorch(false)
             return
         }
-        runCameraUpdate { control.enableTorch(true) }
+        runCameraUpdate {
+            if (requests != null && !acceptFlash(requests)) return@runCameraUpdate
+            control.enableTorch(true)
+        }
     }
 
     // Reserve the scene for one complete update. The renderer can defer a transition

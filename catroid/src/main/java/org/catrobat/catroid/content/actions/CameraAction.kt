@@ -82,7 +82,7 @@ abstract class CameraAction : AsynchronousAction() {
                     }
                     request.sceneRun.prepare(request.operation)
                 }
-                operation?.let { it.applyTo(manager) }
+                operation?.applyTo(manager, request.sceneRun)
             } finally {
                 if (!request.deferred) pending.compareAndSet(request, null)
             }

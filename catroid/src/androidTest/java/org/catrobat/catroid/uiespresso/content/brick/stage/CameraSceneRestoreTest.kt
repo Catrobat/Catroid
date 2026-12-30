@@ -286,9 +286,20 @@ class CameraSceneRestoreTest {
     @Test
     fun restartingFlashDuringBindKeepsAnotherScriptsRequest() = checkFlashBind(preview = false, earlierFlash = true)
 
-    private fun checkFlashBind(preview: Boolean, earlierFlash: Boolean = false) {
-        launch(preview = preview, rear = true)
-        bindings.checkFlashBind(preview, earlierFlash)
+    @Test
+    fun restartingDirectFlashDuringBindReleasesTheTorchOnlyPreview() = checkFlashBind(preview = false, restore = false)
+
+    @Test
+    fun restartingDirectFlashDuringLensSwitchKeepsThePreview() = checkFlashBind(preview = true, restore = false)
+
+    @Test
+    fun restartingDirectFlashDuringBindKeepsAnotherScriptsRequest() =
+        checkFlashBind(preview = false, earlierFlash = true, restore = false)
+
+    private fun checkFlashBind(preview: Boolean, earlierFlash: Boolean = false, restore: Boolean = true) {
+        // A direct Flash On must rebind an existing front preview to the rear camera.
+        launch(preview = preview, rear = restore || !preview, detection = earlierFlash && !restore)
+        bindings.checkFlashBind(preview, earlierFlash, restore)
     }
 
     @Test
@@ -792,22 +803,23 @@ private class CameraBindings(
         onMainThread { assertFalse(listener.sceneRun.isRestoring) }
     }
 
-    fun checkFlashBind(preview: Boolean, earlierFlash: Boolean) {
+    fun checkFlashBind(preview: Boolean, earlierFlash: Boolean, restore: Boolean) {
         requireRearFlashOnly(provider)
         val owner = listener.sceneRun
         val flash = FlashAction().apply { flashOn = true }
         val keepFlash = FlashAction().apply { flashOn = true }
+        if (earlierFlash && !restore) leaveFlashWaitingForPreview(keepFlash)
         val control = mockk<CameraControl>()
         every { control.enableTorch(any()) } returns mockk()
         val binding = slot<Preview>()
         val restart = FutureTask {
-            assertTrue(owner.isRestoring)
+            assertEquals(restore, owner.isRestoring)
             onRenderThread { flash.restart() }
         }
         mockkObject(provider) {
             every { provider.bindToLifecycle(manager, any<CameraSelector>(), capture(binding)) } answers {
                 val camera = callOriginal()
-                // The restore has accepted Flash On but has not yet submitted the torch request.
+                // Flash On has been accepted but CameraX has not returned the control for this binding yet.
                 restart.run()
                 object : Camera by camera {
                     override fun getCameraControl() = control
@@ -815,10 +827,12 @@ private class CameraBindings(
             }
             onMainThread {
                 onRenderThread {
-                    if (earlierFlash) assertFalse(keepFlash.act(0f))
+                    if (earlierFlash && restore) assertFalse(keepFlash.act(0f))
                     assertFalse(flash.act(0f))
-                    listener.transitionToScene(other)
-                    listener.transitionToScene(original)
+                    if (restore) {
+                        listener.transitionToScene(other)
+                        listener.transitionToScene(original)
+                    }
                 }
             }
             restart.get(5, TimeUnit.SECONDS)
@@ -839,6 +853,21 @@ private class CameraBindings(
                 verify { control.enableTorch(true) }
             } else {
                 verify(exactly = 0) { control.enableTorch(true) }
+            }
+        }
+    }
+
+    private fun leaveFlashWaitingForPreview(action: FlashAction) {
+        // Detection keeps the camera available after the first script's preview bind fails.
+        mockkObject(provider) {
+            every {
+                provider.bindToLifecycle(manager, CameraSelector.DEFAULT_BACK_CAMERA, match<UseCase> { it is Preview })
+            } throws IllegalArgumentException("Preview unavailable")
+            onRenderThread { assertFalse(action.act(0f)) }
+            onMainThread {
+                onRenderThread { assertTrue(action.act(0f)) }
+                assertTrue(listener.sceneRun.flash)
+                assertFalse(manager.flashOn)
             }
         }
     }

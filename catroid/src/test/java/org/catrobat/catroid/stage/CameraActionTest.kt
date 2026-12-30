@@ -37,6 +37,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.mockito.ArgumentMatchers.any
+import org.mockito.ArgumentMatchers.anyList
 import org.mockito.Mockito.doAnswer
 import org.mockito.Mockito.inOrder
 import org.mockito.Mockito.mock
@@ -140,7 +141,7 @@ class CameraActionTest {
         inOrder(camera).apply {
             verify(camera).switchToFrontCamera()
             verify(camera).stopPreview()
-            verify(camera).enableFlash()
+            verify(camera).enableFlash(anyList())
         }
         verifyNoMoreInteractions(camera)
     }
@@ -162,7 +163,7 @@ class CameraActionTest {
         assertEquals(1, uiTasks.size)
         uiTasks.remove().run()
         assertTrue(render(action))
-        verify(camera).enableFlash()
+        verify(camera).enableFlash(anyList())
         verifyNoMoreInteractions(camera)
         assertTrue(uiTasks.isEmpty())
     }
@@ -188,7 +189,7 @@ class CameraActionTest {
         assertFalse(render(flash))
         uiTasks.remove().run()
         assertTrue(render(flash))
-        verify(camera).enableFlash()
+        verify(camera).enableFlash(anyList())
         verifyNoMoreInteractions(camera)
     }
 
@@ -201,12 +202,12 @@ class CameraActionTest {
             assertTrue(originalRun.flash)
             `when`(listener.sceneRun).thenReturn(CameraManager.SceneState())
             null
-        }.`when`(camera).enableFlash()
+        }.`when`(camera).enableFlash(anyList())
 
         uiTasks.remove().run()
 
         assertTrue(render(flash))
-        verify(camera).enableFlash()
+        verify(camera).enableFlash(anyList())
         assertFalse(listener.sceneRun.flash)
     }
 
