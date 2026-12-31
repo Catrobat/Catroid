@@ -176,6 +176,45 @@ public class PhysicsActiveStageAreaTest {
 	}
 
 	@Test
+	public void testVelocityAndRotationSpeedSetOutsideOfActiveAreaAreKept() {
+		physicsObject.setType(PhysicsObject.Type.DYNAMIC);
+		physicsObject.setPosition(0, 0);
+		physicsObject.setVelocity(30, 40);
+		physicsObject.setRotationSpeed(10);
+
+		physicsWorld.setActiveAreaCenter(5 * PhysicsWorld.activeArea.x, 0);
+		physicsLook.updatePhysicsObjectState(true);
+		assertTrue(physicsLook.isHangedUp());
+		physicsObject.setVelocity(-50, 60);
+		physicsObject.setRotationSpeed(-20);
+
+		physicsWorld.setActiveAreaCenter(0, 0);
+		physicsLook.updatePhysicsObjectState(true);
+		assertFalse(physicsLook.isHangedUp());
+		assertEquals(-50, physicsObject.getVelocity().x, VELOCITY_COMPARISON_DELTA);
+		assertEquals(60, physicsObject.getVelocity().y, VELOCITY_COMPARISON_DELTA);
+		assertEquals(-20, physicsObject.getRotationSpeed(), VELOCITY_COMPARISON_DELTA);
+	}
+
+	@Test
+	public void testOnlyChangedValueIsReplacedOutsideOfActiveArea() {
+		physicsObject.setType(PhysicsObject.Type.DYNAMIC);
+		physicsObject.setPosition(0, 0);
+		physicsObject.setVelocity(30, 40);
+		physicsObject.setRotationSpeed(10);
+
+		physicsWorld.setActiveAreaCenter(5 * PhysicsWorld.activeArea.x, 0);
+		physicsLook.updatePhysicsObjectState(true);
+		physicsObject.setRotationSpeed(-20);
+
+		physicsWorld.setActiveAreaCenter(0, 0);
+		physicsLook.updatePhysicsObjectState(true);
+		assertEquals(30, physicsObject.getVelocity().x, VELOCITY_COMPARISON_DELTA);
+		assertEquals(40, physicsObject.getVelocity().y, VELOCITY_COMPARISON_DELTA);
+		assertEquals(-20, physicsObject.getRotationSpeed(), VELOCITY_COMPARISON_DELTA);
+	}
+
+	@Test
 	public void testSpriteLargerThanActiveAreaHangupAndResume() throws Exception {
 		String rectangle8192x8192FileName = PhysicsTestUtils.getInternalImageFilenameFromFilename("rectangle_8192x8192.png");
 

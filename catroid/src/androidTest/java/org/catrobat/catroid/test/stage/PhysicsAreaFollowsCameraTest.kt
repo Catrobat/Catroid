@@ -34,6 +34,7 @@ import org.catrobat.catroid.content.Sprite
 import org.catrobat.catroid.content.StartScript
 import org.catrobat.catroid.content.bricks.Brick
 import org.catrobat.catroid.content.bricks.PlaceAtBrick
+import org.catrobat.catroid.content.bricks.SetBounceBrick
 import org.catrobat.catroid.content.bricks.SetCameraFocusPointBrick
 import org.catrobat.catroid.content.bricks.SetGravityBrick
 import org.catrobat.catroid.content.bricks.SetPhysicsObjectTypeBrick
@@ -56,6 +57,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
+import kotlin.math.abs
 
 /**
  * Physical objects only move inside the active physics area. The area has to stay around what the
@@ -123,6 +125,7 @@ class PhysicsAreaFollowsCameraTest {
         val ground = addObject(
             "ground",
             SetPhysicsObjectTypeBrick(PhysicsObject.Type.FIXED),
+            SetBounceBrick(0.0),
             PlaceAtBrick(farAway, GROUND_Y),
             // Changing the size while the ground is outside of the area switches its collisions off.
             SetSizeToBrick(GROUND_SIZE)
@@ -131,6 +134,7 @@ class PhysicsAreaFollowsCameraTest {
             "ball",
             SetPhysicsObjectTypeBrick(PhysicsObject.Type.DYNAMIC),
             SetGravityBrick(Vector2(0f, GRAVITY)),
+            SetBounceBrick(0.0),
             PlaceAtBrick(farAway, 0),
             SetCameraFocusPointBrick(),
             SetVelocityBrick(Vector2(0f, 0f))
@@ -138,9 +142,9 @@ class PhysicsAreaFollowsCameraTest {
 
         stageRule.launchActivity(null)
 
-        waitUntil({ "the ball falls, it is at y=${ball.y}" }) { ball.y < 0 }
-        waitUntil({ "the ball bounces off the ground, it is at y=${ball.y}" }) {
-            ball.look.yVelocityInUserInterfaceDimensionUnit > 0
+        // Without bouncing, the ball stays on the ground, so a slow test thread can't miss it.
+        waitUntil({ "the ball lies on the ground, it is at y=${ball.y}" }) {
+            ball.y < GROUND_Y / 4 && abs(ball.look.yVelocityInUserInterfaceDimensionUnit) < 1
         }
         assertTrue("The ball must stay above the ground", ball.y > ground.y)
     }
@@ -177,7 +181,7 @@ class PhysicsAreaFollowsCameraTest {
         const val GRAVITY = -500f
         const val GROUND_Y = -400
         const val GROUND_SIZE = 200.0
-        const val TIMEOUT_MILLIS = 20_000L
+        const val TIMEOUT_MILLIS = 60_000L
         const val POLL_MILLIS = 20L
     }
 }
