@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -78,6 +78,7 @@ public class PhysicsWorld {
 	private Box2DDebugRenderer renderer;
 	private int stabilizingSteCounter = 0;
 	private PhysicsBoundaryBox boundaryBox;
+	private final Vector2 activeAreaCenter = new Vector2();
 
 	private PhysicsShapeBuilder physicsShapeBuilder = PhysicsShapeBuilder.getInstance();
 
@@ -90,6 +91,15 @@ public class PhysicsWorld {
 		boundaryBox.create(width, height);
 		activeArea = new Vector2(width * ACTIVE_AREA_WIDTH_FACTOR, height * ACTIVE_AREA_HEIGHT_FACTOR);
 		world.setContactListener(new PhysicsCollisionListener(this));
+	}
+
+	/** Physics objects outside of the active area are paused. Its center follows the camera of the stage. */
+	public void setActiveAreaCenter(float x, float y) {
+		activeAreaCenter.set(x, y);
+	}
+
+	public Vector2 getActiveAreaCenter() {
+		return activeAreaCenter;
 	}
 
 	public void setBounceOnce(Sprite sprite, PhysicsBoundaryBox.BoundaryBoxIdentifier boundaryBoxIdentifier) {

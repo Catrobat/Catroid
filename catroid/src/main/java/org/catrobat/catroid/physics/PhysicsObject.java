@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -75,6 +75,7 @@ public class PhysicsObject {
 
 	private Vector2 velocity = new Vector2();
 	private float rotationSpeed = 0;
+	private boolean hangedUp = false;
 	private float gravityScale = 0;
 	private Type savedType = Type.NONE;
 
@@ -222,6 +223,9 @@ public class PhysicsObject {
 
 	public void setRotationSpeed(float degreesPerSecond) {
 		body.setAngularVelocity((float) Math.toRadians(degreesPerSecond));
+		if (hangedUp) {
+			rotationSpeed = degreesPerSecond;
+		}
 	}
 
 	public Vector2 getVelocity() {
@@ -231,6 +235,9 @@ public class PhysicsObject {
 	public void setVelocity(float x, float y) {
 		body.setLinearVelocity(PhysicsWorldConverter.convertNormalToBox2dCoordinate(x),
 				PhysicsWorldConverter.convertNormalToBox2dCoordinate(y));
+		if (hangedUp) {
+			velocity.set(x, y);
+		}
 	}
 
 	public void setVelocity(Vector2 velocity) {
@@ -387,9 +394,12 @@ public class PhysicsObject {
 		setGravityScale(0);
 		setVelocity(0, 0);
 		setRotationSpeed(0);
+		// From now on, new values also replace the saved ones. Otherwise they would be lost afterwards.
+		hangedUp = true;
 	}
 
 	public void deactivateHangup(boolean record) {
+		hangedUp = false;
 		if (record) {
 			setGravityScale(gravityScale);
 			setVelocity(velocity.x, velocity.y);

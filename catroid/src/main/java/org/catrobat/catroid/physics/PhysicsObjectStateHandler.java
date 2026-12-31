@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -44,7 +44,7 @@ public class PhysicsObjectStateHandler {
 	private boolean fixed = false;
 	private boolean nonColliding = false;
 
-	PhysicsObjectStateHandler(PhysicsLook physicsLook, PhysicsObject physicsObject) {
+	PhysicsObjectStateHandler(PhysicsLook physicsLook, PhysicsObject physicsObject, PhysicsWorld physicsWorld) {
 		this.physicsLook = physicsLook;
 		this.physicsObject = physicsObject;
 
@@ -59,12 +59,14 @@ public class PhysicsObjectStateHandler {
 			}
 
 			private boolean isXOutsideActiveArea() {
-				return Math.abs(PhysicsWorldConverter.convertBox2dToNormalCoordinate(physicsObject.getMassCenter().x))
+				return Math.abs(PhysicsWorldConverter.convertBox2dToNormalCoordinate(physicsObject.getMassCenter().x)
+						- physicsWorld.getActiveAreaCenter().x)
 						- physicsObject.getCircumference() > PhysicsWorld.activeArea.x / 2.0f;
 			}
 
 			private boolean isYOutsideActiveArea() {
-				return Math.abs(PhysicsWorldConverter.convertBox2dToNormalCoordinate(physicsObject.getMassCenter().y))
+				return Math.abs(PhysicsWorldConverter.convertBox2dToNormalCoordinate(physicsObject.getMassCenter().y)
+						- physicsWorld.getActiveAreaCenter().y)
 						- physicsObject.getCircumference() > PhysicsWorld.activeArea.y / 2.0f;
 			}
 		};
@@ -114,6 +116,8 @@ public class PhysicsObjectStateHandler {
 		boolean activateHangup = !hangedUp && shouldBeHangedUp;
 		if (deactivateHangup) {
 			physicsObject.deactivateHangup(record);
+			// Collisions may have been switched off while the object was outside of the active area.
+			checkNonColliding(record);
 		} else if (activateHangup) {
 			physicsObject.activateHangup();
 		}

@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025 The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -53,6 +53,7 @@ public class PhysicsActiveStageAreaTest {
 
 	private static final float EXPECTED_CIRCUMFERENCE_125X125 = (float) Math.sqrt(2 * Math.pow(125 / 2f, 2));
 	private static final float CIRCUMFERENCE_COMPARISON_DELTA = 1.0f;
+	private static final float VELOCITY_COMPARISON_DELTA = 0.01f;
 	private PhysicsObject physicsObject;
 	private PhysicsLook physicsLook;
 
@@ -139,6 +140,78 @@ public class PhysicsActiveStageAreaTest {
 		physicsWorld.step(0.05f);
 		physicsLook.updatePhysicsObjectState(true);
 		assertFalse(physicsLook.isHangedUp());
+	}
+
+	@Test
+	public void testActiveAreaMovesWithItsCenter() {
+		float farX = 5 * PhysicsWorld.activeArea.x;
+		float farY = -5 * PhysicsWorld.activeArea.y;
+		physicsObject.setPosition(farX, farY);
+		physicsLook.updatePhysicsObjectState(true);
+		assertTrue(physicsLook.isHangedUp());
+
+		physicsWorld.setActiveAreaCenter(farX, farY);
+		physicsLook.updatePhysicsObjectState(true);
+		assertFalse(physicsLook.isHangedUp());
+
+		physicsObject.setPosition(0, 0);
+		physicsLook.updatePhysicsObjectState(true);
+		assertTrue(physicsLook.isHangedUp());
+	}
+
+	@Test
+	public void testVelocityIsKeptWhenActiveAreaLeavesAndReturns() {
+		physicsObject.setType(PhysicsObject.Type.DYNAMIC);
+		physicsObject.setPosition(0, 0);
+		physicsObject.setVelocity(30, 40);
+
+		physicsWorld.setActiveAreaCenter(5 * PhysicsWorld.activeArea.x, 0);
+		physicsLook.updatePhysicsObjectState(true);
+		assertEquals(0, physicsObject.getVelocity().len(), VELOCITY_COMPARISON_DELTA);
+
+		physicsWorld.setActiveAreaCenter(0, 0);
+		physicsLook.updatePhysicsObjectState(true);
+		assertEquals(30, physicsObject.getVelocity().x, VELOCITY_COMPARISON_DELTA);
+		assertEquals(40, physicsObject.getVelocity().y, VELOCITY_COMPARISON_DELTA);
+	}
+
+	@Test
+	public void testVelocityAndRotationSpeedSetOutsideOfActiveAreaAreKept() {
+		physicsObject.setType(PhysicsObject.Type.DYNAMIC);
+		physicsObject.setPosition(0, 0);
+		physicsObject.setVelocity(30, 40);
+		physicsObject.setRotationSpeed(10);
+
+		physicsWorld.setActiveAreaCenter(5 * PhysicsWorld.activeArea.x, 0);
+		physicsLook.updatePhysicsObjectState(true);
+		assertTrue(physicsLook.isHangedUp());
+		physicsObject.setVelocity(-50, 60);
+		physicsObject.setRotationSpeed(-20);
+
+		physicsWorld.setActiveAreaCenter(0, 0);
+		physicsLook.updatePhysicsObjectState(true);
+		assertFalse(physicsLook.isHangedUp());
+		assertEquals(-50, physicsObject.getVelocity().x, VELOCITY_COMPARISON_DELTA);
+		assertEquals(60, physicsObject.getVelocity().y, VELOCITY_COMPARISON_DELTA);
+		assertEquals(-20, physicsObject.getRotationSpeed(), VELOCITY_COMPARISON_DELTA);
+	}
+
+	@Test
+	public void testOnlyChangedValueIsReplacedOutsideOfActiveArea() {
+		physicsObject.setType(PhysicsObject.Type.DYNAMIC);
+		physicsObject.setPosition(0, 0);
+		physicsObject.setVelocity(30, 40);
+		physicsObject.setRotationSpeed(10);
+
+		physicsWorld.setActiveAreaCenter(5 * PhysicsWorld.activeArea.x, 0);
+		physicsLook.updatePhysicsObjectState(true);
+		physicsObject.setRotationSpeed(-20);
+
+		physicsWorld.setActiveAreaCenter(0, 0);
+		physicsLook.updatePhysicsObjectState(true);
+		assertEquals(30, physicsObject.getVelocity().x, VELOCITY_COMPARISON_DELTA);
+		assertEquals(40, physicsObject.getVelocity().y, VELOCITY_COMPARISON_DELTA);
+		assertEquals(-20, physicsObject.getRotationSpeed(), VELOCITY_COMPARISON_DELTA);
 	}
 
 	@Test
