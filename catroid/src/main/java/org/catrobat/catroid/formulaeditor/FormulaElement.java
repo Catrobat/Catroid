@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2025  The Catrobat Team
+ * Copyright (C) 2010-2026 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -331,6 +331,7 @@ public class FormulaElement implements Serializable {
 				&& !element.value.equals(Functions.NUMBER_OF_ITEMS.name())
 				&& !element.value.equals(Functions.LIST_ITEM.name())
 				&& !element.value.equals(Functions.INDEX_OF_ITEM.name())
+				&& !element.value.equals(Functions.IS_EMPTY.name())
 				&& !element.value.equals(Functions.FLATTEN.name()));
 	}
 
@@ -446,6 +447,10 @@ public class FormulaElement implements Serializable {
 	}
 
 	private Object interpretFunction(Functions function, Scope scope) {
+		if (function == Functions.IS_EMPTY) {
+			return interpretFunctionIsEmpty(scope);
+		}
+
 		List<Object> arguments = new ArrayList<>();
 		arguments.add(tryInterpretRecursive(leftChild, scope));
 		arguments.add(tryInterpretRecursive(rightChild, scope));
@@ -552,6 +557,30 @@ public class FormulaElement implements Serializable {
 			return (double) handleNumberOfItemsOfUserListParameter(userList);
 		}
 		return interpretFunctionLength(left, scope);
+	}
+
+	private Object interpretFunctionIsEmpty(Scope scope) {
+		FormulaElement listArgument = leftChild;
+		while (listArgument != null) {
+			if (listArgument.type == ElementType.BRACKET) {
+				listArgument = listArgument.rightChild;
+			} else if (listArgument.type == ElementType.FUNCTION
+					&& Functions.FLATTEN.name().equals(listArgument.value)) {
+				listArgument = listArgument.leftChild;
+			} else {
+				break;
+			}
+		}
+
+		if (listArgument == null || listArgument.type != ElementType.USER_LIST) {
+			return FALSE;
+		}
+
+		UserList userList = getUserListOfChild(listArgument, scope);
+		if (userList == null && "[]".equals(listArgument.value)) {
+			return TRUE;
+		}
+		return userList != null && userList.getValue().isEmpty() ? TRUE : FALSE;
 	}
 
 	private int handleNumberOfItemsOfUserListParameter(UserList userList) {

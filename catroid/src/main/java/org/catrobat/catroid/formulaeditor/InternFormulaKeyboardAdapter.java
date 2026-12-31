@@ -181,7 +181,9 @@ public class InternFormulaKeyboardAdapter {
 						STRING, "hello world");
 			case R.string.formula_editor_function_length:
 				return buildSingleParameterFunction(Functions.LENGTH, STRING, "hello world");
-			case R.string.formula_editor_function_number_of_items:
+			case R.string.formula_editor_function_is_empty:
+			return buildSingleParameterFunction(Functions.IS_EMPTY, USER_LIST, "[]");
+		case R.string.formula_editor_function_number_of_items:
 				return buildSingleParameterFunction(Functions.NUMBER_OF_ITEMS, USER_LIST, "list name");
 			case R.string.formula_editor_function_join:
 				return buildDoubleParameterFunction(Functions.JOIN, STRING, "hello",
