@@ -1299,15 +1299,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Username</string>
     <string formatted="false" name="preference_title_mqtt_password">Password</string>
     <string formatted="false" name="preference_title_mqtt_client_id">Client ID</string>
-    <string formatted="false" name="preference_title_mqtt_will">Last Will</string>
-    <string formatted="false" name="preference_description_mqtt_will">If the connection drops unexpectedly, the broker sends this message to subscribers.</string>
-    <string formatted="false" name="mqtt_will_active">Set for the next connection</string>
-    <string formatted="false" name="mqtt_will_paused">Paused. Review and save for this broker.</string>
-    <string formatted="false" name="mqtt_will_topic">Topic</string>
-    <string formatted="false" name="mqtt_will_message">Message (can be empty)</string>
-    <string formatted="false" name="mqtt_will_invalid_topic">Enter a topic without +, #, emoji or control characters (up to 65535 UTF-8 bytes).</string>
-    <string formatted="false" name="mqtt_will_invalid_message">Enter valid UTF-8 text up to 65535 bytes.</string>
-    <string formatted="false" name="mqtt_will_clear">Clear</string>
+    <string formatted="false" name="preference_title_mqtt_will">ᎣᏂ ᎠᎪᎵᏰᏗ</string>
+    <string formatted="false" name="preference_description_mqtt_will">ᎫᏓᎸᎢ ᎤᏰᎶᎢᏍᏗ ᏳᎴᏫᏍᏔᎾ, MQTT ᏗᏯᏙᎯᎯ ᎯᎠ ᎠᎪᎵᏰᏗ ᎠᏓᏅᏍᎦ Ꮎ ᎢᏳᏍᏗ ᎧᏃᎮᏗ ᏧᎾᏑᏰᏒᎢ.</string>
+    <string formatted="false" name="mqtt_will_active">ᏐᎢ ᎫᏓᎸᎢ ᎠᏛᏅᎢᏍᏔᏃᏅ</string>
+    <string formatted="false" name="mqtt_will_paused">ᏞᎦ ᎤᎴᏫᏍᏔᏅ. ᎯᎠ MQTT ᏗᏯᏙᎯᎯ ᎤᏤᎵ ᎯᎪᎵᏯ ᎠᎴ ᎭᎵᏏᏅᏓ.</string>
+    <string formatted="false" name="mqtt_will_topic">ᎢᏳᏍᏗ ᎧᏃᎮᏗ</string>
+    <string formatted="false" name="mqtt_will_message">ᎠᎪᎵᏰᏗ (ᎡᎵᏊ ᎤᏏᏩ ᏱᎩ)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">ᎢᏳᏍᏗ ᎧᏃᎮᏗ ᎰᏪᎸᎦ (ᎦᎸᎳᏗᎨ 65535 UTF-8 ᏗᏓᏍᎦᎵᎩ). +, #, ᎢᎼᏥ ᎠᎴᏱᎩ ᎠᎯᎸᏍᏗ ᏗᎪᏪᎸ Ꮭ ᎬᏙᏗ ᏱᎩ.</string>
+    <string formatted="false" name="mqtt_will_invalid_message">ᏚᏳᎪᏛᎢ UTF-8 ᎠᎪᎵᏰᏗ ᎰᏪᎸᎦ (ᎦᎸᎳᏗᎨ 65535 ᏗᏓᏍᎦᎵᎩ).</string>
+    <string formatted="false" name="mqtt_will_clear">ᎯᎵᎦᎵᏯ</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Port must be a number between 1 and 65535</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->
