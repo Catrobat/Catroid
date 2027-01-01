@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1575,6 +1575,15 @@ needs read and write access to it. You can always change permissions through you
     <string formatted="false" name="preference_title_mqtt_username">Username</string>
     <string formatted="false" name="preference_title_mqtt_password">Password</string>
     <string formatted="false" name="preference_title_mqtt_client_id">Client ID</string>
+    <string formatted="false" name="preference_title_mqtt_will">Last Will</string>
+    <string formatted="false" name="preference_description_mqtt_will">If the connection drops unexpectedly, the broker sends this message to subscribers.</string>
+    <string formatted="false" name="mqtt_will_active">Set for the next connection</string>
+    <string formatted="false" name="mqtt_will_paused">Paused. Review and save for this broker.</string>
+    <string formatted="false" name="mqtt_will_topic">Topic</string>
+    <string formatted="false" name="mqtt_will_message">Message (can be empty)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Enter a topic without +, #, emoji or control characters (up to 65535 UTF-8 bytes).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Enter valid UTF-8 text up to 65535 bytes.</string>
+    <string formatted="false" name="mqtt_will_clear">Clear</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Port must be a number between 1 and 65535</string>
     <string formatted="false" name="preference_mqtt_host_invalid">Enter the broker address only, without a scheme or a path</string>
     <string name="default_mqtt_host" translatable="false">192.168.0.1</string>

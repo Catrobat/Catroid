@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">उपयोगकर्ता नाम</string>
     <string formatted="false" name="preference_title_mqtt_password">पासवर्ड</string>
     <string formatted="false" name="preference_title_mqtt_client_id">क्लाइंट ID</string>
+    <string formatted="false" name="preference_title_mqtt_will">अंतिम संदेश</string>
+    <string formatted="false" name="preference_description_mqtt_will">कनेक्शन अचानक टूटने पर ब्रोकर इस विषय के सदस्यों को यह संदेश भेजता है।</string>
+    <string formatted="false" name="mqtt_will_active">अगले कनेक्शन के लिए सेट है</string>
+    <string formatted="false" name="mqtt_will_paused">रुका हुआ है। इस ब्रोकर के लिए जाँच करके सेव करें।</string>
+    <string formatted="false" name="mqtt_will_topic">विषय</string>
+    <string formatted="false" name="mqtt_will_message">संदेश (खाली छोड़ सकते हैं)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">ऐसा विषय डालें जिसमें +, #, इमोजी या कंट्रोल कैरेक्टर न हों (अधिकतम 65535 UTF-8 बाइट)।</string>
+    <string formatted="false" name="mqtt_will_invalid_message">अधिकतम 65535 बाइट का मान्य UTF-8 टेक्स्ट डालें।</string>
+    <string formatted="false" name="mqtt_will_clear">साफ़ करें</string>
     <string formatted="false" name="preference_mqtt_port_invalid">पोर्ट 1 से 65535 के बीच की कोई संख्या होना चाहिए</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

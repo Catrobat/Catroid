@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1308,6 +1308,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Benutzername</string>
     <string formatted="false" name="preference_title_mqtt_password">Passwort</string>
     <string formatted="false" name="preference_title_mqtt_client_id">Client-ID</string>
+    <string formatted="false" name="preference_title_mqtt_will">Letzter Wille</string>
+    <string formatted="false" name="preference_description_mqtt_will">Wenn die Verbindung unerwartet abbricht, sendet der Broker diese Nachricht an die Abonnenten.</string>
+    <string formatted="false" name="mqtt_will_active">Für die nächste Verbindung eingerichtet</string>
+    <string formatted="false" name="mqtt_will_paused">Pausiert. Prüfe die Angaben und speichere sie für diesen Broker.</string>
+    <string formatted="false" name="mqtt_will_topic">Thema</string>
+    <string formatted="false" name="mqtt_will_message">Nachricht (darf leer sein)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Gib ein Thema ohne +, #, Emojis oder Steuerzeichen ein (maximal 65535 Byte in UTF-8).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Gib gültigen UTF-8-Text mit maximal 65535 Byte ein.</string>
+    <string formatted="false" name="mqtt_will_clear">Löschen</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Der Port muss eine Zahl zwischen 1 und 65535 sein</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

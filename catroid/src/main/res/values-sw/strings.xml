@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Jina la mtumiaji</string>
     <string formatted="false" name="preference_title_mqtt_password">Nenosiri</string>
     <string formatted="false" name="preference_title_mqtt_client_id">Kitambulisho cha mteja</string>
+    <string formatted="false" name="preference_title_mqtt_will">Ujumbe wa mwisho</string>
+    <string formatted="false" name="preference_description_mqtt_will">Muunganisho ukikatika bila kutarajiwa, broker hutuma ujumbe huu kwa waliojisajili.</string>
+    <string formatted="false" name="mqtt_will_active">Umewekwa kwa muunganisho unaofuata</string>
+    <string formatted="false" name="mqtt_will_paused">Umesitishwa. Kagua na uhifadhi kwa broker huyu.</string>
+    <string formatted="false" name="mqtt_will_topic">Mada</string>
+    <string formatted="false" name="mqtt_will_message">Ujumbe (unaweza kuachwa wazi)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Weka mada bila +, #, emoji au herufi za kudhibiti (hadi baiti 65535 za UTF-8).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Weka maandishi halali ya UTF-8 yasiyozidi baiti 65535.</string>
+    <string formatted="false" name="mqtt_will_clear">Futa</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Mlango lazima uwe nambari kati ya 1 na 65535</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

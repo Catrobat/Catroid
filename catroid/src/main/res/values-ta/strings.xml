@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">பயனர் பெயர்</string>
     <string formatted="false" name="preference_title_mqtt_password">கடவுச்சொல்</string>
     <string formatted="false" name="preference_title_mqtt_client_id">கிளையன்ட் ID</string>
+    <string formatted="false" name="preference_title_mqtt_will">கடைசிச் செய்தி</string>
+    <string formatted="false" name="preference_description_mqtt_will">இணைப்பு எதிர்பாராமல் துண்டிக்கப்பட்டால், தரகர் இந்தச் செய்தியைச் சந்தாதாரர்களுக்கு அனுப்புவார்.</string>
+    <string formatted="false" name="mqtt_will_active">அடுத்த இணைப்புக்கு அமைக்கப்பட்டது</string>
+    <string formatted="false" name="mqtt_will_paused">இடைநிறுத்தப்பட்டது. இந்தத் தரகருக்காகச் சரிபார்த்துச் சேமிக்கவும்.</string>
+    <string formatted="false" name="mqtt_will_topic">தலைப்பு</string>
+    <string formatted="false" name="mqtt_will_message">செய்தி (காலியாக விடலாம்)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">+, #, ஈமோஜி அல்லது கட்டுப்பாட்டு எழுத்துகள் இல்லாத தலைப்பை உள்ளிடவும் (அதிகபட்சம் 65535 UTF-8 பைட்டுகள்).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">65535 பைட்டுகள் வரையிலான செல்லுபடியாகும் UTF-8 உரையை உள்ளிடவும்.</string>
+    <string formatted="false" name="mqtt_will_clear">அழி</string>
     <string formatted="false" name="preference_mqtt_port_invalid">போர்ட் 1 முதல் 65535 வரையிலான எண்ணாக இருக்க வேண்டும்</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2026 The Catrobat Team
+ * Copyright (C) 2010-2027 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -28,11 +28,17 @@ import android.preference.PreferenceManager
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
+import org.catrobat.catroid.devices.mqtt.MqttConnectionConfig
+import org.catrobat.catroid.devices.mqtt.MqttLastWill
+import org.catrobat.catroid.devices.mqtt.MqttManager
+import org.catrobat.catroid.devices.mqtt.MqttSettings
 import org.catrobat.catroid.ui.recyclerview.repository.MqttPasswordRepository
 import org.catrobat.catroid.ui.settingsfragments.MqttSettingsFragment
 import org.catrobat.catroid.ui.settingsfragments.SettingsFragment
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -71,6 +77,104 @@ class MqttSettingsTest {
     @Test
     fun testMqttEnabledDefaultIsFalse() {
         assertFalse(SettingsFragment.isMqttSharedPreferenceEnabled(context))
+    }
+
+    @Suppress("DEPRECATION")
+    private val preferences get() = PreferenceManager.getDefaultSharedPreferences(context)
+
+    private fun connectWithWill(message: String?): FakeMqttClient {
+        preferences.edit()
+            .putBoolean(SettingsFragment.SETTINGS_SHOW_MQTT_BRICKS, true)
+            .putString(SettingsFragment.MQTT_HOST, "broker.local")
+            .putString(SettingsFragment.MQTT_PORT, "1883")
+            .putBoolean(SettingsFragment.MQTT_TLS, false)
+            .putString("setting_mqtt_will_topic", "game/42/alex")
+            .putString("setting_mqtt_will_message", message)
+            .putString("setting_mqtt_will_host", "broker.local")
+            .putInt("setting_mqtt_will_port", 1883)
+            .putBoolean("setting_mqtt_will_tls", false)
+            .commit()
+        return connect()
+    }
+
+    private fun connect(): FakeMqttClient {
+        val client = FakeMqttClient()
+        assertTrue(MqttManager(FakeMqttClientFactory(client)).connectFromContext(context))
+        return client
+    }
+
+    @Test
+    fun testNoRecordConnectsWithoutAWill() {
+        preferences.edit().putBoolean(SettingsFragment.SETTINGS_SHOW_MQTT_BRICKS, true).commit()
+        val client = connect()
+        assertNull(client.connectOptions?.willDestination)
+        assertNull(client.willPayload)
+    }
+
+    @Test
+    fun testSavedWillReachesConnectWithExactBytes() {
+        val message = "  offline ☕\n🎮  "
+        val client = connectWithWill(message)
+        assertEquals("game/42/alex", client.connectOptions?.willDestination)
+        assertArrayEquals(message.toByteArray(), client.willPayload)
+    }
+
+    @Test
+    fun testExplicitEmptyWillIsSent() {
+        val client = connectWithWill("")
+        assertEquals("game/42/alex", client.connectOptions?.willDestination)
+        assertArrayEquals(byteArrayOf(), client.willPayload)
+    }
+
+    @Test
+    fun testMissingWillMessageDoesNotPreventNormalConnection() {
+        val client = connectWithWill(null)
+        assertNull(client.connectOptions?.willDestination)
+        assertNull(client.willPayload)
+    }
+
+    @Test
+    fun testMissingOrMalformedSavedBrokerDoesNotAuthorizeAWill() {
+        listOf("host", "port", "tls", "topic", "message").forEach { field ->
+            connectWithWill("offline")
+            val key = "setting_mqtt_will_$field"
+            preferences.edit().remove(key).commit()
+            assertNull(connect().willPayload)
+            preferences.edit().putFloat(key, 1f).commit()
+            assertNull(connect().willPayload)
+        }
+    }
+
+    @Test
+    fun testFallbackPortDoesNotActivateWillEvenWhenItMatches() {
+        connectWithWill("offline")
+        preferences.edit().putString(SettingsFragment.MQTT_PORT, "invalid").commit()
+        assertEquals(1883, MqttConnectionConfig.fromContext(context).port)
+        assertNull(connect().willPayload)
+        preferences.edit().putString(SettingsFragment.MQTT_PORT, "01883")
+            .putString(SettingsFragment.MQTT_HOST, " broker.local ").commit()
+        assertEquals("game/42/alex", connect().connectOptions?.willDestination)
+    }
+
+    @Test
+    fun testSaveReplacesTheWholeRecordAndClearLeavesOtherSettingsAlone() {
+        connectWithWill("old")
+        val broker = MqttSettings(context).broker
+        val replacement = MqttLastWill(broker, "game/42/sana", "new")
+        repeat(2) {
+            assertTrue(MqttSettings(context).saveWill(replacement))
+            val client = connect()
+            assertEquals(replacement.topic, client.connectOptions?.willDestination)
+            assertArrayEquals(replacement.message.toByteArray(), client.willPayload)
+        }
+        preferences.edit().putString(SettingsFragment.MQTT_HOST, "second.local").commit()
+        assertFalse(MqttSettings(context).saveWill(replacement))
+        assertNull(connect().willPayload)
+        MqttSettings(context).clearWill()
+        assertFalse(MqttSettings(context).hasWill)
+        assertEquals("second.local", SettingsFragment.getMqttHost(context))
+        assertTrue(SettingsFragment.isMqttSharedPreferenceEnabled(context))
+        assertNull(connect().willPayload)
     }
 
     @Test

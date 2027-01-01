@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2026 The Catrobat Team
+ * Copyright (C) 2010-2027 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,9 +25,7 @@ package org.catrobat.catroid.content.actions
 
 import android.util.Log
 import com.badlogic.gdx.scenes.scene2d.actions.TemporalAction
-import org.catrobat.catroid.CatroidApplication
 import org.catrobat.catroid.content.Scope
-import org.catrobat.catroid.devices.mqtt.MqttConnectionConfig
 import org.catrobat.catroid.devices.mqtt.MqttManager
 import org.catrobat.catroid.formulaeditor.Formula
 import org.catrobat.catroid.formulaeditor.InterpretationException
@@ -56,8 +54,7 @@ class PublishMqttMessageAction : TemporalAction() {
             return
         }
         val message = interpret(messageFormula, currentScope)
-        val config = MqttConnectionConfig.fromContext(CatroidApplication.getAppContext())
-        mqttManager.publish(config, topic, message, qos, retained)
+        mqttManager.publishMessage(topic, message, qos, retained)
     }
 
     override fun update(percent: Float) = Unit

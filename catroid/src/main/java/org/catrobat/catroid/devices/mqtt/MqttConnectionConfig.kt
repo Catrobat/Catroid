@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2026 The Catrobat Team
+ * Copyright (C) 2010-2027 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -26,22 +26,31 @@ package org.catrobat.catroid.devices.mqtt
 import android.content.Context
 import org.catrobat.catroid.ui.settingsfragments.SettingsFragment
 
-data class MqttConnectionConfig(
+data class MqttConnectionConfig @JvmOverloads constructor(
     val host: String,
     val port: Int,
     val clientId: String,
     val username: String,
     val password: String,
-    val useTls: Boolean
+    val useTls: Boolean,
+    val lastWill: MqttLastWill? = null
 ) {
+    internal val broker get() = MqttBroker(host, port, useTls)
+
+    override fun toString() = "MqttConnectionConfig(broker=$broker)"
+
     companion object {
-        fun fromContext(context: Context) = MqttConnectionConfig(
-            host = SettingsFragment.getMqttHost(context).trim(),
-            port = SettingsFragment.getMqttPort(context),
-            clientId = SettingsFragment.getMqttClientId(context).trim(),
-            username = SettingsFragment.getMqttUsername(context),
-            password = SettingsFragment.getMqttPassword(),
-            useTls = SettingsFragment.isMqttTlsEnabled(context)
-        )
+        fun fromContext(context: Context): MqttConnectionConfig {
+            val settings = MqttSettings(context)
+            return MqttConnectionConfig(
+                host = settings.broker.host,
+                port = settings.broker.port,
+                clientId = SettingsFragment.getMqttClientId(context).trim(),
+                username = SettingsFragment.getMqttUsername(context),
+                password = SettingsFragment.getMqttPassword(),
+                useTls = settings.broker.useTls,
+                lastWill = settings.activeWill
+            )
+        }
     }
 }

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1265,6 +1265,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Orúkọ oníṣe</string>
     <string formatted="false" name="preference_title_mqtt_password">Ọ̀rọ̀ aṣínà</string>
     <string formatted="false" name="preference_title_mqtt_client_id">ID oníbàárà</string>
+    <string formatted="false" name="preference_title_mqtt_will">Ìfiránṣẹ́ ìkẹyìn</string>
+    <string formatted="false" name="preference_description_mqtt_will">Tí ìsopọ̀ bá já lójijì, broker yóò fi ìfiránṣẹ́ yìí ránṣẹ́ sí àwọn tó forúkọ sílẹ̀.</string>
+    <string formatted="false" name="mqtt_will_active">A ti ṣètò fún ìsopọ̀ tó kàn</string>
+    <string formatted="false" name="mqtt_will_paused">A ti dá a dúró fún ìgbà díẹ̀. Ṣàyẹ̀wò kí o sì fi pamọ́ fún broker yìí.</string>
+    <string formatted="false" name="mqtt_will_topic">Àkòrí</string>
+    <string formatted="false" name="mqtt_will_message">Ìfiránṣẹ́ (ó lè ṣófo)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Tẹ àkòrí tí kò ní +, #, emoji tàbí àwọn àmì ìṣàkóso (tó 65535 báìtì UTF-8).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Tẹ ọ̀rọ̀ UTF-8 tó tọ́ tí kò ju báìtì 65535 lọ.</string>
+    <string formatted="false" name="mqtt_will_clear">Parẹ́</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Port gbọdọ̀ jẹ́ nọ́ńbà láàrin 1 àti 65535</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

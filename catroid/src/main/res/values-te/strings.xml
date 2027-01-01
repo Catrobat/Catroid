@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">వినియోగదారు పేరు</string>
     <string formatted="false" name="preference_title_mqtt_password">పాస్‌వర్డ్</string>
     <string formatted="false" name="preference_title_mqtt_client_id">క్లయింట్ ID</string>
+    <string formatted="false" name="preference_title_mqtt_will">చివరి సందేశం</string>
+    <string formatted="false" name="preference_description_mqtt_will">కనెక్షన్ అనుకోకుండా తెగిపోతే, బ్రోకర్ ఈ సందేశాన్ని చందాదారులకు పంపుతుంది.</string>
+    <string formatted="false" name="mqtt_will_active">తదుపరి కనెక్షన్ కోసం సెట్ చేయబడింది</string>
+    <string formatted="false" name="mqtt_will_paused">తాత్కాలికంగా ఆపివేయబడింది. ఈ బ్రోకర్ కోసం సమీక్షించి, సేవ్ చేయండి.</string>
+    <string formatted="false" name="mqtt_will_topic">అంశం</string>
+    <string formatted="false" name="mqtt_will_message">సందేశం (ఖాళీగా ఉంచవచ్చు)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">+, #, ఎమోజీలు లేదా నియంత్రణ అక్షరాలు లేని అంశాన్ని నమోదు చేయండి (గరిష్ఠంగా 65535 UTF-8 బైట్లు).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">65535 బైట్ల వరకు చెల్లుబాటు అయ్యే UTF-8 వచనాన్ని నమోదు చేయండి.</string>
+    <string formatted="false" name="mqtt_will_clear">క్లియర్ చేయండి</string>
     <string formatted="false" name="preference_mqtt_port_invalid">పోర్ట్ 1 మరియు 65535 మధ్య ఉన్న సంఖ్య అయి ఉండాలి</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

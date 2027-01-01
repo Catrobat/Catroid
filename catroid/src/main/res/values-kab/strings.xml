@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Isem n useqdac</string>
     <string formatted="false" name="preference_title_mqtt_password">Awal uffir</string>
     <string formatted="false" name="preference_title_mqtt_client_id">Asulay n umsaɣ</string>
+    <string formatted="false" name="preference_title_mqtt_will">Izen aneggaru</string>
+    <string formatted="false" name="preference_description_mqtt_will">Ma yella yeḥbes unekcum s wudem ur nettwarǧa ara, aqeddac (broker) ad yazen izen-a i yimeltaɣen.</string>
+    <string formatted="false" name="mqtt_will_active">Yettuswel i tuqqna i d-iteddun</string>
+    <string formatted="false" name="mqtt_will_paused">Yeḥbes kra n wakud. Senqed u sekles i uqeddac-a.</string>
+    <string formatted="false" name="mqtt_will_topic">Asentel</string>
+    <string formatted="false" name="mqtt_will_message">Izen (yezmer ad yili d ilem)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Sekcem asentel war +, #, imujiten neɣ isekkilen n usenqed (ar 65535 n yiṭamḍanen UTF-8).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Sekcem aḍris UTF-8 ameɣtu ar 65535 n yiṭamḍanen.</string>
+    <string formatted="false" name="mqtt_will_clear">Sfeḍ</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Tawwurt ilaq ad tili d uṭṭun gar 1 d 65535</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

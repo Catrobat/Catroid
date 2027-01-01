@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1400,6 +1400,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Používateľské meno</string>
     <string formatted="false" name="preference_title_mqtt_password">Heslo</string>
     <string formatted="false" name="preference_title_mqtt_client_id">ID klienta</string>
+    <string formatted="false" name="preference_title_mqtt_will">Posledná vôľa</string>
+    <string formatted="false" name="preference_description_mqtt_will">Ak sa spojenie neočakávane preruší, broker odošle túto správu odberateľom.</string>
+    <string formatted="false" name="mqtt_will_active">Nastavené pre ďalšie pripojenie</string>
+    <string formatted="false" name="mqtt_will_paused">Pozastavené. Skontrolujte a uložte nastavenia pre tohto brokera.</string>
+    <string formatted="false" name="mqtt_will_topic">Téma</string>
+    <string formatted="false" name="mqtt_will_message">Správa (môže byť prázdna)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Zadajte tému bez znakov + a #, emoji a riadiacich znakov (najviac 65535 bajtov v UTF-8).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Zadajte platný text v UTF-8 s veľkosťou najviac 65535 bajtov.</string>
+    <string formatted="false" name="mqtt_will_clear">Vymazať</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Port musí byť číslo od 1 do 65535</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

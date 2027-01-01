@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2026 The Catrobat Team
+ * Copyright (C) 2010-2027 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -23,6 +23,7 @@
 
 package org.catrobat.catroid.ui.settingsfragments
 
+import android.content.SharedPreferences
 import android.os.Bundle
 import android.preference.CheckBoxPreference
 import android.preference.EditTextPreference
@@ -31,8 +32,14 @@ import android.preference.PreferenceCategory
 import android.preference.PreferenceFragment
 import android.widget.Toast
 import androidx.annotation.VisibleForTesting
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import org.catrobat.catroid.R
+import org.catrobat.catroid.databinding.DialogMqttWillBinding
+import org.catrobat.catroid.devices.mqtt.MqttBroker
+import org.catrobat.catroid.devices.mqtt.MqttLastWill
+import org.catrobat.catroid.devices.mqtt.MqttSettings
 import org.catrobat.catroid.ui.recyclerview.repository.MqttPasswordRepository
 import org.catrobat.catroid.ui.settingsfragments.SettingsFragment.MQTT_CONNECTION_SETTINGS_CATEGORY
 import org.catrobat.catroid.ui.settingsfragments.SettingsFragment.MQTT_CLIENT_ID
@@ -46,15 +53,39 @@ import org.koin.android.ext.android.inject
 class MqttSettingsFragment : PreferenceFragment() {
 
     private val mqttPasswordRepository: MqttPasswordRepository by inject()
+    private var willDialog: AlertDialog? = null
+    private val brokerListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        when (key) {
+            MQTT_HOST, MQTT_PORT, SettingsFragment.MQTT_TLS, SETTINGS_SHOW_MQTT_BRICKS -> updateWillSummary()
+        }
+    }
 
+    @Suppress("DEPRECATION")
     override fun onResume() {
         super.onResume()
         (activity as AppCompatActivity).supportActionBar?.title = preferenceScreen.title
+        preferenceScreen.sharedPreferences.registerOnSharedPreferenceChangeListener(brokerListener)
+        updateWillSummary()
+    }
+
+    @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
+    override fun onPause() {
+        preferenceScreen.sharedPreferences.unregisterOnSharedPreferenceChangeListener(brokerListener)
+        super.onPause()
+    }
+
+    @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
+    override fun onDestroyView() {
+        willDialog?.dismiss()
+        willDialog = null
+        super.onDestroyView()
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
         SettingsFragment.setToChosenLanguage(activity)
+        @Suppress("DEPRECATION")
+        MqttSettings(activity).prepareForPreferenceInflation()
         addPreferencesFromResource(R.xml.mqtt_preferences)
 
         val mqttCheckBoxPreference = findPreference(SETTINGS_SHOW_MQTT_BRICKS) as CheckBoxPreference
@@ -79,6 +110,7 @@ class MqttSettingsFragment : PreferenceFragment() {
 
         bindSummaryToValue(findPreference(MQTT_USERNAME) as EditTextPreference)
         bindSummaryToValue(findPreference(MQTT_CLIENT_ID) as EditTextPreference)
+        bindWillPreference()
 
         val portPreference = findPreference(MQTT_PORT) as EditTextPreference
         portPreference.summary = portPreference.text
@@ -100,6 +132,88 @@ class MqttSettingsFragment : PreferenceFragment() {
         }
     }
 
+    @Suppress("DEPRECATION")
+    private fun bindWillPreference() {
+        findPreference(WILL_KEY).setOnPreferenceClickListener {
+            showWillDialog()
+            true
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun updateWillSummary() {
+        val settings = MqttSettings(activity ?: return)
+        val summary = when {
+            !settings.hasWill -> R.string.preference_description_mqtt_will
+            settings.activeWill != null -> R.string.mqtt_will_active
+            else -> R.string.mqtt_will_paused
+        }
+        findPreference(WILL_KEY).setSummary(summary)
+    }
+
+    @Suppress("DEPRECATION")
+    private fun showWillDialog() {
+        val context = activity ?: return
+        val settings = MqttSettings(context)
+        val binding = DialogMqttWillBinding.inflate(context.layoutInflater)
+        var broker = settings.broker
+        binding.willBroker.text = broker.uri
+        // Android caps single-line fields at 5,000 characters. Validate the full topic in UTF-8 bytes.
+        binding.willTopic.filters = emptyArray()
+        binding.willTopic.setText(settings.willTopic)
+        binding.willMessage.setText(settings.willMessage)
+
+        val dialog = AlertDialog.Builder(context)
+            .setTitle(R.string.preference_title_mqtt_will)
+            .setView(binding.root)
+            .setPositiveButton(R.string.save, null)
+            .setNegativeButton(R.string.cancel, null)
+            .apply {
+                if (settings.hasWill) {
+                    setNeutralButton(R.string.mqtt_will_clear) { _, _ ->
+                        settings.clearWill()
+                        updateWillSummary()
+                    }
+                }
+            }
+            .setOnDismissListener { willDialog = null }
+            .show()
+        willDialog = dialog
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            val current = MqttSettings(context)
+            if (current.broker != broker || !current.canSaveWill) {
+                broker = current.broker
+                binding.willBroker.text = broker.uri
+                binding.willBrokerWarning.setText(
+                    when {
+                        !current.hasValidPort -> R.string.preference_mqtt_port_invalid
+                        !MqttBroker.isValidHost(broker.host) -> R.string.preference_mqtt_host_invalid
+                        else -> R.string.mqtt_will_paused
+                    }
+                )
+                binding.willBrokerWarning.isVisible = true
+                return@setOnClickListener
+            }
+            val topic = binding.willTopic.text.toString()
+            val message = binding.willMessage.text.toString()
+            if (current.saveWill(MqttLastWill(broker, topic, message))) {
+                updateWillSummary()
+                dialog.dismiss()
+            } else {
+                binding.willTopicInput.error = if (MqttLastWill.isValidTopic(topic)) {
+                    null
+                } else {
+                    context.getString(R.string.mqtt_will_invalid_topic)
+                }
+                binding.willMessageInput.error = if (MqttLastWill.isValidMessage(message)) {
+                    null
+                } else {
+                    context.getString(R.string.mqtt_will_invalid_message)
+                }
+            }
+        }
+    }
+
     private fun bindSummaryToValue(preference: EditTextPreference) {
         preference.summary = preference.text
         preference.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { pref, newValue ->
@@ -109,8 +223,7 @@ class MqttSettingsFragment : PreferenceFragment() {
     }
 
     companion object {
-        private const val MIN_PORT = 1
-        private const val MAX_PORT = 65_535
+        private const val WILL_KEY = "setting_mqtt_will"
 
         @JvmField val TAG: String = MqttSettingsFragment::class.java.simpleName
 
@@ -118,7 +231,7 @@ class MqttSettingsFragment : PreferenceFragment() {
         @JvmStatic
         fun isValidPort(value: String): Boolean {
             val port = value.toIntOrNull() ?: return false
-            return port in MIN_PORT..MAX_PORT
+            return MqttBroker.isValidPort(port)
         }
 
         /**
@@ -131,12 +244,6 @@ class MqttSettingsFragment : PreferenceFragment() {
          */
         @VisibleForTesting
         @JvmStatic
-        fun isValidHost(value: String): Boolean {
-            val host = value.trim()
-            return host.isNotEmpty() &&
-                host.none { it.isWhitespace() } &&
-                !host.contains("://") &&
-                !host.contains('/')
-        }
+        fun isValidHost(value: String) = MqttBroker.isValidHost(value)
     }
 }

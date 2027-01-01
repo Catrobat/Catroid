@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Erabiltzaile-izena</string>
     <string formatted="false" name="preference_title_mqtt_password">Pasahitza</string>
     <string formatted="false" name="preference_title_mqtt_client_id">Bezeroaren IDa</string>
+    <string formatted="false" name="preference_title_mqtt_will">Azken mezua</string>
+    <string formatted="false" name="preference_description_mqtt_will">Konexioa ustekabean eteten bada, brokerrak mezu hau bidaliko die harpidedunei.</string>
+    <string formatted="false" name="mqtt_will_active">Hurrengo konexiorako ezarrita</string>
+    <string formatted="false" name="mqtt_will_paused">Pausatuta. Berrikusi eta gorde broker honetarako.</string>
+    <string formatted="false" name="mqtt_will_topic">Gaia</string>
+    <string formatted="false" name="mqtt_will_message">Mezua (hutsik egon daiteke)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Idatzi +, #, emoji edo kontrol-karaktererik gabeko gai bat (gehienez 65535 byte UTF-8n).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Idatzi gehienez 65535 byteko baliozko UTF-8 testua.</string>
+    <string formatted="false" name="mqtt_will_clear">Garbitu</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Atakak 1 eta 65535 arteko zenbaki bat izan behar du</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">ഉപയോക്തൃനാമം</string>
     <string formatted="false" name="preference_title_mqtt_password">പാസ്‌വേഡ്</string>
     <string formatted="false" name="preference_title_mqtt_client_id">ക്ലയന്റ് ID</string>
+    <string formatted="false" name="preference_title_mqtt_will">അവസാന സന്ദേശം</string>
+    <string formatted="false" name="preference_description_mqtt_will">കണക്ഷൻ അപ്രതീക്ഷിതമായി വിച്ഛേദിക്കപ്പെട്ടാൽ ബ്രോക്കർ വരിക്കാർക്ക് ഈ സന്ദേശം അയയ്ക്കും.</string>
+    <string formatted="false" name="mqtt_will_active">അടുത്ത കണക്ഷനായി സജ്ജമാക്കി</string>
+    <string formatted="false" name="mqtt_will_paused">താൽക്കാലികമായി നിർത്തി. ഈ ബ്രോക്കറിനായി പരിശോധിച്ച് സംരക്ഷിക്കുക.</string>
+    <string formatted="false" name="mqtt_will_topic">വിഷയം</string>
+    <string formatted="false" name="mqtt_will_message">സന്ദേശം (ഒഴിച്ചിടാം)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">+, #, ഇമോജി, നിയന്ത്രണ പ്രതീകങ്ങൾ എന്നിവയില്ലാത്ത വിഷയം നൽകുക (പരമാവധി 65535 UTF-8 ബൈറ്റുകൾ).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">65535 ബൈറ്റുകൾ വരെയുള്ള സാധുവായ UTF-8 ടെക്സ്റ്റ് നൽകുക.</string>
+    <string formatted="false" name="mqtt_will_clear">മായ്ക്കുക</string>
     <string formatted="false" name="preference_mqtt_port_invalid">പോർട്ട് 1-നും 65535-നും ഇടയിലുള്ള ഒരു സംഖ്യ ആയിരിക്കണം</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

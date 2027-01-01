@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Ɔdefoɔ din</string>
     <string formatted="false" name="preference_title_mqtt_password">Ahintasɛm</string>
     <string formatted="false" name="preference_title_mqtt_client_id">Client ID</string>
+    <string formatted="false" name="preference_title_mqtt_will">Nkrasɛm a etwa to</string>
+    <string formatted="false" name="preference_description_mqtt_will">Sɛ nkitahodi no twa mpofirim a, broker no de nkrasɛm yi bɛmena wɔn a wɔakyerɛw wɔn din no.</string>
+    <string formatted="false" name="mqtt_will_active">Wɔahyehyɛ ama nkitahodi a edi hɔ no</string>
+    <string formatted="false" name="mqtt_will_paused">Wɔagyina mu kakra. Hwɛ mu na fa sie ma broker yi.</string>
+    <string formatted="false" name="mqtt_will_topic">Asɛmti</string>
+    <string formatted="false" name="mqtt_will_message">Nkrasɛm (wubetumi agyaw hɔ kwa)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Kyerɛw asɛmti a +, #, emoji anaa control characters nnim (UTF-8 baiti 65535 anaa nea ennu saa).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Kyerɛw UTF-8 nsɛm a ɛteɛ a ɛnboro baiti 65535.</string>
+    <string formatted="false" name="mqtt_will_clear">Pepa</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Ɛsɛ sɛ port no yɛ nɔma a ɛda 1 ne 65535 ntam</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

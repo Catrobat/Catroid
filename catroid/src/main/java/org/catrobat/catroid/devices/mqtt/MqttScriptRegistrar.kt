@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2026 The Catrobat Team
+ * Copyright (C) 2010-2027 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -29,9 +29,10 @@ import org.catrobat.catroid.content.MqttScript
 import org.catrobat.catroid.content.Project
 
 class MqttScriptRegistrar(
-    private val mqttManager: MqttManager,
+    private val session: MqttManager.Session,
     private val config: MqttConnectionConfig
 ) {
+    constructor(mqttManager: MqttManager, config: MqttConnectionConfig) : this(mqttManager.currentSession(), config)
 
     // Subscribes before the stage starts: MQTT delivers nothing published before the
     // subscription existed.
@@ -51,8 +52,8 @@ class MqttScriptRegistrar(
                     .forEach { bindMessageToVariables(it, message) }
                 project.fireToAllSprites(EventWrapper(eventId, false))
             }
-            mqttManager.register(topic, dispatcher)
-            if (!mqttManager.subscribe(config, topic)) {
+            if (!session.register(topic, dispatcher)) return
+            if (!session.subscribe(config, topic)) {
                 Log.e(TAG, "Failed to subscribe MQTT script topic '$topic'")
             }
         }

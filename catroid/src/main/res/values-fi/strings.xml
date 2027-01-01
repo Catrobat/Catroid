@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Käyttäjänimi</string>
     <string formatted="false" name="preference_title_mqtt_password">Salasana</string>
     <string formatted="false" name="preference_title_mqtt_client_id">Asiakastunnus</string>
+    <string formatted="false" name="preference_title_mqtt_will">Viimeinen viesti</string>
+    <string formatted="false" name="preference_description_mqtt_will">Jos yhteys katkeaa yllättäen, välittäjä lähettää tämän viestin tilaajille.</string>
+    <string formatted="false" name="mqtt_will_active">Asetettu seuraavaa yhteyttä varten</string>
+    <string formatted="false" name="mqtt_will_paused">Keskeytetty. Tarkista tiedot ja tallenna ne tälle välittäjälle.</string>
+    <string formatted="false" name="mqtt_will_topic">Aihe</string>
+    <string formatted="false" name="mqtt_will_message">Viesti (voi olla tyhjä)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Anna aihe ilman merkkejä + ja #, emojeita tai ohjausmerkkejä (enintään 65535 tavua UTF-8-muodossa).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Anna kelvollista UTF-8-tekstiä, enintään 65535 tavua.</string>
+    <string formatted="false" name="mqtt_will_clear">Tyhjennä</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Portin on oltava luku väliltä 1–65535</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

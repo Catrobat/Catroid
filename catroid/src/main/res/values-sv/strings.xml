@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Användarnamn</string>
     <string formatted="false" name="preference_title_mqtt_password">Lösenord</string>
     <string formatted="false" name="preference_title_mqtt_client_id">Klient-ID</string>
+    <string formatted="false" name="preference_title_mqtt_will">Sista meddelande</string>
+    <string formatted="false" name="preference_description_mqtt_will">Om anslutningen bryts oväntat skickar mäklaren det här meddelandet till prenumeranterna.</string>
+    <string formatted="false" name="mqtt_will_active">Inställt för nästa anslutning</string>
+    <string formatted="false" name="mqtt_will_paused">Pausat. Granska och spara för den här mäklaren.</string>
+    <string formatted="false" name="mqtt_will_topic">Ämne</string>
+    <string formatted="false" name="mqtt_will_message">Meddelande (kan vara tomt)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Ange ett ämne utan +, #, emojier eller styrtecken (högst 65535 byte i UTF-8).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Ange giltig UTF-8-text på högst 65535 byte.</string>
+    <string formatted="false" name="mqtt_will_clear">Rensa</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Porten måste vara ett tal mellan 1 och 65535</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

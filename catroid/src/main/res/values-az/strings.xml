@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">İstifadəçi adı</string>
     <string formatted="false" name="preference_title_mqtt_password">Şifrə</string>
     <string formatted="false" name="preference_title_mqtt_client_id">Müştəri ID-si</string>
+    <string formatted="false" name="preference_title_mqtt_will">Son mesaj</string>
+    <string formatted="false" name="preference_description_mqtt_will">Bağlantı gözlənilmədən kəsilərsə, broker bu mesajı abunəçilərə göndərir.</string>
+    <string formatted="false" name="mqtt_will_active">Növbəti bağlantı üçün təyin edilib</string>
+    <string formatted="false" name="mqtt_will_paused">Dayandırılıb. Bu broker üçün yoxlayıb yadda saxlayın.</string>
+    <string formatted="false" name="mqtt_will_topic">Mövzu</string>
+    <string formatted="false" name="mqtt_will_message">Mesaj (boş ola bilər)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">+, #, emoji və idarəetmə simvolları olmayan mövzu daxil edin (UTF-8 ilə ən çox 65535 bayt).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Ən çox 65535 baytlıq düzgün UTF-8 mətni daxil edin.</string>
+    <string formatted="false" name="mqtt_will_clear">Təmizlə</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Port 1 ilə 65535 arasında rəqəm olmalıdır</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

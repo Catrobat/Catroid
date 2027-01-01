@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1265,6 +1265,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Tên người dùng</string>
     <string formatted="false" name="preference_title_mqtt_password">Mật khẩu</string>
     <string formatted="false" name="preference_title_mqtt_client_id">ID máy khách</string>
+    <string formatted="false" name="preference_title_mqtt_will">Di chúc MQTT</string>
+    <string formatted="false" name="preference_description_mqtt_will">Nếu kết nối bị ngắt đột ngột, broker sẽ gửi tin nhắn này đến những người đăng ký.</string>
+    <string formatted="false" name="mqtt_will_active">Đã đặt cho lần kết nối tiếp theo</string>
+    <string formatted="false" name="mqtt_will_paused">Đã tạm dừng. Hãy kiểm tra và lưu cho broker này.</string>
+    <string formatted="false" name="mqtt_will_topic">Chủ đề</string>
+    <string formatted="false" name="mqtt_will_message">Tin nhắn (có thể để trống)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Nhập chủ đề không chứa +, #, biểu tượng cảm xúc hoặc ký tự điều khiển (tối đa 65535 byte UTF-8).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Nhập văn bản UTF-8 hợp lệ có độ dài tối đa 65535 byte.</string>
+    <string formatted="false" name="mqtt_will_clear">Xóa</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Cổng phải là một số từ 1 đến 65535</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

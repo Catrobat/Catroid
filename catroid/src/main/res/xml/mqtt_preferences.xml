@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2025 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -70,6 +70,11 @@
             android:defaultValue=""
             android:key="setting_mqtt_client_id"
             android:title="@string/preference_title_mqtt_client_id" />
+
+        <Preference
+            android:key="setting_mqtt_will"
+            android:persistent="false"
+            android:title="@string/preference_title_mqtt_will" />
 
     </PreferenceCategory>
 

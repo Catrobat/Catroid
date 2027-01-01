@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1400,6 +1400,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Vartotojo vardas</string>
     <string formatted="false" name="preference_title_mqtt_password">Slaptažodis</string>
     <string formatted="false" name="preference_title_mqtt_client_id">Kliento ID</string>
+    <string formatted="false" name="preference_title_mqtt_will">Paskutinė žinutė</string>
+    <string formatted="false" name="preference_description_mqtt_will">Jei ryšys netikėtai nutrūksta, tarpininkas išsiunčia šią žinutę prenumeratoriams.</string>
+    <string formatted="false" name="mqtt_will_active">Nustatyta kitam prisijungimui</string>
+    <string formatted="false" name="mqtt_will_paused">Pristabdyta. Patikrinkite ir išsaugokite šiam tarpininkui.</string>
+    <string formatted="false" name="mqtt_will_topic">Tema</string>
+    <string formatted="false" name="mqtt_will_message">Žinutė (gali būti tuščia)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Įveskite temą be +, #, jaustukų ar valdymo simbolių (iki 65535 UTF-8 baitų).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Įveskite tinkamą UTF-8 tekstą iki 65535 baitų.</string>
+    <string formatted="false" name="mqtt_will_clear">Išvalyti</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Prievadas turi būti skaičius nuo 1 iki 65535</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

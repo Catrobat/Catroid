@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Foydalanuvchi nomi</string>
     <string formatted="false" name="preference_title_mqtt_password">Parol</string>
     <string formatted="false" name="preference_title_mqtt_client_id">Mijoz identifikatori</string>
+    <string formatted="false" name="preference_title_mqtt_will">Oxirgi xabar</string>
+    <string formatted="false" name="preference_description_mqtt_will">Agar ulanish kutilmaganda uzilib qolsa, broker ushbu xabarni obunachilarga yuboradi.</string>
+    <string formatted="false" name="mqtt_will_active">Keyingi ulanish uchun sozlandi</string>
+    <string formatted="false" name="mqtt_will_paused">Vaqtincha to‘xtatildi. Bu broker uchun tekshiring va saqlang.</string>
+    <string formatted="false" name="mqtt_will_topic">Mavzu</string>
+    <string formatted="false" name="mqtt_will_message">Xabar (bo‘sh qoldirish mumkin)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">+, #, emoji yoki boshqaruv belgilarisiz mavzu kiriting (ko‘pi bilan 65535 UTF-8 bayt).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">65535 baytgacha bo‘lgan yaroqli UTF-8 matnini kiriting.</string>
+    <string formatted="false" name="mqtt_will_clear">Tozalash</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Port 1 dan 65535 gacha boʻlgan son boʻlishi kerak</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

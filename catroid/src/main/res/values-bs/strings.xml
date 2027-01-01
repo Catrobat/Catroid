@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1355,6 +1355,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Korisničko ime</string>
     <string formatted="false" name="preference_title_mqtt_password">Lozinka</string>
     <string formatted="false" name="preference_title_mqtt_client_id">ID klijenta</string>
+    <string formatted="false" name="preference_title_mqtt_will">Posljednja poruka</string>
+    <string formatted="false" name="preference_description_mqtt_will">Ako se veza neočekivano prekine, broker šalje ovu poruku pretplatnicima.</string>
+    <string formatted="false" name="mqtt_will_active">Postavljeno za sljedeće povezivanje</string>
+    <string formatted="false" name="mqtt_will_paused">Pauzirano. Provjerite i sačuvajte za ovog brokera.</string>
+    <string formatted="false" name="mqtt_will_topic">Tema</string>
+    <string formatted="false" name="mqtt_will_message">Poruka (može biti prazna)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Unesite temu bez znakova + i #, emotikona i kontrolnih znakova (do 65535 bajtova u UTF-8).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Unesite ispravan UTF-8 tekst do 65535 bajtova.</string>
+    <string formatted="false" name="mqtt_will_clear">Očisti</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Port mora biti broj između 1 i 65535</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

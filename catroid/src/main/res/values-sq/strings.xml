@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Emri i përdoruesit</string>
     <string formatted="false" name="preference_title_mqtt_password">Fjalëkalimi</string>
     <string formatted="false" name="preference_title_mqtt_client_id">ID-ja e klientit</string>
+    <string formatted="false" name="preference_title_mqtt_will">Mesazhi i fundit</string>
+    <string formatted="false" name="preference_description_mqtt_will">Nëse lidhja ndërpritet papritur, brokeri ua dërgon këtë mesazh abonentëve.</string>
+    <string formatted="false" name="mqtt_will_active">Caktuar për lidhjen e ardhshme</string>
+    <string formatted="false" name="mqtt_will_paused">Në pauzë. Kontrolloje dhe ruaje për këtë broker.</string>
+    <string formatted="false" name="mqtt_will_topic">Tema</string>
+    <string formatted="false" name="mqtt_will_message">Mesazhi (mund të jetë bosh)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Vendos një temë pa +, #, emoji apo karaktere kontrolli (deri në 65535 bajte në UTF-8).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Vendos tekst të vlefshëm UTF-8 deri në 65535 bajte.</string>
+    <string formatted="false" name="mqtt_will_clear">Pastro</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Porta duhet të jetë një numër nga 1 deri në 65535</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->
