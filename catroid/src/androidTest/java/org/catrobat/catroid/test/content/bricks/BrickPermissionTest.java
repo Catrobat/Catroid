@@ -64,8 +64,6 @@ import static android.Manifest.permission.BLUETOOTH_ADVERTISE;
 import static android.Manifest.permission.BLUETOOTH_CONNECT;
 import static android.Manifest.permission.BLUETOOTH_SCAN;
 import static android.Manifest.permission.CAMERA;
-import static android.Manifest.permission.CHANGE_WIFI_MULTICAST_STATE;
-import static android.Manifest.permission.CHANGE_WIFI_STATE;
 import static android.Manifest.permission.NFC;
 import static android.Manifest.permission.RECORD_AUDIO;
 
@@ -123,7 +121,7 @@ public class BrickPermissionTest {
 						"WhenGamepadButtonBrick",
 						Build.VERSION_CODES.UPSIDE_DOWN_CAKE,
 						new Brick[]{new WhenGamepadButtonBrick(new WhenGamepadButtonScript())},
-						new String[]{CHANGE_WIFI_MULTICAST_STATE, CHANGE_WIFI_STATE, ACCESS_WIFI_STATE}
+						new String[]{ACCESS_WIFI_STATE}
 				},
 				{
 						"WhenNfcBrick",

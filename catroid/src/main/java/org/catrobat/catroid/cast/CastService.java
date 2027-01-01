@@ -23,20 +23,20 @@
 package org.catrobat.catroid.cast;
 
 import android.content.Context;
-import android.os.Bundle;
+import android.util.Log;
 import android.view.Display;
+import android.view.WindowManager;
 import android.widget.RelativeLayout;
 
 import com.google.android.gms.cast.CastPresentation;
 import com.google.android.gms.cast.CastRemoteDisplayLocalService;
 
 import org.catrobat.catroid.R;
-import org.catrobat.catroid.utils.ToastUtil;
 
 public class CastService extends CastRemoteDisplayLocalService {
 
-	private Display display;
-	private CastPresentation presentation;
+	private static final String TAG = CastService.class.getSimpleName();
+	private FirstScreenPresentation presentation;
 
 	@Override
 	public void onCreatePresentation(Display display) {
@@ -56,36 +56,27 @@ public class CastService extends CastRemoteDisplayLocalService {
 	}
 
 	public void createPresentation(Display display) {
-		if (display != null) {
-			this.display = display;
-		}
 		dismissPresentation();
-		presentation = new FirstScreenPresentation(this, this.display);
-
 		try {
+			presentation = new FirstScreenPresentation(this, display);
 			presentation.show();
-		} catch (Exception ex) {
-			ToastUtil.showError(getApplicationContext(), getString(R.string.cast_error_not_connected_msg));
+			CastManager.getInstance().setRemoteLayout(presentation.layout);
+		} catch (WindowManager.InvalidDisplayException | WindowManager.BadTokenException
+				| IllegalArgumentException exception) {
+			Log.e(TAG, "Could not show the Cast presentation", exception);
 			dismissPresentation();
+			CastManager.getInstance().connectionFailed();
 		}
 	}
 
-	public class FirstScreenPresentation extends CastPresentation {
+	public static class FirstScreenPresentation extends CastPresentation {
+		final RelativeLayout layout;
 
 		public FirstScreenPresentation(Context serviceContext, Display display) {
 			super(serviceContext, display);
-		}
-
-		@Override
-		protected void onCreate(Bundle savedInstanceState) {
-			super.onCreate(savedInstanceState);
-
-			RelativeLayout layout = new RelativeLayout(getApplication());
+			layout = new RelativeLayout(getContext());
+			layout.setBackgroundResource(R.drawable.idle_screen_1);
 			setContentView(layout);
-
-			CastManager.getInstance().setIsConnected(true);
-			CastManager.getInstance().setRemoteLayout(layout);
-			CastManager.getInstance().setRemoteLayoutToIdleScreen(getApplicationContext());
 		}
 	}
 }

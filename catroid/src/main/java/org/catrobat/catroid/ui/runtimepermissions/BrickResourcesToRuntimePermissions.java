@@ -45,8 +45,6 @@ import static android.Manifest.permission.BLUETOOTH_ADVERTISE;
 import static android.Manifest.permission.BLUETOOTH_CONNECT;
 import static android.Manifest.permission.BLUETOOTH_SCAN;
 import static android.Manifest.permission.CAMERA;
-import static android.Manifest.permission.CHANGE_WIFI_MULTICAST_STATE;
-import static android.Manifest.permission.CHANGE_WIFI_STATE;
 import static android.Manifest.permission.NFC;
 import static android.Manifest.permission.READ_EXTERNAL_STORAGE;
 import static android.Manifest.permission.RECORD_AUDIO;
@@ -81,9 +79,8 @@ public final class BrickResourcesToRuntimePermissions {
 		brickResourcesToPermissions.put(Brick.BLUETOOTH_SENSORS_ARDUINO, bluetoothPermissions);
 		brickResourcesToPermissions.put(Brick.BLUETOOTH_MULTIPLAYER, bluetoothPermissions);
 
-		List<String> wifiPermissions = Arrays.asList(
-				CHANGE_WIFI_MULTICAST_STATE, CHANGE_WIFI_STATE, ACCESS_WIFI_STATE);
-		brickResourcesToPermissions.put(Brick.CAST_REQUIRED, wifiPermissions);
+		// The stage uses the existing Cast connection and never changes Wi-Fi settings.
+		brickResourcesToPermissions.put(Brick.CAST_REQUIRED, List.of(ACCESS_WIFI_STATE));
 		brickResourcesToPermissions.put(Brick.CAMERA_BACK, List.of(CAMERA));
 		brickResourcesToPermissions.put(Brick.CAMERA_FRONT, List.of(CAMERA));
 		brickResourcesToPermissions.put(Brick.VIDEO, List.of(CAMERA));
