@@ -52,6 +52,7 @@ import org.catrobat.catroid.io.StageAudioFocus
 import org.catrobat.catroid.pocketmusic.mididriver.MidiSoundManager
 import org.catrobat.catroid.ui.dialogs.StageDialog
 import org.catrobat.catroid.ui.runtimepermissions.RequiresPermissionTask
+import org.catrobat.catroid.utils.ToastUtil
 import org.koin.java.KoinJavaComponent.get
 
 /**
@@ -79,6 +80,11 @@ object StageLifeCycleController {
             Log.d(TAG, "no current project set, cowardly refusing to run")
             return
         }
+        if (project.isCastProject && !CastManager.getInstance().isConnected) {
+            ToastUtil.showError(stageActivity, R.string.cast_error_not_connected_msg)
+            stageActivity.finish()
+            return
+        }
 
         StageActivity.numberOfSpritesCloned = 0
         stageActivity.requestedOrientation = if (projectManager.isCurrentProjectLandscapeMode) {
@@ -100,23 +106,23 @@ object StageLifeCycleController {
             r = COLOR_CHANNEL_BITS
             g = COLOR_CHANNEL_BITS
             b = COLOR_CHANNEL_BITS
-            a = COLOR_CHANNEL_BITS
+            a = if (project.isCastProject) 0 else COLOR_CHANNEL_BITS
         }
         stageActivity.configuration = configuration
         if (project.isCastProject) {
             stageActivity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
             stageActivity.setContentView(R.layout.activity_stage_gamepad)
             CastManager.getInstance().initializeGamepadActivity(stageActivity)
-            val stageView = stageActivity.initializeForView(stageListener, configuration)
-            CastManager.getInstance().addStageViewToLayout(stageView as GLSurfaceView20)
+            val stageView = stageActivity.initializeForView(stageListener, configuration) as GLSurfaceView20
+            stageView.holder.setFormat(PixelFormat.OPAQUE)
+            CastManager.getInstance().addStageViewToLayout(stageView)
         } else {
             stageActivity.initialize(stageListener, configuration)
-        }
-
-        // CATROID-105: probably only needed for cast. Nobody has checked yet whether it makes a difference.
-        (stageActivity.gdxGraphics.view as? SurfaceView)?.let { glView ->
-            glView.holder.setFormat(PixelFormat.TRANSLUCENT)
-            glView.setZOrderMediaOverlay(true)
+            // Only the local stage needs transparency for the camera preview underneath it.
+            (stageActivity.gdxGraphics.view as? SurfaceView)?.let { glView ->
+                glView.holder.setFormat(PixelFormat.TRANSLUCENT)
+                glView.setZOrderMediaOverlay(true)
+            }
         }
         stageActivity.stageAudioFocus = StageAudioFocus(stageActivity)
         val stageResourceHolder = StageResourceHolder(stageActivity)
@@ -159,7 +165,7 @@ object StageLifeCycleController {
         bluetoothDeviceService()?.pause()
         stageActivity.vibrationManager?.pause()
         if (ProjectManager.getInstance().currentProject?.isCastProject == true) {
-            CastManager.getInstance().setRemoteLayoutToPauseScreen(stageActivity)
+            CastManager.getInstance().setRemoteLayoutToPauseScreen()
         }
     }
 

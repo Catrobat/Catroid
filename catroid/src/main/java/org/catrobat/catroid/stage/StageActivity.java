@@ -196,12 +196,12 @@ public class StageActivity extends AndroidApplication implements PermissionHandl
 
 	@Override
 	protected void onDestroy() {
-		if (ProjectManager.getInstance().getCurrentProject() != null) {
-			StageLifeCycleController.stageDestroy(this);
-		}
 		if (graphics == null) {
 			destroyWithoutGameEngine();
 			return;
+		}
+		if (ProjectManager.getInstance().getCurrentProject() != null) {
+			StageLifeCycleController.stageDestroy(this);
 		}
 		super.onDestroy();
 	}
@@ -377,8 +377,9 @@ public class StageActivity extends AndroidApplication implements PermissionHandl
 				ProjectManager.getInstance().getCurrentProject().getXmlHeader().virtualScreenWidth,
 				ProjectManager.getInstance().getCurrentProject().getXmlHeader().virtualScreenHeight);
 
-		ScreenValues.currentScreenResolution =
-				ScreenValues.currentScreenResolution.flipToFit(projectResolution);
+		// Cast renders into a buffer with the project's dimensions, independently of the phone's display.
+		ScreenValues.currentScreenResolution = ProjectManager.getInstance().getCurrentProject().isCastProject()
+				? projectResolution : ScreenValues.currentScreenResolution.flipToFit(projectResolution);
 
 		resizePossible = !ScreenValues.currentScreenResolution.sameRatioOrMeasurements(projectResolution)
 				&& !ProjectManager.getInstance().getCurrentProject().isCastProject();

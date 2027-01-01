@@ -23,13 +23,13 @@
 
 package org.catrobat.catroid.cast;
 
-import android.annotation.SuppressLint;
 import android.app.PendingIntent;
-import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.AnimationDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
 import android.view.HapticFeedbackConstants;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
@@ -70,6 +70,7 @@ import androidx.mediarouter.media.MediaRouter;
 import static org.catrobat.catroid.common.Constants.CAST_IDLE_BACKGROUND_COLOR;
 
 public final class CastManager {
+	private static final String TAG = CastManager.class.getSimpleName();
 	private static final CastManager INSTANCE = new CastManager();
 	private final ArrayList<MediaRouter.RouteInfo> routeInfos = new ArrayList<MediaRouter.RouteInfo>();
 	private StageActivity gamepadActivity;
@@ -79,14 +80,16 @@ public final class CastManager {
 	private MyMediaRouterCallback callback;
 	private ArrayAdapter<MediaRouter.RouteInfo> deviceAdapter;
 	private CastDevice selectedDevice;
-	private boolean isConnected = false;
 	private GLSurfaceView20 stageViewDisplayedOnCast;
 	private AppCompatActivity initializingActivity;
 	private RelativeLayout remoteLayout;
 	private RelativeLayout pausedView = null;
 	private MenuItem castButton;
-	private boolean pausedScreenShowing = false;
-	private boolean isCastDeviceAvailable;
+	private final Handler connectionHandler = new Handler(Looper.getMainLooper());
+	private Runnable connectionTimeout;
+	private int connectionAttempt;
+	// The Cast SDK keeps only a weak reference to the session callbacks.
+	private CastRemoteDisplayLocalService.Callbacks sessionCallbacks;
 
 	public static ArrayList<Class<?>> unsupportedBricks = new ArrayList<Class<?>>() {
 		{
@@ -114,22 +117,33 @@ public final class CastManager {
 		initGamepadListeners();
 	}
 
-	public synchronized void setIsConnected(boolean isConnected) {
+	private void updateCastButton() {
+		if (castButton != null) {
+			castButton.setIcon(isConnected() ? R.drawable.ic_cast_connected_white : R.drawable.ic_cast_white);
+		}
+	}
 
-		int drawableId = isConnected ? R.drawable.ic_cast_connected_white : R.drawable.ic_cast_white;
-		castButton.setIcon(drawableId);
-		this.isConnected = isConnected;
-		initializingActivity.invalidateOptionsMenu();
+	private void updateCastButtonVisibility() {
+		if (castButton != null) {
+			castButton.setVisible(mediaRouter.isRouteAvailable(mediaRouteSelector,
+					MediaRouter.AVAILABILITY_FLAG_REQUIRE_MATCH));
+		}
 	}
 
 	public void startCastButtonAnimation() {
+		if (castButton == null) {
+			return;
+		}
 		int drawableId = R.drawable.animation_cast_button_connecting;
 		castButton.setIcon(drawableId);
-		((AnimationDrawable) castButton.getIcon()).start();
+		Drawable icon = castButton.getIcon();
+		if (icon instanceof AnimationDrawable) {
+			((AnimationDrawable) icon).start();
+		}
 	}
 
 	public synchronized boolean isConnected() {
-		return isConnected;
+		return remoteLayout != null;
 	}
 
 	public MediaRouter getMediaRouter() {
@@ -144,11 +158,11 @@ public final class CastManager {
 		return routeInfos;
 	}
 
-	public boolean isButtonPressed(Sensors btnSensor) {
+	public synchronized boolean isButtonPressed(Sensors btnSensor) {
 		return isGamepadButtonPressed.get(btnSensor);
 	}
 
-	public void setButtonPress(Sensors btn, boolean b) {
+	public synchronized void setButtonPress(Sensors btn, boolean b) {
 		isGamepadButtonPressed.put(btn, b);
 	}
 
@@ -169,11 +183,6 @@ public final class CastManager {
 				.addControlCategory(CastMediaControlIntent.categoryForCast(Constants.REMOTE_DISPLAY_APP_ID))
 				.build();
 		setCallback();
-	}
-
-	public void addCallback() {
-		callback = new MyMediaRouterCallback();
-		mediaRouter.addCallback(mediaRouteSelector, callback, MediaRouter.CALLBACK_FLAG_REQUEST_DISCOVERY);
 	}
 
 	public synchronized void setCallback() {
@@ -228,8 +237,8 @@ public final class CastManager {
 
 	private synchronized void handleGamepadTouch(ImageButton button, MotionEvent event) {
 
-		if (event.getAction() != MotionEvent.ACTION_DOWN && event.getAction() != MotionEvent.ACTION_UP) {
-			// We only care about the event when a gamepad button is pressed and when a gamepad button is unpressed
+		if (event.getAction() != MotionEvent.ACTION_DOWN && event.getAction() != MotionEvent.ACTION_UP
+				&& event.getAction() != MotionEvent.ACTION_CANCEL) {
 			return;
 		}
 
@@ -274,26 +283,29 @@ public final class CastManager {
 		setButtonPress(buttonPressed, isActionDown);
 
 		if (isActionDown) {
-			((StageListener) gamepadActivity.getApplicationListener()).gamepadPressed(buttonPressedName);
+			// Input can arrive before the first frame. Dispatch it after the GL thread creates the scene.
+			StageListener listener = (StageListener) gamepadActivity.getApplicationListener();
+			gamepadActivity.postRunnable(() -> listener.gamepadPressed(buttonPressedName));
 			button.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
 		}
 	}
 
 	public synchronized void addStageViewToLayout(GLSurfaceView20 stageView) {
 		stageViewDisplayedOnCast = stageView;
-		remoteLayout.setBackgroundColor(ContextCompat.getColor(initializingActivity, android.R.color.white));
+		remoteLayout.setBackgroundColor(ContextCompat.getColor(remoteLayout.getContext(), android.R.color.white));
 		remoteLayout.removeAllViews();
 		// The pause screen of an older stage is removed too, so the next pause adds a new one.
 		pausedView = null;
-		pausedScreenShowing = false;
-		remoteLayout.addView(stageViewDisplayedOnCast);
 		Project project = ProjectManager.getInstance().getCurrentProject();
-		stageView.surfaceChanged(stageView.getHolder(), 0, project.getXmlHeader().getVirtualScreenWidth(),
+		// Size the actual rendering buffer. Android delivers surfaceChanged once the surface is ready.
+		stageView.getHolder().setFixedSize(project.getXmlHeader().getVirtualScreenWidth(),
 				project.getXmlHeader().getVirtualScreenHeight());
+		remoteLayout.addView(stageViewDisplayedOnCast, new RelativeLayout.LayoutParams(
+				RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.MATCH_PARENT));
 	}
 
 	public synchronized boolean currentlyConnecting() {
-		return (!isConnected && selectedDevice != null);
+		return !isConnected() && selectedDevice != null;
 	}
 
 	public synchronized void openDeviceSelectorOrDisconnectDialog(AppCompatActivity activity) {
@@ -303,63 +315,87 @@ public final class CastManager {
 
 	public synchronized void setCastButton(MenuItem castButton) {
 		this.castButton = castButton;
-		castButton.setVisible(mediaRouter.isRouteAvailable(mediaRouteSelector, MediaRouter.AVAILABILITY_FLAG_REQUIRE_MATCH));
-		setIsConnected(isConnected);
+		updateCastButtonVisibility();
+		updateCastButton();
 	}
 
 	public void selectRoute(MediaRouter.RouteInfo routeInfo) {
 		mediaRouter.selectRoute(routeInfo);
 	}
 
-	public synchronized void setRemoteLayout(RelativeLayout remoteLayout) {
+	synchronized void setRemoteLayout(RelativeLayout remoteLayout) {
 		this.remoteLayout = remoteLayout;
+		cancelConnectionTimeout();
+		updateCastButton();
 	}
 
-	public synchronized void setRemoteLayoutToIdleScreen(Context context) {
-		remoteLayout.removeAllViews();
-		Drawable drawable = ContextCompat.getDrawable(context, R.drawable.idle_screen_1);
-		remoteLayout.setBackground(drawable);
-	}
-
-	@SuppressLint("InflateParams")
-	public synchronized void setRemoteLayoutToPauseScreen(Context context) {
+	public synchronized void setRemoteLayoutToPauseScreen() {
 		if (remoteLayout != null) {
-			if ((pausedView == null) && !pausedScreenShowing) {
-				pausedView = (RelativeLayout) LayoutInflater.from(context)
-						.inflate(R.layout.cast_pause_screen, null);
-				remoteLayout.addView(pausedView);
-				RelativeLayout.LayoutParams layoutParams = (RelativeLayout.LayoutParams) pausedView.getLayoutParams();
-				Project p = ProjectManager.getInstance().getCurrentProject();
-				layoutParams.height = p.getXmlHeader().getVirtualScreenHeight();
-				layoutParams.width = p.getXmlHeader().getVirtualScreenWidth();
-				pausedView.setLayoutParams(layoutParams);
+			if (pausedView == null) {
+				pausedView = (RelativeLayout) LayoutInflater.from(remoteLayout.getContext())
+						.inflate(R.layout.cast_pause_screen, remoteLayout, false);
+				remoteLayout.addView(pausedView, RelativeLayout.LayoutParams.MATCH_PARENT,
+						RelativeLayout.LayoutParams.MATCH_PARENT);
 				pausedView.setBackgroundColor(CAST_IDLE_BACKGROUND_COLOR);
-				pausedScreenShowing = true;
 			}
 			pausedView.setVisibility(View.VISIBLE);
-			pausedScreenShowing = true;
 		}
 	}
 
 	public synchronized void resumeRemoteLayoutFromPauseScreen() {
 		if (remoteLayout != null && pausedView != null) {
 			pausedView.setVisibility(View.GONE);
-			pausedScreenShowing = false;
 		}
 	}
 
 	public synchronized void onStageDestroyed() {
-		if (isConnected) {
-			setRemoteLayoutToIdleScreen(initializingActivity);
+		if (remoteLayout != null) {
+			remoteLayout.removeAllViews();
+			remoteLayout.setBackgroundResource(R.drawable.idle_screen_1);
 		}
 		stageViewDisplayedOnCast = null;
 		pausedView = null;
-		pausedScreenShowing = false;
+		gamepadActivity = null;
+		releaseGamepadButtons();
+	}
+
+	private void releaseGamepadButtons() {
+		isGamepadButtonPressed.replaceAll((sensor, pressed) -> false);
+	}
+
+	private void cancelConnectionTimeout() {
+		if (connectionTimeout != null) {
+			connectionHandler.removeCallbacks(connectionTimeout);
+			connectionTimeout = null;
+		}
+	}
+
+	void connectionFailed() {
+		disconnect();
+		ToastUtil.showError(initializingActivity, R.string.cast_error_not_connected_msg);
+	}
+
+	synchronized void disconnect() {
+		connectionAttempt++;
+		sessionCallbacks = null;
+		StageActivity activity = gamepadActivity;
+		boolean stageWasRunning = stageViewDisplayedOnCast != null;
+		stageViewDisplayedOnCast = null;
+		setRemoteLayout(null);
+		selectedDevice = null;
+		gamepadActivity = null;
+		pausedView = null;
+		releaseGamepadButtons();
+		if (stageWasRunning && activity != null) {
+			activity.finish();
+		}
+		CastRemoteDisplayLocalService.stopService();
+		if (mediaRouter != null && mediaRouter.getSelectedRoute().matchesSelector(mediaRouteSelector)) {
+			mediaRouter.unselect(MediaRouter.UNSELECT_REASON_STOPPED);
+		}
 	}
 
 	private class MyMediaRouterCallback extends MediaRouter.Callback {
-
-		private long lastConnectionTry;
 
 		@Override
 		public void onRouteAdded(MediaRouter router, MediaRouter.RouteInfo info) {
@@ -372,8 +408,7 @@ public final class CastManager {
 					}
 				}
 				routeInfos.add(info);
-				castButton.setVisible(mediaRouter.isRouteAvailable(mediaRouteSelector, MediaRouter
-						.AVAILABILITY_FLAG_REQUIRE_MATCH));
+				updateCastButtonVisibility();
 				deviceAdapter.notifyDataSetChanged();
 			}
 		}
@@ -386,10 +421,7 @@ public final class CastManager {
 					MediaRouter.RouteInfo routeInfo = routeInfos.get(i);
 					if (routeInfo.equals(info)) {
 						routeInfos.remove(i);
-						if (routeInfos.size() == 0) {
-							castButton.setVisible(mediaRouter.isRouteAvailable(mediaRouteSelector, MediaRouter
-									.AVAILABILITY_FLAG_REQUIRE_MATCH));
-						}
+						updateCastButtonVisibility();
 						deviceAdapter.notifyDataSetChanged();
 					}
 				}
@@ -399,50 +431,38 @@ public final class CastManager {
 		@Override
 		public void onRouteSelected(MediaRouter router, MediaRouter.RouteInfo info) {
 			synchronized (this) {
-				selectedDevice = CastDevice.getFromBundle(info.getExtras());
-				startCastService(initializingActivity);
-				lastConnectionTry = System.currentTimeMillis();
-				// Show a msg if still connecting after CAST_CONNECTION_TIMEOUT milliseconds
-				// and abort connection.
-				isCastDeviceAvailable = (CastRemoteDisplayLocalService.getInstance() != null)
-						&& (System.currentTimeMillis() - lastConnectionTry >= Constants.CAST_CONNECTION_TIMEOUT);
-				(new Handler()).postDelayed(new Runnable() {
-					@Override
-					public void run() {
-						synchronized (this) {
-							if (currentlyConnecting() && isCastDeviceAvailable) {
-								CastRemoteDisplayLocalService.stopService();
-								ToastUtil.showError(initializingActivity,
-										initializingActivity.getString(R.string.cast_connection_timout_msg));
-							}
-						}
+				CastDevice device = CastDevice.getFromBundle(info.getExtras());
+				if (device == null) {
+					updateCastButton();
+					return;
+				}
+				selectedDevice = device;
+				cancelConnectionTimeout();
+				final int attempt = ++connectionAttempt;
+				connectionTimeout = () -> {
+					if (attempt == connectionAttempt && currentlyConnecting()) {
+						disconnect();
+						ToastUtil.showError(initializingActivity, R.string.cast_connection_timout_msg);
 					}
-				}, Constants.CAST_CONNECTION_TIMEOUT);
+				};
+				connectionHandler.postDelayed(connectionTimeout, Constants.CAST_CONNECTION_TIMEOUT);
+				try {
+					startCastService(initializingActivity, attempt);
+				} catch (IllegalArgumentException | IllegalStateException | SecurityException exception) {
+					Log.e(TAG, "Could not start the Cast session", exception);
+					connectionFailed();
+				}
 			}
 		}
 
 		@Override
 		public void onRouteUnselected(MediaRouter router, MediaRouter.RouteInfo info) {
-			onCastStop();
-		}
-
-		public synchronized void onCastStop() {
-
-			if (stageViewDisplayedOnCast != null) {
-				// Meaning that there is currently a stage being displayed on the remote screen
-				gamepadActivity.onBackPressed();
+			if (selectedDevice != null || isConnected()) {
+				disconnect();
 			}
-			stageViewDisplayedOnCast = null;
-			setIsConnected(false);
-			selectedDevice = null;
-			gamepadActivity = null;
-			remoteLayout = null;
-			pausedView = null;
-			pausedScreenShowing = false;
-			CastRemoteDisplayLocalService.stopService();
 		}
 
-		public void startCastService(final AppCompatActivity activity) {
+		public void startCastService(final AppCompatActivity activity, final int attempt) {
 			Intent intent = new Intent(activity, activity.getClass());
 			intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
 			PendingIntent notificationPendingIntent = PendingIntent.getActivity(
@@ -452,7 +472,7 @@ public final class CastManager {
 					.NotificationSettings.Builder()
 					.setNotificationPendingIntent(notificationPendingIntent).build();
 
-			CastRemoteDisplayLocalService.Callbacks callbacks = new CastRemoteDisplayLocalService.Callbacks() {
+			sessionCallbacks = new CastRemoteDisplayLocalService.Callbacks() {
 
 				@Override
 				public void onServiceCreated(CastRemoteDisplayLocalService castRemoteDisplayLocalService) {
@@ -464,18 +484,28 @@ public final class CastManager {
 				}
 
 				@Override
+				public void onRemoteDisplayMuteStateChanged(boolean isMuted) {
+					// StageActivity manages project playback when the app enters or leaves the background.
+				}
+
+				@Override
 				public void onRemoteDisplaySessionError(Status errorReason) {
-					onCastStop();
-					activity.finish();
+					if (attempt == connectionAttempt) {
+						Log.e(TAG, "Cast session failed: " + errorReason);
+						connectionFailed();
+					}
 				}
 
 				@Override
 				public void onRemoteDisplaySessionEnded(CastRemoteDisplayLocalService castRemoteDisplayLocalService) {
+					if (attempt == connectionAttempt) {
+						disconnect();
+					}
 				}
 			};
 
 			CastRemoteDisplayLocalService.startService(activity, CastService.class,
-					Constants.REMOTE_DISPLAY_APP_ID, selectedDevice, settings, callbacks);
+					Constants.REMOTE_DISPLAY_APP_ID, selectedDevice, settings, sessionCallbacks);
 		}
 	}
 }

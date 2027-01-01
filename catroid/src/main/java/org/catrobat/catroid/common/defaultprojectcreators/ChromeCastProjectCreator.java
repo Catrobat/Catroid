@@ -35,6 +35,7 @@ import org.catrobat.catroid.content.Script;
 import org.catrobat.catroid.content.Sprite;
 import org.catrobat.catroid.content.StartScript;
 import org.catrobat.catroid.content.WhenGamepadButtonScript;
+import org.catrobat.catroid.content.bricks.ChangeXByNBrick;
 import org.catrobat.catroid.content.bricks.ChangeYByNBrick;
 import org.catrobat.catroid.content.bricks.ForeverBrick;
 import org.catrobat.catroid.content.bricks.GlideToBrick;
@@ -248,7 +249,7 @@ public class ChromeCastProjectCreator extends ProjectCreator {
 		ifBrick.addBrickToIfBranch(innerIfBrick);
 		ifBrick.addBrickToIfBranch(new ChangeYByNBrick(new Formula(5)));
 
-		script.addBrick(ifBrick);
+		loopBrick.addBrick(ifBrick);
 
 		ifBrick = new IfLogicBeginBrick(
 				new Formula(new FormulaElement(SENSOR, Sensors.GAMEPAD_DOWN_PRESSED.name(), null)));
@@ -261,7 +262,7 @@ public class ChromeCastProjectCreator extends ProjectCreator {
 		ifBrick.addBrickToIfBranch(innerIfBrick);
 		ifBrick.addBrickToIfBranch(new ChangeYByNBrick(new Formula(-5)));
 
-		script.addBrick(ifBrick);
+		loopBrick.addBrick(ifBrick);
 
 		UserVariable directionVar = new UserVariable(context.getString(R.string.default_cast_project_var_direction));
 		project.addUserVariable(directionVar);
@@ -279,21 +280,16 @@ public class ChromeCastProjectCreator extends ProjectCreator {
 		innerIfBrick = new IfLogicBeginBrick(new Formula(
 				new FormulaElement(OPERATOR, Operators.EQUAL.name(), null, minX, birdX)));
 		innerIfBrick.addBrickToIfBranch(new PlaceAtBrick(
-				new Formula(new FormulaElement(SENSOR, Sensors.OBJECT_X.name(), null)),
-				new Formula(new FormulaElement(NUMBER, "640", null))));
+				new Formula(640), new Formula(new FormulaElement(SENSOR, Sensors.OBJECT_Y.name(), null))));
 		ifBrick.addBrickToIfBranch(innerIfBrick);
-		ifBrick.addBrickToIfBranch(new ChangeYByNBrick(new Formula(-5)));
-
-		script.addBrick(ifBrick);
-
-		script.addBrick(loopBrick);
-		bird.addScript(script);
+		ifBrick.addBrickToIfBranch(new ChangeXByNBrick(-5));
+		loopBrick.addBrick(ifBrick);
 
 		ifBrick = new IfLogicBeginBrick(
 				new Formula(new FormulaElement(SENSOR, Sensors.GAMEPAD_RIGHT_PRESSED.name(), null)));
 
 		ifBrick.addBrickToIfBranch(new SetVariableBrick(new Formula(
-				new FormulaElement(FUNCTION, Functions.TRUE.name(), null)), directionVar));
+				new FormulaElement(FUNCTION, Functions.FALSE.name(), null)), directionVar));
 
 		setLookBrick = new SetLookBrick();
 		setLookBrick.setLook(bird.getLookList().get(0));
@@ -302,12 +298,10 @@ public class ChromeCastProjectCreator extends ProjectCreator {
 		innerIfBrick = new IfLogicBeginBrick(new Formula(
 				new FormulaElement(OPERATOR, Operators.EQUAL.name(), null, maxX, birdX)));
 		innerIfBrick.addBrickToIfBranch(new PlaceAtBrick(
-				new Formula(new FormulaElement(SENSOR, Sensors.OBJECT_X.name(), null)),
-				new Formula(new FormulaElement(NUMBER, "-640", null))));
+				new Formula(-640), new Formula(new FormulaElement(SENSOR, Sensors.OBJECT_Y.name(), null))));
 		ifBrick.addBrickToIfBranch(innerIfBrick);
-		ifBrick.addBrickToIfBranch(new ChangeYByNBrick(new Formula(5)));
-
-		script.addBrick(ifBrick);
+		ifBrick.addBrickToIfBranch(new ChangeXByNBrick(5));
+		loopBrick.addBrick(ifBrick);
 
 		script.addBrick(loopBrick);
 		bird.addScript(script);
@@ -328,14 +322,14 @@ public class ChromeCastProjectCreator extends ProjectCreator {
 		ifBrick.addBrickToIfBranch(setLookBrick);
 
 		setLookBrick = new SetLookBrick();
-		setLookBrick.setLook(bird.getLookList().get(0));
-		ifBrick.addBrickToIfBranch(setLookBrick);
+		setLookBrick.setLook(bird.getLookList().get(1));
+		ifBrick.addBrickToElseBranch(setLookBrick);
 
-		ifBrick.addBrickToIfBranch(new WaitBrick(new Formula(0.1)));
+		ifBrick.addBrickToElseBranch(new WaitBrick(new Formula(0.1)));
 
 		setLookBrick = new SetLookBrick();
-		setLookBrick.setLook(bird.getLookList().get(1));
-		ifBrick.addBrickToIfBranch(setLookBrick);
+		setLookBrick.setLook(bird.getLookList().get(0));
+		ifBrick.addBrickToElseBranch(setLookBrick);
 
 		script.addBrick(ifBrick);
 		bird.addScript(script);
