@@ -48,6 +48,10 @@ import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence
 class PahoMqttClient(brokerUrl: String, clientId: String) : MqttClientInterface {
     // Use the same client as Paho's synchronous facade, with access to the MQTT stream.
     private val client = object : MqttAsyncClient(brokerUrl, clientId, MemoryPersistence()) {
+        // Paho 1.2.5 can leave its disconnect worker waiting if disconnectForcibly
+        // creates a second token. Shut down the socket and complete the original token.
+        fun abortDisconnect() = comms.shutdownConnection(null, null)
+
         override fun createNetworkModules(uri: String, options: MqttConnectOptions): Array<NetworkModule> {
             val modules = super.createNetworkModules(uri, options)
             return Array(modules.size) { ConnectModule(modules[it]) }
@@ -127,17 +131,22 @@ class PahoMqttClient(brokerUrl: String, clientId: String) : MqttClientInterface 
 
     override fun disconnect() {
         try {
-            client.disconnect(DISCONNECT_QUIESCE_MILLIS).waitForCompletion()
+            // Quiescing only drains pending messages. Allow time for the DISCONNECT write too.
+            client.disconnect(DISCONNECT_QUIESCE_MILLIS).waitForCompletion(DISCONNECT_TIMEOUT_MILLIS)
         } catch (e: MqttException) {
             Log.w(TAG, "Graceful disconnect failed, forcing", e)
-            forceDisconnect()
+            forceDisconnect(e)
         }
     }
 
     @Suppress("TooGenericExceptionCaught")
-    private fun forceDisconnect() {
+    private fun forceDisconnect(cause: MqttException) {
         try {
-            client.disconnectForcibly(DISCONNECT_QUIESCE_MILLIS, DISCONNECT_QUIESCE_MILLIS)
+            if (cause.reasonCode == MqttException.REASON_CODE_CLIENT_TIMEOUT.toInt()) {
+                client.abortDisconnect()
+            } else {
+                client.disconnectForcibly(DISCONNECT_QUIESCE_MILLIS, DISCONNECT_QUIESCE_MILLIS)
+            }
         } catch (e: Exception) {
             Log.w(TAG, "Forced disconnect failed", e)
         }
@@ -233,6 +242,7 @@ class PahoMqttClient(brokerUrl: String, clientId: String) : MqttClientInterface 
     companion object {
         private val TAG = PahoMqttClient::class.java.simpleName
         private const val DISCONNECT_QUIESCE_MILLIS = 1000L
+        private const val DISCONNECT_TIMEOUT_MILLIS = 2000L
 
         private const val MAX_WAIT_MILLIS = 5000L
     }

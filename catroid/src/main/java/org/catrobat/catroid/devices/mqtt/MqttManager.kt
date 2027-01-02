@@ -32,12 +32,16 @@ import org.eclipse.paho.client.mqttv3.MqttClient
 import org.eclipse.paho.client.mqttv3.MqttConnectOptions
 import org.eclipse.paho.client.mqttv3.MqttException
 import org.eclipse.paho.client.mqttv3.MqttMessage
+import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArraySet
+import java.util.concurrent.ExecutionException
 import java.util.concurrent.Executor
 import java.util.concurrent.Executors
+import java.util.concurrent.FutureTask
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.TimeoutException
 
 class MqttManager(
     private val clientFactory: MqttClientFactory = DefaultMqttClientFactory,
@@ -51,7 +55,12 @@ class MqttManager(
 
     @Volatile
     private var mqttClient: MqttClientInterface? = null
-    private var pendingTeardown: MqttClientInterface? = null
+
+    // A blank ID gets a fresh generated value on each connection.
+    private val MqttConnectionConfig.clientKey
+        get() = if (clientId.isBlank()) null else broker.uri.lowercase() to clientId
+
+    private val pendingTeardowns = ConcurrentHashMap<Pair<String, String>, FutureTask<Unit>>()
 
     // Cleared by disconnect() so a connect still in flight cannot revive a stage
     // the user has already left.
@@ -199,25 +208,29 @@ class MqttManager(
     internal fun establishConnection(
         config: MqttConnectionConfig,
         generation: Int = currentGeneration()
-    ): Boolean = synchronized(this) {
+    ): Boolean {
         if (generation != currentGeneration() || !sessionOpen) return false
         if (isConnected) return true
         if (config.host.isBlank()) {
             Log.e(TAG, "Cannot connect: host is blank")
             return false
         }
-        // Finish any queued DISCONNECT before reusing its client ID. Otherwise the
-        // broker can evict the old socket and publish its Will during a normal restart.
-        finishTeardown()
-        val stale = synchronized(sessionLock) {
-            if (generation != sessionGeneration) return false
-            val previous = mqttClient
-            mqttClient = null
-            subscriptions.clear()
-            previous
+        // A broker can evict the old socket and publish its Will on client ID reuse.
+        // Wait outside both locks so a different stage can still connect.
+        val pending = config.clientKey?.let { pendingTeardowns[it] }
+        if (pending != null && !awaitTeardown(pending)) return false
+        return synchronized(this) {
+            val stale = synchronized(sessionLock) {
+                if (generation != sessionGeneration) return false
+                if (isConnected) return true
+                val previous = mqttClient
+                mqttClient = null
+                subscriptions.clear()
+                previous
+            }
+            closeQuietly(stale)
+            tryConnect(config, generation)
         }
-        closeQuietly(stale)
-        return tryConnect(config, generation)
     }
 
     private fun tryConnect(config: MqttConnectionConfig, generation: Int): Boolean {
@@ -457,12 +470,13 @@ class MqttManager(
     fun disconnect() = retireSession(null, null)
 
     private fun retireSession(expectedGeneration: Int?, transport: MqttMultiplayerTransport?) {
-        synchronized(sessionLock) {
+        val teardown = synchronized(sessionLock) {
             // Stage exit can race the next stage's connection and room registration.
             if (expectedGeneration != null && expectedGeneration != sessionGeneration) return
             transport?.stop()
             sessionOpen = false
             sessionGeneration++
+            val key = lastConfig?.clientKey
             lastConfig = null
             reconnectAttempt = 0
             listeners.clear()
@@ -471,19 +485,36 @@ class MqttManager(
             desiredSubscriptions.clear()
             outgoingMessages.clear()
             incomingMessages.clear()
-            pendingTeardown = mqttClient ?: return
+            val client = mqttClient ?: return
             mqttClient = null
+            val task = object : FutureTask<Unit>({ disconnectAndClose(client) }) {
+                override fun done() {
+                    if (key != null) pendingTeardowns.remove(key, this)
+                }
+            }
+            if (key != null) pendingTeardowns[key] = task
+            task
         }
-        teardownExecutor.execute { finishTeardown() }
+        teardownExecutor.execute(teardown)
     }
 
-    private fun finishTeardown() = synchronized(this) {
-        val client = synchronized(sessionLock) {
-            val pending = pendingTeardown ?: return
-            pendingTeardown = null
-            pending
+    private fun awaitTeardown(task: FutureTask<Unit>): Boolean {
+        // Help start a queued teardown. FutureTask runs it only once, even if the
+        // disconnect worker has already started. Never run socket I/O on this caller.
+        CompletableFuture.runAsync(task)
+        return try {
+            task.get(CONNECTION_TIMEOUT.toLong(), TimeUnit.SECONDS)
+            true
+        } catch (e: TimeoutException) {
+            Log.w(TAG, "Previous MQTT client is still disconnecting", e)
+            false
+        } catch (e: InterruptedException) {
+            Thread.currentThread().interrupt()
+            false
+        } catch (e: ExecutionException) {
+            Log.w(TAG, "Previous MQTT client failed to disconnect", e.cause)
+            false
         }
-        disconnectAndClose(client)
     }
 
     private fun disconnectAndClose(client: MqttClientInterface) {

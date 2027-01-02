@@ -181,6 +181,77 @@ class MqttManagerRecoveryTest {
     }
 
     @Test
+    fun testStalledDisconnectDoesNotBlockAnotherBrokerOrClientId() {
+        listOf(defaultConfig.copy(host = "other.local"), defaultConfig.copy(clientId = "Client")).forEach { config ->
+            withStalledDisconnect { replacement ->
+                val next = FutureTask { manager.connect(config) }
+                Thread(next).start()
+                assertTrue(next.get(2, TimeUnit.SECONDS))
+                assertTrue(replacement.isConnected)
+            }
+            assertTrue(manager.isConnected)
+        }
+    }
+
+    @Test
+    fun testStalledDisconnectRefusesClientIdReuseUntilTheOldClientCloses() {
+        withStalledDisconnect { replacement ->
+            val reuse = FutureTask { manager.connect(defaultConfig.copy(username = "new")) }
+            Thread(reuse).start()
+            assertFalse(reuse.get(7, TimeUnit.SECONDS))
+            assertFalse(replacement.connectCalled)
+        }
+        assertTrue(connected())
+    }
+
+    private fun withStalledDisconnect(whileBlocked: (FakeMqttClient) -> Unit) {
+        val started = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        val old = FakeMqttClient().apply {
+            onDisconnect = {
+                started.countDown()
+                assertTrue(release.await(12, TimeUnit.SECONDS))
+            }
+        }
+        val replacement = FakeMqttClient()
+        val clients = ArrayDeque(listOf(old, replacement))
+        manager = MqttManager(MqttClientFactory { _, _ -> clients.removeFirst() }, teardownExecutor = { it.run() })
+        assertTrue(connected())
+        val teardown = FutureTask { manager.disconnect() }
+        Thread(teardown).start()
+        try {
+            assertTrue(started.await(2, TimeUnit.SECONDS))
+            whileBlocked(replacement)
+        } finally {
+            release.countDown()
+            teardown.get(2, TimeUnit.SECONDS)
+        }
+        assertTrue(old.closeCalled)
+        assertFalse(replacement.closeCalled)
+    }
+
+    @Test
+    fun testReturningToAnEarlierBrokerFinishesOnlyItsQueuedDisconnect() {
+        val queued = mutableListOf<Runnable>()
+        val other = FakeMqttClient()
+        val replacement = FakeMqttClient()
+        val clients = ArrayDeque(listOf(fakeClient, other, replacement))
+        val factory = MqttClientFactory { _, _ -> clients.removeFirst() }
+        manager = MqttManager(factory, teardownExecutor = { queued.add(it) })
+        assertTrue(connected())
+        manager.disconnect()
+        assertTrue(manager.connect(defaultConfig.copy(port = 1884)))
+        assertFalse(fakeClient.disconnectCalled)
+        manager.disconnect()
+        replacement.onConnect = { assertTrue(fakeClient.closeCalled) }
+        assertTrue(manager.connect(defaultConfig.copy(host = "BROKER.LOCAL")))
+        assertFalse(other.disconnectCalled)
+        queued.forEach { it.run() }
+        assertTrue(other.closeCalled)
+        assertTrue(replacement.isConnected)
+    }
+
+    @Test
     fun testLateConnectionIsRetiredBeforeTheNextStageConnects() {
         val submitted = CountDownLatch(1)
         val accepted = CountDownLatch(1)
