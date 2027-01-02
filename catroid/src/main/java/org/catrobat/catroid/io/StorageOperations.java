@@ -277,6 +277,10 @@ public final class StorageOperations {
 			throw new IOException(sourceDir.getAbsolutePath() + " is not a directory.");
 		}
 
+		if (destinationDir.getCanonicalFile().toPath().startsWith(sourceDir.getCanonicalFile().toPath())) {
+			throw new IOException("Cannot copy a directory into itself: " + destinationDir.getAbsolutePath());
+		}
+
 		destinationDir.mkdir();
 
 		if (!destinationDir.isDirectory()) {
