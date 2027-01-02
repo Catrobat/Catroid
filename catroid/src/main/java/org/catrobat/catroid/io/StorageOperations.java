@@ -42,6 +42,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.channels.FileChannel;
 import java.nio.file.InvalidPathException;
+import java.nio.file.Files;
 
 import static org.catrobat.catroid.common.Constants.BUFFER_8K;
 import static org.catrobat.catroid.common.Constants.IMAGE_DIRECTORY_NAME;
@@ -246,6 +247,9 @@ public final class StorageOperations {
 	}
 
 	public static void transferData(File sourceFile, File destinationFile) throws IOException {
+		if (destinationFile.exists() && Files.isSameFile(sourceFile.toPath(), destinationFile.toPath())) {
+			throw new IOException("Cannot copy a file onto itself: " + sourceFile.getAbsolutePath());
+		}
 		try (FileChannel ic = new FileInputStream(sourceFile).getChannel(); FileChannel oc = new FileOutputStream(destinationFile).getChannel()) {
 			ic.transferTo(0, ic.size(), oc);
 		}
