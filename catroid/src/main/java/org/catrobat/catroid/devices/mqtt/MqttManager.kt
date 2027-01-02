@@ -551,7 +551,7 @@ class MqttManager(
 
     private fun connectionOptionsFor(config: MqttConnectionConfig): MqttConnectOptions {
         val options = buildConnectOptions(config.username, config.password)
-        val will = config.lastWill
+        val will = config.lastWill?.current()
         if (BuildConfig.FEATURE_MQTT_ENABLED && will != null && will.isValidFor(config.broker)) {
             options.setWill(will.topic, will.message.toByteArray(Charsets.UTF_8), DEFAULT_QOS, false)
         }

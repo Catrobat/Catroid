@@ -33,7 +33,7 @@ data class MqttConnectionConfig @JvmOverloads constructor(
     val username: String,
     val password: String,
     val useTls: Boolean,
-    val lastWill: MqttLastWill? = null
+    val lastWill: MqttWillSource? = null
 ) {
     internal val broker get() = MqttBroker(host, port, useTls)
 
@@ -41,15 +41,17 @@ data class MqttConnectionConfig @JvmOverloads constructor(
 
     companion object {
         fun fromContext(context: Context): MqttConnectionConfig {
-            val settings = MqttSettings(context)
+            val broker = MqttSettings(context).broker
+            val appContext = context.applicationContext
             return MqttConnectionConfig(
-                host = settings.broker.host,
-                port = settings.broker.port,
+                host = broker.host,
+                port = broker.port,
                 clientId = SettingsFragment.getMqttClientId(context).trim(),
                 username = SettingsFragment.getMqttUsername(context),
                 password = SettingsFragment.getMqttPassword(),
-                useTls = settings.broker.useTls,
-                lastWill = settings.activeWill
+                useTls = broker.useTls,
+                // Recheck approval for the original broker on every CONNECT, including retries.
+                lastWill = MqttWillSource { MqttSettings(appContext).activeWill?.takeIf { it.broker == broker } }
             )
         }
     }

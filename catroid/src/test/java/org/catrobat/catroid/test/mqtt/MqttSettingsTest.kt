@@ -28,6 +28,7 @@ import android.preference.PreferenceManager
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
+import org.catrobat.catroid.devices.mqtt.MqttClientFactory
 import org.catrobat.catroid.devices.mqtt.MqttConnectionConfig
 import org.catrobat.catroid.devices.mqtt.MqttLastWill
 import org.catrobat.catroid.devices.mqtt.MqttManager
@@ -83,6 +84,11 @@ class MqttSettingsTest {
     private val preferences get() = PreferenceManager.getDefaultSharedPreferences(context)
 
     private fun connectWithWill(message: String?): FakeMqttClient {
+        configureWill(message)
+        return connect()
+    }
+
+    private fun configureWill(message: String?) {
         preferences.edit()
             .putBoolean(SettingsFragment.SETTINGS_SHOW_MQTT_BRICKS, true)
             .putString(SettingsFragment.MQTT_HOST, "broker.local")
@@ -94,7 +100,6 @@ class MqttSettingsTest {
             .putInt("setting_mqtt_will_port", 1883)
             .putBoolean("setting_mqtt_will_tls", false)
             .commit()
-        return connect()
     }
 
     private fun connect(): FakeMqttClient {
@@ -124,6 +129,105 @@ class MqttSettingsTest {
         val client = connectWithWill("")
         assertEquals("game/42/alex", client.connectOptions?.willDestination)
         assertArrayEquals(byteArrayOf(), client.willPayload)
+    }
+
+    @Test
+    fun testClearWhileCreatingRetryClientDoesNotRearmWill() {
+        configureWill("offline")
+        val first = FakeMqttClient()
+        val retry = FakeMqttClient()
+        val manager = MqttManager(MqttClientFactory { _, _ ->
+            if (!first.connectCalled) return@MqttClientFactory first
+            MqttSettings(context).clearWill()
+            retry
+        })
+        assertTrue(manager.connectFromContext(context))
+        first.connected = false
+        assertTrue(manager.reconnectNow())
+        assertArrayEquals("offline".toByteArray(), first.willPayload)
+        assertNull(retry.connectOptions?.willDestination)
+        assertNull(retry.willPayload)
+    }
+
+    @Test
+    fun testRetryKeepsStageIdentityWhenWillIsPausedOrSavedForAnotherBroker() {
+        configureWill("offline")
+        preferences.edit().putString(SettingsFragment.MQTT_CLIENT_ID, "player")
+            .putString(SettingsFragment.MQTT_USERNAME, "alex").commit()
+        every { mockMqttPasswordRepository.getPassword() } returns "original"
+        val client = FakeMqttClient()
+        val factory = FakeMqttClientFactory(client)
+        val manager = MqttManager(factory)
+        assertTrue(manager.connectFromContext(context))
+        assertArrayEquals("offline".toByteArray(), client.willPayload)
+
+        preferences.edit().putString(SettingsFragment.MQTT_HOST, "second.local")
+            .putString(SettingsFragment.MQTT_PORT, "8883").putBoolean(SettingsFragment.MQTT_TLS, true)
+            .putString(SettingsFragment.MQTT_CLIENT_ID, "another").putString(SettingsFragment.MQTT_USERNAME, "sam")
+            .commit()
+        client.connected = false
+        assertTrue(manager.reconnectNow())
+        assertEquals("tcp://broker.local:1883", factory.lastBrokerUrl)
+        assertNull(client.willPayload)
+
+        val settings = MqttSettings(context)
+        assertTrue(settings.saveWill(MqttLastWill(settings.broker, "game/42/alex", "offline")))
+        client.connected = false
+        assertTrue(manager.reconnectNow())
+        assertNull(client.connectOptions?.willDestination)
+        assertNull(client.willPayload)
+        assertEquals("tcp://broker.local:1883", factory.lastBrokerUrl)
+        assertEquals("player", factory.lastClientId)
+        assertEquals("alex", client.connectOptions?.userName)
+        assertArrayEquals("original".toCharArray(), client.connectOptions?.password)
+        verify(exactly = 1) { mockMqttPasswordRepository.getPassword() }
+    }
+
+    @Test
+    fun testRetryUsesCurrentApprovalForTheSameBroker() {
+        configureWill("old")
+        val client = FakeMqttClient()
+        val manager = MqttManager(FakeMqttClientFactory(client))
+        assertTrue(manager.connectFromContext(context))
+        val settings = MqttSettings(context)
+        val edits = listOf("alex" to "old", "alex" to "new", "sana" to "new", "sana" to "", "sana" to "🎮")
+        for ((player, message) in edits) {
+            val topic = "game/42/$player"
+            assertTrue(settings.saveWill(MqttLastWill(settings.broker, topic, message)))
+            client.connected = false
+            assertTrue(manager.reconnectNow())
+            assertEquals(topic, client.connectOptions?.willDestination)
+            assertArrayEquals(message.toByteArray(), client.willPayload)
+        }
+    }
+
+    @Test
+    fun testSubscriptionRechecksWillAfterStageSetup() {
+        configureWill("offline")
+        val config = MqttConnectionConfig.fromContext(context)
+        MqttSettings(context).clearWill()
+        val client = FakeMqttClient()
+        val manager = MqttManager(FakeMqttClientFactory(client))
+        assertTrue(manager.subscribe(config, "game/#", 2))
+        assertNull(client.willPayload)
+        assertEquals(2, client.lastSubscribeQos)
+    }
+
+    @Test
+    fun testCopiedConfigRespectsRemovalAndOriginalBroker() {
+        configureWill("offline")
+        val config = MqttConnectionConfig.fromContext(context)
+        val client = FakeMqttClient()
+        val factory = FakeMqttClientFactory(client)
+        assertTrue(MqttManager(factory).connect(config.copy(lastWill = null)))
+        assertNull(client.willPayload)
+
+        preferences.edit().putString(SettingsFragment.MQTT_HOST, "second.local").commit()
+        val settings = MqttSettings(context)
+        assertTrue(settings.saveWill(MqttLastWill(settings.broker, "game/42/alex", "other")))
+        client.connected = false
+        assertTrue(MqttManager(factory).connect(config.copy(host = "second.local")))
+        assertNull(client.willPayload)
     }
 
     @Test

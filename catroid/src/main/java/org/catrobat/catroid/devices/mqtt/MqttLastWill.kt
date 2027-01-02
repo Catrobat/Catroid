@@ -42,8 +42,14 @@ data class MqttBroker(val host: String, val port: Int, val useTls: Boolean) {
     }
 }
 
+fun interface MqttWillSource {
+    fun current(): MqttLastWill?
+}
+
 // Keep the approved destination with the message, even when a caller copies the connection config.
-class MqttLastWill(val broker: MqttBroker, val topic: String, val message: String) {
+class MqttLastWill(val broker: MqttBroker, val topic: String, val message: String) : MqttWillSource {
+
+    override fun current() = this
 
     fun isValidFor(destination: MqttBroker): Boolean =
         broker == destination && broker.isValid && isValidTopic(topic) && isValidMessage(message)
