@@ -37,10 +37,16 @@ import java.net.Socket
 import java.net.SocketTimeoutException
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.FutureTask
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReference
+import java.util.logging.Filter
+import java.util.logging.Level
+import java.util.logging.Logger
 import javax.net.SocketFactory
 import org.eclipse.paho.client.mqttv3.MqttConnectOptions
 import org.eclipse.paho.client.mqttv3.MqttException
+import org.eclipse.paho.client.mqttv3.internal.ClientComms
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -212,25 +218,107 @@ class MqttLastWillTest {
 
     @Test
     fun testStalledDisconnectWriteClosesTheEstablishedSocket() {
-        val host = "127.0.0.1"
         val clientId = "slow-disconnect"
         StalledDisconnectSocket().use { socket ->
-            ServerSocket(0, 1, InetAddress.getByName(host)).use { server ->
-                server.soTimeout = 3_000
-                val client = PahoMqttClient("tcp://$host:${server.localPort}", clientId)
-                val factory = mock(SocketFactory::class.java)
-                `when`(factory.createSocket()).thenReturn(socket)
-                val options = MqttConnectOptions().apply { socketFactory = factory }
-                val connecting = CompletableFuture.runAsync { client.connect(options) }
-                server.accept().use { peer ->
-                    peer.soTimeout = 3_000
-                    val input = readConnect(peer)
-                    peer.getOutputStream().write(byteArrayOf(0x20, 2, 0, 0)) // CONNACK
-                    connecting.get(3, TimeUnit.SECONDS)
-                    socket.assertDisconnectCompletes(client, clientId)
-                    assertEquals(-1, input.read())
-                    assertFalse(client.isConnected)
+            val factory = mock(SocketFactory::class.java)
+            `when`(factory.createSocket()).thenReturn(socket)
+            val options = MqttConnectOptions().apply { socketFactory = factory }
+            assertSocketClosed(clientId, options) { socket.assertDisconnectCompletes(it, clientId) }
+        }
+    }
+
+    @Test
+    fun testDisconnectTimeoutKeepsStateForWorkerDelayedBeforeQuiesce() {
+        assertLateWorkerExits("disconnectBG:run") {
+            it.disconnect()
+            it.close()
+        }
+    }
+
+    @Test
+    fun testCloseTimeoutKeepsStateForWorkerDelayedAfterQuiesce() {
+        assertLateWorkerExits("internalSend") {
+            it.close()
+            it.close()
+        }
+    }
+
+    @Test
+    fun testInterruptedDisconnectStillSendsPacketAndKeepsStateForLateWorker() {
+        assertLateWorkerExits("disconnectBG:run", interrupt = true) {
+            it.disconnect()
+            it.close()
+        }
+    }
+
+    private fun assertLateWorkerExits(
+        method: String,
+        interrupt: Boolean = false,
+        cleanup: (PahoMqttClient) -> Unit
+    ) {
+        val clientId = "delayed-worker"
+        val worker = CompletableFuture<Thread>()
+        val release = CountDownLatch(1)
+        val failure = AtomicReference<Throwable>()
+        // Paho 1.2.5 logs immediately before each access to the disconnect worker's client state.
+        val logger = Logger.getLogger(ClientComms::class.java.name)
+        val previousLevel = logger.level
+        val previousFilter = logger.filter
+        try {
+            logger.filter = Filter { record ->
+                val thread = Thread.currentThread()
+                if (thread.name == "MQTT Disc: $clientId" && record.sourceMethodName == method) {
+                    thread.setUncaughtExceptionHandler { _, error -> failure.set(error) }
+                    worker.complete(thread)
+                    check(release.await(10, TimeUnit.SECONDS))
                 }
+                previousFilter?.isLoggable(record) ?: true
+            }
+            logger.level = Level.FINE
+            assertSocketClosed(clientId, MqttConnectOptions(), expectDisconnect = interrupt) { client ->
+                val teardown = FutureTask {
+                    cleanup(client)
+                    Thread.currentThread().isInterrupted
+                }
+                val caller = Thread(teardown).apply { start() }
+                worker.get(3, TimeUnit.SECONDS)
+                if (interrupt) caller.interrupt()
+                assertEquals(interrupt, teardown.get(5, TimeUnit.SECONDS))
+            }
+        } finally {
+            release.countDown()
+            logger.level = previousLevel
+            logger.filter = previousFilter
+        }
+        val thread = worker.get()
+        thread.join(2_000)
+        assertFalse("Paho's disconnect worker is still running", thread.isAlive)
+        assertNull("Paho's disconnect worker crashed", failure.get())
+    }
+
+    private fun assertSocketClosed(
+        clientId: String,
+        options: MqttConnectOptions,
+        expectDisconnect: Boolean = false,
+        cleanup: (PahoMqttClient) -> Unit
+    ) {
+        val host = "127.0.0.1"
+        ServerSocket(0, 1, InetAddress.getByName(host)).use { server ->
+            server.soTimeout = 3_000
+            val client = PahoMqttClient("tcp://$host:${server.localPort}", clientId)
+            val connecting = CompletableFuture.runAsync { client.connect(options) }
+            server.accept().use { peer ->
+                peer.soTimeout = 3_000
+                val input = readConnect(peer)
+                peer.getOutputStream().write(byteArrayOf(0x20, 2, 0, 0)) // CONNACK
+                connecting.get(3, TimeUnit.SECONDS)
+                cleanup(client)
+                if (expectDisconnect) {
+                    assertEquals(0xE0, input.read())
+                    assertEquals(0, input.read())
+                }
+                assertEquals(-1, input.read())
+                assertFalse(client.isConnected)
             }
         }
     }

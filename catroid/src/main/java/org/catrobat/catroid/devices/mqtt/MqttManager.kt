@@ -56,11 +56,12 @@ class MqttManager(
     @Volatile
     private var mqttClient: MqttClientInterface? = null
 
-    // A blank ID gets a fresh generated value on each connection.
-    private val MqttConnectionConfig.clientKey
-        get() = if (clientId.isBlank()) null else broker.uri.lowercase() to clientId
+    // Different addresses or listeners can share a broker's client IDs. A connection
+    // carrying a Will reserves its ID across endpoints until its local cleanup finishes.
+    private data class ClientKey(val id: String, val endpoint: String? = null)
 
-    private val pendingTeardowns = ConcurrentHashMap<Pair<String, String>, FutureTask<Unit>>()
+    private var activeClientKey: ClientKey? = null
+    private val pendingTeardowns = ConcurrentHashMap<ClientKey, FutureTask<Unit>>()
 
     // Cleared by disconnect() so a connect still in flight cannot revive a stage
     // the user has already left.
@@ -217,14 +218,14 @@ class MqttManager(
         }
         // A broker can evict the old socket and publish its Will on client ID reuse.
         // Wait outside both locks so a different stage can still connect.
-        val pending = config.clientKey?.let { pendingTeardowns[it] }
-        if (pending != null && !awaitTeardown(pending)) return false
+        if (!awaitTeardowns(config)) return false
         return synchronized(this) {
             val stale = synchronized(sessionLock) {
                 if (generation != sessionGeneration) return false
                 if (isConnected) return true
                 val previous = mqttClient
                 mqttClient = null
+                activeClientKey = null
                 subscriptions.clear()
                 previous
             }
@@ -247,6 +248,8 @@ class MqttManager(
             val topics = synchronized(sessionLock) {
                 if (generation != sessionGeneration || !client.isConnected) return false
                 mqttClient = client
+                val endpoint = if (options.willMessage == null) brokerUrl.lowercase() else null
+                activeClientKey = ClientKey(resolvedClientId, endpoint)
                 pending = null
                 lastConfig = config
                 reconnectAttempt = 0
@@ -476,7 +479,8 @@ class MqttManager(
             transport?.stop()
             sessionOpen = false
             sessionGeneration++
-            val key = lastConfig?.clientKey
+            val key = activeClientKey
+            activeClientKey = null
             lastConfig = null
             reconnectAttempt = 0
             listeners.clear()
@@ -498,12 +502,18 @@ class MqttManager(
         teardownExecutor.execute(teardown)
     }
 
-    private fun awaitTeardown(task: FutureTask<Unit>): Boolean {
-        // Help start a queued teardown. FutureTask runs it only once, even if the
-        // disconnect worker has already started. Never run socket I/O on this caller.
-        CompletableFuture.runAsync(task)
+    private fun awaitTeardowns(config: MqttConnectionConfig): Boolean {
+        if (config.clientId.isBlank()) return true
+        val pending = listOfNotNull(
+            pendingTeardowns[ClientKey(config.clientId)],
+            pendingTeardowns[ClientKey(config.clientId, config.broker.uri.lowercase())]
+        )
+        if (pending.isEmpty()) return true
+        // Start queued tasks once and share one deadline, even when returning to an earlier endpoint.
+        val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(CONNECTION_TIMEOUT.toLong())
+        pending.forEach { CompletableFuture.runAsync(it) }
         return try {
-            task.get(CONNECTION_TIMEOUT.toLong(), TimeUnit.SECONDS)
+            pending.forEach { it.get(deadline - System.nanoTime(), TimeUnit.NANOSECONDS) }
             true
         } catch (e: TimeoutException) {
             Log.w(TAG, "Previous MQTT client is still disconnecting", e)
@@ -520,7 +530,6 @@ class MqttManager(
     private fun disconnectAndClose(client: MqttClientInterface) {
         try {
             client.disconnect()
-            Log.d(TAG, "Disconnected client")
         } catch (e: MqttException) {
             Log.e(TAG, "Error during disconnect", e)
         } finally {

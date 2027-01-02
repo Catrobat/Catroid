@@ -62,6 +62,9 @@ class PahoMqttClient(brokerUrl: String, clientId: String) : MqttClientInterface 
     private var closed = false
 
     @Volatile
+    private var disconnectWaitAborted = false
+
+    @Volatile
     private var openingSocket: Socket? = null
 
     @Volatile
@@ -133,22 +136,28 @@ class PahoMqttClient(brokerUrl: String, clientId: String) : MqttClientInterface 
         try {
             // Quiescing only drains pending messages. Allow time for the DISCONNECT write too.
             client.disconnect(DISCONNECT_QUIESCE_MILLIS).waitForCompletion(DISCONNECT_TIMEOUT_MILLIS)
+            Log.d(TAG, "MQTT DISCONNECT completed locally")
         } catch (e: MqttException) {
-            Log.w(TAG, "Graceful disconnect failed, forcing", e)
+            Log.w(TAG, "Forcing local MQTT shutdown. The broker may publish the Last Will", e)
             forceDisconnect(e)
         }
     }
 
     @Suppress("TooGenericExceptionCaught")
     private fun forceDisconnect(cause: MqttException) {
+        val interrupted = cause.cause is InterruptedException
+        val timedOut = cause.reasonCode == MqttException.REASON_CODE_CLIENT_TIMEOUT.toInt()
+        if (timedOut || interrupted) disconnectWaitAborted = true
         try {
-            if (cause.reasonCode == MqttException.REASON_CODE_CLIENT_TIMEOUT.toInt()) {
+            if (timedOut) {
                 client.abortDisconnect()
             } else {
                 client.disconnectForcibly(DISCONNECT_QUIESCE_MILLIS, DISCONNECT_QUIESCE_MILLIS)
             }
         } catch (e: Exception) {
             Log.w(TAG, "Forced disconnect failed", e)
+        } finally {
+            if (interrupted) Thread.currentThread().interrupt()
         }
     }
 
@@ -173,10 +182,16 @@ class PahoMqttClient(brokerUrl: String, clientId: String) : MqttClientInterface 
         }
     }
 
+    private fun closePahoClient() {
+        // Paho 1.2.5 can complete the token before its disconnect worker exits.
+        // After an abort, close() would clear clientState while that worker still needs it.
+        if (!disconnectWaitAborted) client.close()
+    }
+
     override fun close() {
         closed = true
         try {
-            client.close()
+            closePahoClient()
         } catch (e: MqttException) {
             // A timed-out wait does not cancel Paho's CONNECT. It can even finish during cleanup.
             when (e.reasonCode) {
@@ -184,7 +199,7 @@ class PahoMqttClient(brokerUrl: String, clientId: String) : MqttClientInterface 
                 MqttException.REASON_CODE_CLIENT_CONNECTED.toInt() -> disconnect()
                 else -> throw e
             }
-            client.close()
+            closePahoClient()
         } finally {
             pendingConnect = null
             val socket = openingSocket

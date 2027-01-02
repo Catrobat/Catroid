@@ -25,12 +25,14 @@ package org.catrobat.catroid.test.mqtt
 
 import org.catrobat.catroid.devices.mqtt.MqttClientFactory
 import org.catrobat.catroid.devices.mqtt.MqttConnectionConfig
+import org.catrobat.catroid.devices.mqtt.MqttLastWill
 import org.catrobat.catroid.devices.mqtt.MqttManager
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.FutureTask
 import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -248,6 +250,49 @@ class MqttManagerRecoveryTest {
         assertFalse(other.disconnectCalled)
         queued.forEach { it.run() }
         assertTrue(other.closeCalled)
+        assertTrue(replacement.isConnected)
+    }
+
+    @Test
+    fun testReusingClientIdWaitsForBothItsEndpointAndAWillOnAnotherListener() {
+        val queued = mutableListOf<Runnable>()
+        val other = FakeMqttClient()
+        val replacement = FakeMqttClient()
+        val clients = ArrayDeque(listOf(fakeClient, other, replacement))
+        val factory = MqttClientFactory { _, _ -> clients.removeFirst() }
+        manager = MqttManager(factory, teardownExecutor = { queued.add(it) })
+        val listener = defaultConfig.copy(port = 1884)
+        val will = MqttLastWill(listener.broker, "status", "offline")
+
+        assertTrue(connected())
+        manager.disconnect()
+        assertTrue(manager.connect(listener.copy(lastWill = will)))
+        assertFalse(fakeClient.closeCalled)
+        manager.disconnect()
+        replacement.onConnect = {
+            assertTrue(fakeClient.closeCalled)
+            assertTrue("Another listener may share the same broker", other.closeCalled)
+        }
+        assertTrue(manager.connect(defaultConfig.copy(lastWill = will)))
+        assertNull(replacement.willPayload)
+        queued.forEach { it.run() }
+        assertTrue(replacement.isConnected)
+    }
+
+    @Test
+    fun testPausedWillDoesNotBlockAnotherBrokerOrTransferItsApproval() {
+        val queued = mutableListOf<Runnable>()
+        val replacement = FakeMqttClient()
+        val clients = ArrayDeque(listOf(fakeClient, replacement))
+        val factory = MqttClientFactory { _, _ -> clients.removeFirst() }
+        manager = MqttManager(factory, teardownExecutor = { queued.add(it) })
+        val will = MqttLastWill(defaultConfig.broker, "status", "offline")
+        assertTrue(manager.connect(defaultConfig.copy(host = "other.local", lastWill = will)))
+        assertNull(fakeClient.willPayload)
+        manager.disconnect()
+        assertTrue(connected())
+        assertFalse(fakeClient.closeCalled)
+        queued.single().run()
         assertTrue(replacement.isConnected)
     }
 
