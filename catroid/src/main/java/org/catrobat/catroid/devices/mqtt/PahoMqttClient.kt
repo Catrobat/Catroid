@@ -24,22 +24,35 @@
 package org.catrobat.catroid.devices.mqtt
 
 import android.util.Log
+import java.io.FilterOutputStream
+import java.io.OutputStream
 import java.net.InetAddress
 import java.net.Socket
 import java.net.SocketException
+import java.util.concurrent.CompletableFuture
+import java.util.concurrent.ExecutionException
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.TimeoutException
 import javax.net.SocketFactory
 import javax.net.ssl.SSLSocket
 import javax.net.ssl.SSLSocketFactory
+import org.eclipse.paho.client.mqttv3.MqttAsyncClient
 import org.eclipse.paho.client.mqttv3.MqttCallback
-import org.eclipse.paho.client.mqttv3.MqttClient
 import org.eclipse.paho.client.mqttv3.MqttConnectOptions
 import org.eclipse.paho.client.mqttv3.MqttException
-import org.eclipse.paho.client.mqttv3.MqttMessage
+import org.eclipse.paho.client.mqttv3.internal.NetworkModule
 import org.eclipse.paho.client.mqttv3.internal.security.SSLSocketFactoryFactory
+import org.eclipse.paho.client.mqttv3.internal.wire.MqttDisconnect
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence
 
 class PahoMqttClient(brokerUrl: String, clientId: String) : MqttClientInterface {
-    private val client = MqttClient(brokerUrl, clientId, MemoryPersistence())
+    // Use the same client as Paho's synchronous facade, with access to the MQTT stream.
+    private val client = object : MqttAsyncClient(brokerUrl, clientId, MemoryPersistence()) {
+        override fun createNetworkModules(uri: String, options: MqttConnectOptions): Array<NetworkModule> {
+            val modules = super.createNetworkModules(uri, options)
+            return Array(modules.size) { ConnectModule(modules[it]) }
+        }
+    }
 
     @Volatile
     private var closed = false
@@ -47,9 +60,25 @@ class PahoMqttClient(brokerUrl: String, clientId: String) : MqttClientInterface 
     @Volatile
     private var openingSocket: Socket? = null
 
-    init {
-        // Paho waits forever by default, so an unacknowledged publish never returns.
-        client.timeToWait = MAX_WAIT_MILLIS
+    @Volatile
+    private var pendingConnect: CompletableFuture<OutputStream>? = null
+
+    // Paho's first MQTT flush completes CONNECT after any TLS handshake. A TCP
+    // connection alone is too early to send DISCONNECT, especially during a partial write.
+    private inner class ConnectModule(private val module: NetworkModule) : NetworkModule by module {
+        override fun getOutputStream(): OutputStream {
+            val sent = CompletableFuture<OutputStream>()
+            pendingConnect = sent
+            if (closed) throw SocketException("MQTT client closed before CONNECT")
+            return object : FilterOutputStream(module.outputStream) {
+                override fun write(bytes: ByteArray, offset: Int, length: Int) = out.write(bytes, offset, length)
+
+                override fun flush() {
+                    out.flush()
+                    if (!sent.isDone) sent.complete(out)
+                }
+            }
+        }
     }
 
     override val isConnected get() = client.isConnected
@@ -58,7 +87,8 @@ class PahoMqttClient(brokerUrl: String, clientId: String) : MqttClientInterface 
         val original = options.socketFactory
         options.socketFactory = guardedFactory(options)
         try {
-            client.connect(options)
+            client.connect(options).waitForCompletion(MAX_WAIT_MILLIS)
+            pendingConnect = null
             openingSocket = null
         } finally {
             options.socketFactory = original
@@ -97,7 +127,7 @@ class PahoMqttClient(brokerUrl: String, clientId: String) : MqttClientInterface 
 
     override fun disconnect() {
         try {
-            client.disconnect(DISCONNECT_QUIESCE_MILLIS)
+            client.disconnect(DISCONNECT_QUIESCE_MILLIS).waitForCompletion()
         } catch (e: MqttException) {
             Log.w(TAG, "Graceful disconnect failed, forcing", e)
             forceDisconnect()
@@ -113,6 +143,27 @@ class PahoMqttClient(brokerUrl: String, clientId: String) : MqttClientInterface 
         }
     }
 
+    private fun cancelConnect() {
+        // Paho 1.2.5 only dequeues CONNECT before CONNACK, even with
+        // disconnectForcibly(..., true). Bound both the wait for CONNECT and the write.
+        val disconnect = pendingConnect?.thenAcceptAsync { output ->
+            output.write(MqttDisconnect().header)
+            output.flush()
+        }
+        try {
+            disconnect?.get(DISCONNECT_QUIESCE_MILLIS, TimeUnit.MILLISECONDS)
+        } catch (e: InterruptedException) {
+            Thread.currentThread().interrupt()
+        } catch (e: ExecutionException) {
+            Log.w(TAG, "Failed to send DISCONNECT", e.cause)
+        } catch (e: TimeoutException) {
+            Log.w(TAG, "Timed out sending DISCONNECT", e)
+        } finally {
+            disconnect?.cancel(false)
+            client.disconnectForcibly(0L, DISCONNECT_QUIESCE_MILLIS, false)
+        }
+    }
+
     override fun close() {
         closed = true
         try {
@@ -120,13 +171,13 @@ class PahoMqttClient(brokerUrl: String, clientId: String) : MqttClientInterface 
         } catch (e: MqttException) {
             // A timed-out wait does not cancel Paho's CONNECT. It can even finish during cleanup.
             when (e.reasonCode) {
-                MqttException.REASON_CODE_CONNECT_IN_PROGRESS.toInt() ->
-                    client.disconnectForcibly(0L, DISCONNECT_QUIESCE_MILLIS, client.isConnected)
+                MqttException.REASON_CODE_CONNECT_IN_PROGRESS.toInt() -> cancelConnect()
                 MqttException.REASON_CODE_CLIENT_CONNECTED.toInt() -> disconnect()
                 else -> throw e
             }
             client.close()
         } finally {
+            pendingConnect = null
             val socket = openingSocket
             openingSocket = null
             socket?.close()
@@ -134,15 +185,18 @@ class PahoMqttClient(brokerUrl: String, clientId: String) : MqttClientInterface 
     }
 
     override fun setCallback(callback: MqttCallback) = client.setCallback(callback)
-    override fun publish(topic: String, payload: ByteArray, qos: Int, retained: Boolean) {
-        val message = MqttMessage(payload).apply {
-            this.qos = qos
-            isRetained = retained
-        }
-        client.publish(topic, message)
+
+    override fun publish(topic: String, payload: ByteArray, qos: Int, retained: Boolean) =
+        client.publish(topic, payload, qos, retained).waitForCompletion(MAX_WAIT_MILLIS)
+
+    override fun subscribe(topic: String, qos: Int) {
+        val token = client.subscribe(topic, qos)
+        token.waitForCompletion(MAX_WAIT_MILLIS)
+        val failed = MqttException.REASON_CODE_SUBSCRIBE_FAILED.toInt()
+        if (token.grantedQos.singleOrNull() == failed) throw MqttException(failed)
     }
-    override fun subscribe(topic: String, qos: Int) = client.subscribe(topic, qos)
-    override fun unsubscribe(topic: String) = client.unsubscribe(topic)
+
+    override fun unsubscribe(topic: String) = client.unsubscribe(topic).waitForCompletion(MAX_WAIT_MILLIS)
 
     // Both Java factory types require these overloads. Paho uses the no-argument one.
     @Suppress("MethodOverloading")

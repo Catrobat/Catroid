@@ -29,6 +29,7 @@ import org.catrobat.catroid.devices.mqtt.MqttConnectionConfig
 import org.catrobat.catroid.devices.mqtt.MqttLastWill
 import org.catrobat.catroid.devices.mqtt.MqttManager
 import org.catrobat.catroid.devices.mqtt.PahoMqttClient
+import java.io.DataInputStream
 import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
@@ -157,7 +158,7 @@ class MqttLastWillTest {
         }
     }
 
-    @Test
+    @Test(timeout = 10_000)
     fun testConnectTimeoutClosesTheWillConnectionWithoutAnotherAttempt() {
         val host = "127.0.0.1"
         ServerSocket(0, 2, InetAddress.getByName(host)).use { server ->
@@ -172,13 +173,14 @@ class MqttLastWillTest {
             server.soTimeout = 1_000
             server.accept().use { peer ->
                 peer.soTimeout = 1_000
-                val input = peer.getInputStream()
+                val input = DataInputStream(peer.getInputStream())
                 assertEquals(0x10, input.read()) // CONNECT
-                try {
-                    input.readBytes() // EOF must follow before a late CONNACK can revive the client.
-                } catch (e: SocketTimeoutException) {
-                    throw AssertionError("The timed-out MQTT connection is still open", e)
-                }
+                val length = input.readUnsignedByte()
+                assertTrue("This CONNECT uses a single length byte", length < 128)
+                input.readFully(ByteArray(length))
+                assertEquals("Expected DISCONNECT before EOF", 0xE0, input.read())
+                assertEquals(0, input.read())
+                assertEquals(-1, input.read())
             }
             assertThrows(SocketTimeoutException::class.java) { server.accept().close() }
         }
