@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1265,6 +1265,15 @@
     <string formatted="false" name="preference_title_mqtt_username">ชื่อผู้ใช้</string>
     <string formatted="false" name="preference_title_mqtt_password">รหัสผ่าน</string>
     <string formatted="false" name="preference_title_mqtt_client_id">รหัสไคลเอ็นต์ (Client ID)</string>
+    <string formatted="false" name="preference_title_mqtt_will">ข้อความสุดท้าย</string>
+    <string formatted="false" name="preference_description_mqtt_will">หากการเชื่อมต่อขาดหายโดยไม่คาดคิด โบรกเกอร์จะส่งข้อความนี้ให้ผู้ติดตาม</string>
+    <string formatted="false" name="mqtt_will_active">ตั้งค่าไว้สำหรับการเชื่อมต่อครั้งถัดไป</string>
+    <string formatted="false" name="mqtt_will_paused">หยุดชั่วคราว โปรดตรวจสอบและบันทึกสำหรับโบรกเกอร์นี้</string>
+    <string formatted="false" name="mqtt_will_topic">หัวข้อ</string>
+    <string formatted="false" name="mqtt_will_message">ข้อความ (เว้นว่างได้)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">ป้อนหัวข้อที่ไม่มี +, #, อีโมจิ หรืออักขระควบคุม (ไม่เกิน 65535 ไบต์ใน UTF-8)</string>
+    <string formatted="false" name="mqtt_will_invalid_message">ป้อนข้อความ UTF-8 ที่ถูกต้องไม่เกิน 65535 ไบต์</string>
+    <string formatted="false" name="mqtt_will_clear">ล้าง</string>
     <string formatted="false" name="preference_mqtt_port_invalid">พอร์ตต้องเป็นตัวเลขระหว่าง 1 ถึง 65535</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

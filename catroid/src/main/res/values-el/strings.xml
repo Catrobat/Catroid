@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Όνομα χρήστη</string>
     <string formatted="false" name="preference_title_mqtt_password">Κωδικός πρόσβασης</string>
     <string formatted="false" name="preference_title_mqtt_client_id">Αναγνωριστικό πελάτη</string>
+    <string formatted="false" name="preference_title_mqtt_will">Τελευταίο μήνυμα</string>
+    <string formatted="false" name="preference_description_mqtt_will">Αν η σύνδεση διακοπεί απρόσμενα, ο μεσίτης στέλνει αυτό το μήνυμα στους συνδρομητές.</string>
+    <string formatted="false" name="mqtt_will_active">Ορίστηκε για την επόμενη σύνδεση</string>
+    <string formatted="false" name="mqtt_will_paused">Σε παύση. Ελέγξτε και αποθηκεύστε για αυτόν τον μεσίτη.</string>
+    <string formatted="false" name="mqtt_will_topic">Θέμα</string>
+    <string formatted="false" name="mqtt_will_message">Μήνυμα (μπορεί να είναι κενό)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Εισαγάγετε θέμα χωρίς +, #, emoji ή χαρακτήρες ελέγχου (έως 65535 byte σε UTF-8).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Εισαγάγετε έγκυρο κείμενο UTF-8 έως 65535 byte.</string>
+    <string formatted="false" name="mqtt_will_clear">Εκκαθάριση</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Η θύρα πρέπει να είναι αριθμός από 1 έως 65535</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

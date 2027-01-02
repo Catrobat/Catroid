@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2026 The Catrobat Team
+ * Copyright (C) 2010-2027 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -31,7 +31,6 @@ import org.koin.core.context.KoinContextHandler
 
 class MqttMultiplayerTransport(private val mqttManager: MqttManager) {
 
-    private var config: MqttConnectionConfig? = null
     private var roomId: String? = null
     private var senderId: String? = null
     private var listener: MqttListener? = null
@@ -43,18 +42,22 @@ class MqttMultiplayerTransport(private val mqttManager: MqttManager) {
         roomId: String,
         senderId: String,
         onVariableReceived: (String, String) -> Unit
+    ) = startForSession(mqttManager.currentSession(), config, roomId, senderId, onVariableReceived)
+
+    fun startForSession(
+        session: MqttManager.Session,
+        config: MqttConnectionConfig,
+        roomId: String,
+        senderId: String,
+        onVariableReceived: (String, String) -> Unit
     ): Boolean {
         if (roomId.isBlank() || senderId.isBlank()) {
             Log.e(TAG, "Cannot start multiplayer transport: room or sender id is blank")
             return false
         }
-        stop()
         val safeSender = sanitiseSegment(senderId)
-        this.config = config
-        this.roomId = sanitiseSegment(roomId)
-        this.senderId = safeSender
-
-        val filter = roomFilter(this.roomId!!)
+        val safeRoom = sanitiseSegment(roomId)
+        val filter = roomFilter(safeRoom)
         val roomListener = MqttListener { topic, payload ->
             val message = parse(topic) ?: return@MqttListener
             if (message.sender == safeSender) {
@@ -62,9 +65,14 @@ class MqttMultiplayerTransport(private val mqttManager: MqttManager) {
             }
             onVariableReceived(message.variable, payload)
         }
-        mqttManager.register(filter, roomListener)
-        listener = roomListener
-        return mqttManager.subscribe(config, filter)
+        val registered = session.ifCurrent {
+            stop()
+            this.roomId = safeRoom
+            this.senderId = safeSender
+            mqttManager.register(filter, roomListener)
+            listener = roomListener
+        }
+        return registered && session.subscribe(config, filter)
     }
 
     fun stop() {
@@ -75,7 +83,6 @@ class MqttMultiplayerTransport(private val mqttManager: MqttManager) {
         listener = null
         roomId = null
         senderId = null
-        config = null
     }
 
     fun sendVariable(variable: UserVariable?) {
@@ -83,14 +90,12 @@ class MqttMultiplayerTransport(private val mqttManager: MqttManager) {
         if (name.isNullOrBlank()) {
             return
         }
-        val currentConfig = config
         val currentRoom = roomId
         val currentSender = senderId
-        if (currentConfig == null || currentRoom == null || currentSender == null) {
+        if (currentRoom == null || currentSender == null) {
             return
         }
-        mqttManager.publish(
-            currentConfig,
+        mqttManager.publishMessage(
             "$TOPIC_ROOT/$currentRoom/$currentSender/${encodeSegment(name)}",
             variable.value?.toString().orEmpty()
         )

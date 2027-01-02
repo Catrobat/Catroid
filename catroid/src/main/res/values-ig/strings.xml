@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1265,6 +1265,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Aha njirimara</string>
     <string formatted="false" name="preference_title_mqtt_password">Okwuntughe</string>
     <string formatted="false" name="preference_title_mqtt_client_id">ID onye ahịa</string>
+    <string formatted="false" name="preference_title_mqtt_will">Ozi ikpeazụ</string>
+    <string formatted="false" name="preference_description_mqtt_will">Ọ bụrụ na njikọ akwụsị na mberede, broker ga-ezigara ndị debanyere aha ozi a.</string>
+    <string formatted="false" name="mqtt_will_active">Edobere maka njikọ na-esote</string>
+    <string formatted="false" name="mqtt_will_paused">Akwụsịtụrụ. Lelee ma chekwaa maka broker a.</string>
+    <string formatted="false" name="mqtt_will_topic">Isiokwu</string>
+    <string formatted="false" name="mqtt_will_message">Ozi (ọ nwere ike ịdị oghere)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Tinye isiokwu na-enweghị +, #, emoji ma ọ bụ mkpụrụedemede njikwa (ihe ruru bait 65535 n’ụdị UTF-8).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Tinye ederede UTF-8 ziri ezi na-erughị ma ọ bụ hara bait 65535.</string>
+    <string formatted="false" name="mqtt_will_clear">Hichapụ</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Port ga-abụrịrị nọmba dị n\'etiti 1 na 65535</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

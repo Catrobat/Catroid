@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2026 The Catrobat Team
+ * Copyright (C) 2010-2027 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -106,6 +106,33 @@ class MqttScriptRegistrarTest {
 
         assertEquals("GO", originalPayload.value)
         assertEquals("GO", clonePayload.value)
+    }
+
+    @Test
+    fun testLateRegistrationCannotSubscribeTheNextStageToTheOldProject() {
+        receiverSprite("old", "game/old")
+        val registrar = MqttScriptRegistrar(manager, TEST_CONFIG)
+        manager.disconnect()
+        assertTrue(manager.connect(TEST_CONFIG))
+        registrar.registerScriptsOf(project)
+        assertTrue(manager.registeredTopics.isEmpty())
+        assertTrue(fakeClient.subscribedTopics.isEmpty())
+    }
+
+    @Test
+    fun testEmptyMessageClearsPreviousPayloadAndSetsConcreteTopic() {
+        val (sprite, payload) = receiverSprite("player", "game/+")
+        val topic = UserVariable("topic")
+        sprite.addUserVariable(topic)
+        (sprite.scriptList.single() as MqttScript).topicVariable = topic
+        stageWith(listOf(sprite))
+        MqttScriptRegistrar(manager, TEST_CONFIG).registerScriptsOf(project)
+
+        receive("game/alex", "online")
+        assertEquals("online", payload.value)
+        receive("game/sam", "")
+        assertEquals("", payload.value)
+        assertEquals("game/sam", topic.value)
     }
 
     @Test

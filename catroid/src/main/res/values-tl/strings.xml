@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Username</string>
     <string formatted="false" name="preference_title_mqtt_password">Password</string>
     <string formatted="false" name="preference_title_mqtt_client_id">Client ID</string>
+    <string formatted="false" name="preference_title_mqtt_will">Huling mensahe</string>
+    <string formatted="false" name="preference_description_mqtt_will">Kung biglang maputol ang koneksyon, ipapadala ng broker ang mensaheng ito sa mga subscriber.</string>
+    <string formatted="false" name="mqtt_will_active">Nakatakda para sa susunod na koneksyon</string>
+    <string formatted="false" name="mqtt_will_paused">Naka-pause. Suriin at i-save para sa broker na ito.</string>
+    <string formatted="false" name="mqtt_will_topic">Paksa</string>
+    <string formatted="false" name="mqtt_will_message">Mensahe (puwedeng blangko)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Maglagay ng paksang walang +, #, emoji o control character (hanggang 65535 byte sa UTF-8).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Maglagay ng wastong UTF-8 na teksto na hanggang 65535 byte.</string>
+    <string formatted="false" name="mqtt_will_clear">I-clear</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Dapat numero mula 1 hanggang 65535 ang port</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

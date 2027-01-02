@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2026 The Catrobat Team
+ * Copyright (C) 2010-2027 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -92,11 +92,18 @@ public class StageResourceHolder implements GatherCollisionInformationTask.OnPol
 	private Set<Integer> failedResources;
 
 	private final StageActivity stageActivity;
+	private final MqttManager.Session mqttSession;
 	private final SpeechRecognitionHolderFactory speechRecognitionHolderFactory =
 			get(SpeechRecognitionHolderFactory.class);
 
 	StageResourceHolder(final StageActivity stageActivity) {
 		this.stageActivity = stageActivity;
+		// Android can create the next stage before destroying the previous one.
+		// Retire its Will even when the replacement project never uses MQTT.
+		MqttManager manager = get(MqttManager.class);
+		manager.disconnect();
+		get(MqttMultiplayerTransport.class).stop();
+		mqttSession = manager.currentSession();
 		TouchUtil.reset();
 	}
 
@@ -557,17 +564,19 @@ public class StageResourceHolder implements GatherCollisionInformationTask.OnPol
 
 	private void connectMqttBroker() {
 		MqttConnectionConfig config = MqttConnectionConfig.Companion.fromContext(stageActivity);
+		Project project = ProjectManager.getInstance().getCurrentProject();
 		// Paho's connect blocks until the broker answers or times out, so it must not
 		// run on the UI thread.
 		new Thread(() -> {
-			MqttManager mqttManager = get(MqttManager.class);
-			boolean connected = mqttManager.connect(config);
+			boolean connected = mqttSession.connect(config);
 			if (connected) {
-				Project project = ProjectManager.getInstance().getCurrentProject();
-				new MqttScriptRegistrar(mqttManager, config).registerScriptsOf(project);
+				new MqttScriptRegistrar(mqttSession, config).registerScriptsOf(project);
 				startMqttMultiplayer(project, config);
 			}
 			stageActivity.runOnUiThread(() -> {
+				if (!mqttSession.isCurrent()) {
+					return;
+				}
 				if (connected) {
 					resourceInitialized();
 				} else {
@@ -585,13 +594,17 @@ public class StageResourceHolder implements GatherCollisionInformationTask.OnPol
 		String sender = config.getClientId().isEmpty()
 				? Build.MODEL + "-" + android.os.Process.myPid() : config.getClientId();
 
-		get(MqttMultiplayerTransport.class).start(config, room, sender, (name, value) -> {
+		get(MqttMultiplayerTransport.class).startForSession(mqttSession, config, room, sender, (name, value) -> {
 			UserVariable variable = project.getMultiplayerVariable(name);
 			if (variable != null) {
 				variable.setValue(value);
 			}
 			return Unit.INSTANCE;
 		});
+	}
+
+	void disconnectMqttBroker() {
+		mqttSession.disconnect(get(MqttMultiplayerTransport.class));
 	}
 
 	private void connectRaspberrySocket() {

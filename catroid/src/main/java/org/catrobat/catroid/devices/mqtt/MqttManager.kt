@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2026 The Catrobat Team
+ * Copyright (C) 2010-2027 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -25,19 +25,23 @@ package org.catrobat.catroid.devices.mqtt
 
 import android.content.Context
 import android.util.Log
+import org.catrobat.catroid.BuildConfig
 import org.eclipse.paho.client.mqttv3.IMqttDeliveryToken
 import org.eclipse.paho.client.mqttv3.MqttCallback
 import org.eclipse.paho.client.mqttv3.MqttClient
 import org.eclipse.paho.client.mqttv3.MqttConnectOptions
 import org.eclipse.paho.client.mqttv3.MqttException
 import org.eclipse.paho.client.mqttv3.MqttMessage
+import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArraySet
+import java.util.concurrent.ExecutionException
 import java.util.concurrent.Executor
 import java.util.concurrent.Executors
+import java.util.concurrent.FutureTask
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
-import java.util.concurrent.atomic.AtomicReference
+import java.util.concurrent.TimeoutException
 
 class MqttManager(
     private val clientFactory: MqttClientFactory = DefaultMqttClientFactory,
@@ -49,11 +53,15 @@ class MqttManager(
     }
 ) {
 
-    private val clientRef = AtomicReference<MqttClientInterface?>(null)
+    @Volatile
+    private var mqttClient: MqttClientInterface? = null
 
-    private var mqttClient: MqttClientInterface?
-        get() = clientRef.get()
-        set(value) = clientRef.set(value)
+    // Different addresses or listeners can share a broker's client IDs. A connection
+    // carrying a Will reserves its ID across endpoints until its local cleanup finishes.
+    private data class ClientKey(val id: String, val endpoint: String? = null)
+
+    private var activeClientKey: ClientKey? = null
+    private val pendingTeardowns = ConcurrentHashMap<ClientKey, FutureTask<Unit>>()
 
     // Cleared by disconnect() so a connect still in flight cannot revive a stage
     // the user has already left.
@@ -78,14 +86,8 @@ class MqttManager(
 
     private val outgoingMessages = MqttPublishQueue()
 
-    @Volatile
     private var lastConfig: MqttConnectionConfig? = null
-
-    @Volatile
     private var reconnectAttempt = 0
-
-    @Volatile
-    private var autoReconnectEnabled = true
 
     private val reconnectExecutor: ScheduledExecutorService =
         Executors.newSingleThreadScheduledExecutor { runnable ->
@@ -165,8 +167,6 @@ class MqttManager(
 
     companion object {
         private val TAG = MqttManager::class.java.simpleName
-        private const val TCP_SCHEME = "tcp"
-        private const val SSL_SCHEME = "ssl"
         private const val CONNECTION_TIMEOUT = 5
         private const val MIN_QOS = 0
         private const val MAX_QOS = 2
@@ -179,75 +179,98 @@ class MqttManager(
         private const val MAX_RECONNECT_ATTEMPTS = 10
     }
 
-    fun connectFromContext(context: Context) = connect(MqttConnectionConfig.fromContext(context))
+    fun connectFromContext(context: Context) = currentSession().connect(MqttConnectionConfig.fromContext(context))
 
-    fun connect(config: MqttConnectionConfig): Boolean {
-        sessionOpen = true
-        autoReconnectEnabled = true
-        return establishConnection(config)
+    fun connect(config: MqttConnectionConfig) = currentSession().connect(config)
+
+    // Capture ownership before starting the stage worker. The worker may start after
+    // this stage has already been replaced, even if both projects use the same client ID.
+    fun currentSession() = Session(currentGeneration())
+
+    inner class Session internal constructor(internal val generation: Int) {
+        val isCurrent get() = generation == currentGeneration()
+
+        fun connect(config: MqttConnectionConfig): Boolean {
+            if (!inSession(generation) { sessionOpen = true }) return false
+            return establishConnection(config, generation)
+        }
+
+        fun disconnect(transport: MqttMultiplayerTransport) = retireSession(generation, transport)
+
+        internal fun ifCurrent(block: () -> Unit) = inSession(generation, block)
+
+        internal fun subscribe(config: MqttConnectionConfig, topic: String, qos: Int = DEFAULT_QOS): Boolean =
+            subscribeInSession(config, topic, qos, generation)
+
+        internal fun register(topic: String, listener: MqttListener): Boolean =
+            ifCurrent { this@MqttManager.register(topic, listener) }
     }
 
-    @Suppress("TooGenericExceptionCaught", "ReturnCount")
-    internal fun establishConnection(config: MqttConnectionConfig): Boolean = synchronized(this) {
+    internal fun establishConnection(
+        config: MqttConnectionConfig,
+        generation: Int = currentGeneration()
+    ): Boolean {
+        if (generation != currentGeneration() || !sessionOpen) return false
         if (isConnected) return true
-        if (!sessionOpen) {
-            Log.d(TAG, "Session already ended, not connecting")
-            return false
-        }
         if (config.host.isBlank()) {
             Log.e(TAG, "Cannot connect: host is blank")
             return false
         }
-        closeStaleClientIfNeeded()
-        return tryConnect(config)
-    }
-
-    private fun closeStaleClientIfNeeded() {
-        val currentClient = mqttClient
-        if (currentClient != null && !currentClient.isConnected) {
-            try {
-                currentClient.close()
-            } catch (e: MqttException) {
-                Log.e(TAG, "Failed to close stale client before reconnect", e)
+        // A broker can evict the old socket and publish its Will on client ID reuse.
+        // Wait outside both locks so a different stage can still connect.
+        if (!awaitTeardowns(config)) return false
+        return synchronized(this) {
+            val stale = synchronized(sessionLock) {
+                if (generation != sessionGeneration) return false
+                if (isConnected) return true
+                val previous = mqttClient
+                mqttClient = null
+                activeClientKey = null
+                subscriptions.clear()
+                previous
             }
-            mqttClient = null
-            subscriptions.clear()
+            closeQuietly(stale)
+            tryConnect(config, generation)
         }
     }
 
-    @Suppress("TooGenericExceptionCaught")
-    private fun tryConnect(config: MqttConnectionConfig): Boolean {
+    private fun tryConnect(config: MqttConnectionConfig, generation: Int): Boolean {
         val brokerUrl = buildServerUri(config.host, config.port, config.useTls)
         val resolvedClientId = config.clientId.ifBlank { MqttClient.generateClientId() }
+        var pending: MqttClientInterface? = null
         return try {
-            val client = clientFactory.create(brokerUrl, resolvedClientId).also { mqttClient = it }
-            client.setCallback(callback)
-            client.connect(buildConnectOptions(config.username, config.password))
-            val connected = client.isConnected
-            Log.d(TAG, "Connect result for clientId=$resolvedClientId at $brokerUrl: connected=$connected")
-            if (connected && !sessionOpen) {
-                Log.d(TAG, "Session ended during connect, discarding the new client")
-                closeQuietly(client)
-                mqttClient = null
-                return false
-            }
-            if (connected) {
+            val client = clientFactory.create(brokerUrl, resolvedClientId)
+            pending = client
+            client.setCallback(callback(client, generation))
+            val options = connectionOptionsFor(config)
+            if (generation != currentGeneration()) return false
+            client.connect(options)
+            val topics = synchronized(sessionLock) {
+                if (generation != sessionGeneration || !client.isConnected) return false
+                mqttClient = client
+                val endpoint = if (options.willMessage == null) brokerUrl.lowercase() else null
+                activeClientKey = ClientKey(resolvedClientId, endpoint)
+                pending = null
                 lastConfig = config
                 reconnectAttempt = 0
-                restoreSubscriptions(desiredSubscriptions.toMap())
-                flushOutgoingMessages()
+                desiredSubscriptions.toMap()
             }
-            connected
+            Log.d(TAG, "Connected to $brokerUrl")
+            restoreSubscriptions(client, generation, topics)
+            flushOutgoingMessages(client, generation)
+            generation == currentGeneration()
         } catch (e: MqttException) {
             Log.e(TAG, "Failed to connect to ${config.host}:${config.port}", e)
-            closeQuietly(mqttClient)
-            mqttClient = null
             false
         } catch (e: IllegalArgumentException) {
             Log.e(TAG, "Broker address '${config.host}:${config.port}' is not usable", e)
-            closeQuietly(mqttClient)
-            mqttClient = null
             false
+        } finally {
+            // The worker owns this client until the broker accepts it and the stage
+            // takes ownership. Only the worker can retire a late acknowledgement.
+            pending?.let { client ->
+                if (client.isConnected) disconnectAndClose(client) else closeQuietly(client)
+            }
         }
     }
 
@@ -260,16 +283,27 @@ class MqttManager(
         }
     }
 
+    // Publishing never initiates a connection. Keep the existing entry points without
+    // loading credentials or encoding a Will on the render thread for every message.
+    @Suppress("UNUSED_PARAMETER")
     fun publishFromContext(
         context: Context,
         topic: String,
         payload: String,
         qos: Int = DEFAULT_QOS,
         retained: Boolean = false
-    ) = publish(MqttConnectionConfig.fromContext(context), topic, payload, qos, retained)
+    ) = publishMessage(topic, payload, qos, retained)
 
+    @Suppress("UNUSED_PARAMETER")
     fun publish(
         config: MqttConnectionConfig,
+        topic: String,
+        payload: String,
+        qos: Int = DEFAULT_QOS,
+        retained: Boolean = false
+    ) = publishMessage(topic, payload, qos, retained)
+
+    internal fun publishMessage(
         topic: String,
         payload: String,
         qos: Int = DEFAULT_QOS,
@@ -321,14 +355,13 @@ class MqttManager(
         }
     }
 
-    private fun restoreSubscriptions(topics: Map<String, Int>) {
+    private fun restoreSubscriptions(client: MqttClientInterface, generation: Int, topics: Map<String, Int>) {
         if (topics.isEmpty()) {
             return
         }
-        val client = mqttClient ?: return
-        val generation = currentGeneration()
         Log.d(TAG, "Restoring ${topics.size} subscription(s)")
         topics.forEach { (topic, qos) ->
+            if (generation != currentGeneration()) return
             try {
                 client.subscribe(topic, qos)
                 inSession(generation) { subscriptions[topic] = qos }
@@ -338,15 +371,14 @@ class MqttManager(
         }
     }
 
-    private fun flushOutgoingMessages() {
-        if (outgoingMessages.isEmpty()) {
-            return
+    private fun flushOutgoingMessages(client: MqttClientInterface, generation: Int) {
+        val pending = synchronized(sessionLock) {
+            if (generation != sessionGeneration || outgoingMessages.isEmpty()) return
+            outgoingMessages.drain()
         }
-        val client = mqttClient ?: return
-        val generation = currentGeneration()
-        val pending = outgoingMessages.drain()
         Log.d(TAG, "Flushing ${pending.size} queued message(s)")
         pending.forEachIndexed { index, message ->
+            if (generation != currentGeneration()) return
             try {
                 client.publish(message.topic, message.payloadBytes(), message.qos, message.retained)
             } catch (e: MqttException) {
@@ -358,9 +390,13 @@ class MqttManager(
     }
 
     fun subscribeFromContext(context: Context, topic: String, qos: Int = DEFAULT_QOS) =
-        subscribe(MqttConnectionConfig.fromContext(context), topic, qos)
+        currentSession().subscribe(MqttConnectionConfig.fromContext(context), topic, qos)
 
-    fun subscribe(config: MqttConnectionConfig, topic: String, qos: Int = DEFAULT_QOS): Boolean {
+    fun subscribe(config: MqttConnectionConfig, topic: String, qos: Int = DEFAULT_QOS) =
+        subscribeInSession(config, topic, qos, currentGeneration())
+
+    private fun subscribeInSession(config: MqttConnectionConfig, topic: String, qos: Int, generation: Int): Boolean {
+        if (generation != currentGeneration()) return false
         if (topic.isBlank()) {
             Log.e(TAG, "Cannot subscribe: topic is blank")
             return false
@@ -380,15 +416,15 @@ class MqttManager(
             }
             Log.d(TAG, "Upgrading '$topic' from QoS $existingQos to $qos")
         }
-        if (!isConnected && !establishConnection(config)) {
+        if (!isConnected && !establishConnection(config, generation)) {
             Log.e(TAG, "Cannot subscribe: connection failed")
             return false
         }
-        val generation = currentGeneration()
         val client = mqttClient ?: run {
             Log.e(TAG, "Cannot subscribe: client is null")
             return false
         }
+        if (generation != currentGeneration()) return false
         return try {
             client.subscribe(topic, qos)
             val recorded = inSession(generation) {
@@ -434,30 +470,70 @@ class MqttManager(
         }
     }
 
-    fun disconnect() {
-        sessionOpen = false
-        autoReconnectEnabled = false
-        reconnectAttempt = 0
-        listeners.clear()
-        wildcardFilters.clear()
-        synchronized(sessionLock) {
+    fun disconnect() = retireSession(null, null)
+
+    private fun retireSession(expectedGeneration: Int?, transport: MqttMultiplayerTransport?) {
+        val teardown = synchronized(sessionLock) {
+            // Stage exit can race the next stage's connection and room registration.
+            if (expectedGeneration != null && expectedGeneration != sessionGeneration) return
+            transport?.stop()
+            sessionOpen = false
             sessionGeneration++
+            val key = activeClientKey
+            activeClientKey = null
+            lastConfig = null
+            reconnectAttempt = 0
+            listeners.clear()
+            wildcardFilters.clear()
             subscriptions.clear()
             desiredSubscriptions.clear()
             outgoingMessages.clear()
-        }
-        incomingMessages.clear()
-
-        val client = clientRef.getAndSet(null) ?: return
-
-        teardownExecutor.execute {
-            try {
-                client.disconnect()
-                client.close()
-                Log.d(TAG, "Disconnected and closed client")
-            } catch (e: MqttException) {
-                Log.e(TAG, "Error during disconnect", e)
+            incomingMessages.clear()
+            val client = mqttClient ?: return
+            mqttClient = null
+            val task = object : FutureTask<Unit>({ disconnectAndClose(client) }) {
+                override fun done() {
+                    if (key != null) pendingTeardowns.remove(key, this)
+                }
             }
+            if (key != null) pendingTeardowns[key] = task
+            task
+        }
+        teardownExecutor.execute(teardown)
+    }
+
+    private fun awaitTeardowns(config: MqttConnectionConfig): Boolean {
+        if (config.clientId.isBlank()) return true
+        val pending = listOfNotNull(
+            pendingTeardowns[ClientKey(config.clientId)],
+            pendingTeardowns[ClientKey(config.clientId, config.broker.uri.lowercase())]
+        )
+        if (pending.isEmpty()) return true
+        // Start queued tasks once and share one deadline, even when returning to an earlier endpoint.
+        val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(CONNECTION_TIMEOUT.toLong())
+        pending.forEach { CompletableFuture.runAsync(it) }
+        return try {
+            pending.forEach { it.get(deadline - System.nanoTime(), TimeUnit.NANOSECONDS) }
+            true
+        } catch (e: TimeoutException) {
+            Log.w(TAG, "Previous MQTT client is still disconnecting", e)
+            false
+        } catch (e: InterruptedException) {
+            Thread.currentThread().interrupt()
+            false
+        } catch (e: ExecutionException) {
+            Log.w(TAG, "Previous MQTT client failed to disconnect", e.cause)
+            false
+        }
+    }
+
+    private fun disconnectAndClose(client: MqttClientInterface) {
+        try {
+            client.disconnect()
+        } catch (e: MqttException) {
+            Log.e(TAG, "Error during disconnect", e)
+        } finally {
+            closeQuietly(client)
         }
     }
 
@@ -470,9 +546,16 @@ class MqttManager(
 
     private fun PendingPublish.payloadBytes() = payload.toByteArray(Charsets.UTF_8)
 
-    internal fun buildServerUri(host: String, port: Int, useTls: Boolean): String {
-        val scheme = if (useTls) SSL_SCHEME else TCP_SCHEME
-        return "$scheme://$host:$port"
+    internal fun buildServerUri(host: String, port: Int, useTls: Boolean) =
+        MqttBroker(host, port, useTls).uri
+
+    private fun connectionOptionsFor(config: MqttConnectionConfig): MqttConnectOptions {
+        val options = buildConnectOptions(config.username, config.password)
+        val will = config.lastWill?.current()
+        if (BuildConfig.FEATURE_MQTT_ENABLED && will != null && will.isValidFor(config.broker)) {
+            options.setWill(will.topic, will.message.toByteArray(Charsets.UTF_8), DEFAULT_QOS, false)
+        }
+        return options
     }
 
     internal fun buildConnectOptions(username: String, password: String) = MqttConnectOptions().apply {
@@ -490,23 +573,21 @@ class MqttManager(
         return delay.coerceAtMost(MAX_BACKOFF_MILLIS)
     }
 
-    internal fun reconnectNow(): Boolean {
-        if (!autoReconnectEnabled) {
-            Log.d(TAG, "Auto reconnect disabled, skipping reconnect")
-            return false
+    internal fun reconnectNow(): Boolean = reconnectSession(currentGeneration())
+
+    private fun reconnectSession(generation: Int): Boolean {
+        val config = synchronized(sessionLock) {
+            if (generation != sessionGeneration) return false
+            lastConfig ?: return false
         }
-        val config = lastConfig ?: run {
-            Log.d(TAG, "No previous configuration, skipping reconnect")
-            return false
-        }
-        return establishConnection(config)
+        return establishConnection(config, generation)
     }
 
-    private fun scheduleReconnect() {
-        if (!autoReconnectEnabled) {
-            return
+    private fun scheduleReconnect(generation: Int) {
+        val attempt = synchronized(sessionLock) {
+            if (generation != sessionGeneration) return
+            reconnectAttempt++
         }
-        val attempt = reconnectAttempt++
         if (attempt >= MAX_RECONNECT_ATTEMPTS) {
             Log.e(TAG, "Giving up reconnecting after $attempt attempts")
             return
@@ -514,24 +595,27 @@ class MqttManager(
         val delay = backoffDelayMillis(attempt)
         Log.d(TAG, "Scheduling reconnect attempt ${attempt + 1} in ${delay}ms")
         reconnectExecutor.schedule({
-            if (autoReconnectEnabled && !isConnected && reconnectNow().not()) {
-                scheduleReconnect()
+            if (generation == currentGeneration() && !isConnected && !reconnectSession(generation)) {
+                scheduleReconnect(generation)
             }
         }, delay, TimeUnit.MILLISECONDS)
     }
 
-    private val callback = object : MqttCallback {
+    private fun callback(client: MqttClientInterface, generation: Int) = object : MqttCallback {
         override fun connectionLost(cause: Throwable?) {
+            synchronized(sessionLock) {
+                if (mqttClient !== client || generation != sessionGeneration) return
+                // Clean session: desiredSubscriptions still knows what to restore.
+                subscriptions.clear()
+            }
             Log.e(TAG, "Connection lost: ${cause?.message}")
-            // Clean session: the broker has forgotten these. desiredSubscriptions still
-            // knows what to restore.
-            subscriptions.clear()
-            scheduleReconnect()
+            scheduleReconnect(generation)
         }
         override fun messageArrived(topic: String, message: MqttMessage) {
-            incomingMessages.enqueue(
-                ReceivedMqttMessage(topic, String(message.payload, Charsets.UTF_8))
-            )
+            val received = ReceivedMqttMessage(topic, String(message.payload, Charsets.UTF_8))
+            inSession(generation) {
+                if (mqttClient === client) incomingMessages.enqueue(received)
+            }
         }
         override fun deliveryComplete(token: IMqttDeliveryToken?) = Unit
     }

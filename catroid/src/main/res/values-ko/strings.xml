@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1265,6 +1265,15 @@
     <string formatted="false" name="preference_title_mqtt_username">사용자 이름</string>
     <string formatted="false" name="preference_title_mqtt_password">비밀번호</string>
     <string formatted="false" name="preference_title_mqtt_client_id">클라이언트 ID</string>
+    <string formatted="false" name="preference_title_mqtt_will">유언 메시지</string>
+    <string formatted="false" name="preference_description_mqtt_will">연결이 예기치 않게 끊어지면 브로커가 구독자에게 이 메시지를 보냅니다.</string>
+    <string formatted="false" name="mqtt_will_active">다음 연결에 사용하도록 설정됨</string>
+    <string formatted="false" name="mqtt_will_paused">일시 중지됨. 이 브로커에 사용할 내용을 확인하고 저장하세요.</string>
+    <string formatted="false" name="mqtt_will_topic">토픽</string>
+    <string formatted="false" name="mqtt_will_message">메시지(비워 둘 수 있음)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">+, #, 이모지, 제어 문자가 없는 토픽을 입력하세요(UTF-8 기준 최대 65535바이트).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">65535바이트 이하의 올바른 UTF-8 텍스트를 입력하세요.</string>
+    <string formatted="false" name="mqtt_will_clear">지우기</string>
     <string formatted="false" name="preference_mqtt_port_invalid">포트는 1에서 65535 사이의 숫자여야 합니다</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

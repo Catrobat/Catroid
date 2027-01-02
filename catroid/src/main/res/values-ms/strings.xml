@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1265,6 +1265,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Nama pengguna</string>
     <string formatted="false" name="preference_title_mqtt_password">Kata laluan</string>
     <string formatted="false" name="preference_title_mqtt_client_id">ID klien</string>
+    <string formatted="false" name="preference_title_mqtt_will">Mesej terakhir</string>
+    <string formatted="false" name="preference_description_mqtt_will">Jika sambungan terputus secara tiba-tiba, broker menghantar mesej ini kepada pelanggan.</string>
+    <string formatted="false" name="mqtt_will_active">Ditetapkan untuk sambungan seterusnya</string>
+    <string formatted="false" name="mqtt_will_paused">Dijeda. Semak dan simpan untuk broker ini.</string>
+    <string formatted="false" name="mqtt_will_topic">Topik</string>
+    <string formatted="false" name="mqtt_will_message">Mesej (boleh dikosongkan)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Masukkan topik tanpa +, #, emoji atau aksara kawalan (sehingga 65535 bait UTF-8).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Masukkan teks UTF-8 yang sah sehingga 65535 bait.</string>
+    <string formatted="false" name="mqtt_will_clear">Kosongkan</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Port mestilah nombor antara 1 dan 65535</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

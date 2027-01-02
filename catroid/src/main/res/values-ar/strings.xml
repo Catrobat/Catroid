@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1490,6 +1490,15 @@
     <string formatted="false" name="preference_title_mqtt_username">اسم المستخدم</string>
     <string formatted="false" name="preference_title_mqtt_password">كلمة المرور</string>
     <string formatted="false" name="preference_title_mqtt_client_id">معرّف العميل</string>
+    <string formatted="false" name="preference_title_mqtt_will">الوصية الأخيرة</string>
+    <string formatted="false" name="preference_description_mqtt_will">إذا انقطع الاتصال فجأة، يرسل الوسيط هذه الرسالة إلى المشتركين.</string>
+    <string formatted="false" name="mqtt_will_active">تم الإعداد للاتصال التالي</string>
+    <string formatted="false" name="mqtt_will_paused">متوقفة مؤقتًا. راجع الإعدادات واحفظها لهذا الوسيط.</string>
+    <string formatted="false" name="mqtt_will_topic">الموضوع</string>
+    <string formatted="false" name="mqtt_will_message">الرسالة (يمكن تركها فارغة)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">أدخل موضوعًا بلا + أو # أو رموز تعبيرية أو محارف تحكم (بحد أقصى 65535 بايت بترميز UTF-8).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">أدخل نصًا صالحًا بترميز UTF-8 لا يتجاوز 65535 بايت.</string>
+    <string formatted="false" name="mqtt_will_clear">مسح</string>
     <string formatted="false" name="preference_mqtt_port_invalid">يجب أن يكون المنفذ رقمًا بين 1 و65535</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

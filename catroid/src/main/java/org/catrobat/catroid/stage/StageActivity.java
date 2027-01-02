@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2026 The Catrobat Team
+ * Copyright (C) 2010-2027 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -64,8 +64,6 @@ import org.catrobat.catroid.content.Project;
 import org.catrobat.catroid.content.Scene;
 import org.catrobat.catroid.content.Sprite;
 import org.catrobat.catroid.content.bricks.Brick;
-import org.catrobat.catroid.devices.mqtt.MqttManager;
-import org.catrobat.catroid.devices.mqtt.MqttMultiplayerTransport;
 import org.catrobat.catroid.devices.raspberrypi.RaspberryPiService;
 import org.catrobat.catroid.io.StageAudioFocus;
 import org.catrobat.catroid.nfc.NfcHandler;
@@ -348,8 +346,9 @@ public class StageActivity extends AndroidApplication implements PermissionHandl
 
 		RaspberryPiService.getInstance().disconnect();
 
-		get(MqttMultiplayerTransport.class).stop();
-		get(MqttManager.class).disconnect();
+		if (stageResourceHolder != null) {
+			stageResourceHolder.disconnectMqttBroker();
+		}
 	}
 
 	public static CameraManager getActiveCameraManager() {

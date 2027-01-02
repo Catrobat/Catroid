@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">کارن نوم</string>
     <string formatted="false" name="preference_title_mqtt_password">پټنوم</string>
     <string formatted="false" name="preference_title_mqtt_client_id">د پېرودونکي (client) پېژند</string>
+    <string formatted="false" name="preference_title_mqtt_will">وروستی پیغام</string>
+    <string formatted="false" name="preference_description_mqtt_will">که اړیکه ناڅاپه پرې شي، بروکر دا پیغام ګډونوالو ته لېږي.</string>
+    <string formatted="false" name="mqtt_will_active">د بلې اړیکې لپاره ټاکل شوی</string>
+    <string formatted="false" name="mqtt_will_paused">درول شوی. د دې بروکر لپاره یې وګورئ او خوندي یې کړئ.</string>
+    <string formatted="false" name="mqtt_will_topic">موضوع</string>
+    <string formatted="false" name="mqtt_will_message">پیغام (تش پرېښودل کېدای شي)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">له +، #، ایموجي او کنټرولي تورو پرته موضوع ولیکئ (تر 65535 UTF-8 بایټونو پورې).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">تر 65535 بایټونو پورې سم UTF-8 متن ولیکئ.</string>
+    <string formatted="false" name="mqtt_will_clear">پاکول</string>
     <string formatted="false" name="preference_mqtt_port_invalid">پورټ باید د 1 او 65535 تر منځ شمېره وي</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1265,6 +1265,15 @@
     <string formatted="false" name="preference_title_mqtt_username">用户名</string>
     <string formatted="false" name="preference_title_mqtt_password">密码</string>
     <string formatted="false" name="preference_title_mqtt_client_id">客户端 ID</string>
+    <string formatted="false" name="preference_title_mqtt_will">遗嘱消息</string>
+    <string formatted="false" name="preference_description_mqtt_will">如果连接意外中断，代理服务器会向订阅者发送这条消息。</string>
+    <string formatted="false" name="mqtt_will_active">已设置，将在下次连接时生效</string>
+    <string formatted="false" name="mqtt_will_paused">已暂停。请检查并为此代理服务器保存设置。</string>
+    <string formatted="false" name="mqtt_will_topic">主题</string>
+    <string formatted="false" name="mqtt_will_message">消息（可以为空）</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">请输入不含 +、#、表情符号或控制字符的主题（UTF-8 编码最多 65535 字节）。</string>
+    <string formatted="false" name="mqtt_will_invalid_message">请输入不超过 65535 字节的有效 UTF-8 文本。</string>
+    <string formatted="false" name="mqtt_will_clear">清除</string>
     <string formatted="false" name="preference_mqtt_port_invalid">端口必须是 1 到 65535 之间的数字</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

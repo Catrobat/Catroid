@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Gebruikernaam</string>
     <string formatted="false" name="preference_title_mqtt_password">Wagwoord</string>
     <string formatted="false" name="preference_title_mqtt_client_id">Kliënt-ID</string>
+    <string formatted="false" name="preference_title_mqtt_will">Laaste boodskap</string>
+    <string formatted="false" name="preference_description_mqtt_will">As die verbinding onverwags verbreek word, stuur die makelaar hierdie boodskap aan intekenare.</string>
+    <string formatted="false" name="mqtt_will_active">Gestel vir die volgende verbinding</string>
+    <string formatted="false" name="mqtt_will_paused">Onderbreek. Gaan die instellings na en stoor dit vir hierdie makelaar.</string>
+    <string formatted="false" name="mqtt_will_topic">Onderwerp</string>
+    <string formatted="false" name="mqtt_will_message">Boodskap (kan leeg wees)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Voer ’n onderwerp sonder +, #, emoji’s of beheerkarakters in (hoogstens 65535 UTF-8-grepe).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Voer geldige UTF-8-teks van hoogstens 65535 grepe in.</string>
+    <string formatted="false" name="mqtt_will_clear">Maak skoon</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Die poort moet ’n getal tussen 1 en 65535 wees</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

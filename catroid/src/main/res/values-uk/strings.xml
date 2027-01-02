@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1400,6 +1400,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Ім’я користувача</string>
     <string formatted="false" name="preference_title_mqtt_password">Пароль</string>
     <string formatted="false" name="preference_title_mqtt_client_id">Ідентифікатор клієнта</string>
+    <string formatted="false" name="preference_title_mqtt_will">Остання воля</string>
+    <string formatted="false" name="preference_description_mqtt_will">Якщо з’єднання несподівано перерветься, брокер надішле це повідомлення підписникам.</string>
+    <string formatted="false" name="mqtt_will_active">Задано для наступного підключення</string>
+    <string formatted="false" name="mqtt_will_paused">Призупинено. Перевірте й збережіть налаштування для цього брокера.</string>
+    <string formatted="false" name="mqtt_will_topic">Тема</string>
+    <string formatted="false" name="mqtt_will_message">Повідомлення (можна залишити порожнім)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Введіть тему без символів + і #, емодзі й керівних символів (до 65535 байтів у UTF-8).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Введіть коректний текст у UTF-8 обсягом до 65535 байтів.</string>
+    <string formatted="false" name="mqtt_will_clear">Очистити</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Порт має бути числом від 1 до 65535</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

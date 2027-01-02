@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Пайдаланушы аты</string>
     <string formatted="false" name="preference_title_mqtt_password">Құпиясөз</string>
     <string formatted="false" name="preference_title_mqtt_client_id">Клиент идентификаторы</string>
+    <string formatted="false" name="preference_title_mqtt_will">Соңғы хабар</string>
+    <string formatted="false" name="preference_description_mqtt_will">Байланыс күтпеген жерден үзілсе, брокер бұл хабарды жазылушыларға жібереді.</string>
+    <string formatted="false" name="mqtt_will_active">Келесі қосылым үшін орнатылды</string>
+    <string formatted="false" name="mqtt_will_paused">Кідіртілді. Осы брокер үшін тексеріп, сақтаңыз.</string>
+    <string formatted="false" name="mqtt_will_topic">Тақырып</string>
+    <string formatted="false" name="mqtt_will_message">Хабар (бос қалдыруға болады)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">+, #, эмодзи және басқару таңбалары жоқ тақырып енгізіңіз (UTF-8 форматында 65535 байтқа дейін).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">65535 байттан аспайтын жарамды UTF-8 мәтінін енгізіңіз.</string>
+    <string formatted="false" name="mqtt_will_clear">Тазалау</string>
     <string formatted="false" name="preference_mqtt_port_invalid">Порт 1 мен 65535 аралығындағы сан болуы керек</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

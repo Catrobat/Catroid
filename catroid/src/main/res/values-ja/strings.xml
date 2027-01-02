@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1265,6 +1265,15 @@
     <string formatted="false" name="preference_title_mqtt_username">ユーザー名</string>
     <string formatted="false" name="preference_title_mqtt_password">パスワード</string>
     <string formatted="false" name="preference_title_mqtt_client_id">クライアント ID</string>
+    <string formatted="false" name="preference_title_mqtt_will">遺言メッセージ</string>
+    <string formatted="false" name="preference_description_mqtt_will">接続が予期せず切れた場合、ブローカーがこのメッセージを購読者に送信します。</string>
+    <string formatted="false" name="mqtt_will_active">次回の接続用に設定済み</string>
+    <string formatted="false" name="mqtt_will_paused">一時停止中です。このブローカーの設定を確認して保存してください。</string>
+    <string formatted="false" name="mqtt_will_topic">トピック</string>
+    <string formatted="false" name="mqtt_will_message">メッセージ（空でも可）</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">+、#、絵文字、制御文字を含まないトピックを入力してください（UTF-8 で最大 65535 バイト）。</string>
+    <string formatted="false" name="mqtt_will_invalid_message">65535 バイト以内の有効な UTF-8 テキストを入力してください。</string>
+    <string formatted="false" name="mqtt_will_clear">クリア</string>
     <string formatted="false" name="preference_mqtt_port_invalid">ポートには 1〜65535 の数値を入力してください</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

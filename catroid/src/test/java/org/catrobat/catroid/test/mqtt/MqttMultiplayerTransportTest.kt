@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2026 The Catrobat Team
+ * Copyright (C) 2010-2027 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -69,6 +69,20 @@ class MqttMultiplayerTransportTest {
     @Test
     fun testStartSubscribesToTheWholeRoom() {
         start()
+        assertEquals(listOf("catrobat/multiplayer/room1/#"), client.subscribedTopics)
+    }
+
+    @Test
+    fun testRetiredStageCannotReplaceTheCurrentMultiplayerRoom() {
+        val previous = manager.currentSession()
+        manager.disconnect()
+        assertTrue(manager.connect(config))
+        assertTrue(start())
+        assertFalse(transport.startForSession(previous, config, "old", "other") { _, _ -> })
+        deliver("catrobat/multiplayer/room1/player2/score", "42")
+        assertEquals(listOf("score" to "42"), received)
+        transport.sendVariable(UserVariable("score", 12))
+        assertEquals("catrobat/multiplayer/room1/player1/score", client.lastPublishedTopic)
         assertEquals(listOf("catrobat/multiplayer/room1/#"), client.subscribedTopics)
     }
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Felhasználónév</string>
     <string formatted="false" name="preference_title_mqtt_password">Jelszó</string>
     <string formatted="false" name="preference_title_mqtt_client_id">Ügyfélazonosító</string>
+    <string formatted="false" name="preference_title_mqtt_will">Végső üzenet</string>
+    <string formatted="false" name="preference_description_mqtt_will">Ha a kapcsolat váratlanul megszakad, a bróker elküldi ezt az üzenetet a feliratkozóknak.</string>
+    <string formatted="false" name="mqtt_will_active">Beállítva a következő kapcsolódáshoz</string>
+    <string formatted="false" name="mqtt_will_paused">Szünetel. Ellenőrizd és mentsd el ehhez a brókerhez.</string>
+    <string formatted="false" name="mqtt_will_topic">Téma</string>
+    <string formatted="false" name="mqtt_will_message">Üzenet (üres is lehet)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Adj meg egy témát + és # jel, emodzsi és vezérlőkarakterek nélkül (legfeljebb 65535 bájt UTF-8 kódolással).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Adj meg érvényes UTF-8 szöveget legfeljebb 65535 bájtban.</string>
+    <string formatted="false" name="mqtt_will_clear">Törlés</string>
     <string formatted="false" name="preference_mqtt_port_invalid">A portnak 1 és 65535 közötti számnak kell lennie</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

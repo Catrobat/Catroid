@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">Nom d\'usuari</string>
     <string formatted="false" name="preference_title_mqtt_password">Contrasenya</string>
     <string formatted="false" name="preference_title_mqtt_client_id">ID de client</string>
+    <string formatted="false" name="preference_title_mqtt_will">Últim missatge</string>
+    <string formatted="false" name="preference_description_mqtt_will">Si es perd la connexió inesperadament, l’intermediari envia aquest missatge als subscriptors.</string>
+    <string formatted="false" name="mqtt_will_active">Configurat per a la propera connexió</string>
+    <string formatted="false" name="mqtt_will_paused">En pausa. Revisa-ho i desa-ho per a aquest intermediari.</string>
+    <string formatted="false" name="mqtt_will_topic">Tema</string>
+    <string formatted="false" name="mqtt_will_message">Missatge (pot estar buit)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">Introdueix un tema sense +, #, emojis ni caràcters de control (fins a 65535 bytes en UTF-8).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">Introdueix text UTF-8 vàlid de fins a 65535 bytes.</string>
+    <string formatted="false" name="mqtt_will_clear">Esborra</string>
     <string formatted="false" name="preference_mqtt_port_invalid">El port ha de ser un número entre 1 i 65535</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->

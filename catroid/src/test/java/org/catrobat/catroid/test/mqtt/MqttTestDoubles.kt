@@ -1,6 +1,6 @@
 /*
  * Catroid: An on-device visual programming system for Android devices
- * Copyright (C) 2010-2026 The Catrobat Team
+ * Copyright (C) 2010-2027 The Catrobat Team
  * (<http://developer.catrobat.org/credits>)
  *
  * This program is free software: you can redistribute it and/or modify
@@ -37,6 +37,9 @@ internal val TEST_CONFIG = MqttConnectionConfig("localhost", 1883, "client-1", "
 internal class FakeMqttClient : MqttClientInterface {
     var connected = false
     var connectCalled = false
+    var onConnect: (() -> Unit)? = null
+    var connectOptions: MqttConnectOptions? = null
+    var willPayload: ByteArray? = null
     var disconnectCalled = false
     var closeCalled = false
     var callbackSet = false
@@ -60,6 +63,9 @@ internal class FakeMqttClient : MqttClientInterface {
     override val isConnected get() = connected
 
     override fun connect(options: MqttConnectOptions) {
+        connectOptions = options
+        willPayload = options.willMessage?.payload?.copyOf()
+        onConnect?.invoke()
         if (throwOnConnect) throw MqttException(0)
         connectCalled = true
         connected = true

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!--
   ~ Catroid: An on-device visual programming system for Android devices
-  ~ Copyright (C) 2010-2026 The Catrobat Team
+  ~ Copyright (C) 2010-2027 The Catrobat Team
   ~ (<http://developer.catrobat.org/credits>)
   ~
   ~ This program is free software: you can redistribute it and/or modify
@@ -1310,6 +1310,15 @@
     <string formatted="false" name="preference_title_mqtt_username">يوزرنيم</string>
     <string formatted="false" name="preference_title_mqtt_password">پاسورڊ</string>
     <string formatted="false" name="preference_title_mqtt_client_id">ڪلائنٽ ID</string>
+    <string formatted="false" name="preference_title_mqtt_will">آخري پيغام</string>
+    <string formatted="false" name="preference_description_mqtt_will">جيڪڏهن ڪنيڪشن اوچتو ٽٽي وڃي ته بروڪر هي پيغام رڪنن ڏانهن موڪلي ٿو.</string>
+    <string formatted="false" name="mqtt_will_active">ايندڙ ڪنيڪشن لاءِ سيٽ ٿيل</string>
+    <string formatted="false" name="mqtt_will_paused">روڪيل آهي. هن بروڪر لاءِ جائزو وٺو ۽ محفوظ ڪريو.</string>
+    <string formatted="false" name="mqtt_will_topic">موضوع</string>
+    <string formatted="false" name="mqtt_will_message">پيغام (خالي ڇڏي سگهجي ٿو)</string>
+    <string formatted="false" name="mqtt_will_invalid_topic">اهڙو موضوع داخل ڪريو جنهن ۾ +، #، ايموجي يا ڪنٽرول اکر نه هجن (وڌ ۾ وڌ 65535 UTF-8 بائيٽ).</string>
+    <string formatted="false" name="mqtt_will_invalid_message">وڌ ۾ وڌ 65535 بائيٽ جو صحيح UTF-8 متن داخل ڪريو.</string>
+    <string formatted="false" name="mqtt_will_clear">صاف ڪريو</string>
     <string formatted="false" name="preference_mqtt_port_invalid">پورٽ 1 ۽ 65535 جي وچ ۾ ڪو نمبر هجڻ گهرجي</string>
     <!--  -->
     <!-- Lego Mindstorms Strings -->
