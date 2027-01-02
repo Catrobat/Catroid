@@ -47,7 +47,6 @@ import org.catrobat.catroid.content.bricks.WhenBackgroundChangesBrick
 import org.catrobat.catroid.formulaeditor.FormulaElement.ElementType
 import org.catrobat.catroid.formulaeditor.FormulaElement.ElementType.USER_LIST
 import org.catrobat.catroid.formulaeditor.FormulaElement.ElementType.USER_VARIABLE
-import org.catrobat.catroid.formulaeditor.UserData
 import org.catrobat.catroid.formulaeditor.UserDataWrapper
 import org.catrobat.catroid.formulaeditor.UserList
 import org.catrobat.catroid.formulaeditor.UserVariable
@@ -182,6 +181,13 @@ class ScriptController {
                     userDataNameList.addAll(formula.formulaTree.getUserDataRecursive(type))
                 }
         }
+        if (brick is UserDataBrick) {
+            for (data in brick.userDataMap.values) {
+                if ((type == USER_LIST && data is UserList) || (type == USER_VARIABLE && data is UserVariable)) {
+                    userDataNameList.add(data.name)
+                }
+            }
+        }
         return userDataNameList
     }
 
@@ -197,6 +203,9 @@ class ScriptController {
             userVariableList.add(brick.userVariable)
         }
 
+        if (brick is UserDataBrick) {
+            userVariableList.addAll(brick.userDataMap.values.filterIsInstance<UserVariable>())
+        }
         return userVariableList
     }
 
@@ -211,6 +220,9 @@ class ScriptController {
             userListList.add(brick.userList)
         }
 
+        if (brick is UserDataBrick) {
+            userListList.addAll(brick.userDataMap.values.filterIsInstance<UserList>())
+        }
         return userListList
     }
 
@@ -316,8 +328,11 @@ class ScriptController {
                 Log.e(TAG, "CANNOT insert bricks into ChromeCast project")
                 return
             }
-            unpackUserVariable(projectManager.currentSprite, scriptName, brick)
-            unpackUserList(projectManager.currentSprite, scriptName, brick)
+            unpackUserVariable(destinationSprite, scriptName, brick)
+            unpackUserList(destinationSprite, scriptName, brick)
+            if (brick is UserDataBrick) {
+                updateUserData(brick, projectManager.currentProject, destinationSprite)
+            }
             copyBroadcastMessages(brick)
         }
         destinationSprite.scriptList.add(script)
@@ -507,11 +522,12 @@ class ScriptController {
                         destinationSprite
                     )
 
-                brick is UserDataBrick ->
-                    updateUserData(brick, destinationProject, destinationSprite)
             }
             unpackUserVariable(destinationSprite, spriteName, brick)
             unpackUserList(destinationSprite, spriteName, brick)
+            if (brick is UserDataBrick) {
+                updateUserData(brick, destinationProject, destinationSprite)
+            }
         }
         destinationSprite.scriptList.add(script)
         renamedUserVariables.clear()
@@ -523,16 +539,15 @@ class ScriptController {
         destinationProject: Project?,
         destinationSprite: Sprite?
     ) {
+        val scope = destinationSprite?.let { Scope(destinationProject, it, null) }
         for (entry in brick.userDataMap.entries) {
-            val previousUserData = entry
-            var updatedUserList: UserData<*>?
-            val scope = destinationSprite?.let { sprite -> Scope(destinationProject, sprite, null) }
-            updatedUserList = if (BrickData.isUserList(entry.key)) {
-                UserDataWrapper.getUserList(previousUserData.key.name, scope)
+            val name = entry.value?.name ?: continue
+            val data = if (BrickData.isUserList(entry.key)) {
+                UserDataWrapper.getUserList(renamedUserLists[name] ?: name, scope)
             } else {
-                UserDataWrapper.getUserVariable(previousUserData.key.name, scope)
+                UserDataWrapper.getUserVariable(renamedUserVariables[name] ?: name, scope)
             }
-            entry.setValue(updatedUserList)
+            entry.setValue(data)
         }
     }
 
